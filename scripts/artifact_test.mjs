@@ -21,9 +21,9 @@ if (!process.argv.includes("--sin-empaquetar")) {
   const r = spawnSync("python3", [path.join(ROOT, "scripts/build_artifact.py")], { cwd: ROOT, stdio: "ignore" });
   if (r.status !== 0) { console.log("  ✘ no se ha podido empaquetar (scripts/build_artifact.py)"); process.exit(1); }
 }
-// claude.ai envuelve el archivo en un documento mínimo y sirve a su lado los ficheros publicados (data/…)
+// desde la v1.8.0 el archivo es un documento completo y claude.ai lo sirve tal cual, con los ficheros publicados al lado (data/…)
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pa-artefacto-"));
-fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>\n${fs.readFileSync(path.join(ROOT, "dist/artifact.html"), "utf8")}\n</body></html>`);
+fs.copyFileSync(path.join(ROOT, "dist/artifact.html"), path.join(dir, "index.html"));
 for (const d of ["data", "assets"]) fs.symlinkSync(path.join(ROOT, "app", d), path.join(dir, d));
 const srv = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: dir, stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 900));

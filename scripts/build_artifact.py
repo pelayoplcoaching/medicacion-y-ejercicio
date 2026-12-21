@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 subprocess.run([sys.executable, str(ROOT / "scripts" / "bump_version.py")], check=True)
 app = ROOT / "app"
+WEB = "https://medicacionyejercicio.fuerzabasadaenevidencia.com"
 html = (app / "index.html").read_text(encoding="utf-8")
 css = (app / "css/style.css").read_text(encoding="utf-8").replace('url("../assets/', 'url("assets/')
 mods = []
@@ -59,7 +60,18 @@ head = re.search(r"<head>(.*?)</head>", html, re.S).group(1)
 head = re.sub(r"<meta charset[^>]*>|<meta name=\"viewport\"[^>]*>|<link rel=\"stylesheet\" href=\"css/style.css\">", "", head)
 body = re.search(r"<body[^>]*>(.*?)</body>", html, re.S).group(1)
 body = re.sub(r'<script type="module" src="js/app\.js[^"]*"></script>', "", body)
-out = f"{head.strip()}\n<style>\n{css}\n</style>\n{body}\n<script type=\"module\">\n{engine}\n{appjs}\n</script>\n"
+# Documento completo desde la v1.8.0: claude.ai ya no envuelve el archivo. Fuera nuestra política de seguridad (la de claude.ai manda allí y la
+# nuestra bloquearía el guion en línea), dentro el margen de las zonas seguras del móvil y la ficha para el buscador de artefactos.
+head = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", head)
+FICHA = ("Pauta Activa: se apunta la medicación habitual con su dosis y dice qué tener en cuenta para hacer ejercicio aeróbico, de fuerza y de equilibrio, "
+         "qué fármacos interactúan y qué plan seguir. Aplicación con informe, plan semanal, sesión guiada, diario y herramientas, morada y clara, en cinco idiomas. "
+         "También: medicación y ejercicio, interacciones entre fármacos.")
+head = re.sub(r"(</title>)", lambda m: m.group(1) + f'\n<meta name="claude:search" content="{FICHA}">', head, count=1)
+MARCO = ":root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}"
+# la enciclopedia no viaja con el artefacto: el enlace va a la web
+appjs, engine = (x.replace('url: "enciclopedia/"', f'url: "{WEB}/enciclopedia/"') for x in (appjs, engine))
+out = (f'<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<style>{MARCO}</style>\n'
+       f"{head.strip()}\n<style>\n{css}\n</style>\n</head>\n<body>\n{body}\n<script type=\"module\">\n{engine}\n{appjs}\n</script>\n</body>\n</html>\n")
 (ROOT / "dist").mkdir(exist_ok=True)
 (ROOT / "dist/artifact.html").write_text(out, encoding="utf-8")
 print("dist/artifact.html", len(out), "bytes")
