@@ -1,7 +1,7 @@
 /* Textos del informe que se ven en pantalla y van a la historia clínica (sin jsPDF).
    Los PDF se construyen en pdf.js, que se carga solo al pulsar una descarga. */
-import { unidadPorDia, unidadPorToma } from "./engine.js?v=202612212159";
-import { tC, tL } from "./tr.js?v=202612212159";
+import { unidadPorDia, unidadPorToma } from "./engine.js?v=202612212207";
+import { tC, tL } from "./tr.js?v=202612212207";
 
 export const WEB = "medicacionyejercicio.fuerzabasadaenevidencia.com";
 
@@ -156,7 +156,7 @@ export function textoHistoria(kb, res, ctx) {
   if (ctx.diario?.length) {
     const d = ctx.diario.filter((x) => (Date.now() - new Date(x.fecha + "T12:00")) / 864e5 <= 28);
     if (d.length) {
-      const rpe = (d.reduce((n, x) => n + (x.rpe || 0), 0) / d.length).toFixed(1);
+      const cr = d.filter((x) => x.rpe > 0), rpe = cr.length ? (cr.reduce((n, x) => n + x.rpe, 0) / cr.length).toFixed(1) : "—"; // las sesiones traídas del móvil no llevan esfuerzo
       const conConst = d.filter((x) => x.const && Object.values(x.const).some((v) => v != null));
       const rango = (k) => { const v = conConst.map((x) => x.const[k]).filter((n) => n != null); return v.length ? `${Math.min(...v)}-${Math.max(...v)}` : null; };
       const partes = [];

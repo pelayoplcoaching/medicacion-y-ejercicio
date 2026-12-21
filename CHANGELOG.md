@@ -2,6 +2,13 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.7.0 · 2026-12-21 · lo que dice su diario, sesiones desde Salud y otros idiomas
+- «Lo que dice su diario» (`js/patrones.js`): coincidencias entre lo anotado (síntomas y tipo de sesión, glucosa, tensión, esfuerzo, días), con un criterio estadístico para no ver patrones donde no los hay. Lleva «Borrador» hasta su revisión clínica.
+- «Traer sesiones de Salud» (`js/salud.js`): lee en el dispositivo la exportación del iPhone (ZIP a trozos) y archivos TCX y GPX; enseña lo encontrado antes de añadirlo y se puede deshacer.
+- «En otro idioma» (`js/traducir.js`): lo esencial con el traductor que traen algunos navegadores, original y traducción juntos.
+- Lector propio de códigos de barras EAN-13 (`js/ean.js`) para el escáner de cajas en los navegadores que no lo traen; el escáner sigue oculto mientras el nomenclátor no lleve los códigos nacionales.
+- Hoja de la nevera: contraste del día de descanso. El esfuerzo medio del informe ya no cuenta como cero las sesiones sin esfuerzo anotado.
+
 ## 1.6.0 · 2026-12-21 · su año en movimiento, colores y cinco herramientas para la consulta
 - «Su año en movimiento» (`js/anio.js`): los últimos doce meses del diario en seis pantallas y una imagen para compartir, sin medicación ni enfermedades. El diario guarda ahora hasta 800 sesiones.
 - Aspecto (`js/aspecto.js`): cinco colores principales con contraste AA y «oscuro de noche» según la hora.

@@ -2,10 +2,10 @@
    Dos documentos: "Informe clínico" para el médico y "Su plan" para el paciente.
    Sistema de maquetación propio: cabecera, bandas, tablas con zebra, tarjetas con acento, pastillas de nivel.
    Se carga bajo demanda (import dinámico) la primera vez que se pide un PDF. */
-import { jspdf, cargarScript } from "./libs.js?v=202612212159";
-import { ORDEN_NIVEL, ORDEN_DDI, MOMENTO_TXT, loEsencial, ALARMA, PLAN_SEMANA, sesionTipo, planSemana, SINTOMAS } from "./engine.js?v=202612212159";
-import { AMBITOS, CRIBADO_PDF, WEB, cuenta, dosisTxt, filasPlanPaciente, listasVistazo, prescripcion, ritmoTexto, sppbTxt, tiene, zonaTxt } from "./informes.js?v=202612212159";
-import { tC, tL } from "./tr.js?v=202612212159";
+import { jspdf, cargarScript } from "./libs.js?v=202612212207";
+import { ORDEN_NIVEL, ORDEN_DDI, MOMENTO_TXT, loEsencial, ALARMA, PLAN_SEMANA, sesionTipo, planSemana, SINTOMAS } from "./engine.js?v=202612212207";
+import { AMBITOS, CRIBADO_PDF, WEB, cuenta, dosisTxt, filasPlanPaciente, listasVistazo, prescripcion, ritmoTexto, sppbTxt, tiene, zonaTxt } from "./informes.js?v=202612212207";
+import { tC, tL } from "./tr.js?v=202612212207";
 
 const AUTOR = "Dr. Pelayo Fdez. Cidón · Medicina Interna · prescriptor de ejercicio físico";
 const MARCA = "Fuerza Basada en Evidencia";
@@ -557,7 +557,7 @@ function maquetarMedico(doc, font, logo, qr, kb, res, ctx, detalle) {
   if (ctx.diario?.length) {
     const d = ctx.diario.filter((x) => (Date.now() - new Date(x.fecha + "T12:00")) / 864e5 <= 28);
     if (d.length) {
-      const min = d.reduce((n, x) => n + (x.min || 0), 0), rpe = (d.reduce((n, x) => n + (x.rpe || 0), 0) / d.length).toFixed(1);
+      const min = d.reduce((n, x) => n + (x.min || 0), 0), cr = d.filter((x) => x.rpe > 0), rpe = cr.length ? (cr.reduce((n, x) => n + x.rpe, 0) / cr.length).toFixed(1) : "—";
       const sint = [...new Set(d.flatMap((x) => x.sintomas || []))];
       pg.seccion(tL("Registro de sesiones del paciente (últimas 4 semanas)"), tL("anotado por el paciente en la aplicación"));
       pg.parrafo(tL`${d.length} sesiones · ${min} min en total · RPE medio ${rpe}/10${sint.length ? tL(" · síntomas anotados: ") + sint.join(", ") : tL(" · sin síntomas anotados")}.`, { size: 9 });

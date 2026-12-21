@@ -1,11 +1,11 @@
 /* Herramientas de uso ocasional que salen de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1):
    SPPB guiado, escáner de códigos de barras, copia cifrada y paso a otro dispositivo. Se cargan al pulsar su botón;
    app.js les pasa en «a» lo que necesitan de la aplicación. Nada sale del dispositivo. */
-import { t, idioma } from "./i18n.js?v=202612212159";
-import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612212159";
-import { picto } from "./pictos.js?v=202612212159";
-import { cargarScript } from "./libs.js?v=202612212159";
-import { APP_VERSION } from "./version.js?v=202612212159";
+import { t, idioma } from "./i18n.js?v=202612212207";
+import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612212207";
+import { picto } from "./pictos.js?v=202612212207";
+import { cargarScript } from "./libs.js?v=202612212207";
+import { APP_VERSION } from "./version.js?v=202612212207";
 
 const $ = (s) => document.querySelector(s);
 const hechos = new Set();
@@ -69,9 +69,11 @@ export async function abrirBarras(a) {
   prepararBarras();
   const dlg = $("#barras"), video = $("#barras-video"), estadoEl = $("#barras-estado");
   try {
-    barrasStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    barrasStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } } });
     video.srcObject = barrasStream; dlg.showModal(); estadoEl.textContent = t("barras.buscando");
-    const det = new window.BarcodeDetector({ formats: ["ean_13"] });
+    // si el navegador no trae lector de códigos (iPhone, Firefox), el nuestro
+    const nativo = "BarcodeDetector" in window && (await window.BarcodeDetector.getSupportedFormats?.().catch(() => []) || []).includes("ean_13");
+    const det = nativo ? new window.BarcodeDetector({ formats: ["ean_13"] }) : (await import("./ean.js?v=202612212207")).detector();
     barrasTimer = setInterval(async () => {
       try {
         const codes = await det.detect(video);
@@ -89,7 +91,7 @@ export async function abrirBarras(a) {
 }
 
 /* ---------- copia cifrada (AES-GCM 256; clave derivada de la contraseña con PBKDF2-SHA-256, 250 000 iteraciones) ---------- */
-const CLAVES_LOCALES = ["medex.estado", "medex.perfiles", "medex.diario", "medex.prescriptor", "medex.variantes", "medex.letra", "medex.tema", "medex.idioma", "medex.recientes", "medex.aviso", "medex.favoritas", "medex.aprende", "medex.cambios", "medex.programa", "medex.pildoras", "medex.rato", "medex.paseo", "medex.dolor", "medex.vuelta", "medex.primeros", "medex.preguntas", "medex.mitos", "medex.numeros", "medex.enfermedad", "medex.escalas", "medex.herr", "medex.sensores", "medex.camara", "medex.sonido", "medex.cuidador", "medex.acento", "medex.temahora"]; // de «medex.mitos» a «medex.escalas», desde la v1.3.3; «medex.herr» (herramientas ya vistas y la última usada), desde la v1.3.21
+const CLAVES_LOCALES = ["medex.estado", "medex.perfiles", "medex.diario", "medex.prescriptor", "medex.variantes", "medex.letra", "medex.tema", "medex.idioma", "medex.recientes", "medex.aviso", "medex.favoritas", "medex.aprende", "medex.cambios", "medex.programa", "medex.pildoras", "medex.rato", "medex.paseo", "medex.dolor", "medex.vuelta", "medex.primeros", "medex.preguntas", "medex.mitos", "medex.numeros", "medex.enfermedad", "medex.escalas", "medex.herr", "medex.sensores", "medex.camara", "medex.sonido", "medex.cuidador", "medex.acento", "medex.temahora", "medex.traducir"]; // de «medex.mitos» a «medex.escalas», desde la v1.3.3; «medex.herr» (herramientas ya vistas y la última usada), desde la v1.3.21
 export function empaquetarTodo() { const o = {}; for (const k of CLAVES_LOCALES) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch {} } return { app: "pauta-activa", v: 1, fecha: new Date().toISOString(), version_app: APP_VERSION, datos: o }; }
 export function aplicarTodo(paq, { fusionar = false } = {}) {
   if (!paq || paq.app !== "pauta-activa" || !paq.datos || typeof paq.datos !== "object") throw new Error("formato");
@@ -241,7 +243,7 @@ export function calendario(a) {
 /** a = { ses (sesión ya armada), variantes ({ nombre: "facil" | "dificil" }), esencial ([{ titulo, texto }]), dibujo(id) -> svg }. */
 export async function hojaSesion(a) {
   // en papel, la figura en 3D en lugar del dibujo (si el dispositivo puede); en las pruebas automáticas, el dibujo
-  if (!navigator.webdriver || window.__pa3d) try { const V = await import("./visor.js?v=202612212159"), d = a.dibujo; a = { ...a, dibujo: (id) => V.imagen(id, d(id), "picto picto-hoja") }; } catch { /* se quedan los dibujos */ }
+  if (!navigator.webdriver || window.__pa3d) try { const V = await import("./visor.js?v=202612212207"), d = a.dibujo; a = { ...a, dibujo: (id) => V.imagen(id, d(id), "picto picto-hoja") }; } catch { /* se quedan los dibujos */ }
   const hoja = $("#hoja-sesion"), ses = a.ses;
   hoja.innerHTML = `
     <header class="hoja-cab"><div><h1>${t("hoja.titulo")} · ${ses.titulo}</h1><p>${ses.min} min · ${t("hoja.nombre")}: ____________________ · ${t("hoja.fecha")}: ____ / ____ / ______</p></div><img src="assets/logo-80.png" alt="" width="48" height="48"></header>

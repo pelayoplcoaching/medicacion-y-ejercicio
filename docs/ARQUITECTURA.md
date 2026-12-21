@@ -61,6 +61,10 @@ app/
     visitas.js          compara dos visitas; actualizarPerfil() de app.js guarda la anterior en «visitas» de cada perfil (hasta 12)
     derivacion.js       hoja de derivación A4 con QR de solo lectura (imprime #dv-hoja)
     docente.js          los casos de data/casos.json como preguntas; la respuesta la calcula el motor
+    patrones.js         «Lo que dice su diario»: buscar(diario) saca coincidencias con mínimos de medidas; lleva «Borrador»
+    salud.js            trae sesiones de la exportación de Salud (ZIP leído a trozos) y de TCX o GPX; nunca añade sin enseñarlo antes
+    traducir.js         lo esencial en otro idioma con el traductor del propio navegador (Translator API); si no lo hay, lo dice
+    ean.js              lector propio de EAN-13 para el escáner de cajas donde no hay BarcodeDetector
     figura.js           maniquí en 3D sin librerías (WebGL): postura → esqueleto con cinemática inversa → malla; músculos encendidos, sombra y modo «cristal»
     poses.js            las 45 posturas de la biblioteca para figura.js, con sus objetos, músculos, ritmo y punto de vista
     visor.js            el visor: girar con el dedo, despacio, paso a paso, de frente; lo usan la ficha del ejercicio y la pantalla grande

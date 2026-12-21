@@ -5,9 +5,9 @@
    - Marcha: detecta el primer y el último paso de un recorrido de longitud conocida y calcula la velocidad. El corte de 0,8 m/s
      (velocidad habitual en 4 m) es el del consenso europeo de sarcopenia (EWGSOP2 2019), el mismo que usa la prueba SPPB.
    Historial en localStorage («medex.sensores»): { eq: [{ f, p, s, mg }], ma: [{ f, m, s }] }. */
-import { idioma } from "./i18n.js?v=202612212159";
-import { textos, esc, num, ventana } from "./ventana.js?v=202612212159";
-import { prepara, suena } from "./sonido.js?v=202612212159";
+import { idioma } from "./i18n.js?v=202612212207";
+import { textos, esc, num, ventana } from "./ventana.js?v=202612212207";
+import { prepara, suena } from "./sonido.js?v=202612212207";
 
 const TXT = {
   es: { titulo: "Medir con el móvil", eq: "Equilibrio", ma: "Velocidad al andar", eq_intro: "El teléfono nota cuánto se balancea su cuerpo al estar de pie. Repítalo cada dos o tres semanas, con la misma postura y el mismo calzado, y compárese consigo mismo.", ma_intro: "Mida un recorrido recto en casa o en un pasillo. Ponga el móvil en el bolsillo del pantalón, salga con la señal a su paso de siempre y párese al llegar.",
