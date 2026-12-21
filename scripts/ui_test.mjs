@@ -126,7 +126,7 @@ const paralelos = Promise.all([
     const eCtx = await navegador.newContext({ viewport: { width: 390, height: 844 }, locale: "es-ES", serviceWorkers: "block" }); const pe = await eCtx.newPage();
     const errE = []; pe.on("pageerror", (e) => errE.push(e.message));
     await pe.goto(`http://localhost:${PORT}/enciclopedia/`, { waitUntil: "load" });
-    check("índice de la enciclopedia: título, buscador y un enlace por cada página (441 + 18)", (await pe.textContent("h1")) === "Medicamentos y ejercicio físico" && (await pe.$$("ul.indice li a")).length === 459 && (await pe.isVisible("#q")));
+    check("índice de la enciclopedia: título, buscador y un enlace por cada página (443 + 18)", (await pe.textContent("h1")) === "Medicamentos y ejercicio físico" && (await pe.$$("ul.indice li a")).length === 461 && (await pe.isVisible("#q")));
     check("mejoras 877–880: cabecera de noche con las tres cifras y el buscador dentro, letras que se quedan fijas al bajar y sin desbordes en el móvil", (await pe.$$(".hero .cifras li")).length === 3 && (await pe.isVisible(".hero #q")) && (await pe.$eval(".letras", (l) => getComputedStyle(l).position)) === "sticky" && (await pe.$$("h2.letra small")).length >= 20 && (await pe.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)));
     await pe.fill("#q", "sintrom"); await pe.waitForTimeout(150);
     check("buscar por la marca (Sintrom) deja solo ese medicamento", (await pe.textContent("#cuenta")) === "1 resultado" && (await pe.$$eval("ul.indice li:not([hidden]) b", (x) => x.map((y) => y.textContent).join())) === "Acenocumarol");
