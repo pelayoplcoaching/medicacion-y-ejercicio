@@ -140,6 +140,12 @@
       "equilibrio": [],
       "fuentes": [
         "FT lactulosa/macrogol 4.4"
+      ],
+      "combinables": [
+        [
+          "bisacodilo",
+          "*"
+        ]
       ]
     },
     {

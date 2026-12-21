@@ -1093,7 +1093,8 @@
       "fuentes": [
         "GOLD 2025",
         "Ficha técnica AEMPS"
-      ]
+      ],
+      "combinable": true
     },
     {
       "id": "antiemeticos",
@@ -1165,7 +1166,8 @@
       ],
       "fuentes": [
         "Ficha técnica AEMPS"
-      ]
+      ],
+      "combinable": true
     },
     {
       "id": "bempedoico",

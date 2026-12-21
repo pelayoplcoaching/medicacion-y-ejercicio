@@ -2,6 +2,15 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.4.0 · 2026-12-21 · Lo que encontraron cuarenta mil pacientes inventados
+- **Simulador de pacientes** (`scripts/pacientes.mjs`): genera miles de listas realistas y al azar y busca textos rotos, avisos repetidos o cortados, consejos que chocan y falsas duplicidades. Pasa a ser un grupo más de `scripts/pruebas.mjs`.
+- **Seguridad:** con «Dolor u opresión en el pecho» apuntado en el diario, «Siguiente paso» ya no puede proponer subir de nivel (antes no lo miraba).
+- **«Lo esencial» ya no corta ningún aviso a media frase** (se perdía, por ejemplo, el final de «ante golpe en la cabeza acuda a urgencias aunque se encuentre bien») y junta los consejos idénticos en un solo punto.
+- **Doble antiagregación** (aspirina con clopidogrel, ticagrelor o prasugrel): deja de salir como «duplicidad»; explica que es lo habitual tras un infarto o un stent y que no se deje ninguno por su cuenta. También se explican dos opioides a la vez (fondo y rescate) y leflunomida con paracetamol.
+- Dejan de salir como duplicidad parejas que se recetan juntas: memantina con donepezilo, finasterida con mirabegron, ondansetrón con aprepitant, teofilina con montelukast, bisacodilo con otros laxantes.
+- **Base:** flunarizina se separa de cinarizina y almotriptán y naratriptán de eletriptán, cada uno con su dosis; los dos parches de lidocaína pasan a ser uno (y se quitan los cruces que eran de la lidocaína inyectable); el aviso de temblor y rigidez sale también con cinarizina y flunarizina; dos textos matizados (límite de líquidos con aciclovir, pulso con moxonidina y metildopa).
+- El lector de listas entiende «insulina glargina», «insulina lispro» y otros nombres genéricos de insulina.
+
 ## 1.3.28 · 2026-11-23 · Fuera la marca de borrador de las herramientas validadas
 - **Se quita «Borrador pendiente de revisión clínica»** de las diez herramientas de la segunda tanda que pasaron la validación externa del 23/11/2026: programa de 12 semanas, receta de ejercicio, números antes de entrenar, «Me duele…», volver tras un parón, mitos, «De cada 100», escalas rápidas, días de enfermedad y caídas y carga anticolinérgica.
 - Las pruebas comprueban ahora que la marca no vuelve a salir.

@@ -1,6 +1,6 @@
 /* Motor de reglas: medicación + dosis + contexto → informe.
    Sin dependencias. Se usa igual en la app y en tests. */
-import { tC, tL } from "./tr.js?v=202611231104";
+import { tC, tL } from "./tr.js?v=202612212049";
 
 export const ORDEN_NIVEL = { alerta: 3, precaucion: 2, info: 1 };
 export const ORDEN_DDI = { mayor: 3, moderada: 2, menor: 1 };
@@ -28,6 +28,8 @@ export function construirIndice(kb, marcas = []) {
       for (const a of p.alias || []) entradas.push({ texto: a, tipo: "marca", pid: p.id, alias: true }); // nombres comunes de plantas y suplementos («hierba de San Juan», «cola de caballo»)
     }
   }
+  // principios que se han fusionado o cambiado de nombre en la base: una lista guardada con el antiguo sigue funcionando
+  for (const [viejo, nuevo] of Object.entries(kb.renombrados || {})) if (!porId.has(viejo) && porId.has(nuevo)) porId.set(viejo, porId.get(nuevo));
   for (const cmb of kb.combinaciones || []) {
     const comps = cmb.componentes.filter((c) => porId.has(c.pid));
     if (comps.length < 2) continue;
@@ -144,6 +146,11 @@ export function categoriaDosis(principio, dosisTotal, unidad, aDemanda = false) 
   return (aDemanda ? dosisTotal * f > umbral : dosisTotal * f >= umbral) ? "alta" : "habitual";
 }
 
+/** Dos fármacos de la misma clase que se usan juntos a propósito (memantina con donepezilo…): no es una duplicidad. */
+function juntosAProposito(clase, a, b) {
+  return !!clase.combinable || (clase.combinables || []).some(([x, y]) => (x === a && (y === "*" || y === b)) || (x === b && (y === "*" || y === a)));
+}
+
 function cumple(cond, ctx) {
   if (!cond) return true;
   if (cond.dosis && cond.dosis !== ctx.dosisCat) return false;
@@ -237,7 +244,7 @@ export function evaluar({ kb, ddiCurado, ddi, indice }, meds, ctx = {}) {
           if (!hit || ORDEN_DDI[x.nivel] > ORDEN_DDI[hit.nivel]) hit = { ...x, fuente: "curada", fuenteTxt: x.fuente || "" };
         }
       }
-      if (!hit && a.clase.id === b.clase.id && a.clase.principios.length > 1 && !a.clase.combinable) {
+      if (!hit && a.clase.id === b.clase.id && a.clase.principios.length > 1 && !juntosAProposito(a.clase, a.principio.id, b.principio.id)) {
         hit = { nivel: "moderada", fuente: "duplicidad", efecto: tL`Dos fármacos de la misma clase (${a.clase.nombre}).`, accion: tL("Suele ser una duplicidad terapéutica; coméntelo con su médico o farmacéutico.") };
       }
       if (!hit && ddi?.pares?.length) {
@@ -366,11 +373,11 @@ export const ALARMA = tC([
 
 const ACCION = /\b(enfriamiento|mida|evite|evitar|beba|lleve|no entrene|no haga|no use|haga|tome|consulte|pare|use|guíese|hidrat|pésese|reduzca|espere|prefiera|comente|acuda|respete|póngase|descanse|avise|pida|cambios de posición|siempre con|suspenda|levántese|mantenga|aumente|avoid|drink|carry|do not|use|take|check|stop|ask|measure|keep|go by|cool down|wear|reduce|wait|prefer|tell|rest|always|make sure|stand up|increase)\b/i;
 
-/** Frase más útil de un texto: la primera que contiene una acción; si no, la primera. */
-function primeraFrase(txt, max = 190) {
+/** Frase más útil de un texto: la primera que contiene una acción; si no, la primera. Entera: cortada a media frase, un aviso
+    podía perder justo lo que hay que hacer («ante golpe en la cabeza acuda a urgencias aunque se encuentre…»). */
+function primeraFrase(txt) {
   const frases = (txt || "").split(/(?<=[.!?])\s+/).filter(Boolean);
-  const f = frases.find((x) => ACCION.test(x)) || frases[0] || "";
-  return f.length > max ? f.slice(0, max - 1).trimEnd() + "…" : f;
+  return frases.find((x) => ACCION.test(x)) || frases[0] || "";
 }
 
 /** «Lo esencial»: hasta `max` puntos accionables, deduplicados (uno por fármaco, las reglas combinadas primero). */
@@ -383,7 +390,11 @@ export function loEsencial(res, max = 5) {
     for (const i of c.implicados) usados.add(i.principio.id);
   }
   for (const x of res.interacciones.filter((x) => x.nivel === "mayor")) {
-    puntos.push({ nivel: "alerta", titulo: `${x.a.principio.nombre} + ${x.b.principio.nombre}`, texto: primeraFrase(x.accion || x.efecto), de: [] });
+    const titulo = `${x.a.principio.nombre} + ${x.b.principio.nombre}`, texto = primeraFrase(x.accion || x.efecto);
+    // varias parejas con el mismo consejo ocupan un solo punto: así caben los demás avisos
+    const igual = puntos.find((q) => q.pares && q.texto === texto);
+    if (igual) { if (++igual.pares <= 3) igual.titulo += "; " + titulo; else { igual.tres ||= igual.titulo; igual.titulo = igual.tres + tL` y ${igual.pares - 3} más`; } continue; }
+    puntos.push({ nivel: "alerta", titulo, texto, de: [], pares: 1 });
   }
   for (const nivel of ["alerta", "precaucion"]) {
     for (const amb of ["general", "aerobico", "fuerza", "equilibrio"]) {
@@ -393,7 +404,9 @@ export function loEsencial(res, max = 5) {
         const r = g.reglas.find((r) => r.nivel === nivel);
         if (!r) continue;
         usados.add(pid);
-        puntos.push({ nivel, titulo: g.item.principio.nombre, texto: primeraFrase(r.texto), de: [] });
+        const texto = primeraFrase(r.texto), igual = puntos.find((q) => q.texto === texto && q.nivel === nivel);
+        if (igual) { igual.titulo += ", " + g.item.principio.nombre; continue; } // dos de la misma familia con el mismo aviso
+        puntos.push({ nivel, titulo: g.item.principio.nombre, texto, de: [] });
       }
     }
   }
@@ -636,7 +649,7 @@ export function progresion(diario, ahora = Date.now()) {
   const ult = diario.filter((x) => (ahora - new Date(x.fecha + "T12:00")) / 864e5 <= 14);
   if (ult.length < 4) return { clave: "pocos_datos", n: ult.length };
   const rpe = ult.reduce((n, x) => n + (x.rpe || 5), 0) / ult.length;
-  const sintomas = ult.some((x) => (x.sintomas || []).some((s) => ["mareo", "palpitaciones", "hipoglucemia", "sangrado"].includes(s)));
+  const sintomas = ult.some((x) => (x.sintomas || []).some((s) => ["mareo", "palpitaciones", "hipoglucemia", "sangrado", "dolor_pecho"].includes(s)));
   if (sintomas) return { clave: "sintomas", n: ult.length, rpe: rpe.toFixed(1) };
   if (rpe >= 7.5) return { clave: "reducir", n: ult.length, rpe: rpe.toFixed(1) };
   if (ult.length >= 6 && rpe <= 6) return { clave: "progresar", n: ult.length, rpe: rpe.toFixed(1) };

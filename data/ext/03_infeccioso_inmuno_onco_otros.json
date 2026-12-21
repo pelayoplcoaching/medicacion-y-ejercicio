@@ -1572,7 +1572,8 @@
       ],
       "fuentes": [
         "Ficha técnica AEMPS"
-      ]
+      ],
+      "combinable": true
     },
     {
       "id": "colirios_glaucoma",

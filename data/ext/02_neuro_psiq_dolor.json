@@ -207,6 +207,12 @@
       "fuentes": [
         "Criterios Beers 2023",
         "Guía SEN demencia"
+      ],
+      "combinables": [
+        [
+          "memantina",
+          "*"
+        ]
       ]
     },
     {
@@ -252,14 +258,33 @@
         },
         {
           "id": "eletriptan",
-          "nombre": "Eletriptán / almotriptán / naratriptán",
+          "nombre": "Eletriptán",
           "marcas": [
-            "Relpax",
-            "Almogran",
-            "Naramig"
+            "Relpax"
           ],
           "umbral_mg": {
             "alta": 40
+          }
+        },
+        {
+          "id": "almotriptan",
+          "nombre": "Almotriptán",
+          "marcas": [
+            "Almogran",
+            "Amignul"
+          ],
+          "umbral_mg": {
+            "alta": 12.5
+          }
+        },
+        {
+          "id": "naratriptan",
+          "nombre": "Naratriptán",
+          "marcas": [
+            "Naramig"
+          ],
+          "umbral_mg": {
+            "alta": 2.5
           }
         }
       ],
@@ -836,13 +861,13 @@
     },
     {
       "id": "vertigo",
-      "nombre": "Fármacos para el vértigo (betahistina, cinarizina, sulpirida)",
+      "nombre": "Fármacos para el vértigo (betahistina, cinarizina, flunarizina, sulpirida)",
       "atc": [
         "N07CA01",
         "N07CA02",
         "N05AL01"
       ],
-      "resumen": "Betahistina es neutra para el ejercicio; cinarizina y sulpirida producen somnolencia y, a largo plazo, síntomas parkinsonianos en mayores. En el vértigo, la rehabilitación vestibular (ejercicios de equilibrio) es el tratamiento más eficaz.",
+      "resumen": "Betahistina es neutra para el ejercicio; cinarizina, flunarizina y sulpirida producen somnolencia y, a largo plazo, síntomas parkinsonianos en mayores. En el vértigo, la rehabilitación vestibular (ejercicios de equilibrio) es el tratamiento más eficaz.",
       "senales": [],
       "principios": [
         {
@@ -857,13 +882,29 @@
         },
         {
           "id": "cinarizina",
-          "nombre": "Cinarizina / flunarizina",
+          "nombre": "Cinarizina",
           "marcas": [
             "Stugeron",
-            "Sibelium"
+            "Clinadil",
+            "Dizinel"
           ],
           "umbral_mg": {
             "alta": 75
+          },
+          "senales_extra": [
+            "sedacion",
+            "caidas"
+          ]
+        },
+        {
+          "id": "flunarizina",
+          "nombre": "Flunarizina",
+          "marcas": [
+            "Sibelium",
+            "Flurpax"
+          ],
+          "umbral_mg": {
+            "alta": 10
           },
           "senales_extra": [
             "sedacion",
@@ -889,7 +930,7 @@
       "general": [
         {
           "nivel": "info",
-          "texto": "Los ejercicios de equilibrio y de habituación vestibular son el tratamiento con más evidencia para el vértigo crónico; los fármacos sedantes (cinarizina, sulpirida) usados de forma prolongada retrasan esa recuperación.",
+          "texto": "Los ejercicios de equilibrio y de habituación vestibular son el tratamiento con más evidencia para el vértigo crónico; los fármacos sedantes (cinarizina, flunarizina, sulpirida) usados de forma prolongada retrasan esa recuperación.",
           "fuente": "FT AEMPS 4.4",
           "evidencia": "guia",
           "revisado": true
@@ -899,9 +940,29 @@
           "si": {
             "principio": "sulpirida"
           },
-          "texto": "Sulpirida y cinarizina a largo plazo pueden producir temblor, rigidez o lentitud en mayores: si aparecen, consulte.",
+          "texto": "A largo plazo puede producir temblor, rigidez o lentitud, sobre todo en mayores: si aparecen, consulte.",
           "fuente": "Beers 2023",
           "evidencia": "criterios",
+          "revisado": true
+        },
+        {
+          "nivel": "precaucion",
+          "si": {
+            "principio": "flunarizina"
+          },
+          "texto": "A largo plazo puede producir temblor, rigidez o lentitud, sobre todo en mayores: si aparecen, consulte.",
+          "fuente": "FT AEMPS 4.4",
+          "evidencia": "ft",
+          "revisado": true
+        },
+        {
+          "nivel": "precaucion",
+          "si": {
+            "principio": "cinarizina"
+          },
+          "texto": "A largo plazo puede producir temblor, rigidez o lentitud, sobre todo en mayores: si aparecen, consulte.",
+          "fuente": "FT AEMPS 4.4",
+          "evidencia": "ft",
           "revisado": true
         }
       ],
@@ -1182,6 +1243,10 @@
           "nombre": "Lidocaína parche 5 %",
           "marcas": [
             "Versatis"
+          ],
+          "ficha": "https://cima.aemps.es/cima/pdfs/es/ft/83398/83398_ft.pdf",
+          "alias": [
+            "Lidocaína (parche)"
           ]
         },
         {
@@ -1225,7 +1290,7 @@
           "si": {
             "principio": "lidocaina_parche"
           },
-          "texto": "Retire el parche de lidocaína antes de entrenar si va a sudar mucho o aplicar calor sobre la zona.",
+          "texto": "Retire el parche de lidocaína antes de entrenar si va a sudar mucho y no aplique calor (manta eléctrica, sauna) sobre la zona. Apenas pasa a la sangre.",
           "fuente": "FT AEMPS 4.4",
           "evidencia": "ft",
           "revisado": true

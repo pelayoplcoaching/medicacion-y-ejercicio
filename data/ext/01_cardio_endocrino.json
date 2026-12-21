@@ -339,7 +339,7 @@
       "aerobico": [
         {
           "nivel": "info",
-          "texto": "Indicado a intensidad moderada; enfriamiento progresivo. Con clonidina, use la sensación de esfuerzo en vez del pulso.",
+          "texto": "Indicado a intensidad moderada; enfriamiento progresivo. Use la sensación de esfuerzo en vez del pulso: estos fármacos frenan el corazón.",
           "fuente": "ACSM GETP 11.ª ed., ap. A",
           "evidencia": "guia",
           "revisado": true
@@ -1189,7 +1189,8 @@
       ],
       "fuentes": [
         "ADA Standards of Care 2026"
-      ]
+      ],
+      "combinable": true
     },
     {
       "id": "orlistat",

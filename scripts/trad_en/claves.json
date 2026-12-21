@@ -141,6 +141,7 @@
 "EQUILIBRIO",
 "INTERACCIONES ENTRE FÁRMACOS",
 "By Pelayo Fdez. Cidón. Médico especialista en Medicina Interna y prescriptor de ejercicio físico · Fuerza Basada en Evidencia",
+" y {0} más",
 "EVOLUCIÓN DEL PLAN DE EJERCICIO · {0} → {1} ({2} semanas; reevaluación prevista {3})",
 "buena",
 "parcial",
@@ -275,7 +276,7 @@
 "RPE 14–17 (frases cortas)",
 "Prueba del habla: moderado = puede hablar pero no cantar; vigoroso = solo frases cortas."
 ],
-"n": 162
+"n": 163
 },
 "escalas": {
 "claves": [

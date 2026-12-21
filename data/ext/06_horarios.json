@@ -26,7 +26,7 @@
     {"id": "aglp1", "horario": {"evitar": [{"desde": 0, "hasta": 24, "nivel": "ambar", "motivo": "náuseas el día de la inyección (solo en semanas de subida de dosis)"}]}},
     {"id": "triptanes", "horario": {"evitar": [{"desde": 0, "hasta": 3, "nivel": "rojo", "motivo": "no haga ejercicio intenso tras un triptán"}]}},
     {"id": "antiepilepticos", "horario": {"evitar": [{"desde": 0, "hasta": 2, "nivel": "ambar", "motivo": "mareo o somnolencia tras la toma (pregabalina, gabapentina)"}]}},
-    {"id": "vertigo", "horario": {"evitar": [{"desde": 0, "hasta": 4, "nivel": "ambar", "motivo": "somnolencia (cinarizina, sulpirida)"}]}},
+    {"id": "vertigo", "horario": {"evitar": [{"desde": 0, "hasta": 4, "nivel": "ambar", "motivo": "somnolencia (cinarizina, flunarizina, sulpirida)"}]}},
     {"id": "estimulantes_tdah", "horario": {"preferir": [{"desde": 1, "hasta": 6, "nivel": "verde", "motivo": "mejor concentración y motivación"}]}},
     {"id": "antiparkinsonianos_otros", "horario": {"evitar": [{"desde": 0, "hasta": 2, "nivel": "ambar", "motivo": "somnolencia o mareo tras la toma"}]}},
     {"id": "deshabituacion", "horario": {"evitar": [{"desde": 0, "hasta": 2, "nivel": "ambar", "motivo": "somnolencia (metadona)"}]}}

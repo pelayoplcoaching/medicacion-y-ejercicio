@@ -172,6 +172,12 @@
       "fuentes": [
         "Fichas técnicas AEMPS",
         "ACSM GETP 11.ª ed. (ejercicio e infección aguda)"
+      ],
+      "combinables": [
+        [
+          "pseudoefedrina",
+          "*"
+        ]
       ]
     },
     {
@@ -233,7 +239,7 @@
           "si": {
             "dosis": "alta"
           },
-          "texto": "A dosis de tratamiento (zóster, herpes genital) el fármaco se elimina por el riñón y puede dañarlo si se deshidrata: beba abundante agua y evite entrenar con calor mientras dure el tratamiento, sobre todo si es mayor o tiene la función renal reducida.",
+          "texto": "A dosis de tratamiento (zóster, herpes genital) el fármaco se elimina por el riñón y puede dañarlo si se deshidrata: beba abundante agua (si tiene un límite de líquidos por el corazón o el riñón, el que le hayan marcado) y evite entrenar con calor mientras dure el tratamiento, sobre todo si es mayor o tiene la función renal reducida.",
           "fuente": "FT AEMPS 4.4",
           "evidencia": "ft",
           "revisado": true

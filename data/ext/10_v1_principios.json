@@ -769,29 +769,6 @@
       ]
     },
     {
-      "id": "analgesicos_topicos",
-      "principios_add": [
-        {
-          "id": "lidocaina",
-          "nombre": "Lidocaína (parche)",
-          "marcas": [],
-          "ficha": "https://cima.aemps.es/cima/pdfs/es/ft/83398/83398_ft.pdf"
-        }
-      ],
-      "general_add": [
-        {
-          "nivel": "info",
-          "texto": "El parche apenas pasa a la sangre. No aplique calor (manta eléctrica, sauna) sobre la zona del parche y retírelo si se despega con el sudor.",
-          "si": {
-            "principio": "lidocaina"
-          },
-          "fuente": "FT AEMPS 4.4",
-          "evidencia": "ft",
-          "revisado": true
-        }
-      ]
-    },
-    {
       "id": "antibioticos_comunes",
       "principios_add": [
         {

@@ -931,6 +931,10 @@
 "en": "Naci et al., Br J Sports Med 2019",
 "es": "Naci et al., Br J Sports Med 2019"
 },
+"0b14656c": {
+"en": "Indicated at moderate intensity; cool down gradually. Use perceived effort instead of your pulse: these medicines slow the heart.",
+"es": "Indicado a intensidad moderada; enfriamiento progresivo. Use la sensación de esfuerzo en vez del pulso: estos fármacos frenan el corazón."
+},
 "0b1f2e1d": {
 "en": "Beers 2023 (anticholinergic burden)",
 "es": "Beers 2023 (carga anticolinérgica)"
@@ -3079,6 +3083,10 @@
 "en": "Raise your arms slowly out to the sides as you breathe in, and lower them as you breathe out. 5–6 times.",
 "es": "Suba los brazos despacio por los lados cogiendo aire, y bájelos soltándolo. 5–6 veces."
 },
+"263aeb95": {
+"en": "Almotriptan",
+"es": "Almotriptán"
+},
 "2648eebb": {
 "en": "RPE 9–11 (can sing)",
 "es": "RPE 9–11 (puede cantar)"
@@ -3819,6 +3827,10 @@
 "en": "Proton pump inhibitors (omeprazole, pantoprazole…)",
 "es": "Inhibidores de la bomba de protones (omeprazol, pantoprazol…)"
 },
+"2f581f04": {
+"en": " and {0} more",
+"es": " y {0} más"
+},
 "2f5e2b41": {
 "en": "By Pelayo Fdez. Cidón. Specialist in Internal Medicine and exercise prescriber · Fuerza Basada en Evidencia",
 "es": "By Pelayo Fdez. Cidón. Médico especialista en Medicina Interna y prescriptor de ejercicio físico · Fuerza Basada en Evidencia"
@@ -4322,6 +4334,10 @@
 "366f0c81": {
 "en": "Sugar (glucose) travels in the blood and is the fuel for the muscles.",
 "es": "El azúcar (glucosa) viaja por la sangre y es el combustible de los músculos."
+},
+"3691612f": {
+"en": "Over the long term it can cause tremor, stiffness or slowness, especially in older people: if they appear, see your doctor.",
+"es": "A largo plazo puede producir temblor, rigidez o lentitud, sobre todo en mayores: si aparecen, consulte."
 },
 "36a8e2da": {
 "en": "With your medication you can exercise with some specific precautions: {cuidados}",
@@ -6647,6 +6663,10 @@
 "en": "5–10 min, 2–4 times a day; progress to 20–30 continuous min",
 "es": "5–10 min, 2–4 veces al día; progresar a 20–30 min continuos"
 },
+"5408f6f6": {
+"en": "This is as intended if one is the background medicine (patch or long-acting tablet) and the other is the rescue. If that is not your case, talk to your doctor. Do not exercise in the hours after a rescue dose.",
+"es": "Es lo previsto si uno es el de fondo (parche o comprimido de acción larga) y el otro el de rescate. Si no es su caso, coméntelo con su médico. No entrene en las horas siguientes a un rescate."
+},
 "540d928c": {
 "en": "Berberine raises ciclosporin and tacrolimus levels.",
 "es": "La berberina sube los niveles de ciclosporina y tacrolimus."
@@ -7735,6 +7755,10 @@
 "en": "Indicated, at moderate intensity. Brisk walking or climbing stairs also protects the bone.",
 "es": "Indicado, de intensidad moderada. Caminar rápido o subir escaleras protege también el hueso."
 },
+"6304f014": {
+"en": "drowsiness (cinnarizine, flunarizine, sulpiride)",
+"es": "somnolencia (cinarizina, flunarizina, sulpirida)"
+},
 "631debd2": {
 "en": "Dizziness on standing and drowsiness, especially after the dose. Train well away from the dose and get up slowly.",
 "es": "Mareo al incorporarse y somnolencia, sobre todo tras la toma. Entrene alejado de la toma y levántese despacio."
@@ -7875,6 +7899,10 @@
 "en": "With {farmacos}, alcohol blunts the body's response to low blood sugar and exercise uses up sugar: together they make hypoglycaemia more likely, and it can come hours later, even at night. If you drink, do so with food, do not drink after training without having eaten, check your blood sugar before going to sleep and always carry sugar.",
 "es": "Con {farmacos}, el alcohol frena la respuesta del cuerpo a una bajada de azúcar y el ejercicio gasta azúcar: juntos facilitan una hipoglucemia, que puede llegar horas después, incluso por la noche. Si bebe, hágalo comiendo, no beba después de entrenar sin haber comido, mírese el azúcar antes de dormir y lleve siempre azúcar encima."
 },
+"64dff6b9": {
+"en": "Cinnarizine",
+"es": "Cinarizina"
+},
 "64e3039c": {
 "en": "They speed up the pulse and raise blood pressure a little. Exercise is safe and usually improves ADHD symptoms; the pulse is not a good guide to intensity while they are acting.",
 "es": "Aceleran el pulso y suben algo la tensión. El ejercicio es seguro y suele mejorar los síntomas del TDAH; el pulso no es buena guía de intensidad mientras hacen efecto."
@@ -7986,6 +8014,10 @@
 "667a6138": {
 "en": "With an active infection and fever, do not train: rest until you have been 24–48 h without fever and resume at low intensity. With symptoms only 'above the neck' (a cold without fever) you can do gentle exercise.",
 "es": "Con infección activa y fiebre, no entrene: descanse hasta 24–48 h sin fiebre y retome a intensidad baja. Con síntomas solo 'del cuello para arriba' (resfriado sin fiebre) puede hacer ejercicio suave."
+},
+"667db756": {
+"en": "Flunarizine",
+"es": "Flunarizina"
 },
 "6686d89a": {
 "en": "Registration no. {0}",
@@ -8150,6 +8182,10 @@
 "689c6b74": {
 "en": "Cold sweat, tremor or sudden hunger",
 "es": "Sudor frío, temblor o hambre repentina"
+},
+"68a92309": {
+"en": "Do not stop either of them on your own: the stent can block. Ask how long you should take them, use paracetamol instead of anti-inflammatories and avoid sports with knocks.",
+"es": "No deje ninguno de los dos por su cuenta: el stent puede taponarse. Pregunte hasta cuándo debe tomarlos, use paracetamol en vez de antiinflamatorios y evite deportes con golpes."
 },
 "68c1efbf": {
 "en": "Zuclopenthixol",
@@ -8538,6 +8574,10 @@
 "6e0ff745": {
 "en": "It has the same cardiovascular risk as diclofenac: avoid it if you have had a heart attack, angina, stroke or heart failure. For muscle pain, prefer paracetamol.",
 "es": "Tiene el mismo riesgo cardiovascular que el diclofenaco: evítelo si ha tenido un infarto, angina, ictus o insuficiencia cardíaca. Para el dolor muscular, prefiera el paracetamol."
+},
+"6e248677": {
+"en": "Vertigo medicines (betahistine, cinnarizine, flunarizine, sulpiride)",
+"es": "Fármacos para el vértigo (betahistina, cinarizina, flunarizina, sulpirida)"
 },
 "6e259e4a": {
 "en": "Do not take anti-inflammatories (ibuprofen, naproxen) for muscle soreness: they raise lithium levels. Use paracetamol. The same applies to new diuretics or ACE inhibitors: always with level checks.",
@@ -9018,6 +9058,10 @@
 "74757c2e": {
 "en": "better concentration and motivation",
 "es": "mejor concentración y motivación"
+},
+"7489e32f": {
+"en": "Balance and vestibular habituation exercises are the treatment with the strongest evidence for chronic vertigo; sedating medicines (cinnarizine, flunarizine, sulpiride) used for a long time delay that recovery.",
+"es": "Los ejercicios de equilibrio y de habituación vestibular son el tratamiento con más evidencia para el vértigo crónico; los fármacos sedantes (cinarizina, flunarizina, sulpirida) usados de forma prolongada retrasan esa recuperación."
 },
 "7492a795": {
 "en": "Mild pain during exercise that has gone by the next day is acceptable. Start with a little and build up slowly; in osteoarthritis, exercise usually eases the pain.",
@@ -10535,6 +10579,10 @@
 "en": "For leg pain when walking because of poor circulation (claudication). The most effective treatment is precisely walking into the pain in a planned way; the medicine complements it.",
 "es": "Para el dolor en las piernas al caminar por mala circulación (claudicación). El tratamiento más eficaz es precisamente caminar hasta el dolor de forma programada; el fármaco lo complementa."
 },
+"88c27b2c": {
+"en": "Remove the lidocaine patch before exercising if you are going to sweat a lot, and do not apply heat (electric blanket, sauna) to the area. Very little of it reaches the blood.",
+"es": "Retire el parche de lidocaína antes de entrenar si va a sudar mucho y no aplique calor (manta eléctrica, sauna) sobre la zona. Apenas pasa a la sangre."
+},
 "88cffb05": {
 "en": "If you notice a progressive loss of exercise capacity with breathlessness or a dry cough, mention it: it may be due to the medicine (lungs or thyroid), not to being unfit.",
 "es": "Si nota una pérdida de capacidad de esfuerzo progresiva con falta de aire o tos seca, coméntelo: puede deberse al fármaco (pulmón o tiroides), no a falta de forma."
@@ -11582,6 +11630,10 @@
 "96d84adb": {
 "en": "Gentle walking, moving arms and ankles",
 "es": "Caminar suave, mover brazos y tobillos"
+},
+"96e70ca0": {
+"en": "Naratriptan",
+"es": "Naratriptán"
 },
 "96f1af5c": {
 "en": "Avoid, especially in older people.",
@@ -13327,6 +13379,10 @@
 "en": "The assignment of each medicine on the list to a STOPPFall class is made by this app according to its family: check it. Among antihistamines only the sedating ones are flagged, which are those covered by the deprescribing guide.",
 "es": "La asignación de cada fármaco de la lista a una clase de STOPPFall la hace esta aplicación por su familia: compruébela. En los antihistamínicos solo se marcan los sedantes, que son los que recoge la guía de retirada."
 },
+"aea2b3b4": {
+"en": "Dual antiplatelet therapy: this is the usual treatment for the first months after a heart attack or a stent. You bleed more than with just one.",
+"es": "Doble antiagregación: es el tratamiento habitual durante los primeros meses tras un infarto o un stent. Sangra más que con uno solo."
+},
 "aea3364c": {
 "en": "Atorvastatin",
 "es": "Atorvastatina"
@@ -13450,6 +13506,10 @@
 "b016b4b3": {
 "en": "Considerations by medicine",
 "es": "Consideraciones por fármaco"
+},
+"b031f895": {
+"en": "At treatment doses (shingles, genital herpes) the medicine is cleared by the kidneys and can harm them if you become dehydrated: drink plenty of water (if you have a fluid limit because of your heart or kidneys, stick to the one you have been given) and avoid exercising in the heat while the treatment lasts, especially if you are older or have reduced kidney function.",
+"es": "A dosis de tratamiento (zóster, herpes genital) el fármaco se elimina por el riñón y puede dañarlo si se deshidrata: beba abundante agua (si tiene un límite de líquidos por el corazón o el riñón, el que le hayan marcado) y evite entrenar con calor mientras dure el tratamiento, sobre todo si es mayor o tiene la función renal reducida."
 },
 "b03bc1e7": {
 "en": "5 days/week (min. 3)",
@@ -13798,6 +13858,10 @@
 "b43103f4": {
 "en": "Standing hamstring curl",
 "es": "Talón al glúteo, de pie"
+},
+"b43377e4": {
+"en": "Two opioids at once: drowsiness, dizziness, constipation and the risk of breathing too slowly add up.",
+"es": "Dos opioides a la vez: se suman la somnolencia, el mareo, el estreñimiento y el riesgo de respirar demasiado despacio."
 },
 "b435f452": {
 "en": "Slows the heart rate",
@@ -14911,6 +14975,10 @@
 "en": "what to watch and how to act",
 "es": "qué vigilar y cómo actuar"
 },
+"c1b4c814": {
+"en": "At usual doses they are often taken together with the transaminase tests you already have scheduled; avoid high doses, many days in a row without checks, and alcohol.",
+"es": "A dosis habituales suelen tomarse juntos con los análisis de transaminasas que ya tiene pautados; evite dosis altas, muchos días seguidos sin control y el alcohol."
+},
 "c1cf125e": {
 "en": "Drinking daily adds to the bleeding risk of {farmacos}: alcohol irritates the stomach (even more so with aspirin and anti-inflammatories) and makes falls and knocks more likely. Drink little and never before exercising.",
 "es": "Beber a diario suma riesgo de sangrado al de {farmacos}: el alcohol irrita el estómago (más aún con la aspirina y los antiinflamatorios) y facilita las caídas y los golpes. Beba poco y nunca antes de hacer ejercicio."
@@ -15282,6 +15350,10 @@
 "c667a44e": {
 "en": "Shorter steps and on the flat; several short walks are better than one long one.",
 "es": "Pasos más cortos y en llano; mejor varios paseos cortos que uno largo."
+},
+"c684918f": {
+"en": "Both go through the liver, and leflunomide already requires it to be monitored.",
+"es": "Los dos pasan por el hígado y la leflunomida ya obliga a vigilarlo."
 },
 "c6a1205c": {
 "en": "Older generations, more than the newer ones; the risk varies with the sedative effect.",
@@ -18255,6 +18327,10 @@
 "en": "Short bouts count: several over the day add up just the same. At what point in your day would a 10-minute one fit?",
 "es": "Valen los ratos cortos: varios a lo largo del día suman igual. ¿En qué momento de su día encajaría uno de 10 minutos?"
 },
+"efafb7c8": {
+"en": "AEMPS SmPC 4.4 · ESC 2023 acute coronary syndromes",
+"es": "FT AEMPS 4.4 · ESC 2023 síndrome coronario agudo"
+},
 "efb1cdea": {
 "en": "Low potassium, which promotes digitalis toxicity.",
 "es": "Hipopotasemia que favorece la toxicidad digitálica."
@@ -18282,6 +18358,10 @@
 "efda1a9d": {
 "en": "Consider alternative contraceptives.",
 "es": "Valorar alternativas anticonceptivas."
+},
+"efda51fa": {
+"en": "Eletriptan",
+"es": "Eletriptán"
 },
 "efe71709": {
 "en": "dizziness on standing up",
@@ -18426,6 +18506,10 @@
 "f1d5bdae": {
 "en": "Quadriceps and gluteal strength and low-impact aerobic exercise (cycling, swimming pool, walking) are the treatment with the most evidence for pain. Mild pain during exercise that eases within 24 hours is acceptable; if it increases or persists, reduce the load. In a flare with a swollen joint, switch temporarily to non-impact exercises.",
 "es": "La fuerza de cuádriceps y glúteo y el ejercicio aeróbico de bajo impacto (bicicleta, piscina, caminar) son el tratamiento con más evidencia para el dolor. Un dolor leve durante el ejercicio que cede en 24 horas es aceptable; si aumenta o persiste, reduzca la carga. En un brote con la articulación hinchada, cambie temporalmente a ejercicios sin impacto."
+},
+"f1df6028": {
+"en": "Betahistine is neutral for exercise; cinnarizine, flunarizine and sulpiride cause drowsiness and, over the long term, parkinsonian symptoms in older people. For vertigo, vestibular rehabilitation (balance exercises) is the most effective treatment.",
+"es": "Betahistina es neutra para el ejercicio; cinarizina, flunarizina y sulpirida producen somnolencia y, a largo plazo, síntomas parkinsonianos en mayores. En el vértigo, la rehabilitación vestibular (ejercicios de equilibrio) es el tratamiento más eficaz."
 },
 "f1f3dfe8": {
 "en": "A slight temperature. If you feel well, at most a gentle walk; if the temperature rises or you start to feel unwell, rest.",
