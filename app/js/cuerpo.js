@@ -3,7 +3,7 @@
    a su «¿Por qué?». No añade contenido clínico: los efectos son las señales de la base revisada (kb.senales) tal como están,
    los cuidados son los del panel de hoy («cuid.*») y las explicaciones, las de js/porque.js. Aquí solo se reparten por zonas.
    Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612212130";
+import { t, idioma } from "./i18n.js?v=202612212141";
 
 const TXT = {
   es: { titulo: "Su medicación en el cuerpo", intro: "Toque una zona para ver qué hacen ahí sus medicamentos y qué conviene cuidar al moverse.", resumen: "Su medicación actúa en <b>{a}</b> de {b} zonas.", resumen0: "Con su lista de hoy, ninguna zona pide un cuidado especial al moverse.",
@@ -116,7 +116,13 @@ const CSS = `
 /* Figura de frente: cabeza, tronco y extremidades de trazo grueso. Es solo el fondo de los puntos (decorativa). */
 const FIGURA = `<svg viewBox="0 0 200 440" aria-hidden="true" focusable="false"><g class="cp-sil"><circle cx="100" cy="38" r="26" stroke-width="2"/><path d="M92 58h16v24H92z" stroke-width="6"/><path d="M68 82h64q16 0 16 16l-8 138q-1 14-14 14H74q-13 0-14-14L52 98q0-16 16-16z" stroke-width="2"/><path d="M60 100 44 172l-4 62M140 100l16 72 4 62" fill="none" stroke-width="24"/><path d="M84 244l-2 86 2 84M116 244l2 86-2 84" fill="none" stroke-width="30"/></g></svg>`;
 
-let dlg = null, A = null, zona = null, M = [];
+let dlg = null, A = null, zona = null, M = [], F3 = null;
+/** La figura de cristal en 3D (js/cuerpo3d.js) ocupa el sitio de la silueta cuando ha cargado; sin WebGL, se queda la silueta. */
+async function en3d() {
+  if (navigator.webdriver && !window.__pa3d) return;
+  try { if (!F3) { const C = await import("./cuerpo3d.js?v=202612212141"); if (!dlg.open) return; F3 = C.montar(); } poner3d(); } catch { F3 = null; }
+}
+function poner3d() { const f = dlg.querySelector(".cp-fig"); if (!F3 || !f) return; f.classList.add("tresd"); f.querySelector(":scope > svg")?.remove(); f.prepend(F3.nodo); F3.actualiza(M.filter((z) => z.meds.length).map((z) => z.id), zona); }
 const cu = () => dlg.querySelector("#cp-cuerpo");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const cuenta = (n) => (n === 0 ? tx("cuenta0") : n === 1 ? tx("cuenta1") : tx("cuenta", { n }));
@@ -128,6 +134,7 @@ function crear() {
   document.body.append(dlg);
   if (typeof dlg.showModal !== "function") { dlg.showModal = () => dlg.setAttribute("open", ""); dlg.close = () => dlg.removeAttribute("open"); }
   dlg.querySelector("#cp-cerrar").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => { F3?.quitar(); F3 = null; });
   dlg.addEventListener("click", (ev) => {
     if (ev.target === dlg) { dlg.close(); return; }
     const b = ev.target.closest("[data-cp]"); if (!b) return;
@@ -156,6 +163,7 @@ function pintar() {
       <div class="cp-det" id="cp-det" aria-live="polite">${detalle(z)}</div>
     </div>
     <p class="cp-nota">${suma > total ? tx("varios") + " " : ""}${tx("nota")}</p>`;
+  poner3d();
 }
 /** Abre la ventana. arg = zona que se quiere ver (opcional). */
 export function abrir(api, arg = null) {
@@ -167,6 +175,7 @@ export function abrir(api, arg = null) {
   dlg.querySelector("#cp-cerrar").textContent = api.cerrar();
   pintar();
   if (!dlg.open) dlg.showModal();
+  en3d();
   cu().scrollTop = 0;
   dlg.querySelector("#cp-cerrar").focus();
 }

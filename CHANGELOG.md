@@ -2,6 +2,11 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.5.0 · 2026-12-21 · Ejercicios y cuerpo en 3D
+- **Los 45 ejercicios, en 3D** (`js/figura.js`, `js/poses.js`, `js/visor.js`): una figura que hace el ejercicio con los pies y las manos donde van, los músculos que trabajan encendidos y los objetos que hacen falta (silla, pared, banda, pesas, bici…). Se gira con el dedo, se ve despacio, paso a paso, de frente o de espaldas, y sale también en la pantalla grande de la sesión. Sin librerías ni descargas; si el dispositivo no puede, se quedan los dibujos de siempre.
+- **Su medicación en el cuerpo, en 3D** (`js/cuerpo3d.js`): figura de cristal con los órganos dentro, que se encienden según la lista y giran para enseñar la zona elegida.
+- Pruebas de geometría: los huesos miden siempre lo mismo, nada atraviesa el suelo, los pies no resbalan y la plancha es una línea recta.
+
 ## 1.4.3 · 2026-12-21 · En pocas palabras: cada medicamento en tres frases
 - **En pocas palabras** (`js/facil.js`, `js/faciltxt.js`, `scripts/facil.py`): para qué sirve, qué se nota al moverse y qué hacer, en lectura fácil, para las 126 familias (en español e inglés). Se escucha, se imprime en grande y permite consultar cualquier otro medicamento. Los textos llevan la marca de borrador hasta que se apunten en `data/facil/revisado.txt`; entonces salen también en la enciclopedia.
 - `scripts/facil.py --hoja` genera la hoja de revisión en Excel y comprueba que no falte ninguna señal importante de las reglas ya revisadas.

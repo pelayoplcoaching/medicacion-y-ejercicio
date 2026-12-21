@@ -2,8 +2,8 @@
    y la de llegada, con cómo se hace, versión más fácil y más difícil, errores frecuentes y, según su medicación, con qué
    tener cuidado. El movimiento empieza al abrir o al pulsar «Ver otra vez» (animación SVG, también en Safari) y, con
    «reducir movimiento», se ven las dos posturas quietas, una junto a otra. Se carga al abrir un ejercicio. */
-import { t } from "./i18n.js?v=202612212130";
-import { tC } from "./tr.js?v=202612212130";
+import { t } from "./i18n.js?v=202612212141";
+import { tC } from "./tr.js?v=202612212141";
 
 /* ---------- piezas (mismo trazo que pictos.js: figura gruesa, apoyos finos, movimiento en el color de acento) ---------- */
 const prop = (d) => `<path class="prop" d="${d}"/>`;
@@ -197,11 +197,17 @@ const CSS = `
 .ej-errores { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .ej-errores li::marker { color: var(--alerta); }
 .ej-dlg .hoy-cuidados { margin-top: 6px; }
+.ej-3d { margin: 4px 0 10px; }
 .ej-nota { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
 :root[data-theme="contrast"] .ej-escena { background: var(--surface); }
 @media (forced-colors: active) { .ej-svg .fig, .ej-svg .prop { stroke: CanvasText; } .ej-svg .mov { stroke: Highlight; } }
 `;
-let dlg = null;
+let dlg = null, visor = null;
+/** La figura en 3D (js/visor.js) ocupa el sitio del dibujo cuando ha cargado; si no hay WebGL o falla, se queda el dibujo. */
+async function en3d(id, quietoAhora) {
+  const caja = dlg.querySelector(".ej-escena"); if (!caja || (navigator.webdriver && !window.__pa3d)) return;
+  try { const V = await import("./visor.js?v=202612212141"); if (!dlg.open || !caja.isConnected || !V.hay(id)) return; const n = document.createElement("div"); n.className = "ej-3d"; caja.before(n); visor = V.montar(n, id, { quieto: quietoAhora }); if (visor) { caja.remove(); dlg.querySelector(".ej-ctrl")?.remove(); } else n.remove(); } catch { /* se queda el dibujo */ }
+}
 function crear() {
   if (!document.getElementById("ej-css")) { const st = document.createElement("style"); st.id = "ej-css"; st.textContent = CSS; document.head.append(st); }
   dlg = document.createElement("dialog");
@@ -209,12 +215,14 @@ function crear() {
   dlg.innerHTML = `<div class="ficha-cab"><p>${t("ej.ver")}</p><button type="button" class="btn-sec sm" id="ej-cerrar">${t("ficha.cerrar")}</button></div><div class="ficha-cuerpo" id="ej-cuerpo"></div>`;
   document.body.append(dlg);
   if (typeof dlg.showModal !== "function") { dlg.showModal = () => dlg.setAttribute("open", ""); dlg.close = () => dlg.removeAttribute("open"); }
+  dlg.addEventListener("close", () => { visor?.quitar(); visor = null; });
   dlg.querySelector("#ej-cerrar").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
 }
 /** Abre la ficha de un ejercicio. b: bloque de la sesión (nombre, min, detalle, clave, facil, dificil, pict); presentes: mecanismos de su lista; variante elegida. */
 export function abrir(b, { presentes = [], variante = "normal" } = {}) {
   if (!dlg) crear();
+  visor?.quitar(); visor = null;
   const id = b.pict, sinMov = quieto() || !EJ[id];
   const cuid = cuidados(id, presentes), err = errores(id);
   const escena = !EJ[id] ? "" : sinMov
@@ -234,5 +242,5 @@ export function abrir(b, { presentes = [], variante = "normal" } = {}) {
   dlg.querySelector("#ej-otra")?.addEventListener("click", () => mover(svg));
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("#ej-cuerpo").scrollTop = 0;
-  requestAnimationFrame(() => mover(svg));
+  requestAnimationFrame(() => mover(svg)); en3d(id, matchMedia("(prefers-reduced-motion: reduce)").matches);
 }

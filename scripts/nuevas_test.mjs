@@ -74,7 +74,7 @@ async function pagina({ meds = ["bisoprolol", "enalapril", "metformina", "acenoc
   if (!nav) {
     serv = spawn("python3", ["-m", "http.server", String(PORT), "--directory", APP], { stdio: "ignore" }); await new Promise((r) => setTimeout(r, 800));
     let pw; try { pw = await import("playwright"); } catch { pw = await import(process.env.PLAYWRIGHT_PATH || "/opt/npm-tools/node_modules/playwright/index.mjs"); }
-    nav = await pw.chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
+    nav = await pw.chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   }
   const c = await nav.newContext({ viewport: { width: ancho, height: alto }, locale: idioma, permissions: perms, serviceWorkers: "block", acceptDownloads: true, ...extra });
   await c.addInitScript(() => { if (new Date().getDay() !== 0) return; const D = Date, s = 864e5; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [D.now() + s])); } static now() { return D.now() + s; } }; });
@@ -154,6 +154,28 @@ bloque("En pocas palabras", async () => {
   await p.fill("#fc-q", "voltaren"); await p.waitForSelector("#fc-r button"); await p.click("#fc-r button"); check("se puede consultar otro medicamento por su marca", /iclofenaco/.test(await p.textContent("#facil .fc-t h3")) && /por si acaso/.test(await p.textContent("#facil .fc-t"))); check("cabe en el móvil", await cabe(p, "facil"));
   await p.evaluate(() => { window.print = () => { window.__imp = document.querySelector("#fc-hoja")?.innerText.length; }; }); await p.evaluate(() => document.querySelector('#facil [data-a="imprimir"]').click()); await p.waitForTimeout(400); check("se imprime en grande", (await p.evaluate(() => window.__imp)) > 0 || (await p.$$("#fc-hoja section")).length === 8);
   const en = await pagina({ idioma: "en-GB", ls: { "medex.idioma": "en" } }); await abre(en, "facil"); check("en inglés, todo en inglés", /protects the heart/.test(await en.textContent("#facil")) && !/Para qué|corazón/.test(await en.textContent("#facil"))); check("sin errores", !p.errores.length && !en.errores.length, [...p.errores, ...en.errores]);
+});
+bloque("Figura en 3D (cálculo)", async () => {
+  const F = await imp("figura.js"), P = await imp("poses.js"), Vi = await imp("visor.js"), M = await imp("movimiento.js"), ids = Object.keys(P.POSES), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  check(`los ${M.IDS.length} ejercicios de la biblioteca tienen su figura`, ids.length === 45 && M.IDS.every((x) => ids.includes(x)), M.IDS.filter((x) => !ids.includes(x)));
+  const mal = [], suelo = [], pies = []; for (const id of ids) for (let i = 0; i <= 12; i++) { const Q = Vi.en(id, i / 12), S = F.esqueleto(Q); for (const k of ["n", "f"]) { const g = S["pierna_" + k], b = S["brazo_" + k]; if (Math.abs(d(g.r, g.m) - F.MED.muslo) > 0.012 || Math.abs(d(g.m, g.b) - F.MED.pierna) > 0.012 || Math.abs(d(b.r, b.m) - F.MED.brazo) > 0.012 || Math.abs(d(b.m, b.b) - F.MED.antebrazo) > 0.012) mal.push(id); if (Math.min(g.m[1], g.b[1] - 0.05, b.b[1], S.cad[1], S.cabeza[1]) < -0.02) suelo.push(id + " " + k); if (d(g.b, Q[k].f) > 0.075) pies.push(`${id} ${k} ${d(g.b, Q[k].f).toFixed(2)}`); } }
+  check("los huesos no se estiran ni se encogen en ningún momento", !mal.length, [...new Set(mal)]); check("nada atraviesa el suelo", !suelo.length, [...new Set(suelo)]); check("los pies llegan a donde se apoyan", !pies.length, [...new Set(pies)].slice(0, 8));
+  const pl = F.esqueleto(P.secuencia("plancha").at(-1)), rec = (a, b, c) => { const u = F.V.n(F.V.r(b, a)), w = F.V.n(F.V.r(c, b)); return Math.acos(Math.min(1, F.V.p(u, w))) * 180 / Math.PI; }; check("la plancha es una línea recta de hombros a tobillos (menos de 12°)", rec(pl.cue, pl.cad, pl.pierna_n.b) < 12, rec(pl.cue, pl.cad, pl.pierna_n.b));
+  check("ritmos: empieza abajo, llega arriba y vuelve", ids.filter((x) => P.POSES[x].r !== "ciclo").every((x) => { const e = P.POSES[x], v = Array.from({ length: 200 }, (_, i) => Vi.fase(e, i * 0.1)); return v[0] < 0.01 && Math.max(...v) > 0.99 && v.every((q) => q >= 0 && q <= 1); }));
+});
+bloque("Figura en 3D (pantalla)", async () => {
+  const p = await pagina({ antes: () => { window.__pa3d = true; } }); await p.evaluate(() => { const b = document.createElement("button"); b.dataset.ejercicio = "Sentadilla a la silla"; document.body.append(b); b.click(); b.remove(); }); await p.waitForSelector("#ejercicio .v3 canvas", { timeout: 25000 }); await p.waitForTimeout(500);
+  check("la ficha del ejercicio enseña la figura, los músculos y los mandos", /delante del muslo y los glúteos/.test(await p.textContent("#ejercicio .v3-m")) && (await p.$$("#ejercicio .v3-b button")).length === 3 && !(await p.$("#ejercicio .ej-escena")));
+  const foto = async () => (await (await p.$("#ejercicio .v3 canvas")).screenshot()).toString("base64");
+  await p.fill("#ejercicio .v3-p input", "0"); await p.waitForTimeout(300); const a = await foto(); await p.fill("#ejercicio .v3-p input", "100"); await p.waitForTimeout(300); const b = await foto(); check("paso a paso: la postura cambia con el mando", a !== b && a.length > 8000, a.length);
+  await p.click('#ejercicio [data-v="vista"]'); await p.waitForTimeout(1500); const c = await foto(); check("se ve de frente", c !== b); check("cabe en el móvil", await cabe(p, "ejercicio")); await p.evaluate(() => document.querySelector("#ejercicio").close()); await p.waitForTimeout(300); check("sin errores", !p.errores.length, p.errores);
+});
+bloque("Su medicación en el cuerpo, en 3D (pantalla)", async () => {
+  const p = await pagina({ antes: () => { window.__pa3d = true; } }); await abre(p, "cuerpo"); await p.waitForSelector("#cuerpo .cp-3d canvas", { timeout: 25000 }); await p.waitForTimeout(900);
+  const q = await p.$$eval("#cuerpo .cp-fig .cp-p", (l) => l.map((b) => { const r = b.getBoundingClientRect(), c = b.closest(".cp-fig").getBoundingClientRect(); return { v: b.dataset.v, x: r.left - c.left, y: r.top - c.top, w: c.width, h: c.height }; }));
+  check("los once puntos están dentro de la figura y no se pisan", q.length === 11 && q.every((b) => b.x >= -2 && b.y >= -14 && b.x < b.w && b.y < b.h) && q.every((a, i) => q.every((b, j) => i === j || Math.hypot(a.x - b.x, a.y - b.y) > 26)), q);
+  await p.click('#cuerpo .cp-fig .cp-p[data-v="rinon"]', { force: true }); await p.waitForTimeout(1200); check("al tocar un punto se abre su zona y la figura sigue ahí", (await p.getAttribute('.cp-zonas [data-v="rinon"]', "aria-pressed")) === "true" && !!(await p.$("#cuerpo .cp-3d canvas"))); check("cabe en el móvil", await cabe(p, "cuerpo"));
+  await p.evaluate(() => document.querySelector("#cuerpo").close()); await p.waitForTimeout(200); await abre(p, "cuerpo"); await p.waitForSelector("#cuerpo .cp-3d canvas", { timeout: 15000 }); check("se puede volver a abrir, y sin errores", !p.errores.length, p.errores);
 });
 /* NUEVOS BLOQUES */
 for (const [t, fn] of bloques) { if (SOLO && !t.toLowerCase().includes(SOLO)) continue; console.log(t); try { await fn(); } catch (e) { fallos++; total++; console.log(`  ✘ excepción: ${e.message.split("\n").slice(0, 3).join(" ")}`); } }

@@ -2,8 +2,8 @@
    Sale de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1): se carga al pulsar «Empezar sesión».
    app.js le pasa en «a» lo que necesita de la aplicación (estado evaluado, utilidades de pantalla y el registro
    de la sesión); el motor y los textos de la interfaz se importan aquí. Nada se guarda fuera del dispositivo. */
-import { t } from "./i18n.js?v=202612212130";
-import { sesionTipo, chequeoPrevio, veredictoChequeo, constantesRelevantes } from "./engine.js?v=202612212130";
+import { t } from "./i18n.js?v=202612212141";
+import { sesionTipo, chequeoPrevio, veredictoChequeo, constantesRelevantes } from "./engine.js?v=202612212141";
 
 const $ = (s) => document.querySelector(s);
 const VOZ_MUDO = { on: false, disponible: () => false, preferida: () => false, guardar() {}, frase: () => null, contenido: () => null, decir() {}, callar() {}, preparar() {}, pitar() {}, cerrar() {} };
@@ -171,9 +171,9 @@ export function abrir(tipo, fecha, a) {
       } else VOZ.decir([VOZ.frase("voz.sigue"), tl.fin ? null : VOZ.contenido(B[tl.i].nombre)], { corta: true });
       tick();
     });
-    import("./mandos.js?v=202612212130").then((M) => { if (!dlg.open || !cuerpo.querySelector("#crono-btn")) return; mandos = M.montar(dlg, cuerpo, { alternar: () => $("#crono-btn")?.click(), siguiente, repetir: () => anunciar(true), toast: a.toast, icono: a.icono,
+    import("./mandos.js?v=202612212141").then((M) => { if (!dlg.open || !cuerpo.querySelector("#crono-btn")) return; mandos = M.montar(dlg, cuerpo, { alternar: () => $("#crono-btn")?.click(), siguiente, repetir: () => anunciar(true), toast: a.toast, icono: a.icono,
       queda: () => VOZ.decir([VOZ.frase("voz.queda", { t: mmss(Math.max(0, Math.ceil(tl.ini + dur(tl.i) - (Date.now() - cronoInicio) / 1000))) })], { corta: true }),
-      estado: () => ({ titulo: ses.titulo, corriendo: !!cronometro, empezada: !!cronoInicio, fin: tl.fin, i: tl.i, n: N, nombre: B[tl.i].nombre, sig: B[tl.i + 1]?.nombre || "", total: ses.min * 60, seg: cronoInicio ? (Date.now() - cronoInicio) / 1000 : 0 }) }); }).catch(() => {});
+      estado: () => ({ titulo: ses.titulo, corriendo: !!cronometro, empezada: !!cronoInicio, fin: tl.fin, i: tl.i, n: N, nombre: B[tl.i].nombre, pict: B[tl.i].pict, sig: B[tl.i + 1]?.nombre || "", total: ses.min * 60, seg: cronoInicio ? (Date.now() - cronoInicio) / 1000 : 0 }) }); }).catch(() => {});
     $("#sesion-terminar").addEventListener("click", () => {
       const seg = cronoInicio ? Math.round((Date.now() - cronoInicio) / 1000) : 0;
       const min = seg >= 120 ? Math.round(seg / 60) : ses.min;

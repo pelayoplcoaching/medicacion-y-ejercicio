@@ -3,8 +3,8 @@
    - Pantalla de bloqueo: el teléfono solo enseña mandos si algo suena, así que de fondo suena un silencio (assets/silencio.wav).
    - Manos libres: solo con reconocimiento de voz EN el dispositivo (SpeechRecognition con processLocally). Si el navegador tiene que
      mandar el audio fuera, no se ofrece: se dice por qué. */
-import { idioma } from "./i18n.js?v=202612212130";
-import { textos, estilo } from "./ventana.js?v=202612212130";
+import { idioma } from "./i18n.js?v=202612212141";
+import { textos, estilo } from "./ventana.js?v=202612212141";
 
 const TXT = {
   es: { grande: "Ver en grande", salir: "Salir de pantalla grande", manos: "Manos libres", oye: "Le escucho: diga «siguiente», «pausa», «sigue», «repite» o «cuánto queda».", no_oye: "He dejado de escuchar.", sin: "Este navegador mandaría su voz fuera del teléfono para entenderla, y la aplicación no lo permite. Funciona en los navegadores que la entienden en el propio dispositivo.", bajando: "Descargando el reconocimiento de voz de su idioma. Pruebe en un minuto.", ahora: "Ahora", luego: "Después", fin: "Sesión completa", micro: "Hace falta permiso para usar el micrófono." },
@@ -28,6 +28,7 @@ const CSS = `
 .md-t-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(1rem, 2.4vmin, 1.8rem); }
 .md-t-centro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4vw; align-items: center; min-height: 0; }
 .md-t-dib { height: 100%; min-height: 0; display: grid; place-items: center; border-radius: 28px; background: #ffffff10; color: #fff; }
+.md-t-3d, .md-t-3d .v3, .md-t-3d .v3-esc { width: 100%; height: 100%; min-height: 0; } .md-t-3d .v3-esc { background: none; } .md-tele .md-t-3d .v3 canvas { height: 100%; }
 .md-t-dib svg { width: 80%; height: 80%; max-height: 56vh; }
 .md-t-n { font: 700 clamp(1rem, 3vmin, 2rem)/1 var(--mono); color: #c9c1ff; }
 .md-t-nom { margin: 1vh 0; font-size: clamp(1.8rem, 7.5vmin, 5.4rem); font-weight: 800; line-height: 1.04; text-wrap: balance; }
@@ -78,7 +79,9 @@ export function montar(dlg, cuerpo, ctl) {
   barra.innerHTML = `<button type="button" class="btn-sec sm" data-md="grande">${tx("grande")}</button><button type="button" class="btn-sec sm" data-md="manos" aria-pressed="false">${tx("manos")}</button>`;
   (cuerpo.querySelector(".voz-check") || cr).after(barra);
   const tele = document.createElement("div"); tele.className = "md-tele"; tele.hidden = true; dlg.append(tele);
-  const B = bloqueo(ctl); let oido = null, ultimo = -1;
+  const B = bloqueo(ctl); let oido = null, ultimo = -1, visor = null;
+  /** El dibujo del ejercicio pasa a figura en 3D si el dispositivo puede (js/visor.js). */
+  const en3d = async (pict) => { visor?.quitar(); visor = null; if (!pict || (navigator.webdriver && !window.__pa3d)) return; const i = ultimo; try { const V = await import("./visor.js?v=202612212141"), caja = tele.querySelector(".md-t-dib"); if (i !== ultimo || !caja || !V.hay(pict)) return; const n = document.createElement("div"); n.className = "md-t-3d"; const v = V.montar(n, pict, { mandos: false, noche: true, quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }); caja.append(n); if (v) { caja.querySelectorAll(":scope > svg").forEach((x) => x.remove()); visor = v; } else n.remove(); } catch { /* se queda el dibujo */ } };
   const pintaTele = (e) => {
     if (tele.hidden) return;
     const li = cuerpo.querySelectorAll(".bloques.grande > li")[e.i];
@@ -87,6 +90,7 @@ export function montar(dlg, cuerpo, ctl) {
       tele.innerHTML = `<div class="md-t-cab"><b>${e.titulo}</b><button type="button" data-md="salir">${tx("salir")}</button></div>
         <div class="md-t-centro"><div class="md-t-dib">${e.fin ? "" : li?.querySelector(".picto-btn svg, svg.picto, svg")?.outerHTML || ""}</div><div><p class="md-t-n">${e.fin ? "" : `${tx("ahora")} · ${e.i + 1}/${e.n}`}</p><p class="md-t-nom">${e.fin ? tx("fin") : e.nombre}</p><p class="md-t-q" role="timer"></p><div class="md-t-bar"><i></i></div><p class="md-t-sig">${e.sig && !e.fin ? `${tx("luego")}: ${e.sig}` : ""}</p></div></div>
         <div class="md-t-pie"><button type="button" data-md="alternar"></button>${e.fin ? "" : `<button type="button" data-md="siguiente">${cuerpo.querySelector("#ses-sig")?.textContent.trim() || "→"}</button>`}</div>`;
+      en3d(e.fin ? null : e.pict);
     }
     const q = cuerpo.querySelector(".ca-queda")?.textContent.match(/\d+:\d\d/)?.[0] || mmss(e.seg);
     tele.querySelector(".md-t-q").textContent = e.fin ? "✓" : q;
@@ -94,7 +98,7 @@ export function montar(dlg, cuerpo, ctl) {
     tele.querySelector('[data-md="alternar"]').textContent = cuerpo.querySelector("#crono-btn")?.textContent || "";
   };
   const grande = async (on) => {
-    tele.hidden = !on; dlg.classList.toggle("tele", on); ultimo = -1;
+    tele.hidden = !on; dlg.classList.toggle("tele", on); ultimo = -1; if (!on) { visor?.quitar(); visor = null; }
     if (on) { try { await dlg.requestFullscreen?.(); await screen.orientation?.lock?.("landscape"); } catch { /* sin pantalla completa: ocupa la ventana */ } pintaTele(ctl.estado()); tele.querySelector('[data-md="alternar"]')?.focus(); }
     else { try { if (document.fullscreenElement) await document.exitFullscreen(); } catch { /* ya */ } barra.querySelector('[data-md="grande"]')?.focus(); }
   };
@@ -114,7 +118,7 @@ export function montar(dlg, cuerpo, ctl) {
   dlg.addEventListener("click", boton);
   const api = {
     tic() { const e = ctl.estado(); B.tic(e); pintaTele(e); },
-    quitar() { B.quitar(); oido?.para(); oido = null; document.removeEventListener("fullscreenchange", alSalir); dlg.removeEventListener("click", boton); dlg.removeEventListener("cancel", cancela, true); if (!tele.hidden) { dlg.classList.remove("tele"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } tele.remove(); barra.remove(); },
+    quitar() { visor?.quitar(); visor = null; B.quitar(); oido?.para(); oido = null; document.removeEventListener("fullscreenchange", alSalir); dlg.removeEventListener("click", boton); dlg.removeEventListener("cancel", cancela, true); if (!tele.hidden) { dlg.classList.remove("tele"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } tele.remove(); barra.remove(); },
   };
   return api;
 }
