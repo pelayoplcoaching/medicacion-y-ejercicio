@@ -401,6 +401,7 @@ const CSS = `
 .ce-t[data-g="entender"] .ce-ic { background: var(--info-soft); color: var(--info-ink); }
 .ce-t[data-g="seguir"] .ce-ic { background: var(--precaucion-soft); color: var(--precaucion-ink); }
 .ce-t[data-g="ajustes"] .ce-ic { background: var(--surface-2); color: var(--muted); }
+.ce-t[data-g="ajustes"] .ce-nuevo { background: var(--muted); } /* el gris del grupo no contrasta con el texto en oscuro */
 .ce-b b { font-size: .9rem; line-height: 1.2; font-weight: 700; }
 .ce-b small { color: var(--muted); font-size: .76rem; line-height: 1.25; }
 .ce-t.no > .ce-b { opacity: .55; }
