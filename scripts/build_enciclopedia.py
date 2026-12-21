@@ -132,7 +132,7 @@ def regla_html(r, nombres):
 CSS = """/* Enciclopedia «X y ejercicio» de Pauta Activa: hoja propia, pequeña y sin dependencias (generada por scripts/build_enciclopedia.py). */
 @font-face { font-family: "Archivo"; src: url("../assets/fonts/Archivo-latin.woff2") format("woff2"); font-weight: 400 800; font-stretch: 75% 125%; font-display: swap; }
 :root { color-scheme: light dark; --noche: #140B3A; --bg: #f6f6f9; --surface: #fff; --surface-2: #eeecff; --fg: #151423; --muted: #55546a; --line: #dddce6; --line-strong: #c6c3d9; --accent: #593ede; --accent-deep: #462abf; --accent-fg: #fff;
-  --alerta: #b4233c; --alerta-soft: #fbeaed; --precaucion: #9a6a12; --precaucion-soft: #fbf1da; --info: #1f8a5b; --info-soft: #e3f3ea; --r: 16px;
+  --alerta: #b4233c; --alerta-soft: #fbeaed; --precaucion: #9a6a12; --precaucion-soft: #fbf1da; --info: #17704a; --info-soft: #e3f3ea; --r: 16px;
   --font: "Archivo", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 @media (prefers-color-scheme: dark) { :root { --bg: #0e0d15; --surface: #181626; --surface-2: #211f32; --fg: #eeecff; --muted: #a9a7bd; --line: #343249; --line-strong: #4a4766; --accent: #a49cff; --accent-deep: #c9c4ff; --accent-fg: #140b3a;
   --alerta: #ff8fa3; --alerta-soft: #3a1c25; --precaucion: #f0c674; --precaucion-soft: #2e2718; --info: #5fd3a0; --info-soft: #12301f; } }
