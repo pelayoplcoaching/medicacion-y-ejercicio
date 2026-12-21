@@ -3,8 +3,8 @@
    llevar al médico, la enfermera o el farmacéutico. La persona elige, añade las suyas y las imprime, las comparte o las copia.
    Son preguntas, no consejos: no dicen qué hacer, sino qué preguntar. Estado en localStorage («medex.preguntas»):
    { sel: [ids], propias: [{ t, s }], lista: bool }. Textos en cinco idiomas. */
-import { idioma } from "./i18n.js?v=202612212108";
-import { APP_VERSION } from "./version.js?v=202612212108";
+import { idioma } from "./i18n.js?v=202612212119";
+import { APP_VERSION } from "./version.js?v=202612212119";
 
 const TXT = {
   es: { titulo: "Mis preguntas para la consulta", intro: "Elija las que quiera llevar a su médico, enfermera o farmacéutico. Con dos o tres basta: la consulta es corta.", sin_meds: "Añada su medicación y las preguntas se ajustarán a ella. Mientras tanto, estas sirven para cualquier consulta.",
@@ -171,6 +171,8 @@ export function leer() {
   try { const o = JSON.parse(localStorage.getItem(CLAVE) || "null") || {}; return { sel: Array.isArray(o.sel) ? o.sel.filter((x) => typeof x === "string").slice(0, 60) : [], propias: (Array.isArray(o.propias) ? o.propias : []).filter((x) => x && typeof x.t === "string" && x.t.trim()).slice(0, MAX_PROPIAS).map((x) => ({ t: x.t.slice(0, MAX_LARGO), s: x.s !== false })), lista: o.lista !== false }; } catch { return { sel: [], propias: [], lista: true }; }
 }
 const guardar = (o) => { try { localStorage.setItem(CLAVE, JSON.stringify(o)); } catch {} };
+/** Apunta una pregunta propia desde otra herramienta (sin repetirla; si no caben más, sale la más antigua). */
+export function apuntar(t) { const x = String(t || "").trim().slice(0, MAX_LARGO); if (!x) return; const o = leer(); if (o.propias.some((p) => p.t === x)) return; o.propias = [...o.propias, { t: x, s: true }].slice(-MAX_PROPIAS); guardar(o); }
 
 const CSS = `
 .pg-dlg { width: min(760px, calc(100vw - 16px)); }

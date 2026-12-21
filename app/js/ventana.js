@@ -1,6 +1,6 @@
 /* Lo que comparten las ventanas nuevas (tercera tanda, v1.4): crear el diálogo con su cabecera, los textos en cinco idiomas,
    escapar texto y dibujar iconos de trazo. Las herramientas anteriores llevan esto dentro; las nuevas lo toman de aquí. */
-import { idioma } from "./i18n.js?v=202612212108";
+import { idioma } from "./i18n.js?v=202612212119";
 
 /** tx("clave", { n }) a partir de una tabla { es: {…}, en: {…}, ca, gl, eu }; lo que falte en un idioma sale en español. */
 export function textos(TXT) {
@@ -12,7 +12,12 @@ export const num = (x, d = 0) => Number(x).toLocaleString(idioma(), { maximumFra
 export const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("pa-quieto");
 export const trazo = (d, clase = "vn-i") => `<svg class="${clase}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
+/** Contenido clínico nuevo que Pelayo todavía no ha revisado: lleva esta marca hasta que lo dé por bueno. */
+const BORR = { es: "Borrador pendiente de revisión clínica", en: "Draft pending clinical review", ca: "Esborrany pendent de revisió clínica", gl: "Borrador pendente de revisión clínica", eu: "Zirriborroa, berrikuspen klinikoaren zain" };
+export const borrador = () => `<p class="vn-borr"><span>${BORR[idioma()] || BORR.es}</span></p>`;
+
 const CSS = `
+.vn-borr { margin: 0 0 10px; } .vn-borr span { display: inline-block; padding: 3px 10px; border: 1.5px dashed var(--precaucion); border-radius: 99px; color: var(--precaucion-ink); font-size: .8rem; font-weight: 600; }
 .vn-dlg { width: min(760px, calc(100vw - 16px)); }
 .vn-intro { margin: 0 0 12px; color: var(--muted); }
 .vn-i { width: 20px; height: 20px; flex: none; }

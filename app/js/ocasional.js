@@ -1,11 +1,11 @@
 /* Herramientas de uso ocasional que salen de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1):
    SPPB guiado, escáner de códigos de barras, copia cifrada y paso a otro dispositivo. Se cargan al pulsar su botón;
    app.js les pasa en «a» lo que necesitan de la aplicación. Nada sale del dispositivo. */
-import { t, idioma } from "./i18n.js?v=202612212108";
-import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612212108";
-import { picto } from "./pictos.js?v=202612212108";
-import { cargarScript } from "./libs.js?v=202612212108";
-import { APP_VERSION } from "./version.js?v=202612212108";
+import { t, idioma } from "./i18n.js?v=202612212119";
+import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612212119";
+import { picto } from "./pictos.js?v=202612212119";
+import { cargarScript } from "./libs.js?v=202612212119";
+import { APP_VERSION } from "./version.js?v=202612212119";
 
 const $ = (s) => document.querySelector(s);
 const hechos = new Set();
@@ -89,7 +89,7 @@ export async function abrirBarras(a) {
 }
 
 /* ---------- copia cifrada (AES-GCM 256; clave derivada de la contraseña con PBKDF2-SHA-256, 250 000 iteraciones) ---------- */
-const CLAVES_LOCALES = ["medex.estado", "medex.perfiles", "medex.diario", "medex.prescriptor", "medex.variantes", "medex.letra", "medex.tema", "medex.idioma", "medex.recientes", "medex.aviso", "medex.favoritas", "medex.aprende", "medex.cambios", "medex.programa", "medex.pildoras", "medex.rato", "medex.paseo", "medex.dolor", "medex.vuelta", "medex.primeros", "medex.preguntas", "medex.mitos", "medex.numeros", "medex.enfermedad", "medex.escalas", "medex.herr"]; // de «medex.mitos» a «medex.escalas», desde la v1.3.3; «medex.herr» (herramientas ya vistas y la última usada), desde la v1.3.21
+const CLAVES_LOCALES = ["medex.estado", "medex.perfiles", "medex.diario", "medex.prescriptor", "medex.variantes", "medex.letra", "medex.tema", "medex.idioma", "medex.recientes", "medex.aviso", "medex.favoritas", "medex.aprende", "medex.cambios", "medex.programa", "medex.pildoras", "medex.rato", "medex.paseo", "medex.dolor", "medex.vuelta", "medex.primeros", "medex.preguntas", "medex.mitos", "medex.numeros", "medex.enfermedad", "medex.escalas", "medex.herr", "medex.sensores", "medex.camara", "medex.sonido", "medex.cuidador"]; // de «medex.mitos» a «medex.escalas», desde la v1.3.3; «medex.herr» (herramientas ya vistas y la última usada), desde la v1.3.21
 export function empaquetarTodo() { const o = {}; for (const k of CLAVES_LOCALES) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch {} } return { app: "pauta-activa", v: 1, fecha: new Date().toISOString(), version_app: APP_VERSION, datos: o }; }
 export function aplicarTodo(paq, { fusionar = false } = {}) {
   if (!paq || paq.app !== "pauta-activa" || !paq.datos || typeof paq.datos !== "object") throw new Error("formato");
@@ -153,7 +153,7 @@ export async function restaurarCopia(f, a) {
 /* ---------- pasar a otro dispositivo: enlace #sync= con todo comprimido (deflate) y codificado; QR si cabe ---------- */
 const b64url = (buf) => b64(buf).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64url = (s) => unb64(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - s.length % 4) % 4));
-async function comprimir(txt) { const bytes = new TextEncoder().encode(txt); if (!("CompressionStream" in window)) return "r." + b64url(bytes); const out = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer(); return "z." + b64url(out); }
+export async function comprimir(txt) { const bytes = new TextEncoder().encode(txt); if (!("CompressionStream" in window)) return "r." + b64url(bytes); const out = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer(); return "z." + b64url(out); }
 async function descomprimir(s) { const [modo, cuerpo] = [s.slice(0, 2), s.slice(2)]; const bytes = unb64url(cuerpo); if (modo === "r.") return new TextDecoder().decode(bytes); if (!("DecompressionStream" in window)) throw new Error("sin DecompressionStream"); const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer(); return new TextDecoder().decode(out); }
 async function enlaceSync() {
   const paq = empaquetarTodo();
@@ -172,7 +172,7 @@ export async function abrirSync(a) {
   dlg.dataset.url = url;
   if (url.length <= 2300) {
     try {
-      if (!window.qrcode) await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js");
+      if (!window.qrcode) await cargarScript("assets/qr/escribir.js");
       const q = window.qrcode(0, "L"); q.addData(url); q.make(); cuerpo.innerHTML = q.createSvgTag({ cellSize: 3, margin: 2, scalable: true });
     } catch { nota.textContent = t("sync.sin_qr"); }
   } else nota.textContent = t("sync.largo");

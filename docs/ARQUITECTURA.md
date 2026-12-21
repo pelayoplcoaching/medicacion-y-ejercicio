@@ -52,6 +52,12 @@ app/
     camara.js           cuenta levantadas de la silla y flexiones de codo con la cámara (MediaPipe Pose en assets/pose/, fuera de la precarga); no graba ni envía
     sensores.js         balanceo de pie y velocidad de la marcha con el acelerómetro
     pulso.js            Web Bluetooth: banda de pulso, tensiómetro y glucómetro (perfiles estándar 0x180D, 0x1810 y 0x1808)
+    almacen.js          IndexedDB («pauta-activa» / «cosas»): lo que también lee sw.js y el espejo de los datos
+    segundo.js          en segundo plano: espejo cifrado, copia de la semana con contraseña y datos del recordatorio (se carga a los 4 s)
+    movil.js            «En su móvil»: instalar, recordatorios, copias, sonidos y espacio
+    pasar.js            pasar todo a otro móvil con códigos QR que van cambiando (assets/qr/, sin internet)
+    recibir.js          lo compartido desde otra app (share_target del manifiesto → sw.js → IndexedDB → lectores de siempre)
+    cuidador.js         «Ayudo a otra persona»: hoy, qué vigilar, cuatro preguntas de la semana y resumen para la familia
     mandos.js           mandos de la sesión: pantalla grande, manos libres (solo reconocimiento en el dispositivo) y pantalla de bloqueo (Media Session)
     sonido.js           sonidos hechos con Web Audio y vibraciones; se apagan en Ajustes
     sesion.js           sesión guiada: chequeo previo, bloques con cronómetro y entrenador por voz; sale de app.js en la v1.3.0 (bajo demanda)

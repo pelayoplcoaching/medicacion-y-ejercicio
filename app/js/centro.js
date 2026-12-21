@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612212108";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212108";
+import { t, idioma } from "./i18n.js?v=202612212119";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212119";
 
 const TXT = {
   es: { titulo: "Herramientas", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -124,6 +124,9 @@ const P = {
   pregunta: "M4 5h16v11H11l-4 4v-4H4zM9.600 8.600a2.400 2.400 0 1 1 3.500 2.100c-.700.400-1.100.900-1.100 1.500M12 14h.01",
   camara: "M4 7h3l2-2.500h6L17 7h3v12H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z",
   pulso: "M12 20s-7-4.400-7-9.600A4.100 4.100 0 0 1 12 8a4.100 4.100 0 0 1 7 2.400C19 15.600 12 20 12 20zM8 12.500h2l1.500-2.500 1.500 4 1-1.500h2",
+  cuidador: "M9 10.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.500 19c0-3 2.500-5 5.500-5M16.500 19.500s-4-2.300-4-5a2.200 2.200 0 0 1 4-1.300 2.200 2.200 0 0 1 4 1.300c0 2.700-4 5-4 5z",
+  movil: "M7 3h10v18H7zM11 18h2M12 7v5M9.800 10l2.200 2.200 2.200-2.200",
+  pasar: "M3 5h7v13H3zM14 6h7v13h-7zM10.500 9.500h3M12.500 8l1.500 1.500-1.500 1.500",
   sensores: "M8 3h8v18H8zM11 18h2M4 8a6 6 0 0 0 0 8M20 8a6 6 0 0 1 0 8",
   estrella: "M12 3.500l2.500 5.200 5.700.700-4.200 3.900 1.100 5.600L12 16.100l-5.100 2.800 1.100-5.600L3.800 9.400l5.700-.700z",
   lupa: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.300-4.300",
@@ -174,6 +177,8 @@ export const HERRAMIENTAS = [
   { id: "habitos", g: "seguir", l: "l_habitos", f: "irHabitos", p: "alcohol tabaco cafe fumar beber cafeina" },
   { id: "sensores", g: "seguir", d: "abre", dv: "sensores", p: "equilibrio balanceo sensor movil acelerometro velocidad andar marcha metros pata coja tandem medir", n: ["Medir con el móvil", "Measure with your phone", "Mesurar amb el mòbil", "Medir co móbil", "Mugikorrarekin neurtu"],
     x: ["Equilibrio y velocidad al andar, con el teléfono", "Balance and walking speed, with your phone", "Equilibri i velocitat en caminar, amb el telèfon", "Equilibrio e velocidade ao andar, co teléfono", "Oreka eta ibiltzeko abiadura, telefonoarekin"] },
+  { id: "cuidador", g: "seguir", d: "abre", dv: "cuidador", p: "cuidador cuidadora familiar madre padre ayudar acompanar persona mayor dependiente", n: ["Ayudo a otra persona", "I help someone else", "Ajudo una altra persona", "Axudo a outra persoa", "Beste pertsona bati laguntzen diot"],
+    x: ["Qué toca hoy, qué vigilar y cómo ayudar", "Today's session, what to watch and how to help", "Què toca avui, què cal vigilar i com ajudar", "Que toca hoxe, que vixiar e como axudar", "Gaurkoa, zer zaindu eta nola lagundu"] },
   { id: "escalas", g: "seguir", k: "escalas.btn", d: "abre", dv: "escalas", p: "escalas cuestionarios test rapido frail fragilidad fragil sarc-f sarcopenia fuerza caidas miedo a caer steadi constante vital actividad fisica minutos semana cribado" },
   { id: "cribado", g: "seguir", l: "l_cribado", f: "irCribado", p: "cribado seguridad preguntas valoracion medica" },
   { id: "preguntas", g: "consulta", k: "preg.btn", d: "abre", dv: "preguntas", p: "preguntas medico medica enfermera farmaceutico consulta cita dudas llevar imprimir preguntar" },
@@ -184,6 +189,10 @@ export const HERRAMIENTAS = [
   { id: "compartir", g: "consulta", l: "l_compartir", clic: "#btn-compartir", meds: true, p: "compartir whatsapp qr enlace" },
   { id: "conversa", g: "consulta", k: "cv.menu", d: "conversa", pro: true, p: "guia conversacion consulta consejo breve" },
   { id: "listas", g: "consulta", l: "l_listas", clic: "#btn-perfiles", p: "listas guardadas copia seguridad pacientes otro dispositivo" },
+  { id: "movil", g: "ajustes", d: "abre", dv: "movil", p: "instalar movil pantalla inicio recordatorio aviso notificacion copia seguridad contrasena sonido vibracion espacio icono", n: ["En su móvil", "On your phone", "Al vostre mòbil", "No seu móbil", "Zure mugikorrean"],
+    x: ["Instalar, recordatorios, copias y sonidos", "Install, reminders, backups and sounds", "Instal·lar, recordatoris, còpies i sons", "Instalar, recordatorios, copias e sons", "Instalatu, gogorarazpenak, kopiak eta soinuak"] },
+  { id: "pasar", g: "ajustes", d: "abre", dv: "pasar", p: "pasar otro movil telefono nuevo qr datos cambiar sincronizar", n: ["Pasar a otro móvil", "Move to another phone", "Passar a un altre mòbil", "Pasar a outro móbil", "Beste mugikor batera pasatu"],
+    x: ["Con la cámara, sin internet ni cuenta", "With the camera, no internet or account", "Amb la càmera, sense internet ni compte", "Coa cámara, sen internet nin conta", "Kamerarekin, internetik eta konturik gabe"] },
   { id: "sencillo", g: "ajustes", k: "sen.toggle", clic: "#btn-sencillo", p: "modo sencillo facil grande" },
   { id: "letra", g: "ajustes", k: "cab.letra", clic: "#btn-letra", p: "letra tamano grande accesibilidad" },
   { id: "tema", g: "ajustes", k: "cab.tema", clic: "#btn-tema", p: "tema oscuro claro contraste noche" },
@@ -206,7 +215,7 @@ export const nombreDe = nombre, queHace = que;
 
 /** Favoritas guardadas (solo ids que siguen existiendo). */
 /** Herramientas de la segunda tanda: llevan la etiqueta «Nuevo» hasta que se abren una vez. */
-const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores"]);
+const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores", "cuidador", "movil", "pasar"]);
 export function leerVistas() { try { const l = JSON.parse(localStorage.getItem("medex.herr") || "{}").vistas; return Array.isArray(l) ? l : []; } catch { return []; } }
 export function leerUltima() { try { return JSON.parse(localStorage.getItem("medex.herr") || "{}").ultima || null; } catch { return null; } }
 function apuntarUso(id) { if (!POR_ID[id]) return; try { const v = leerVistas(); localStorage.setItem("medex.herr", JSON.stringify({ vistas: v.includes(id) ? v : [...v, id], ultima: id })); } catch { /* sin almacenamiento: no pasa nada */ } }

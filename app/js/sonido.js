@@ -19,8 +19,9 @@ export const ponActivo = (on) => { try { localStorage.setItem("medex.sonido", on
 export function prepara() { if (navigator.webdriver || !activo()) return; try { c ||= new (window.AudioContext || window.webkitAudioContext)(); if (c.state === "suspended") c.resume(); } catch { c = null; } }
 export function suena(id, { vibra = true } = {}) {
   if (navigator.webdriver) (window.__paSon ||= []).push(id);
+  if (!activo()) return; // un solo interruptor para sonidos y vibraciones («En su móvil»)
   if (vibra) try { navigator.vibrate?.(VIBRA[id] || 20); } catch { /* sin vibración */ }
-  if (!c || !activo() || !NOTAS[id]) return;
+  if (!c || !NOTAS[id]) return;
   const t0 = c.currentTime + 0.01;
   for (const [f, ini, dur, vol] of NOTAS[id]) {
     // dos osciladores (fundamental y octava suave) con ataque blando: suena a campanilla, no a pitido

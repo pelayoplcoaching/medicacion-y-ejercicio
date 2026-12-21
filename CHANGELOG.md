@@ -2,6 +2,14 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.4.2 · 2026-12-21 · En su móvil: recordatorios, copias, compartir y pasar los datos; modo cuidador
+- **En su móvil** (`js/movil.js`, `js/segundo.js`, `js/almacen.js`): instalar paso a paso, recordatorios que llegan con la aplicación cerrada (sincronización periódica de Chrome con la app instalada, y punto en el icono), copia interna cifrada, copia semanal con contraseña en la carpeta que se elija, y un interruptor para sonidos y vibraciones.
+- **Pasar a otro móvil** (`js/pasar.js`): códigos QR que van cambiando; sin internet, sin cuenta y sin límite de tamaño. Los generadores y lectores de QR van con la aplicación (`assets/qr/`), ya no se piden a cdnjs.
+- **Compartir hacia la aplicación** (`js/recibir.js`, `sw.js`, manifiesto): fotos, PDF y textos desde otras apps de Android.
+- **Ayudo a otra persona** (`js/cuidador.js`): qué toca hoy, qué vigilar, cuatro preguntas de la semana, cómo ayudar y resumen para la familia. Los textos nuevos llevan la marca de borrador.
+- Manifiesto: atajos del icono (entrenar, paseo, preguntar, números) y categorías.
+- Información legal: privacidad al día con la copia interna, la cámara, los sensores y el Bluetooth.
+
 ## 1.4.1 · 2026-12-21 · Preguntar al plan, cámara, sensores, Bluetooth y sesión en grande
 - **Pregunte a su plan** (`js/pregunta.js`): buscador en el propio dispositivo sobre el informe, las interacciones, los mitos, las lecciones y las explicaciones. No redacta: enseña textos ya revisados y dice cuándo no lo tiene. Urgencias y conducta suicida van primero, con 112 y 024.
 - **Contar con la cámara** (`js/camara.js`): levantadas de la silla (30 s, cinco veces o libre) y flexiones de codo, con MediaPipe Pose servido desde `assets/pose/` (12 MB, solo al usarlo). La CSP gana `'wasm-unsafe-eval'` y `media-src`. No graba ni envía.
