@@ -55,6 +55,9 @@ const esc0 = [
   { n: "preguntas-claro", w: 390, abre: "preguntas" }, { n: "preguntas-oscuro", w: 1280, abre: "preguntas", preguntas: true, tema: "dark" }, { n: "preguntas-contraste", w: 390, abre: "preguntas", preguntas: true, tema: "contrast" },
   { n: "cuerpo-claro", w: 390, abre: "cuerpo" }, { n: "cuerpo-rinon-oscuro", w: 1280, abre: "cuerpo", arg: "rinon", tema: "dark" }, { n: "cuerpo-contraste", w: 390, abre: "cuerpo", arg: "higado", tema: "contrast" },
   { n: "primeros-inicio-claro", w: 390, abre: "primeros" }, { n: "primeros-curso-oscuro", w: 1280, abre: "primeros", primeros: true, tema: "dark" }, { n: "primeros-curso-contraste", w: 390, abre: "primeros", primeros: true, tema: "contrast" },
+  // tercera tanda (v1.4)
+  { n: "pregunta-claro", w: 390, abre: "pregunta", preg: "¿Por qué no me sube el pulso?" }, { n: "pregunta-urgente-oscuro", w: 1280, abre: "pregunta", preg: "me duele el pecho", tema: "dark" }, { n: "pregunta-contraste", w: 390, abre: "pregunta", tema: "contrast" },
+  { n: "sensores-claro", w: 390, abre: "sensores" }, { n: "sensores-marcha-oscuro", w: 1280, abre: "sensores", arg: "marcha", tema: "dark" }, { n: "camara-claro", w: 390, abre: "camara" }, { n: "camara-oscuro", w: 1280, abre: "camara", arg: "codo", tema: "dark" }, { n: "pulso-claro", w: 390, abre: "pulso" }, { n: "pulso-oscuro", w: 1280, abre: "pulso", tema: "dark" },
   { n: "dolor-zonas-claro", w: 390, abre: "dolor" }, { n: "dolor-lumbar-oscuro", w: 1280, abre: "dolor", arg: "lumbar", tema: "dark" }, { n: "dolor-rodilla-contraste", w: 390, abre: "dolor", arg: "rodilla", tema: "contrast" },
   { n: "paseo-preparar-claro", w: 390, abre: "paseo" }, { n: "paseo-programa-oscuro", w: 1280, abre: "paseo", arg: "prog", tema: "dark" }, { n: "paseo-en-marcha-contraste", w: 390, abre: "paseo", marcha: 400, tema: "contrast" },
   { n: "rato-sesion-claro", w: 390, abre: "rato" }, { n: "rato-pildoras-oscuro", w: 1280, abre: "rato", arg: "pildoras", tema: "dark" }, { n: "rato-pildoras-contraste", w: 390, abre: "rato", arg: "pildoras", tema: "contrast" },
@@ -126,6 +129,7 @@ async function correr(e) {
     }
     // módulos de la segunda tanda que se abren con data-abre (y data-arg): se espera a su ventana, que lleva el mismo id que el módulo
     if (e.abre) { await p.evaluate(([n, arg]) => { const b = document.createElement("button"); b.dataset.abre = n; if (arg) b.dataset.arg = arg; document.body.append(b); b.click(); b.remove(); }, [e.abre, e.arg || ""]); await p.waitForSelector(`#${e.abre}[open] .ficha-cuerpo > *`); await p.waitForTimeout(600);
+      if (e.preg) { await p.fill("#pregunta input", e.preg); await p.press("#pregunta input", "Enter"); await p.waitForTimeout(400); }
       if (e.numeros) { for (const [k, v] of Object.entries(e.numeros)) await p.fill("#nm-" + k, String(v)); await p.click("#numeros button[type=submit]"); await p.waitForSelector("#nm-ver"); await p.waitForTimeout(300); }
       if (e.preguntas) { await p.click('#preguntas [data-pg="sugeridas"]'); await p.fill("#pg-nueva-i", "¿Puedo nadar?"); await p.press("#pg-nueva-i", "Enter"); await p.waitForTimeout(300); }
       if (e.escalas) { for (const [k, v] of e.escalas) await p.check(`#escalas input[name="eq-${k}"][value="${v}"]`); await p.waitForSelector("#eq-cifra"); await p.waitForTimeout(200); }

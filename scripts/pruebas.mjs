@@ -20,6 +20,7 @@ const PRUEBAS = [
   { n: "Unitarias", f: "unitarias", args: ["scripts/test.mjs"], res: (t) => t.match(/(\d+\/\d+) pruebas correctas/)?.[1] },
   { n: "Pacientes", f: "pacientes", args: ["scripts/pacientes.mjs", "--n", "3000"], res: (t) => t.match(/✔ Ningún hallazgo/) && "sin hallazgos graves" },
   { n: "Interfaz", f: "interfaz", args: ["scripts/ui_test.mjs"], res: (t) => t.match(/(\d+\/\d+) pruebas de interfaz correctas/)?.[1] },
+  { n: "Tercera tanda", f: "nuevas", args: ["scripts/nuevas_test.mjs"], res: (t) => t.match(/(\d+\/\d+) pruebas de la tercera tanda correctas/)?.[1] },
   { n: "Artefacto", f: "artefacto", args: ["scripts/artifact_test.mjs", "--sin-empaquetar"], res: (t) => t.match(/(\d+\/\d+) pruebas del artefacto correctas/)?.[1] },
   !process.argv.includes("--sin-axe") && { n: "Accesibilidad", f: "accesibilidad", args: ["scripts/axe_test.mjs"], res: (t) => { const m = t.match(/(\d+) escenarios .* violaciones de accesibilidad: (\d+)/); return m && `${m[1]} escenarios, ${m[2]} fallos`; } },
   !process.argv.includes("--sin-visual") && { n: "Visuales", f: "visuales", args: ["scripts/visual_test.mjs", ...(arg("--base") ? ["--base", arg("--base")] : []), ...(ESTRICTO ? ["--estricto"] : []), "--salida", path.join(ROOT, ".visual")], res: (t) => t.match(/(\d+ con cambios, \d+ mínimos y \d+ iguales)/)?.[1], informativa: !ESTRICTO },

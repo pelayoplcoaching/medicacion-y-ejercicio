@@ -1,0 +1,4 @@
+MediaPipe Pose 0.5.1675469404 (@mediapipe/pose, npm). Copyright The MediaPipe Authors. Licencia Apache 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+Modelo «lite», sin modificar. Pauta Activa lo sirve desde su propia dirección para que la cámara se analice en el
+dispositivo, sin pedir nada a terceros. Solo se descarga al usar el contador con la cámara.

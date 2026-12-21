@@ -1,6 +1,6 @@
 /* Motor de reglas: medicación + dosis + contexto → informe.
    Sin dependencias. Se usa igual en la app y en tests. */
-import { tC, tL } from "./tr.js?v=202612212049";
+import { tC, tL } from "./tr.js?v=202612212108";
 
 export const ORDEN_NIVEL = { alerta: 3, precaucion: 2, info: 1 };
 export const ORDEN_DDI = { mayor: 3, moderada: 2, menor: 1 };
@@ -98,6 +98,25 @@ function distancia(a, b, max) {
   return prev[b.length];
 }
 
+/* Cómo llama la gente a sus pastillas: [palabras, familias o principios (con =)]. Solo se usa cuando el nombre escrito no da nada. */
+const DE_LA_CALLE = [
+  ["azucar diabetes glucosa diabetic", "metformina isglt2 idpp4 sulfonilureas aglp1 insulina"], ["pincharme pinchazo pluma adelgazar ozempic", "aglp1 insulina"],
+  ["tension presion hipertension", "ieca_ara2 calcioantagonistas_dhp tiazidas betabloqueantes"], ["sangre sintron circulacion trombo trombos anticoagulante fluidificar", "anticoagulantes antiagregantes"],
+  ["colesterol grasa", "estatinas ezetimiba_otros_lipidos"], ["dormir sueno insomnio nervios ansiedad", "benzodiacepinas hipnoticos_z melatonina_otros_sueno"], ["estomago protector acidez ardor", "ibp digestivo_otros"],
+  ["orinar orina liquidos hinchazon pies agua", "diureticos_asa tiazidas"], ["tiroides", "levotiroxina antitiroideos"], ["dolor antiinflamatorio inflamacion", "paracetamol aines metamizol"], ["huesos hueso osteoporosis", "bifosfonatos hierro_vitd"],
+  ["animo depresion tristeza", "isrs_isrsn otros_antidepresivos"], ["prostata", "alfabloqueantes urologicos_otros"], ["gota urico", "alopurinol colchicina"], ["inhalador bronquios asma pulmon respirar epoc", "broncodilatadores corticoides_inhalados"],
+  ["corazon arritmia palpitaciones pulso", "betabloqueantes antiarritmicos_ic digoxina amiodarona"], ["memoria alzheimer", "anticolinesterasicos"], ["parkinson temblor", "levodopa"], ["migrana cabeza jaqueca", "triptanes preventivos_migrana_cgrp"],
+  ["alergia mocos", "antihistaminicos_sedantes =antihistaminico_no_sedante"], ["vertigo mareos", "vertigo"], ["estrenimiento", "laxantes"], ["impotencia ereccion", "pde5"], ["anticonceptiva anticonceptivo menopausia hormonas", "hormonas_sexuales"], ["cortisona corticoide", "corticoides"], ["epilepsia convulsiones", "antiepilepticos"], ["antibiotico infeccion", "antibioticos_comunes fluoroquinolonas macrolidos"], ["anemia hierro", "hierro_vitd epo_hematinicos"], ["incontinencia vejiga", "anticolinergicos_urinarios"],
+].map(([p, f]) => [p.split(" "), f.split(" ")]);
+/** «La pastilla del azúcar» → los fármacos de esas familias, uno de cada una por turnos. */
+export function porUso(indice, q, limite = 8) {
+  const ws = normalizar(q).split(/[^a-zñ]+/).filter((w) => w.length >= 4 && !/^(pastillas?|medicina|medicamentos?|para|jarabe|capsulas?|comprimidos?|tomo|algo)$/.test(w)); if (!ws.length) return [];
+  const g = DE_LA_CALLE.find(([p]) => ws.some((w) => p.some((x) => x === w || (w.length >= 5 && (x.startsWith(w) || w.startsWith(x)))))); if (!g) return [];
+  const listas = g[1].map((f) => indice.entradas.filter((e) => e.tipo === "principio" && (f[0] === "=" ? e.pid === f.slice(1) : indice.porId.get(e.pid)?.clase.id === f && !indice.porId.get(e.pid).principio.sintetico)));
+  const res = []; for (let i = 0; res.length < limite && listas.some((l) => l[i]); i++) for (const l of listas) if (l[i] && res.length < limite) res.push({ ...l[i], aproximado: true, porUso: true });
+  return res;
+}
+
 export function buscar(indice, q, limite = 8) {
   const n = normalizar(q);
   if (n.length < 2) return [];
@@ -121,6 +140,7 @@ export function buscar(indice, q, limite = 8) {
     res.push(e);
     if (res.length >= limite) break;
   }
+  if (!res.length) { const u = porUso(indice, q, limite); if (u.length) return u; }
   // sin resultados: tolerar erratas comparando con la primera palabra de cada entrada
   if (!res.length && n.length >= 4) {
     const max = n.length <= 6 ? 1 : 2;

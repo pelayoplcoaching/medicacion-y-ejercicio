@@ -7,9 +7,9 @@
    sin fiebre). Son NUEVOS y están por revisar: la tensión diastólica (100 y 110), el pulso en reposo (40, 50, 100 y 120),
    las décimas (37,5 °C), la saturación sin enfermedad respiratoria (92 %) y la redacción de todos los consejos.
    Los umbrales están en UMBRALES; los textos, en CONT (en español, como la base); la interfaz, en cinco idiomas. */
-import { idioma } from "./i18n.js?v=202612212049";
-import { ALARMA } from "./engine.js?v=202612212049";
-import { tC } from "./tr.js?v=202612212049";
+import { idioma } from "./i18n.js?v=202612212108";
+import { ALARMA } from "./engine.js?v=202612212108";
+import { tC } from "./tr.js?v=202612212108";
 
 const TXT = {
   es: { titulo: "Números antes de entrenar", borrador: "Borrador pendiente de revisión clínica", intro: "Escriba los números que tenga hoy. No hace falta ninguno para entrenar: sirven si ya se los mide.", para_usted: "Le conviene", ver: "Ver qué toca hoy", borrar: "Borrar", falta: "Escriba al menos un número.", rango: "Revise este número: no parece posible.",
@@ -251,8 +251,9 @@ function pintar() {
     <details class="nm-det"><summary>${tx("fuentes")}</summary><ul>${FUENTES.map((f) => `<li>${f.txt}${f.doi ? `. <a href="https://doi.org/${f.doi}" target="_blank" rel="noopener">doi:${f.doi}</a>` : ""}</li>`).join("")}</ul></details>`;
 }
 /** Abre la ventana. */
-export function abrir(api) {
+export function abrir(api, arg = null) {
   A = api;
+  if (arg) try { const n = JSON.parse(arg), m = { glucosa: n.glucosa, ta_s: n.sis, ta_d: n.dia, pulso: n.pulso }, v = leer(api.hoyISO()); for (const [k, x] of Object.entries(m)) if (x != null && valido(k, x)) v[k] = Number(x); guardar(api.hoyISO(), v); } catch { /* llega a mano: no pasa nada */ } // números leídos de un aparato (js/pulso.js)
   if (!dlg) crear();
   D = contexto(api); V = leer(api.hoyISO()); visto = Object.keys(V).length > 0;
   dlg.querySelector("#nm-cerrar").textContent = api.cerrar();

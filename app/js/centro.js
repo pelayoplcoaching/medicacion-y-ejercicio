@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612212049";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212049";
+import { t, idioma } from "./i18n.js?v=202612212108";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212108";
 
 const TXT = {
   es: { titulo: "Herramientas", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -121,6 +121,10 @@ const P = {
   legal: "M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z",
   anadir: "M12 5v14M5 12h14",
   ejemplo: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  pregunta: "M4 5h16v11H11l-4 4v-4H4zM9.600 8.600a2.400 2.400 0 1 1 3.500 2.100c-.700.400-1.100.900-1.100 1.500M12 14h.01",
+  camara: "M4 7h3l2-2.500h6L17 7h3v12H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z",
+  pulso: "M12 20s-7-4.400-7-9.600A4.100 4.100 0 0 1 12 8a4.100 4.100 0 0 1 7 2.400C19 15.600 12 20 12 20zM8 12.500h2l1.500-2.500 1.500 4 1-1.500h2",
+  sensores: "M8 3h8v18H8zM11 18h2M4 8a6 6 0 0 0 0 8M20 8a6 6 0 0 1 0 8",
   estrella: "M12 3.500l2.500 5.200 5.700.700-4.200 3.900 1.100 5.600L12 16.100l-5.100 2.800 1.100-5.600L3.800 9.400l5.700-.700z",
   lupa: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.300-4.300",
   ejercicio: "M12 5a1.800 1.800 0 1 0 0-.01M8 21l2-6-2-4 4-2 3 3 3 1M10 15l4 2v4",
@@ -139,6 +143,8 @@ export const HERRAMIENTAS = [
   { id: "dosis", g: "entender", k: "ds.menu", d: "dosis", p: "cuanto pasos minutos curva" },
   { id: "mapa", g: "entender", l: "l_mapa", tab: "interacciones", meds: true, p: "interacciones mapa cruces red" },
   { id: "cuando", g: "entender", l: "l_cuando", tab: "cuando", meds: true, p: "hora horario cuando ventana" },
+  { id: "pregunta", g: "entender", d: "abre", dv: "pregunta", p: "preguntar pregunta duda buscar respuesta puedo asistente ia inteligencia consultar", n: ["Pregunte a su plan", "Ask your plan", "Pregunteu al vostre pla", "Pregúntelle ao seu plan", "Galdetu zure planari"],
+    x: ["Escriba su duda y busca en los textos revisados", "Write your question; it searches the reviewed texts", "Escriviu el dubte i busca als textos revisats", "Escriba a súa dúbida e busca nos textos revisados", "Idatzi zalantza eta testu berrikusietan bilatzen du"] },
   { id: "ficha", g: "entender", l: "l_ficha", clic: "#btn-consultar", p: "consultar farmaco ficha buscar medicamento" },
   { id: "enciclopedia", g: "entender", k: "cab.enciclopedia", url: "enciclopedia/", p: "enciclopedia medicamentos ejercicio paginas leer enviar compartir enlace web buscar" },
   { id: "glosario", g: "entender", k: "cab.glosario", clic: "#btn-glosario", p: "glosario terminos significado siglas" },
@@ -156,12 +162,18 @@ export const HERRAMIENTAS = [
   { id: "biblioteca", g: "moverse", k: "bib.tile", d: "biblioteca", p: "biblioteca ejercicios dibujos cambiar silla banda suelo material" },
   { id: "pruebas", g: "moverse", k: "sft.menu", d: "pruebas", p: "pruebas forma fisica test senior fitness silla" },
   { id: "sppb", g: "moverse", l: "l_sppb", clic: "#btn-sppb", p: "sppb equilibrio marcha fragilidad vivifrail" },
+  { id: "camara", g: "moverse", d: "abre", dv: "camara", p: "camara contar repeticiones silla levantarse 30 segundos codo sentadillas video ia inteligencia artificial postura", n: ["Contar con la cámara", "Count with the camera", "Comptar amb la càmera", "Contar coa cámara", "Kamerarekin zenbatu"],
+    x: ["Cuenta sus repeticiones sin grabar nada", "Counts your repetitions without recording", "Compta les repeticions sense gravar res", "Conta as súas repeticións sen gravar nada", "Errepikapenak zenbatzen ditu ezer grabatu gabe"] },
+  { id: "pulso", g: "moverse", d: "abre", dv: "pulso", p: "pulso bluetooth banda pecho reloj pulsometro frecuencia cardiaca zonas directo tensiometro tension glucometro glucosa aparato conectar", n: ["Pulso en directo y aparatos", "Live pulse and devices", "Pols en directe i aparells", "Pulso en directo e aparellos", "Pultsua zuzenean eta gailuak"],
+    x: ["Banda de pulso, tensiómetro o glucómetro por Bluetooth", "Pulse strap, blood pressure or glucose meter via Bluetooth", "Banda de pols, tensiòmetre o glucòmetre per Bluetooth", "Banda de pulso, tensiómetro ou glicómetro por Bluetooth", "Pultsu-banda, tentsiometroa edo glukometroa Bluetooth bidez"] },
   { id: "metas", g: "moverse", k: "metas.menu", d: "metas", p: "metas objetivos escaleras compra nietos" },
   { id: "calor", g: "moverse", k: "calor.menu", d: "calor-ver", p: "calor verano agua hidratacion temperatura" },
   { id: "mes", g: "seguir", k: "mes.menu", d: "mes", p: "mes resumen imagen compartir familia" },
   { id: "constantes", g: "seguir", k: "ct.menu", d: "constantes", p: "constantes glucosa tension pulso graficas" },
   { id: "pastillero", g: "seguir", k: "pt.menu", d: "pastillero", meds: true, p: "pastillero tomas pastillas horas semana" },
   { id: "habitos", g: "seguir", l: "l_habitos", f: "irHabitos", p: "alcohol tabaco cafe fumar beber cafeina" },
+  { id: "sensores", g: "seguir", d: "abre", dv: "sensores", p: "equilibrio balanceo sensor movil acelerometro velocidad andar marcha metros pata coja tandem medir", n: ["Medir con el móvil", "Measure with your phone", "Mesurar amb el mòbil", "Medir co móbil", "Mugikorrarekin neurtu"],
+    x: ["Equilibrio y velocidad al andar, con el teléfono", "Balance and walking speed, with your phone", "Equilibri i velocitat en caminar, amb el telèfon", "Equilibrio e velocidade ao andar, co teléfono", "Oreka eta ibiltzeko abiadura, telefonoarekin"] },
   { id: "escalas", g: "seguir", k: "escalas.btn", d: "abre", dv: "escalas", p: "escalas cuestionarios test rapido frail fragilidad fragil sarc-f sarcopenia fuerza caidas miedo a caer steadi constante vital actividad fisica minutos semana cribado" },
   { id: "cribado", g: "seguir", l: "l_cribado", f: "irCribado", p: "cribado seguridad preguntas valoracion medica" },
   { id: "preguntas", g: "consulta", k: "preg.btn", d: "abre", dv: "preguntas", p: "preguntas medico medica enfermera farmaceutico consulta cita dudas llevar imprimir preguntar" },
@@ -185,11 +197,16 @@ export const HERRAMIENTAS = [
 ];
 const GRUPOS = ["entender", "moverse", "seguir", "consulta", "ajustes"];
 const POR_ID = Object.fromEntries(HERRAMIENTAS.map((h) => [h.id, h]));
-const nombre = (h) => (h.k ? t(h.k) : tx(h.l));
+/* Las herramientas de la tercera tanda (v1.4) llevan aquí mismo su nombre (n) y qué hacen (x): [es, en, ca, gl, eu]. */
+const LENGUAS = ["es", "en", "ca", "gl", "eu"];
+const enIdioma = (l) => l[Math.max(0, LENGUAS.indexOf(idioma()))] || l[0];
+const nombre = (h) => (h.n ? enIdioma(h.n) : h.k ? t(h.k) : tx(h.l));
+const que = (h) => (h.x ? enIdioma(h.x) : tx("d_" + h.id));
+export const nombreDe = nombre, queHace = que;
 
 /** Favoritas guardadas (solo ids que siguen existiendo). */
 /** Herramientas de la segunda tanda: llevan la etiqueta «Nuevo» hasta que se abren una vez. */
-const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia"]);
+const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores"]);
 export function leerVistas() { try { const l = JSON.parse(localStorage.getItem("medex.herr") || "{}").vistas; return Array.isArray(l) ? l : []; } catch { return []; } }
 export function leerUltima() { try { return JSON.parse(localStorage.getItem("medex.herr") || "{}").ultima || null; } catch { return null; } }
 function apuntarUso(id) { if (!POR_ID[id]) return; try { const v = leerVistas(); localStorage.setItem("medex.herr", JSON.stringify({ vistas: v.includes(id) ? v : [...v, id], ultima: id })); } catch { /* sin almacenamiento: no pasa nada */ } }
@@ -269,7 +286,7 @@ export function buscarTodo(q, f, { pro = false } = {}) {
   const pal = n.split(/\s+/).filter(Boolean);
   const casa = (txt) => { const x = normalizar(txt); return pal.every((w) => x.includes(w)); };
   const grupos = [];
-  const herr = HERRAMIENTAS.filter((h) => (!h.pro || pro) && casa(`${nombre(h)} ${tx("d_" + h.id)} ${h.p}`));
+  const herr = HERRAMIENTAS.filter((h) => (!h.pro || pro) && casa(`${nombre(h)} ${que(h)} ${h.p}`));
   if (herr.length) grupos.push({ id: "herr", items: herr.map((h) => ({ tipo: "herr", h })) });
   if (f.indice) {
     const vistos = new Set(), meds = [];
@@ -411,6 +428,7 @@ const CSS = `
 .ce-nuevo { position: absolute; top: -6px; left: 10px; z-index: 1; padding: 0 7px; border-radius: 999px; background: var(--hg, var(--accent)); color: var(--surface); font-family: var(--mono); font-size: .62rem; font-style: normal; font-weight: 700; letter-spacing: .06em; line-height: 1.7; text-transform: uppercase; pointer-events: none; }
 .ce-ult { position: absolute; left: 10px; top: -8px; z-index: 1; padding: 0 7px; border: 1px solid var(--hg, var(--line-strong)); border-radius: 999px; background: var(--surface); color: var(--muted); font-family: var(--mono); font-size: .6rem; font-style: normal; line-height: 1.6; pointer-events: none; }
 .ce-nada { display: grid; justify-items: center; gap: 8px; padding: 22px 16px; text-align: center; }
+.ce-preg { margin: 12px 0 0; text-align: center; } .ce-preg .btn { max-width: 100%; white-space: normal; }
 .ce-nada-img { width: 120px; height: 120px; border-radius: 22px; }
 .ce-nada .ce-i { width: 38px; height: 38px; padding: 9px; border-radius: 50%; background: var(--surface-2); color: var(--muted); box-sizing: content-box; }
 @media (max-width: 520px) { .ce-t > .ce-b { min-height: 58px; } }
@@ -468,14 +486,14 @@ function crear() {
 const attrsDe = (x) => x.d ? `data-ce="d" data-${x.d}="${x.dv ?? ""}"${x.arg ? ` data-arg="${x.arg}"` : ""}` : x.tab ? `data-ce="tab" data-v="${x.tab}"` : x.clic ? `data-ce="clic" data-v="${x.clic}"` : x.f ? `data-ce="f" data-v="${x.f}"` : x.vista ? `data-ce="vista" data-v="${x.vista}"` : "";
 function teja(h, hechos, favs) {
   const falta = h.meds && !hechos.n;
-  const cuerpo = `<span class="ce-ic">${ic(h.id)}</span><b>${nombre(h)}</b><small>${falta ? tx("falta_meds") : tx("d_" + h.id)}</small>`;
+  const cuerpo = `<span class="ce-ic">${ic(h.id)}</span><b>${nombre(h)}</b><small>${falta ? tx("falta_meds") : que(h)}</small>`;
   const boton = h.url ? `<a class="ce-b" href="${h.url}" data-ce="url">${cuerpo}</a>` : `<button type="button" class="ce-b" ${attrsDe(h)}${falta ? ' aria-disabled="true"' : ""}>${cuerpo}</button>`;
   const es = favs.includes(h.id);
   const marca = NUEVAS.has(h.id) && !leerVistas().includes(h.id) ? `<i class="ce-nuevo">${tx("nuevo")}</i>` : leerUltima() === h.id ? `<i class="ce-ult">${tx("ultima")}</i>` : "";
   return `<div class="ce-t${falta ? " no" : ""}" data-g="${h.g}" data-id="${h.id}">${marca}${boton}<button type="button" class="ce-fav" data-fav="${h.id}" aria-pressed="${es}" aria-label="${tx(es ? "fav_on" : "fav_off")}: ${nombre(h)}" title="${tx(es ? "fav_on" : "fav_off")}">${ic("estrella")}</button></div>`;
 }
 function resultado(r, hechos) {
-  if (r.tipo === "herr") { const h = r.h, falta = h.meds && !hechos.n; const dentro = `<span class="ce-ic">${ic(h.id)}</span><b>${nombre(h)}</b><small>${falta ? tx("falta_meds") : tx("d_" + h.id)}</small>`; return h.url ? `<li><a class="ce-b" href="${h.url}" data-ce="url">${dentro}</a></li>` : `<li><button type="button" ${attrsDe(h)}${falta ? ' aria-disabled="true"' : ""}>${dentro}</button></li>`; }
+  if (r.tipo === "herr") { const h = r.h, falta = h.meds && !hechos.n; const dentro = `<span class="ce-ic">${ic(h.id)}</span><b>${nombre(h)}</b><small>${falta ? tx("falta_meds") : que(h)}</small>`; return h.url ? `<li><a class="ce-b" href="${h.url}" data-ce="url">${dentro}</a></li>` : `<li><button type="button" ${attrsDe(h)}${falta ? ' aria-disabled="true"' : ""}>${dentro}</button></li>`; }
   if (r.tipo === "med") return `<li><button type="button" data-ce="med" data-v="${r.e.pid}"><span class="ce-ic">${ic("ficha")}</span><b>${r.e.texto}</b><small>${tx("ver_ficha")}</small>${r.enLista ? `<span class="ce-chip">${tx("en_lista")}</span>` : ""}</button></li>`;
   if (r.tipo === "lecc") return `<li><button type="button" data-ce="d" data-aprende="${r.l.id}"><span class="ce-ic">${ic("aprende")}</span><b>${r.l.titulo}</b><small>${t("apr.menu")}</small></button></li>`;
   if (r.tipo === "porque") return `<li><button type="button" data-ce="d" data-porque="${r.id}"><span class="ce-ic">${ic("porque")}</span><b>${t("pq.b." + r.id)}</b><small>${tx("d_porque")}</small></button></li>`;
@@ -494,7 +512,7 @@ function pintar() {
     const grupos = buscarTodo(q, fuentes, { pro: hechos.pro });
     const n = grupos.reduce((s, g) => s + g.items.length, 0);
     cu().innerHTML = n ? `<p class="sr-only" role="status">${tx("n_res", { n })}</p>` + grupos.map((g) => `<h3 class="ce-tit">${tx("r_" + g.id)} <small>${g.items.length}</small></h3><ul class="ce-res">${g.items.map((r) => resultado(r, hechos)).join("")}</ul>`).join("")
-      : `<p class="ce-nada" role="status"><img class="ce-nada-img" src="assets/img/centro-nada.webp" alt="" width="120" height="120" decoding="async"><span>${tx("nada", { q: q.replace(/[<>&"]/g, "") })}</span></p>`;
+      : `<p class="ce-nada" role="status"><img class="ce-nada-img" src="assets/img/centro-nada.webp" alt="" width="120" height="120" decoding="async"><span>${tx("nada", { q: q.replace(/[<>&"]/g, "") })}</span></p><p class="ce-preg"><button type="button" class="btn" data-ce="d" data-abre="pregunta" data-arg="${q.replace(/[<>&"]/g, "")}">${nombre(POR_ID.pregunta)}: «${q.replace(/[<>&"]/g, "")}»</button></p>`;
     cu().querySelector(".ce-res button, .ce-res a")?.classList.add("activo");
     return;
   }

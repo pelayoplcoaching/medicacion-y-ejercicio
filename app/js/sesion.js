@@ -2,17 +2,18 @@
    Sale de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1): se carga al pulsar «Empezar sesión».
    app.js le pasa en «a» lo que necesita de la aplicación (estado evaluado, utilidades de pantalla y el registro
    de la sesión); el motor y los textos de la interfaz se importan aquí. Nada se guarda fuera del dispositivo. */
-import { t } from "./i18n.js?v=202612212049";
-import { sesionTipo, chequeoPrevio, veredictoChequeo, constantesRelevantes } from "./engine.js?v=202612212049";
+import { t } from "./i18n.js?v=202612212108";
+import { sesionTipo, chequeoPrevio, veredictoChequeo, constantesRelevantes } from "./engine.js?v=202612212108";
 
 const $ = (s) => document.querySelector(s);
 const VOZ_MUDO = { on: false, disponible: () => false, preferida: () => false, guardar() {}, frase: () => null, contenido: () => null, decir() {}, callar() {}, preparar() {}, pitar() {}, cerrar() {} };
 let VOZ = VOZ_MUDO;
 let cronometro = null, cronoInicio = 0, cronoPausa = 0, preparada = false;
+let mandos = null; // js/mandos.js: pantalla de bloqueo, modo televisión y manos libres (tercera tanda, 17, 28 y 42)
 if (navigator.webdriver) window.__paSesion = { adelantar: (s) => { cronoInicio -= s * 1000; } }; // pruebas: adelantar el reloj de la sesión
 
 export function cerrar() {
-  clearInterval(cronometro); cronometro = null; cronoInicio = 0; VOZ.cerrar();
+  clearInterval(cronometro); cronometro = null; cronoInicio = 0; VOZ.cerrar(); mandos?.quitar(); mandos = null;
   const dlg = $("#sesion"); dlg.__wake?.release?.(); dlg.__wake = null; dlg.close();
 }
 
@@ -140,7 +141,7 @@ export function abrir(tipo, fecha, a) {
         while (!tl.fin && seg >= tl.ini + dur(tl.i)) { marcar(tl.i); if (tl.i >= N - 1) tl.fin = true; else { tl.ini += dur(tl.i); tl.i++; } cambio = true; }
         if (cambio) { if (tl.fin) alTerminar(); else alCambiar(); } else avisos(seg);
       }
-      tl.prev = seg; pintarAhora(seg);
+      tl.prev = seg; pintarAhora(seg); mandos?.tic();
     };
     const siguiente = () => {
       if (!cronometro || tl.fin) return;
@@ -159,7 +160,7 @@ export function abrir(tipo, fecha, a) {
     });
     $("#sesion-rpe").addEventListener("input", (ev) => { ev.target.nextElementSibling.textContent = ev.target.value; });
     $("#crono-btn").addEventListener("click", () => {
-      if (cronometro) { clearInterval(cronometro); cronometro = null; $("#crono-btn").textContent = t("sesion.reanudar"); cronoPausa = Date.now(); VOZ.decir([VOZ.frase("voz.pausa")], { corta: true }); return; }
+      if (cronometro) { clearInterval(cronometro); cronometro = null; $("#crono-btn").textContent = t("sesion.reanudar"); cronoPausa = Date.now(); VOZ.decir([VOZ.frase("voz.pausa")], { corta: true }); mandos?.tic(); return; }
       const primera = !cronoInicio;
       cronoInicio = cronoInicio ? cronoInicio + (Date.now() - cronoPausa) : Date.now();
       cronometro = setInterval(tick, 500); $("#crono-btn").textContent = t("sesion.pausar"); a.vibrar(10);
@@ -170,6 +171,9 @@ export function abrir(tipo, fecha, a) {
       } else VOZ.decir([VOZ.frase("voz.sigue"), tl.fin ? null : VOZ.contenido(B[tl.i].nombre)], { corta: true });
       tick();
     });
+    import("./mandos.js?v=202612212108").then((M) => { if (!dlg.open || !cuerpo.querySelector("#crono-btn")) return; mandos = M.montar(dlg, cuerpo, { alternar: () => $("#crono-btn")?.click(), siguiente, repetir: () => anunciar(true), toast: a.toast, icono: a.icono,
+      queda: () => VOZ.decir([VOZ.frase("voz.queda", { t: mmss(Math.max(0, Math.ceil(tl.ini + dur(tl.i) - (Date.now() - cronoInicio) / 1000))) })], { corta: true }),
+      estado: () => ({ titulo: ses.titulo, corriendo: !!cronometro, empezada: !!cronoInicio, fin: tl.fin, i: tl.i, n: N, nombre: B[tl.i].nombre, sig: B[tl.i + 1]?.nombre || "", total: ses.min * 60, seg: cronoInicio ? (Date.now() - cronoInicio) / 1000 : 0 }) }); }).catch(() => {});
     $("#sesion-terminar").addEventListener("click", () => {
       const seg = cronoInicio ? Math.round((Date.now() - cronoInicio) / 1000) : 0;
       const min = seg >= 120 ? Math.round(seg / 60) : ses.min;

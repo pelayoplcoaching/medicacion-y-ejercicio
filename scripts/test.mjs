@@ -627,7 +627,8 @@ console.log("\nCentro de herramientas: catálogo, buscador y «Para usted hoy» 
   const es = fs.readFileSync(path.join(ROOT, "app/js/i18n.js"), "utf8");
   const H = C.HERRAMIENTAS, ids = H.map((h) => h.id);
   check(`catálogo: ${H.length} herramientas, sin ids repetidos y en cinco grupos`, H.length >= 30 && new Set(ids).size === H.length && new Set(H.map((h) => h.g)).size === 5);
-  const sinNombre = H.filter((h) => !(h.k ? es.includes(`"${h.k}":`) : src.includes(`${h.l}: "`)) || !src.includes(`d_${h.id}: "`) || [h.d, h.tab, h.clic, h.f, h.url, h.vista].filter(Boolean).length !== 1);
+  const cinco = (l) => Array.isArray(l) && l.length === 5 && l.every((x) => typeof x === "string" && x.trim()); // las de la tercera tanda llevan su nombre (n) y lo que hacen (x) en los cinco idiomas
+  const sinNombre = H.filter((h) => !(h.n ? cinco(h.n) && cinco(h.x) : h.k ? es.includes(`"${h.k}":`) : src.includes(`${h.l}: "`)) || (!h.n && !src.includes(`d_${h.id}: "`)) || [h.d, h.tab, h.clic, h.f, h.url, h.vista].filter(Boolean).length !== 1);
   check("cada herramienta tiene nombre (clave de la app que existe, o del módulo), descripción y una sola forma de abrirse", sinNombre.length === 0, sinNombre.map((h) => h.id).join());
   const sinDestino = [...H.filter((h) => h.clic && !(h.clic.startsWith("#") ? htmlApp.includes(`id="${h.clic.slice(1)}"`) : htmlApp.includes(h.clic.slice(1)))), ...H.filter((h) => h.d && !appJs.includes(`[data-${h.d}]`)), ...H.filter((h) => h.f && !new RegExp(`\\b${h.f}\\b`).test(appJs))];
   check("los botones que pulsa existen en la página y los atributos y funciones que usa los tiene la aplicación", sinDestino.length === 0, sinDestino.map((h) => h.id).join());
@@ -1466,14 +1467,16 @@ console.log("\nPeso y funcionamiento sin conexión (service worker)");
   // 5200 desde la segunda tanda de mejoras grandes (v1.3, 22/11/2026): veinte módulos bajo demanda más (centro de herramientas, biblioteca de ejercicios, programa, paseo…),
   // de 15-40 KB cada uno, precargados para usarse sin conexión; lo que se descarga al abrir no crece (JS inicial ≤ 400 KB)
   // 5500 desde las bandas ilustradas de las herramientas (bloque de imágenes PA2, 23/11/2026): 17 imágenes de 3-19 KB (unos 190 KB) y doce más por llegar; no se descargan al abrir
-  check(`precarga total ≤ 5500 KB sin comprimir (ahora ${Math.round(totalPrecarga)} KB)`, totalPrecarga <= 5500);
+  // 6500 desde la tercera tanda (v1.4, 21/12/2026): preguntar al plan, cámara, sensores, Bluetooth, mandos… Unos veinte módulos bajo demanda más, de 5-35 KB; el modelo de la cámara (12 MB) no entra
+  check(`precarga total ≤ 6500 KB sin comprimir (ahora ${Math.round(totalPrecarga)} KB)`, totalPrecarga <= 6500);
   // presupuesto de peso de lo que se descarga al abrir la app (sin comprimir)
   const html = fs.readFileSync(path.join(APP, "index.html"), "utf8");
   const precargados = [...html.matchAll(/rel="modulepreload" href="(js\/[a-z0-9]+\.js)/g)].map((m) => m[1]);
   const inicialJs = ["js/app.js", ...precargados].reduce((s, f) => s + kbs(f), 0);
   // 440 KB desde las 20 mejoras grandes (v1.2): lo que tiene que estar al abrir (pantalla «Hoy», modo sencillo, enlaces a los explicadores); lo demás va en módulos bajo demanda
   // 400 KB desde la v1.3.0 (segunda tanda, 1): la sesión guiada, el lector de listas y de fotos, el SPPB, el escáner, las copias, el recorrido y las herramientas del modo profesional se cargan al usarlos
-  check(`JavaScript inicial ≤ 400 KB (ahora ${Math.round(inicialJs)} KB)`, inicialJs <= 400);
+  // 410 KB desde la v1.4.1: el buscador entiende «la pastilla del azúcar» (tabla de nombres de la calle en el motor, 3 KB)
+  check(`JavaScript inicial ≤ 410 KB (ahora ${Math.round(inicialJs)} KB)`, inicialJs <= 410);
   check("el lector de listas y el de fotos no se descargan al abrir (se cargan al leer una lista)", !precargados.includes("js/parser.js") && !precargados.includes("js/ocr.js") && !/from "\.\/(parser|ocr)\.js/.test(fs.readFileSync(path.join(APP, "js/app.js"), "utf8")));
   { const appJs = fs.readFileSync(path.join(APP, "js/app.js"), "utf8"); const pedidos = [...new Set([...appJs.matchAll(/import\("\.\/([a-z0-9]+)\.js/g)].map((m) => `js/${m[1]}.js`))]; const faltan = pedidos.filter((u) => !sw.SELLADOS.includes(u));
     check(`los ${pedidos.length} módulos bajo demanda de app.js están en la lista del service worker (funcionan sin conexión)`, pedidos.length >= 25 && faltan.length === 0, faltan.join()); }

@@ -2,6 +2,16 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.4.1 · 2026-12-21 · Preguntar al plan, cámara, sensores, Bluetooth y sesión en grande
+- **Pregunte a su plan** (`js/pregunta.js`): buscador en el propio dispositivo sobre el informe, las interacciones, los mitos, las lecciones y las explicaciones. No redacta: enseña textos ya revisados y dice cuándo no lo tiene. Urgencias y conducta suicida van primero, con 112 y 024.
+- **Contar con la cámara** (`js/camara.js`): levantadas de la silla (30 s, cinco veces o libre) y flexiones de codo, con MediaPipe Pose servido desde `assets/pose/` (12 MB, solo al usarlo). La CSP gana `'wasm-unsafe-eval'` y `media-src`. No graba ni envía.
+- **Medir con el móvil** (`js/sensores.js`): balanceo de pie y velocidad de la marcha con el acelerómetro.
+- **Pulso en directo y aparatos** (`js/pulso.js`): banda de pulso, tensiómetro y glucómetro por Bluetooth; las lecturas pasan a «Números antes de entrenar».
+- **Sesión guiada**: pantalla grande para la tele o la tableta, manos libres con reconocimiento en el dispositivo y mandos en la pantalla de bloqueo (`js/mandos.js`); sonidos y vibraciones suaves (`js/sonido.js`).
+- Buscador de medicamentos: entiende «la pastilla del azúcar», «la del colesterol» y parecidos cuando no hay otra coincidencia.
+- Arreglado: en móviles de 390 px, las tarjetas de la sesión guiada se salían unos píxeles por la derecha.
+- Pruebas: grupo nuevo «Tercera tanda» (`scripts/nuevas_test.mjs`) con sensores, cámara y Bluetooth simulados.
+
 ## 1.4.0 · 2026-12-21 · Lo que encontraron cuarenta mil pacientes inventados
 - **Simulador de pacientes** (`scripts/pacientes.mjs`): genera miles de listas realistas y al azar y busca textos rotos, avisos repetidos o cortados, consejos que chocan y falsas duplicidades. Pasa a ser un grupo más de `scripts/pruebas.mjs`.
 - **Seguridad:** con «Dolor u opresión en el pecho» apuntado en el diario, «Siguiente paso» ya no puede proponer subir de nivel (antes no lo miraba).

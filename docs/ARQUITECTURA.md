@@ -47,6 +47,13 @@ app/
     habitos.js          «Alcohol, tabaco y café con su medicación»: 28 reglas con su fuente (fichas técnicas, EFSA, PubMed) que cruzan tres hábitos con la lista, la edad y la situación (contenido en borrador); interfaz en 5 idiomas (bajo demanda, v1.2)
     conversa.js         «Guía de conversación» (modo profesional): consejo breve en 1, 5 y 20-30 minutos con las 5 Aes, barreras, nota para la historia y hoja imprimible para el paciente (contenido en borrador); interfaz en 5 idiomas (bajo demanda, v1.2)
                         Se carga con import() la primera vez que se pide un PDF (no viaja en la carga inicial)
+    ventana.js          tercera tanda (v1.4): lo común de las ventanas nuevas (diálogo, textos en cinco idiomas, iconos, entregar archivos)
+    pregunta.js         «Pregunte a su plan»: buscador BM25 en el propio dispositivo sobre el informe y los textos revisados; no redacta nada
+    camara.js           cuenta levantadas de la silla y flexiones de codo con la cámara (MediaPipe Pose en assets/pose/, fuera de la precarga); no graba ni envía
+    sensores.js         balanceo de pie y velocidad de la marcha con el acelerómetro
+    pulso.js            Web Bluetooth: banda de pulso, tensiómetro y glucómetro (perfiles estándar 0x180D, 0x1810 y 0x1808)
+    mandos.js           mandos de la sesión: pantalla grande, manos libres (solo reconocimiento en el dispositivo) y pantalla de bloqueo (Media Session)
+    sonido.js           sonidos hechos con Web Audio y vibraciones; se apagan en Ajustes
     sesion.js           sesión guiada: chequeo previo, bloques con cronómetro y entrenador por voz; sale de app.js en la v1.3.0 (bajo demanda)
     ocasional.js        SPPB guiado, escáner de códigos de barras, copia cifrada y paso a otro dispositivo; salen de app.js en la v1.3.0 (bajo demanda)
     pro.js              informe de evolución y casos (exportar, importar, CSV, caso de prueba) del modo profesional; salen de app.js en la v1.3.0 (bajo demanda)
