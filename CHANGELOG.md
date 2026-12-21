@@ -2,11 +2,18 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.8.0 · 2026-12-21 · la enciclopedia en inglés y con comparadores, su cuaderno de ejercicio y el escáner de cajas en el iPhone
+- Escáner de cajas en cualquier móvil con cámara: el lector propio (`js/ean.js`) lo abre también en el iPhone y en Firefox, con los 14 694 códigos nacionales que ya lleva la base.
+- «Mi cuaderno de ejercicio» (`js/cuaderno.js`): documento para imprimir o guardar en PDF con portada, la semana, cada ejercicio con la figura en 3D al empezar y al terminar, y un registro de ocho semanas.
+- Enciclopedia: interacciones importantes y preguntas frecuentes en cada página (con los mismos textos revisados), 26 comparadores «A o B» que hablan solo del ejercicio, y todo en inglés en `enciclopedia/en/`, con aviso de traducción sin revisar. De 462 a 976 páginas.
+- Presentación con vídeo de 40 segundos y capturas nuevas (`scripts/capturas.mjs`); capturas en el manifiesto para la ficha de instalación; guía de estilo en `estilo.html`.
+- Catalán: un solo tratamiento («vós») en toda la aplicación.
+
 ## 1.7.0 · 2026-12-21 · lo que dice su diario, sesiones desde Salud y otros idiomas
 - «Lo que dice su diario» (`js/patrones.js`): coincidencias entre lo anotado (síntomas y tipo de sesión, glucosa, tensión, esfuerzo, días), con un criterio estadístico para no ver patrones donde no los hay. Lleva «Borrador» hasta su revisión clínica.
 - «Traer sesiones de Salud» (`js/salud.js`): lee en el dispositivo la exportación del iPhone (ZIP a trozos) y archivos TCX y GPX; enseña lo encontrado antes de añadirlo y se puede deshacer.
 - «En otro idioma» (`js/traducir.js`): lo esencial con el traductor que traen algunos navegadores, original y traducción juntos.
-- Lector propio de códigos de barras EAN-13 (`js/ean.js`) para el escáner de cajas en los navegadores que no lo traen; el escáner sigue oculto mientras el nomenclátor no lleve los códigos nacionales.
+- Lector propio de códigos de barras EAN-13 (`js/ean.js`) para el escáner de cajas en los navegadores que no lo traen (iPhone, Firefox): el botón sale ahora en cualquier móvil con cámara.
 - Hoja de la nevera: contraste del día de descanso. El esfuerzo medio del informe ya no cuenta como cero las sesiones sin esfuerzo anotado.
 
 ## 1.6.0 · 2026-12-21 · su año en movimiento, colores y cinco herramientas para la consulta

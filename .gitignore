@@ -7,3 +7,4 @@ data/propuestas/*.json
 docs/legal/
 .visual/
 .pruebas/
+.capturas/

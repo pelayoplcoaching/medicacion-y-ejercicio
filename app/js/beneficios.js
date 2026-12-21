@@ -3,8 +3,8 @@
    desde los 65 años o tras una caída). Cada tarjeta: la cifra, qué significa en lenguaje llano, el tipo de estudio, la
    certeza cuando la revisión la da (GRADE) y la fuente con su DOI. Cifras comprobadas en PubMed el 21/11/2026, una a una,
    en el resumen de cada artículo. Tras la validación externa del 23/11/2026 se pasaron a la última versión de sus revisiones Cochrane la insuficiencia cardiaca (Molloy 2024), la fibrilación auricular (Buckley 2024) y la artrosis (Lawford 2024 y Hall 2026), comprobadas de nuevo en PubMed. Contenido en español (como el resto del contenido clínico), revisado por un clínico el 22/11/2026; la interfaz, en cinco idiomas. Se carga al pintar «Antes de empezar». */
-import { idioma, t } from "./i18n.js?v=202612212207";
-import { tC } from "./tr.js?v=202612212207";
+import { idioma, t } from "./i18n.js?v=202612212226";
+import { tC } from "./tr.js?v=202612212226";
 
 const F = (txt, doi) => ({ txt, doi });
 /** Por situación: id de la situación (los de «Situación clínica») → tarjetas. «todos» y «mayores» se añaden solos. */
@@ -84,7 +84,7 @@ export const tarjetas = (ids) => ids.flatMap((id) => (BENEFICIOS[id] || []).map(
 export const TXT = {
   es: { intro: "Lo que han encontrado las revisiones de ensayos para su situación: la cifra, lo que significa y de dónde sale.", certeza: "Certeza {c}", ver_mas: "Ver las {n} tarjetas", ver_menos: "Ver menos", marque: "Marque su situación clínica en «Sus datos» para ver los beneficios que más le tocan.", n: "{n} beneficios", n1: "1 beneficio", fuente: "Fuente" },
   en: { intro: "What reviews of trials have found for your situation: the figure, what it means and where it comes from.", certeza: "Certainty {c}", ver_mas: "See all {n} cards", ver_menos: "See less", marque: "Tick your clinical situation in “Your details” to see the benefits that matter most to you.", n: "{n} benefits", n1: "1 benefit", fuente: "Source" },
-  ca: { intro: "El que han trobat les revisions d'assajos per a la seva situació: la xifra, què vol dir i d'on surt.", certeza: "Certesa {c}", ver_mas: "Veure les {n} targetes", ver_menos: "Veure'n menys", marque: "Marqui la seva situació clínica a «Les seves dades» per veure els beneficis que més li toquen.", n: "{n} beneficis", n1: "1 benefici", fuente: "Font" },
+  ca: { intro: "El que han trobat les revisions d'assajos per a la vostra situació: la xifra, què vol dir i d'on surt.", certeza: "Certesa {c}", ver_mas: "Veure les {n} targetes", ver_menos: "Veure'n menys", marque: "Marqueu la vostra situació clínica a «Les vostres dades» per veure els beneficis que més us toquen.", n: "{n} beneficis", n1: "1 benefici", fuente: "Font" },
   gl: { intro: "O que atoparon as revisións de ensaios para a súa situación: a cifra, o que significa e de onde sae.", certeza: "Certeza {c}", ver_mas: "Ver as {n} tarxetas", ver_menos: "Ver menos", marque: "Marque a súa situación clínica en «Os seus datos» para ver os beneficios que máis lle tocan.", n: "{n} beneficios", n1: "1 beneficio", fuente: "Fonte" },
   eu: { intro: "Saiakuntzen berrikuspenek zure egoerarako aurkitu dutena: zifra, zer esan nahi duen eta nondik datorren.", certeza: "Ziurtasuna: {c}", ver_mas: "Ikusi {n} txartelak", ver_menos: "Ikusi gutxiago", marque: "Markatu zure egoera klinikoa «Zure datuak» atalean zuri gehien dagozkizun onurak ikusteko.", n: "{n} onura", n1: "Onura 1", fuente: "Iturria" },
 };

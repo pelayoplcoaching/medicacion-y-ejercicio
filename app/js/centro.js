@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612212207";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212207";
+import { t, idioma } from "./i18n.js?v=202612212226";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212226";
 
 const TXT = {
   es: { titulo: "Herramientas", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -131,6 +131,7 @@ const P = {
   visitas: "M4 5h7v14H4zM13 5h7v14h-7zM6.500 9h2M6.500 12h2M15.500 9h2M15.500 12h2M15.500 15h2",
   derivacion: "M5 4h9l4 4v5M5 4v16h7M14 4v4h4M14 18h7M18 15l3 3-3 3",
   docente: "M12 4 2 9l10 5 10-5zM6 11.500V16c0 1.700 2.700 3 6 3s6-1.300 6-3v-4.500M22 9v6",
+  cuaderno: "M7 3h12v18H7zM7 3v18M4 7h3M4 12h3M4 17h3M11 8h5M11 12h5",
   patrones: "M4 5h16v11H9l-5 4zM8 12l2.500-2.500 2 2L16 8",
   traducir: "M3 6h10M8 4v2M11 6c-1 4-4 7-7 8M6 9c1 2 3 4 5 5M12 20l4.500-10L21 20M13.500 17h6",
   salud: "M7 3h10v18H7zM12 7v7M9 11l3 3 3-3M10.500 18h3",
@@ -191,6 +192,8 @@ export const HERRAMIENTAS = [
   { id: "patrones", g: "seguir", d: "abre", dv: "patrones", p: "patrones diario coincidencias sintomas glucosa tension esfuerzo tendencia analisis relacion", n: ["Lo que dice su diario", "What your diary says", "El que diu el vostre diari", "O que di o seu diario", "Zure egunkariak dioena"],
     x: ["Coincidencias en lo anotado, para comentarlas", "Coincidences in your notes, to discuss", "Coincidències en el que heu anotat, per comentar-les", "Coincidencias no anotado, para comentalas", "Idatzitakoaren kointzidentziak, aipatzeko"] },
   { id: "pastillero", g: "seguir", k: "pt.menu", d: "pastillero", meds: true, p: "pastillero tomas pastillas horas semana" },
+  { id: "cuaderno", g: "seguir", d: "abre", dv: "cuaderno", meds: true, p: "cuaderno pdf imprimir ejercicios fotos figuras libro revista registro semanas", n: ["Mi cuaderno de ejercicio", "My exercise notebook", "El meu quadern d'exercici", "O meu caderno de exercicio", "Nire ariketa-koadernoa"],
+    x: ["Cada ejercicio con sus fotos y un registro, en PDF", "Each exercise with pictures and a log, as a PDF", "Cada exercici amb fotos i un registre, en PDF", "Cada exercicio coas súas fotos e un rexistro, en PDF", "Ariketa bakoitza argazkiekin eta erregistroa, PDFan"] },
   { id: "nevera", g: "seguir", d: "abre", dv: "nevera", meds: true, p: "nevera semana hoja imprimir calendario casillas marcar papel cocina", n: ["La semana, para la nevera", "The week, for the fridge", "La setmana, per a la nevera", "A semana, para a neveira", "Astea, hozkailurako"],
     x: ["Una hoja con su semana y casillas para marcar", "A sheet with your week and boxes to tick", "Un full amb la vostra setmana i caselles per marcar", "Unha folla coa súa semana e caixas para marcar", "Orri bat zure astearekin eta markatzeko laukiekin"] },
   { id: "habitos", g: "seguir", l: "l_habitos", f: "irHabitos", p: "alcohol tabaco cafe fumar beber cafeina" },
@@ -248,7 +251,7 @@ export const nombreDe = nombre, queHace = que;
 
 /** Favoritas guardadas (solo ids que siguen existiendo). */
 /** Herramientas de la segunda tanda: llevan la etiqueta «Nuevo» hasta que se abren una vez. */
-const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores", "cuidador", "movil", "pasar", "facil", "anio", "nevera", "panel", "visitas", "derivacion", "docente", "aspecto", "patrones", "traducir", "salud"]);
+const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores", "cuidador", "movil", "pasar", "facil", "anio", "nevera", "panel", "visitas", "derivacion", "docente", "aspecto", "patrones", "traducir", "salud", "cuaderno"]);
 export function leerVistas() { try { const l = JSON.parse(localStorage.getItem("medex.herr") || "{}").vistas; return Array.isArray(l) ? l : []; } catch { return []; } }
 export function leerUltima() { try { return JSON.parse(localStorage.getItem("medex.herr") || "{}").ultima || null; } catch { return null; } }
 function apuntarUso(id) { if (!POR_ID[id]) return; try { const v = leerVistas(); localStorage.setItem("medex.herr", JSON.stringify({ vistas: v.includes(id) ? v : [...v, id], ultima: id })); } catch { /* sin almacenamiento: no pasa nada */ } }

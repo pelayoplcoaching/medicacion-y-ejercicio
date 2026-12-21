@@ -8,7 +8,7 @@ function filtrar() {
   items.forEach((li, i) => { const ok = !t || (porNombre ? propio[i].includes(t) : familia[i].includes(t)); li.hidden = !ok; if (ok) n++; });
   document.querySelectorAll("section.grupo").forEach((s) => { s.hidden = !s.querySelector("li:not([hidden])"); });
   document.querySelector(".letras").hidden = !!t;
-  cuenta.textContent = t ? (n ? n + (n === 1 ? " resultado" : " resultados") : "Sin resultados: pruebe con otro nombre o con la marca.") : "";
+  const x = cuenta.dataset; cuenta.textContent = t ? (n ? n + (n === 1 ? x.r1 : x.rn) : x.r0) : "";
 }
 q.addEventListener("input", filtrar);
 if (q.value) filtrar();

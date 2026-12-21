@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .pres { max-width: 1080px; margin-inline: auto; }
+  .pres { max-width: 1080px; margin-inline: auto; overflow-x: clip; }
   .hero { display: grid; gap: 22px; align-items: center; padding: 10px 0 26px; }
   @media (min-width: 860px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 36px; } }
   .hero h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 12px; color: var(--accent-deep); }
@@ -46,6 +46,7 @@
   .pasos3 li::before { counter-increment: p; content: counter(p); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-weight: 800; }
   .firma-pres { display: flex; gap: 14px; align-items: center; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
   .firma-pres img { width: 56px; height: 56px; border-radius: 14px; } .firma-pres p { margin: 0; line-height: 1.5; font-size: .95rem; }
+  .vid { display: grid; gap: 24px; align-items: center; } @media (min-width: 760px) { .vid { grid-template-columns: 300px 1fr; gap: 40px; } } .vid video { width: 100%; max-width: 300px; height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 26px; background: #140b3a; box-shadow: 0 24px 50px -24px rgba(28, 24, 48, .6); } .nov { margin: 0; padding-left: 20px; display: grid; gap: 10px; line-height: 1.5; }
   .enlaces { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 </style>
 </head>
@@ -65,8 +66,8 @@
       <div class="acciones"><a class="btn" href="./">Abrir la aplicación</a><a class="btn-sec" href="guia.html">Guía rápida en seis pasos</a><a class="btn-sec" href="acerca.html">Cómo funciona por dentro</a></div>
     </div>
     <figure>
-      <img src="assets/presentacion/vistazo.webp" alt="Pantalla del informe en el móvil: «De un vistazo» con lo que puede hacer, con cuidado y evitar" width="390" height="780" fetchpriority="high">
-      <img src="assets/presentacion/sesion.webp" alt="Pestaña «Mi plan» con la sesión del día y sus ejercicios ilustrados" width="390" height="780" loading="lazy">
+      <img src="assets/capturas/movil-informe.webp" alt="Pantalla del informe en el móvil: qué tener en cuenta y el plan de hoy" width="780" height="1688" fetchpriority="high">
+      <img src="assets/capturas/movil-ejercicio.webp" alt="La ficha de la sentadilla a la silla, con la figura en 3D y los músculos que trabajan" width="780" height="1688" loading="lazy">
     </figure>
   </section>
 
@@ -78,6 +79,14 @@
     <div><b>32</b><span>casos clínicos de validación</span></div>
     <div><b>5</b><span>idiomas de interfaz</span></div>
   </div>
+
+  <section class="sec" id="video">
+    <div class="vid">
+      <video controls playsinline muted preload="none" poster="assets/capturas/video-portada.webp" width="720" height="1280" aria-label="Vídeo de 40 segundos, sin sonido, que enseña la aplicación"><source src="assets/capturas/pauta-activa-40s.mp4" type="video/mp4"></video>
+      <div><h2>En 40 segundos</h2><p class="sub">Sin sonido: todo está escrito. Se añade la medicación, sale qué cambia al moverse, los ejercicios se ven en 3D y la semana cabe en una hoja para la nevera.</p>
+        <ul class="nov"><li><b>45 ejercicios con figura en 3D</b> que se gira con el dedo, con los músculos que trabajan.</li><li><b>Con lo que ya tiene en casa:</b> cuenta repeticiones con la cámara, lee el pulso de una banda y mide el equilibrio con el móvil. Todo dentro del dispositivo.</li><li><b>Un cuaderno para imprimir</b> con sus ejercicios, y la semana para la nevera.</li><li><b>Para quien cuida</b> de otra persona: qué toca hoy y qué vigilar.</li><li><b>En la consulta:</b> pacientes por prioridad, dos visitas comparadas, hoja de derivación con QR y 32 casos para enseñar.</li></ul></div>
+    </div>
+  </section>
 
   <section class="sec" id="para-quien">
     <h2>Para quién</h2>
@@ -126,7 +135,7 @@
       <img src="assets/logo-80.png" alt="" width="56" height="56">
       <p><strong>Pelayo Fernández Cidón</strong>, médico especialista en Medicina Interna y prescriptor de ejercicio físico · <strong>Fuerza Basada en Evidencia</strong>. Código abierto (MIT) y base de conocimiento publicada (CC BY-NC-SA 4.0): cualquier profesional puede revisar cada regla, proponer cambios y citar la base.</p>
     </div>
-    <div class="enlaces"><a class="btn-sec sm" href="./">Abrir Pauta Activa</a><a class="btn-sec sm" href="https://github.com/pelayoplcoaching/medicacion-y-ejercicio" target="_blank" rel="noopener">Código y base de conocimiento (GitHub)</a><a class="btn-sec sm" href="https://doi.org/10.5281/zenodo.23423114" target="_blank" rel="noopener">DOI 10.5281/zenodo.23423114 (Zenodo)</a><a class="btn-sec sm" href="novedades.html">Novedades</a><a class="btn-sec sm" href="legal.html">Aviso legal, privacidad y accesibilidad</a><a class="btn-sec sm" href="https://tally.so/r/5XK9YM" target="_blank" rel="noopener">Sugerencias</a></div>
+    <div class="enlaces"><a class="btn-sec sm" href="./">Abrir Pauta Activa</a><a class="btn-sec sm" href="https://github.com/pelayoplcoaching/medicacion-y-ejercicio" target="_blank" rel="noopener">Código y base de conocimiento (GitHub)</a><a class="btn-sec sm" href="https://doi.org/10.5281/zenodo.23423114" target="_blank" rel="noopener">DOI 10.5281/zenodo.23423114 (Zenodo)</a><a class="btn-sec sm" href="novedades.html">Novedades</a><a class="btn-sec sm" href="enciclopedia/">Enciclopedia</a><a class="btn-sec sm" href="estilo.html">Guía de estilo</a><a class="btn-sec sm" href="legal.html">Aviso legal, privacidad y accesibilidad</a><a class="btn-sec sm" href="https://tally.so/r/5XK9YM" target="_blank" rel="noopener">Sugerencias</a></div>
   </section>
   <p class="pie-legal"><a href="legal.html#aviso">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#accesibilidad">Accesibilidad</a> · <a href="legal.html#regulatorio">No es un producto sanitario</a></p>
 </main>

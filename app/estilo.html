@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía de estilo · Pauta Activa</title>
+<meta name="description" content="Cómo se ve y cómo habla Pauta Activa: colores, letra, piezas y reglas de escritura, para que todo lo nuevo encaje.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .es { max-width: 1040px; margin: 0 auto; padding: 0 16px 60px; } .es h2 { margin: 44px 0 6px; font-size: 1.7rem; letter-spacing: -.02em; } .es h3 { margin: 22px 0 8px; } .es p { max-width: 68ch; } .es .sub { color: var(--muted); margin: 0 0 14px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } .cols > div { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); } .cols i { display: block; height: 72px; } .cols span { display: block; padding: 8px 12px; font-size: .9rem; } .cols code { display: block; color: var(--muted); font-size: .8rem; }
+  .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; } .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; } .caja { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .caja h3 { margin-top: 0; } .caja ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .niv { padding: 12px 14px; border-left: 5px solid; border-radius: var(--r-sm); } .niv.a { border-color: var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); } .niv.p { border-color: var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); } .niv.i { border-color: var(--info); background: var(--info-soft); color: var(--info-ink); }
+  .t1 { font: 800 3.4rem/1 var(--font); letter-spacing: -.03em; margin: 0; } .t2 { font: 800 1.7rem/1.15 var(--font); letter-spacing: -.02em; margin: 14px 0 0; } .t3 { font: 700 1.1rem/1.3 var(--font); margin: 14px 0 0; } .t4 { margin: 10px 0 0; } .t5 { font: 700 1.5rem/1 var(--mono); margin: 14px 0 0; }
+</style>
+</head>
+<body>
+<header class="cabecera"><img src="assets/logo-app-152.png" alt="Pauta Activa" class="logo" width="76" height="76"><div class="titulo"><h1>Guía de estilo</h1><p class="autor">Cómo se ve y cómo habla Pauta Activa</p></div></header>
+<main class="es">
+<p>Esta página usa la misma hoja de estilos que la aplicación: si cambia un color allí, cambia aquí. Sirve para encargar imágenes, preparar presentaciones o añadir pantallas sin que parezcan de otro sitio. <a href="./">Volver a la aplicación</a></p>
+
+<h2>Colores</h2><p class="sub">Un violeta para lo que se toca. Rojo, ámbar y verde solo para el nivel de un aviso, siempre con su icono y su palabra.</p>
+<div class="cols">
+  <div><i style="background:var(--accent)"></i><span>Principal<code>--accent</code></span></div><div><i style="background:var(--accent-deep)"></i><span>Principal profundo<code>--accent-deep</code></span></div><div><i style="background:var(--accent-soft)"></i><span>Principal suave<code>--accent-soft</code></span></div><div><i style="background:var(--noche)"></i><span>Noche (cabeceras)<code>--noche</code></span></div><div><i style="background:var(--oro)"></i><span>Oro (un toque)<code>--oro</code></span></div>
+  <div><i style="background:var(--alerta)"></i><span>Atención<code>--alerta</code></span></div><div><i style="background:var(--precaucion)"></i><span>Precaución<code>--precaucion</code></span></div><div><i style="background:var(--info)"></i><span>Para saber<code>--info</code></span></div><div><i style="background:var(--fg)"></i><span>Texto<code>--fg</code></span></div><div><i style="background:var(--muted)"></i><span>Texto secundario<code>--muted</code></span></div><div><i style="background:var(--bg)"></i><span>Fondo<code>--bg</code></span></div><div><i style="background:var(--surface)"></i><span>Tarjeta<code>--surface</code></span></div>
+</div>
+
+<h2>Letra</h2><p class="sub">Archivo en todo. Las cifras que se miden, con ancho fijo. Nunca por debajo de 14 px en pantalla.</p>
+<div class="caja"><p class="t1">Muévase con su medicación</p><p class="t2">Título de sección</p><p class="t3">Título de tarjeta</p><p class="t4">Texto normal: frases cortas, de usted, con una sola idea cada una.</p><p class="t5">128/82 · 72 lpm</p></div>
+
+<h2>Piezas</h2>
+<h3>Botones</h3><p class="sub">Uno principal por pantalla. El texto dice lo que pasa al tocarlo.</p><div class="fila"><button type="button" class="btn">Empezar sesión</button><button type="button" class="btn-sec">Ver en tabla</button><button type="button" class="btn-sec sm">Abrir</button></div>
+<h3>Avisos</h3><div class="dos"><p class="niv a"><b>Atención.</b> Hay que mirarlo antes de entrenar.</p><p class="niv p"><b>Precaución.</b> Se puede, con cuidado.</p><p class="niv i"><b>Para saber.</b> Ayuda a entender, no frena.</p></div>
+<h3>Contenido sin revisar</h3><p>Todo texto clínico nuevo lleva una etiqueta de línea discontinua que dice que está pendiente de revisión clínica, hasta que se da por bueno.</p>
+
+<h2>Cómo habla</h2>
+<div class="dos">
+  <div class="caja"><h3>Sí</h3><ul><li>De usted, en presente y con frases de menos de 20 palabras.</li><li>Primero qué hacer; después, por qué.</li><li>Números concretos, con su fuente.</li><li>«Consúltelo» antes que «es peligroso».</li><li>El nombre de siempre: «la pastilla de la tensión» también vale en el buscador.</li></ul></div>
+  <div class="caja"><h3>No</h3><ul><li>Prometer resultados o dar un diagnóstico.</li><li>Decir a nadie que deje o cambie un medicamento.</li><li>Asustar sin decir qué hacer.</li><li>Tecnicismos sin su explicación al tocarlos.</li><li>Color sin palabra: siempre el nivel escrito.</li></ul></div>
+</div>
+
+<h2>Imágenes y figuras</h2>
+<div class="dos"><div class="caja"><h3>Ilustraciones</h3><p style="margin:0">Objetos sobre fondo violeta noche, con luz lateral lila y un toque de oro. Sin texto dentro, sin marcas de medicamentos y sin caras.</p></div><div class="caja"><h3>Figura en 3D</h3><p style="margin:0">Camiseta violeta, pelo gris y zapatillas doradas; los músculos que trabajan, en naranja. Siempre se ven la postura de salida y la de llegada.</p></div></div>
+
+<h2>Movimiento y accesibilidad</h2>
+<ul><li>Nada se mueve para quien ha pedido menos movimiento, y nada importante depende de una animación.</li><li>Contraste mínimo de 4,5 a 1 en claro, en oscuro y con los cinco colores a elegir.</li><li>Todo lo que se toca mide al menos 40 px y se puede usar con el teclado.</li><li>Cada pantalla se prueba a 390 px de ancho: nada se sale por los lados.</li></ul>
+</main>
+</body>
+</html>

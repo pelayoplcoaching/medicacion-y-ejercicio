@@ -65,6 +65,7 @@ app/
     salud.js            trae sesiones de la exportación de Salud (ZIP leído a trozos) y de TCX o GPX; nunca añade sin enseñarlo antes
     traducir.js         lo esencial en otro idioma con el traductor del propio navegador (Translator API); si no lo hay, lo dice
     ean.js              lector propio de EAN-13 para el escáner de cajas donde no hay BarcodeDetector
+    cuaderno.js         cuaderno A4 para imprimir: paginas() con portada, semana, ejercicios con foto(id, lado, momento) del visor y registro
     figura.js           maniquí en 3D sin librerías (WebGL): postura → esqueleto con cinemática inversa → malla; músculos encendidos, sombra y modo «cristal»
     poses.js            las 45 posturas de la biblioteca para figura.js, con sus objetos, músculos, ritmo y punto de vista
     visor.js            el visor: girar con el dedo, despacio, paso a paso, de frente; lo usan la ficha del ejercicio y la pantalla grande

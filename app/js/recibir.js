@@ -1,7 +1,7 @@
 /* «Compartir» hacia la aplicación (tercera tanda, 26): la foto de la caja, el PDF de la hoja de medicación o el texto que llegan desde otra
    app del móvil. El service worker los deja en IndexedDB y esta ventana los pasa a los lectores de siempre (foto, PDF y lista pegada). */
-import { textos, esc, ventana } from "./ventana.js?v=202612212207";
-import { lee, quita } from "./almacen.js?v=202612212207";
+import { textos, esc, ventana } from "./ventana.js?v=202612212226";
+import { lee, quita } from "./almacen.js?v=202612212226";
 const TXT = {
   es: { titulo: "Le ha llegado esto", intro: "Es lo que ha compartido desde otra aplicación. Se lee en su dispositivo y no se envía a nadie.", leer: "Leer los medicamentos", texto: "Texto", foto: "Foto", pdf: "PDF", descartar: "Descartar", nada: "No ha llegado nada. En otra aplicación, elija «Compartir» y después Pauta Activa. Funciona en Android con la aplicación instalada.", otro: "Este tipo de archivo no se puede leer: comparta una foto, un PDF o un texto." },
   en: { titulo: "You have received this", intro: "This is what you shared from another app. It is read on your device and is not sent to anyone.", leer: "Read the medicines", texto: "Text", foto: "Photo", pdf: "PDF", descartar: "Discard", nada: "Nothing has arrived. In another app, choose “Share” and then Pauta Activa. It works on Android with the app installed.", otro: "This type of file cannot be read: share a photo, a PDF or some text." },

@@ -450,7 +450,7 @@ try {
   check("tema de alto contraste disponible en el ciclo", (await p.evaluate(() => document.documentElement.dataset.theme)) === "contrast" && (await p.$eval("body", (e) => getComputedStyle(e).getPropertyValue("--line").trim())) === "#000000");
   await p.click("#btn-tema"); await p.keyboard.press("Escape");
   check("botones de ficha para el entrenador y tarjeta para la nevera", await p.isVisible("#btn-pdf-entrenador") && await p.isVisible("#btn-pdf-tarjeta"));
-  check("escáner de códigos de barras oculto sin códigos nacionales en el nomenclátor", await p.$eval("#btn-barras", (e) => e.hidden));
+  check("escáner de cajas disponible: hay cámara y códigos nacionales, también sin lector del navegador (js/ean.js)", await p.$eval("#btn-barras", (e) => !e.hidden));
 
   console.log("Beta 1: experiencia de uso (menú, recorrido, hoja de añadir, completitud, ayuda, barra, letra, deshacer)");
   check("cabecera limpia: solo «¿Cómo funciona?», idioma y «Más» a la vista (y «Herramientas» en pantallas anchas)", (await p.$$eval(".utiles > .btn-sec, .utiles > .idioma, .utiles > .menu-mas", (es) => es.filter((e) => getComputedStyle(e).display !== "none").length)) === (p.viewportSize().width >= 960 ? 4 : 3) && !(await p.isVisible("#btn-letra")));
@@ -477,7 +477,7 @@ try {
   await p.click("#menu-mas summary"); await p.click("#btn-glosario"); await p.waitForTimeout(150);
   check("glosario desde el menú", (await p.$$("#ayuda-cuerpo .glosario dt")).length >= 10); await p.click("#ayuda-cerrar");
   await p.click("#btn-anadir"); await p.waitForTimeout(200);
-  check("hoja «añadir» con seis vías visibles y el escáner oculto", (await p.$$eval(".hoja-opciones button", (bs) => bs.filter((b) => !b.hidden).length)) === 6 && await p.$eval("#btn-barras", (b) => b.hidden));
+  check("hoja «añadir» con siete vías visibles, con el escáner de cajas", (await p.$$eval(".hoja-opciones button", (bs) => bs.filter((b) => !b.hidden).length)) === 7 && await p.$eval("#btn-barras", (b) => !b.hidden));
   await p.click("#btn-buscar-nombre"); await p.waitForTimeout(500);
   check("«Buscar por nombre» cierra la hoja y enfoca el buscador", !(await p.$eval("#hoja-anadir", (d) => d.open)) && (await p.evaluate(() => document.activeElement?.id)) === "buscar");
   check("barra inferior con cuatro secciones, «Más» e insignias (nº de fármacos y avisos)", (await p.$$("#barra-inferior button[data-ir]")).length === 4 && (await p.$$("#barra-inferior button[data-centro]")).length === 1 && (await p.textContent('#barra-inferior [data-ir="medicacion"] .nav-badge')).trim() !== "" && !(await p.$eval("#barra-contador", (e) => e.hidden)));

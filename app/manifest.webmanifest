@@ -108,5 +108,56 @@
         }
       ]
     }
-  }
+  },
+  "screenshots": [
+    {
+      "src": "assets/capturas/movil-informe.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Qué tener en cuenta con su medicación"
+    },
+    {
+      "src": "assets/capturas/movil-ejercicio.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Cada ejercicio, en 3D"
+    },
+    {
+      "src": "assets/capturas/movil-cuerpo.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Su medicación en el cuerpo"
+    },
+    {
+      "src": "assets/capturas/movil-anio.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Su año en movimiento"
+    },
+    {
+      "src": "assets/capturas/mesa-ejercicio.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Los ejercicios en el ordenador"
+    },
+    {
+      "src": "assets/capturas/mesa-consulta.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Panel de la consulta"
+    },
+    {
+      "src": "assets/capturas/mesa-derivacion.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Hoja de derivación con QR"
+    }
+  ]
 }
