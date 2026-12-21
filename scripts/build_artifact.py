@@ -19,12 +19,32 @@ LAZY = [f.stem for f in sorted((app / "js").glob("*.js")) if re.search(r'import\
 FIJOS = ["version", "libs", "i18n", "tr", "engine", "pictos", "informes"]  # van en línea tal cual, antes que los demás
 # pdf.js va como los demás módulos bajo demanda, en su propio ámbito: en línea chocaba con app.js (PQ_SENAL y PQ_ORDEN están en los dos
 # desde la v1.2.18) y el artefacto no arrancaba. scripts/artifact_test.mjs lo comprueba desde la v1.3.0.
-for nombre in [*FIJOS, *[n for n in LAZY if n not in FIJOS], "app"]:
+# Desde la v1.4 hay módulos compartidos (ventana, sonido) y módulos que piden otros módulos (la sesión pide los mandos): entran también, y
+# cada uno detrás de los que importa, porque se evalúan en orden.
+def importados(n): return re.findall(r'(?:from |import\()"\./([a-z0-9]+)\.js', (app / "js" / f"{n}.js").read_text(encoding="utf-8"))
+def estaticos(n): return re.findall(r'^import .*? from "\./([a-z0-9]+)\.js', (app / "js" / f"{n}.js").read_text(encoding="utf-8"), flags=re.M)
+cola = list(LAZY)
+while cola:
+    for m in importados(cola.pop()):
+        if m not in LAZY and m not in FIJOS and m != "app": LAZY.append(m); cola.append(m)
+orden = []
+def pon(n):
+    if n in orden or n in FIJOS: return
+    for m in estaticos(n): pon(m)
+    orden.append(n)
+for n in LAZY: pon(n)
+def reexporta(m):
+    """import { a, b as c } from "./x.js" entre módulos bajo demanda → const { a, b: c } = MOD_X (lo que viene de FIJOS ya está en línea)."""
+    nombres, mod = m.group(1), m.group(2)
+    return "" if mod in FIJOS else f"const {{ {re.sub(r' as ', ': ', nombres.strip())} }} = MOD_{mod.upper()};\n"
+for nombre in [*FIJOS, *orden, "app"]:
     js = (app / "js" / f"{nombre}.js").read_text(encoding="utf-8")
     if nombre in LAZY:
         exp = re.findall(r"^export (?:async function|function|const|class) ([A-Za-z0-9_$]+)", js, flags=re.M)
         js = re.sub(r"^export (async function|const|function|class) ", r"\1 ", js, flags=re.M)
+        js = re.sub(r'^import \{(.*?)\} from "\./([a-z0-9]+)\.js[^"]*";\n', reexporta, js, flags=re.M)
         js = re.sub(r"^import .*?;\n", "", js, flags=re.M)
+        js = re.sub(r'import\("\./([a-z0-9]+)\.js(\?v=\d+)?"\)', lambda m: f"Promise.resolve(MOD_{m.group(1).upper()})" if m.group(1) in LAZY else m.group(0), js)
         mods.append(f"const MOD_{nombre.upper()} = (() => {{\n{js}\nreturn {{ {', '.join(exp)} }};\n}})();")
         continue
     js = re.sub(r"^export (async function|const|function|class) ", r"\1 ", js, flags=re.M)
