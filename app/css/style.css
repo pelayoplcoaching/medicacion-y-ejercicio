@@ -4019,3 +4019,5 @@ details.seccion[data-sec="beneficios"] { --ic: url("data:image/svg+xml;utf8,<svg
 /* H5. Hoy tengo... (segunda tanda, 5): accesos a la sesion corta y a las pildoras de movimiento bajo el dia del plan. La ventana lleva sus estilos en js/rato.js */
 .rato-enlaces { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
 @media print { .rato-enlaces { display: none !important; } }
+/* Mientras llega una herramienta con mala cobertura (tercera tanda, 40): una linea fina arriba */
+.trayendo::before { content: ""; position: fixed; z-index: 400; top: env(safe-area-inset-top, 0); left: 0; width: 38%; height: 3px; background: var(--accent); animation: trae 1.1s ease-in-out infinite alternate; } @keyframes trae { to { transform: translateX(164%); } } @media (prefers-reduced-motion: reduce) { .trayendo::before { width: 100%; animation: none; } }

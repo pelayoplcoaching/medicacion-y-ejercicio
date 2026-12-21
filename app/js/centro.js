@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612212141";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212141";
+import { t, idioma } from "./i18n.js?v=202612212159";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212159";
 
 const TXT = {
   es: { titulo: "Herramientas", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -125,6 +125,13 @@ const P = {
   camara: "M4 7h3l2-2.500h6L17 7h3v12H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z",
   pulso: "M12 20s-7-4.400-7-9.600A4.100 4.100 0 0 1 12 8a4.100 4.100 0 0 1 7 2.400C19 15.600 12 20 12 20zM8 12.500h2l1.500-2.500 1.500 4 1-1.500h2",
   facil: "M4 5h16v11H9l-5 4zM8 9h8M8 12.500h5",
+  anio: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01",
+  nevera: "M6 3h12v18H6zM6 10h12M9 6v1.500M9 13v3",
+  panel: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
+  visitas: "M4 5h7v14H4zM13 5h7v14h-7zM6.500 9h2M6.500 12h2M15.500 9h2M15.500 12h2M15.500 15h2",
+  derivacion: "M5 4h9l4 4v5M5 4v16h7M14 4v4h4M14 18h7M18 15l3 3-3 3",
+  docente: "M12 4 2 9l10 5 10-5zM6 11.500V16c0 1.700 2.700 3 6 3s6-1.300 6-3v-4.500M22 9v6",
+  aspecto: "M12 3a9 9 0 1 0 0 18c1.500 0 2-1 2-2 0-1.500-1.200-1.700-1.200-3 0-1 .8-1.700 1.900-1.700H17a4 4 0 0 0 4-4c0-4-4-7.300-9-7.300zM7.500 11h.01M10 7.500h.01M14.500 7.500h.01",
   cuidador: "M9 10.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.500 19c0-3 2.500-5 5.500-5M16.500 19.500s-4-2.300-4-5a2.200 2.200 0 0 1 4-1.300 2.200 2.200 0 0 1 4 1.300c0 2.700-4 5-4 5z",
   movil: "M7 3h10v18H7zM11 18h2M12 7v5M9.800 10l2.200 2.200 2.200-2.200",
   pasar: "M3 5h7v13H3zM14 6h7v13h-7zM10.500 9.500h3M12.500 8l1.500 1.500-1.500 1.500",
@@ -175,8 +182,12 @@ export const HERRAMIENTAS = [
   { id: "metas", g: "moverse", k: "metas.menu", d: "metas", p: "metas objetivos escaleras compra nietos" },
   { id: "calor", g: "moverse", k: "calor.menu", d: "calor-ver", p: "calor verano agua hidratacion temperatura" },
   { id: "mes", g: "seguir", k: "mes.menu", d: "mes", p: "mes resumen imagen compartir familia" },
+  { id: "anio", g: "seguir", d: "abre", dv: "anio", p: "ano doce meses resumen anual historia imagen compartir logros kilometros racha wrapped", n: ["Su año en movimiento", "Your year in motion", "El vostre any en moviment", "O seu ano en movemento", "Zure urtea mugimenduan"],
+    x: ["Doce meses de diario contados en seis pantallas", "Twelve months of diary told in six screens", "Dotze mesos de diari explicats en sis pantalles", "Doce meses de diario contados en seis pantallas", "Hamabi hilabeteko egunkaria sei pantailatan"] },
   { id: "constantes", g: "seguir", k: "ct.menu", d: "constantes", p: "constantes glucosa tension pulso graficas" },
   { id: "pastillero", g: "seguir", k: "pt.menu", d: "pastillero", meds: true, p: "pastillero tomas pastillas horas semana" },
+  { id: "nevera", g: "seguir", d: "abre", dv: "nevera", meds: true, p: "nevera semana hoja imprimir calendario casillas marcar papel cocina", n: ["La semana, para la nevera", "The week, for the fridge", "La setmana, per a la nevera", "A semana, para a neveira", "Astea, hozkailurako"],
+    x: ["Una hoja con su semana y casillas para marcar", "A sheet with your week and boxes to tick", "Un full amb la vostra setmana i caselles per marcar", "Unha folla coa súa semana e caixas para marcar", "Orri bat zure astearekin eta markatzeko laukiekin"] },
   { id: "habitos", g: "seguir", l: "l_habitos", f: "irHabitos", p: "alcohol tabaco cafe fumar beber cafeina" },
   { id: "sensores", g: "seguir", d: "abre", dv: "sensores", p: "equilibrio balanceo sensor movil acelerometro velocidad andar marcha metros pata coja tandem medir", n: ["Medir con el móvil", "Measure with your phone", "Mesurar amb el mòbil", "Medir co móbil", "Mugikorrarekin neurtu"],
     x: ["Equilibrio y velocidad al andar, con el teléfono", "Balance and walking speed, with your phone", "Equilibri i velocitat en caminar, amb el telèfon", "Equilibrio e velocidade ao andar, co teléfono", "Oreka eta ibiltzeko abiadura, telefonoarekin"] },
@@ -191,9 +202,19 @@ export const HERRAMIENTAS = [
   { id: "pdf", g: "consulta", l: "l_pdf", f: "irDescargas", meds: true, p: "pdf descargar informe imprimir tarjeta nevera" },
   { id: "compartir", g: "consulta", l: "l_compartir", clic: "#btn-compartir", meds: true, p: "compartir whatsapp qr enlace" },
   { id: "conversa", g: "consulta", k: "cv.menu", d: "conversa", pro: true, p: "guia conversacion consulta consejo breve" },
+  { id: "panel", g: "consulta", d: "abre", dv: "panel", pro: true, p: "panel pacientes consulta reevaluar vencida caidas fragiles lista prioridad agenda", n: ["Panel de la consulta", "Clinic panel", "Tauler de la consulta", "Panel da consulta", "Kontsultako panela"],
+    x: ["Sus pacientes guardados, por orden de prioridad", "Your saved patients, by priority", "Els vostres pacients desats, per prioritat", "Os seus pacientes gardados, por prioridade", "Gordetako pazienteak, lehentasunaren arabera"] },
+  { id: "visitas", g: "consulta", d: "abre", dv: "visitas", pro: true, p: "comparar visitas evolucion cambios medicacion antes despues revision historia", n: ["Comparar visitas", "Compare visits", "Comparar visites", "Comparar visitas", "Bisitak alderatu"],
+    x: ["Qué ha cambiado entre dos fechas del mismo paciente", "What changed between two dates for one patient", "Què ha canviat entre dues dates del mateix pacient", "Que cambiou entre dúas datas do mesmo paciente", "Zer aldatu den paziente beraren bi dataren artean"] },
+  { id: "derivacion", g: "consulta", d: "abre", dv: "derivacion", pro: true, meds: true, p: "derivar derivacion fisioterapeuta fisio entrenador rehabilitacion informe interconsulta qr hoja", n: ["Hoja de derivación", "Referral sheet", "Full de derivació", "Folla de derivación", "Bideratze-orria"],
+    x: ["Una cara para el fisio o el entrenador, con QR", "One page for the physio or trainer, with a QR", "Una cara per al fisio o l'entrenador, amb QR", "Unha cara para o fisio ou o adestrador, con QR", "Orrialde bat fisioarentzat edo entrenatzailearentzat, QRarekin"] },
+  { id: "docente", g: "consulta", d: "abre", dv: "docente", pro: true, p: "docencia casos clinicos ensenar residentes sesion clinica proyectar alumnos aprender examen", n: ["Casos para enseñar", "Teaching cases", "Casos per ensenyar", "Casos para ensinar", "Irakasteko kasuak"],
+    x: ["32 casos con preguntas, para sesiones y residentes", "32 cases with questions, for sessions and residents", "32 casos amb preguntes, per a sessions i residents", "32 casos con preguntas, para sesións e residentes", "32 kasu galderekin, saioetarako eta egoiliarrentzat"] },
   { id: "listas", g: "consulta", l: "l_listas", clic: "#btn-perfiles", p: "listas guardadas copia seguridad pacientes otro dispositivo" },
   { id: "movil", g: "ajustes", d: "abre", dv: "movil", p: "instalar movil pantalla inicio recordatorio aviso notificacion copia seguridad contrasena sonido vibracion espacio icono", n: ["En su móvil", "On your phone", "Al vostre mòbil", "No seu móbil", "Zure mugikorrean"],
     x: ["Instalar, recordatorios, copias y sonidos", "Install, reminders, backups and sounds", "Instal·lar, recordatoris, còpies i sons", "Instalar, recordatorios, copias e sons", "Instalatu, gogorarazpenak, kopiak eta soinuak"] },
+  { id: "aspecto", g: "ajustes", d: "abre", dv: "aspecto", p: "aspecto color tema oscuro claro noche contraste letra apariencia personalizar", n: ["Aspecto", "Appearance", "Aspecte", "Aspecto", "Itxura"],
+    x: ["Color, modo oscuro de noche y tamaño de letra", "Colour, dark at night and text size", "Color, mode fosc a la nit i mida de la lletra", "Cor, modo escuro de noite e tamaño de letra", "Kolorea, gaueko modu iluna eta letraren tamaina"] },
   { id: "pasar", g: "ajustes", d: "abre", dv: "pasar", p: "pasar otro movil telefono nuevo qr datos cambiar sincronizar", n: ["Pasar a otro móvil", "Move to another phone", "Passar a un altre mòbil", "Pasar a outro móbil", "Beste mugikor batera pasatu"],
     x: ["Con la cámara, sin internet ni cuenta", "With the camera, no internet or account", "Amb la càmera, sense internet ni compte", "Coa cámara, sen internet nin conta", "Kamerarekin, internetik eta konturik gabe"] },
   { id: "sencillo", g: "ajustes", k: "sen.toggle", clic: "#btn-sencillo", p: "modo sencillo facil grande" },
@@ -218,7 +239,7 @@ export const nombreDe = nombre, queHace = que;
 
 /** Favoritas guardadas (solo ids que siguen existiendo). */
 /** Herramientas de la segunda tanda: llevan la etiqueta «Nuevo» hasta que se abren una vez. */
-const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores", "cuidador", "movil", "pasar", "facil"]);
+const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores", "cuidador", "movil", "pasar", "facil", "anio", "nevera", "panel", "visitas", "derivacion", "docente", "aspecto"]);
 export function leerVistas() { try { const l = JSON.parse(localStorage.getItem("medex.herr") || "{}").vistas; return Array.isArray(l) ? l : []; } catch { return []; } }
 export function leerUltima() { try { return JSON.parse(localStorage.getItem("medex.herr") || "{}").ultima || null; } catch { return null; } }
 function apuntarUso(id) { if (!POR_ID[id]) return; try { const v = leerVistas(); localStorage.setItem("medex.herr", JSON.stringify({ vistas: v.includes(id) ? v : [...v, id], ultima: id })); } catch { /* sin almacenamiento: no pasa nada */ } }

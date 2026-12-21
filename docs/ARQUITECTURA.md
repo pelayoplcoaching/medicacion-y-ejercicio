@@ -54,6 +54,13 @@ app/
     pulso.js            Web Bluetooth: banda de pulso, tensiómetro y glucómetro (perfiles estándar 0x180D, 0x1810 y 0x1808)
     facil.js            «En pocas palabras»: tres frases de lectura fácil por medicamento, para leer, oír o imprimir en grande
     faciltxt.js      sus textos, generados por scripts/facil.py desde data/facil/es.txt (inglés en data/facil/en.txt; revisados, en data/facil/revisado.txt)
+    anio.js             «Su año en movimiento»: resumen(diario) y seis pantallas; la imagen para compartir no lleva medicación ni enfermedades
+    aspecto.js          color principal (ACENTOS, con contraste AA) y «oscuro de noche»; app.js lo carga al abrir solo si hay algo elegido
+    nevera.js           la semana en una hoja A4 apaisada con casillas (imprime #nv-hoja)
+    panel.js            panel de la consulta: filas(perfiles) puntúa y ordena los pacientes guardados (modo profesional)
+    visitas.js          compara dos visitas; actualizarPerfil() de app.js guarda la anterior en «visitas» de cada perfil (hasta 12)
+    derivacion.js       hoja de derivación A4 con QR de solo lectura (imprime #dv-hoja)
+    docente.js          los casos de data/casos.json como preguntas; la respuesta la calcula el motor
     figura.js           maniquí en 3D sin librerías (WebGL): postura → esqueleto con cinemática inversa → malla; músculos encendidos, sombra y modo «cristal»
     poses.js            las 45 posturas de la biblioteca para figura.js, con sus objetos, músculos, ritmo y punto de vista
     visor.js            el visor: girar con el dedo, despacio, paso a paso, de frente; lo usan la ficha del ejercicio y la pantalla grande

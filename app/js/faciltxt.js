@@ -1,6 +1,6 @@
 /* Generado por scripts/facil.py a partir de data/facil/es.txt: no editar aquí.
    Tres frases en lectura fácil por familia: para qué sirve, qué notará al moverse y qué hacer. */
-import { tC } from "./tr.js?v=202612212141";
+import { tC } from "./tr.js?v=202612212159";
 export const FACIL = tC({
   "betabloqueantes": ["Cuida el corazón y baja la tensión.", "El pulso sube menos de lo normal. Puede cansarse antes al principio.", "No mire el pulso: si puede hablar mientras se mueve, va bien. Con calor, baje el ritmo. Termine despacio."],
   "ieca_ara2": ["Baja la tensión y protege el corazón y el riñón.", "Puede marearse al terminar, si para de golpe.", "Baje el ritmo poco a poco y beba agua. Levántese despacio."],

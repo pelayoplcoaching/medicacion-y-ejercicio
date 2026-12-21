@@ -1,10 +1,10 @@
 /* Visor de los ejercicios en 3D (tercera tanda, 33 y 34): pone la figura de js/figura.js a hacer el ejercicio, con sus músculos encendidos.
    Se gira con el dedo o con las flechas, se ve despacio o paso a paso y se para sola al minuto. Lo usan la ficha de cada ejercicio
    (js/movimiento.js) y la pantalla grande de la sesión (js/mandos.js). montar() devuelve null si el dispositivo no tiene WebGL. */
-import { idioma } from "./i18n.js?v=202612212141";
-import { textos, estilo } from "./ventana.js?v=202612212141";
-import { escena, mezcla, esqueleto } from "./figura.js?v=202612212141";
-import { POSES, secuencia } from "./poses.js?v=202612212141";
+import { idioma } from "./i18n.js?v=202612212159";
+import { textos, estilo } from "./ventana.js?v=202612212159";
+import { escena, mezcla, esqueleto } from "./figura.js?v=202612212159";
+import { POSES, secuencia } from "./poses.js?v=202612212159";
 
 const TXT = {
   es: { pausa: "Pausar", sigue: "Mover", lento: "Despacio", normal: "Normal", frente: "De frente", lado: "De lado", atras: "De espaldas", gira: "Gire la figura con el dedo", paso: "Paso a paso", trabaja: "Trabaja: {m}", y: " y ", img: "Figura en 3D haciendo el ejercicio. Use las flechas para girarla.",
@@ -36,6 +36,15 @@ export function en(id, u) { const S = secuencia(id), n = S.length, c = POSES[id]
 export const hay = (id) => !!POSES[id];
 export const musculos = (id) => { const m = POSES[id].m.map((x) => tx(x)); return m.length ? tx("trabaja", { m: m.length > 1 ? m.slice(0, -1).join(", ") + tx("y") + m.at(-1) : m[0] }) : ""; };
 const oscuro = () => { const t = document.documentElement.dataset.theme; return t === "dark" || t === "contrast" || (!t && matchMedia("(prefers-color-scheme: dark)").matches) || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches); };
+
+/** Foto fija (PNG) de la postura que mejor explica el ejercicio, para las hojas impresas. null sin WebGL. */
+const FOTOS = new Map();
+export function foto(id, lado = 420) {
+  if (!hay(id)) return null; if (FOTOS.has(id)) return FOTOS.get(id); const e = POSES[id], cv = document.createElement("canvas"); cv.style.cssText = `position:fixed;left:-9999px;top:0;width:${lado}px;height:${lado}px`; document.body.append(cv); let u = null;
+  try { const E = escena(cv, { yaw: e.v[0], dist: e.v[1] * 0.94, centro: [0, e.v[2], 0], objetos: (M, S, P, k) => { for (const o of e.o) o(M, S, P, k); } }); if (E) { E.musculos(e.m); const k = e.r === "ciclo" ? 1 / secuencia(id).length : 1; E.pon(en(id, k)); E.pinta(k); u = cv.toDataURL("image/png"); E.quitar(); } } catch { u = null; } cv.remove(); FOTOS.set(id, u); return u;
+}
+/** Imagen lista para una hoja impresa, o el dibujo de siempre si no se puede. */
+export const imagen = (id, reserva = "", clase = "v3-foto") => { const u = foto(id); return u ? `<img class="${clase}" src="${u}" alt="">` : reserva; };
 
 export function montar(caja, id, { quieto = false, mandos = true, noche = null } = {}) {
   if (!hay(id)) return null; estilo("v3-css", CSS);

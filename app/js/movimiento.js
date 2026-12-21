@@ -2,8 +2,8 @@
    y la de llegada, con cómo se hace, versión más fácil y más difícil, errores frecuentes y, según su medicación, con qué
    tener cuidado. El movimiento empieza al abrir o al pulsar «Ver otra vez» (animación SVG, también en Safari) y, con
    «reducir movimiento», se ven las dos posturas quietas, una junto a otra. Se carga al abrir un ejercicio. */
-import { t } from "./i18n.js?v=202612212141";
-import { tC } from "./tr.js?v=202612212141";
+import { t } from "./i18n.js?v=202612212159";
+import { tC } from "./tr.js?v=202612212159";
 
 /* ---------- piezas (mismo trazo que pictos.js: figura gruesa, apoyos finos, movimiento en el color de acento) ---------- */
 const prop = (d) => `<path class="prop" d="${d}"/>`;
@@ -198,6 +198,8 @@ const CSS = `
 .ej-errores li::marker { color: var(--alerta); }
 .ej-dlg .hoy-cuidados { margin-top: 6px; }
 .ej-3d { margin: 4px 0 10px; }
+/* tableta y escritorio: la figura a la izquierda, siempre a la vista, y la técnica a la derecha */
+@media (min-width: 900px) { .ej-dlg { width: min(1080px, calc(100vw - 48px)); max-width: none; } .ej-dlg .ficha-cuerpo { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: repeat(13, min-content) 1fr; column-gap: 28px; } .ej-dlg .ficha-cuerpo > * { grid-column: 2; min-width: 0; } .ej-dlg .ficha-cuerpo > :is(.ej-3d, .ej-escena) { grid-column: 1; grid-row: 1 / span 14; align-self: start; position: sticky; top: 0; margin: 0; } .ej-dlg .ej-3d .v3 canvas { height: min(520px, 62dvh); } .ej-dlg .ej-svg { max-width: 380px; } }
 .ej-nota { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
 :root[data-theme="contrast"] .ej-escena { background: var(--surface); }
 @media (forced-colors: active) { .ej-svg .fig, .ej-svg .prop { stroke: CanvasText; } .ej-svg .mov { stroke: Highlight; } }
@@ -206,7 +208,7 @@ let dlg = null, visor = null;
 /** La figura en 3D (js/visor.js) ocupa el sitio del dibujo cuando ha cargado; si no hay WebGL o falla, se queda el dibujo. */
 async function en3d(id, quietoAhora) {
   const caja = dlg.querySelector(".ej-escena"); if (!caja || (navigator.webdriver && !window.__pa3d)) return;
-  try { const V = await import("./visor.js?v=202612212141"); if (!dlg.open || !caja.isConnected || !V.hay(id)) return; const n = document.createElement("div"); n.className = "ej-3d"; caja.before(n); visor = V.montar(n, id, { quieto: quietoAhora }); if (visor) { caja.remove(); dlg.querySelector(".ej-ctrl")?.remove(); } else n.remove(); } catch { /* se queda el dibujo */ }
+  try { const V = await import("./visor.js?v=202612212159"); if (!dlg.open || !caja.isConnected || !V.hay(id)) return; const n = document.createElement("div"); n.className = "ej-3d"; caja.before(n); visor = V.montar(n, id, { quieto: quietoAhora }); if (visor) { caja.remove(); dlg.querySelector(".ej-ctrl")?.remove(); } else n.remove(); } catch { /* se queda el dibujo */ }
 }
 function crear() {
   if (!document.getElementById("ej-css")) { const st = document.createElement("style"); st.id = "ej-css"; st.textContent = CSS; document.head.append(st); }

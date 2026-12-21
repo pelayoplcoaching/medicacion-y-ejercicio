@@ -2,6 +2,15 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.6.0 · 2026-12-21 · su año en movimiento, colores y cinco herramientas para la consulta
+- «Su año en movimiento» (`js/anio.js`): los últimos doce meses del diario en seis pantallas y una imagen para compartir, sin medicación ni enfermedades. El diario guarda ahora hasta 800 sesiones.
+- Aspecto (`js/aspecto.js`): cinco colores principales con contraste AA y «oscuro de noche» según la hora.
+- Las gráficas de constantes se recorren con el dedo, el ratón o las flechas: valor, fecha y cambio desde la medida anterior.
+- La semana en una hoja para la nevera (`js/nevera.js`), con las figuras en 3D, casillas y, solo si se pide, la medicación.
+- Consulta: panel de pacientes por prioridad (`js/panel.js`), comparación de dos visitas con texto para la historia (`js/visitas.js`; al actualizar un paciente en otro día se conserva la visita anterior), hoja de derivación con QR de solo lectura (`js/derivacion.js`) y los 32 casos de validación como casos para enseñar (`js/docente.js`). Hasta 40 pacientes guardados.
+- La hoja «Mi sesión» impresa lleva las figuras en 3D.
+- Ficha del ejercicio a dos columnas en tableta y escritorio, y una línea de avance cuando una herramienta tarda en llegar.
+
 ## 1.5.0 · 2026-12-21 · Ejercicios y cuerpo en 3D
 - **Los 45 ejercicios, en 3D** (`js/figura.js`, `js/poses.js`, `js/visor.js`): una figura que hace el ejercicio con los pies y las manos donde van, los músculos que trabajan encendidos y los objetos que hacen falta (silla, pared, banda, pesas, bici…). Se gira con el dedo, se ve despacio, paso a paso, de frente o de espaldas, y sale también en la pantalla grande de la sesión. Sin librerías ni descargas; si el dispositivo no puede, se quedan los dibujos de siempre.
 - **Su medicación en el cuerpo, en 3D** (`js/cuerpo3d.js`): figura de cristal con los órganos dentro, que se encienden según la lista y giran para enseñar la zona elegida.

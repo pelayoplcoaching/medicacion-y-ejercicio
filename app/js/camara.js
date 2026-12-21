@@ -3,10 +3,10 @@
    aplicación, assets/pose/): no se graba, no se guarda y no se envía. Se descarga una vez (unos 12 MB) y solo si se usa.
    El recuento va por ángulos en 3D (rodilla o codo), así que vale de frente, de lado o en diagonal. Los movimientos a medias no
    cuentan, igual que en las pruebas con cronómetro. Historial en localStorage («medex.camara»). */
-import { idioma } from "./i18n.js?v=202612212141";
-import { textos, num, ventana } from "./ventana.js?v=202612212141";
-import { cargarScript } from "./libs.js?v=202612212141";
-import { prepara, suena } from "./sonido.js?v=202612212141";
+import { idioma } from "./i18n.js?v=202612212159";
+import { textos, num, ventana } from "./ventana.js?v=202612212159";
+import { cargarScript } from "./libs.js?v=202612212159";
+import { prepara, suena } from "./sonido.js?v=202612212159";
 
 const TXT = {
   es: { titulo: "Contar con la cámara", intro: "Apoye el móvil a unos dos metros, a la altura de la cintura, y colóquese de modo que se le vea entero. La cámara cuenta por usted.", priv: "La imagen se analiza en su teléfono. No se graba, no se guarda y no se envía a nadie.", peso: "La primera vez descarga unos 12 MB: mejor con wifi.",

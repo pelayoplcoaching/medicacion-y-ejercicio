@@ -1,6 +1,6 @@
 /* Lo que comparten las ventanas nuevas (tercera tanda, v1.4): crear el diálogo con su cabecera, los textos en cinco idiomas,
    escapar texto y dibujar iconos de trazo. Las herramientas anteriores llevan esto dentro; las nuevas lo toman de aquí. */
-import { idioma } from "./i18n.js?v=202612212141";
+import { idioma } from "./i18n.js?v=202612212159";
 
 /** tx("clave", { n }) a partir de una tabla { es: {…}, en: {…}, ca, gl, eu }; lo que falte en un idioma sale en español. */
 export function textos(TXT) {
@@ -56,6 +56,8 @@ export function ventana({ id, css = "", clase = "", clic, alCerrar }) {
   if (alCerrar) d.addEventListener("close", alCerrar);
   return { d, cu: d.querySelector(".ficha-cuerpo"), abre(titulo, cerrar) { d.querySelector(`#${id}-t`).textContent = titulo; d.querySelector("[data-vn-cerrar]").textContent = cerrar; if (!d.open) d.showModal(); } };
 }
+/** Hoja impresa de tamaño fijo: baja la letra de medio en medio punto hasta que todo cabe (o hasta «min»). Devuelve true si cabe. */
+export function ajustarHoja(h, max, min) { for (let k = max; k >= min; k -= 0.25) { h.style.fontSize = k + "px"; if (h.scrollHeight <= h.clientHeight + 1) return true; } return false; }
 /** Descarga (o comparte, si el móvil sabe) un archivo hecho aquí mismo. */
 export async function entregar(blob, nombre, { titulo = "", texto = "" } = {}) {
   const f = new File([blob], nombre, { type: blob.type });

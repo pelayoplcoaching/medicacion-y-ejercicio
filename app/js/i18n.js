@@ -228,10 +228,10 @@ const ES = {
 // Las claves que falten en un idioma se muestran en español.
 const DICC = { es: ES };
 const CARGAR = {
-  en: () => import("./i18n/en.js?v=202612212141"),
-  ca: () => import("./i18n/ca.js?v=202612212141"),
-  gl: () => import("./i18n/gl.js?v=202612212141"),
-  eu: () => import("./i18n/eu.js?v=202612212141"),
+  en: () => import("./i18n/en.js?v=202612212159"),
+  ca: () => import("./i18n/ca.js?v=202612212159"),
+  gl: () => import("./i18n/gl.js?v=202612212159"),
+  eu: () => import("./i18n/eu.js?v=202612212159"),
 };
 let actual = "es";
 

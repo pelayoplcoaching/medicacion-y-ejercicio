@@ -3,8 +3,8 @@
    base: ADA 2024 para la glucosa alrededor del ejercicio, ESC 2024 y ACSM para la tensión; Tanaka 2001 y ACSM 2011 para
    el pulso) y una lista de valores para comentar con su médico, sin diagnosticar. Cada gráfica tiene lectura al pasar el
    dedo o el ratón y su tabla. Textos de la interfaz en los cinco idiomas dentro del módulo. Se carga al abrirlo. */
-import { t, idioma } from "./i18n.js?v=202612212141";
-import { tC } from "./tr.js?v=202612212141";
+import { t, idioma } from "./i18n.js?v=202612212159";
+import { tC } from "./tr.js?v=202612212159";
 
 /* ---------- datos ---------- */
 const DIA = 864e5;
@@ -107,22 +107,29 @@ export function grafica(id, S, c = {}) {
   return { svg: `<svg class="ct-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${etiqueta}">${out.join("")}</svg>`, pts: P.map((p) => ({ ...p, x: X(p.f), y: Y(p.v) })) };
 }
 /** Lectura al pasar el dedo o el ratón: el punto más cercano en horizontal, con su fecha y valor. */
+/** Recorrer la gráfica con el dedo, el ratón o las flechas: la cruz va de medida en medida, el valor sale en grande arriba y dice cuánto ha cambiado desde la anterior. */
 function activar(caja, id, pts) {
   const svg = caja.querySelector("svg"), tip = caja.querySelector(".ct-tip"), cruz = svg?.querySelector(".ct-cruz"), foco = svg?.querySelector(".ct-foco");
   if (!svg || !pts.length) return;
-  const mostrar = (ev) => {
-    const r = svg.getBoundingClientRect(), x = ((ev.clientX - r.left) / r.width) * W;
-    const p = pts.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a));
-    cruz.setAttribute("d", `M${p.x.toFixed(1)} ${PT}V${H - PB}`); cruz.hidden = false;
-    foco.setAttribute("cx", p.x.toFixed(1)); foco.setAttribute("cy", p.y.toFixed(1)); foco.setAttribute("class", `ct-foco ct-s${p.s}`); foco.hidden = false;
-    tip.innerHTML = `<b>${p.v} ${UNIDAD[id]}</b><span>${fechaCorta(p.f)}${id === "glucosa" ? ` · ${tx(p.s === 1 ? "antes" : "despues")}` : ""}</span>`;
-    tip.hidden = false;
-    const px = (p.x / W) * r.width, py = (p.y / H) * r.height;
-    tip.style.left = `${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, px - tip.offsetWidth / 2))}px`;
-    tip.style.top = `${Math.max(0, py - tip.offsetHeight - 12)}px`;
+  const O = [...pts].sort((a, b) => a.f - b.f || a.s - b.s), n = O.length; let k = -1, dedo = false;
+  const cual = (p) => (id === "glucosa" ? ` · ${tx(p.s === 1 ? "antes" : "despues")}` : "");
+  const pon = (i) => {
+    i = Math.max(0, Math.min(n - 1, i)); const p = O[i], ant = O.slice(0, i).reverse().find((q) => q.s === p.s), d = ant ? p.v - ant.v : 0, r = svg.getBoundingClientRect();
+    if (dedo && i !== k) try { navigator.vibrate?.(5); } catch {}
+    k = i; cruz.setAttribute("d", `M${p.x.toFixed(1)} ${PT}V${H - PB}`); cruz.removeAttribute("hidden");
+    foco.setAttribute("cx", p.x.toFixed(1)); foco.setAttribute("cy", p.y.toFixed(1)); foco.setAttribute("class", `ct-foco ct-s${p.s}`); foco.removeAttribute("hidden");
+    tip.innerHTML = `<b>${p.v} ${UNIDAD[id]}</b><span>${fechaCorta(p.f)}${cual(p)}</span>${d ? `<span class="ct-dif">${d > 0 ? "▲ +" : "▼ −"}${Math.abs(d)}</span>` : ""}`; tip.hidden = false;
+    const px = (p.x / W) * r.width, py = (p.y / H) * r.height, alto = tip.offsetHeight; tip.style.left = `${Math.max(4, Math.min(r.width - tip.offsetWidth - 4, px - tip.offsetWidth / 2))}px`;
+    tip.style.top = dedo ? "0px" : `${Math.max(0, py - alto - 12)}px`; // con el dedo encima, arriba del todo: que no lo tape la mano
+    caja.setAttribute("aria-valuenow", i + 1); caja.setAttribute("aria-valuetext", `${p.v} ${UNIDAD[id]}, ${fechaCorta(p.f)}${cual(p)}`);
   };
-  const ocultar = () => { tip.hidden = true; cruz.hidden = true; foco.hidden = true; };
-  svg.addEventListener("pointermove", mostrar); svg.addEventListener("pointerdown", mostrar); svg.addEventListener("pointerleave", ocultar);
+  const cerca = (ev) => { const r = svg.getBoundingClientRect(), x = ((ev.clientX - r.left) / r.width) * W, y = ((ev.clientY - r.top) / r.height) * H; let m = 0, dm = 1e9; O.forEach((p, i) => { const q = Math.abs(p.x - x) + Math.abs(p.y - y) * 0.05; if (q < dm) { dm = q; m = i; } }); pon(m); };
+  const ocultar = () => { tip.hidden = true; cruz.setAttribute("hidden", ""); foco.setAttribute("hidden", ""); dedo = false; };
+  caja.tabIndex = 0; caja.setAttribute("role", "slider"); caja.setAttribute("aria-label", svg.getAttribute("aria-label")); caja.setAttribute("aria-valuemin", 1); caja.setAttribute("aria-valuemax", n); caja.setAttribute("aria-valuenow", n); caja.setAttribute("aria-valuetext", `${O[n - 1].v} ${UNIDAD[id]}`); svg.setAttribute("aria-hidden", "true");
+  svg.addEventListener("pointerdown", (ev) => { dedo = ev.pointerType !== "mouse"; try { svg.setPointerCapture(ev.pointerId); } catch {} cerca(ev); }); svg.addEventListener("pointermove", cerca);
+  svg.addEventListener("pointerup", () => { if (dedo) setTimeout(() => { if (!caja.matches(":focus-visible")) ocultar(); }, 1600); }); svg.addEventListener("pointercancel", ocultar); svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") ocultar(); });
+  caja.addEventListener("keydown", (ev) => { const m = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[ev.key]; if (m || ev.key === "Home" || ev.key === "End") { ev.preventDefault(); pon(ev.key === "Home" ? 0 : ev.key === "End" ? n - 1 : k < 0 ? n - 1 : k + m); } });
+  caja.addEventListener("blur", ocultar);
 }
 
 /* ---------- ventana ---------- */
@@ -168,7 +175,7 @@ const CSS = `
 .ct-foco.ct-s1 { stroke: var(--ct-1); }
 .ct-foco.ct-s2 { stroke: var(--ct-2); }
 .ct-tip { position: absolute; z-index: 2; display: grid; padding: 6px 10px; border-radius: var(--r-sm); background: var(--fg); color: var(--surface); font-size: .8rem; line-height: 1.3; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }
-.ct-tip b { font-family: var(--mono); }
+.ct-tip b { font-family: var(--mono); } .ct-dif { opacity: .85; font-weight: 600; } .ct-graf { cursor: crosshair; user-select: none; -webkit-user-select: none; } .ct-graf:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); }
 .ct-nota { margin: 6px 0 0; font-size: .82rem; color: var(--muted); }
 .ct-tabla summary { margin-top: 4px; font-size: .84rem; cursor: pointer; color: var(--accent-deep); }
 .ct-tabla table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: .85rem; }
