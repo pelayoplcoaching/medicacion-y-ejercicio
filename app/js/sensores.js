@@ -5,9 +5,9 @@
    - Marcha: detecta el primer y el último paso de un recorrido de longitud conocida y calcula la velocidad. El corte de 0,8 m/s
      (velocidad habitual en 4 m) es el del consenso europeo de sarcopenia (EWGSOP2 2019), el mismo que usa la prueba SPPB.
    Historial en localStorage («medex.sensores»): { eq: [{ f, p, s, mg }], ma: [{ f, m, s }] }. */
-import { idioma } from "./i18n.js?v=202612212119";
-import { textos, esc, num, ventana } from "./ventana.js?v=202612212119";
-import { prepara, suena } from "./sonido.js?v=202612212119";
+import { idioma } from "./i18n.js?v=202612212130";
+import { textos, esc, num, ventana } from "./ventana.js?v=202612212130";
+import { prepara, suena } from "./sonido.js?v=202612212130";
 
 const TXT = {
   es: { titulo: "Medir con el móvil", eq: "Equilibrio", ma: "Velocidad al andar", eq_intro: "El teléfono nota cuánto se balancea su cuerpo al estar de pie. Repítalo cada dos o tres semanas, con la misma postura y el mismo calzado, y compárese consigo mismo.", ma_intro: "Mida un recorrido recto en casa o en un pasillo. Ponga el móvil en el bolsillo del pantalón, salga con la señal a su paso de siempre y párese al llegar.",
@@ -132,7 +132,7 @@ function acabar() {
   if (modo === "eq") {
     const util = s.ms.filter((m) => m.t - s.t0 > 800 && (!s.perdido || m.t < s.ms.at(-1).t - 400)), mg = balanceo(util.length >= 40 ? util : s.ms);
     if (mg == null) { falta = "sin_sensor"; return pintar(); }
-    R = { tipo: "eq", p: post, s: Math.round(seg), mg, perdido: !!s.perdido, cmp: compara(leer().eq, post, mg) };
+    R = { tipo: "eq", p: post, s: Math.min(Math.round(seg), POSTURAS.find(([p]) => p === post)[1]), mg, perdido: !!s.perdido, cmp: compara(leer().eq, post, mg) };
   } else {
     const a = tramoAndado(s.ms); if (!a) { suena("aviso"); A.toast(tx("pocos"), { ms: 6000 }); return pintar(); }
     const t = Math.round((a.fin - a.ini) / 100) / 10; R = { tipo: "ma", m: metros, s: t, v: velocidad(metros, t) };

@@ -83,6 +83,10 @@
 "en": "Beetroot can turn urine and stools red: it is harmless. But if after a very hard effort the urine comes out dark, like coffee, it is not the beetroot: seek advice. Nitrates lower blood pressure a little and antiseptic mouthwashes cancel out their effect.",
 "es": "La remolacha puede teñir de rojo la orina y las heces: es inofensivo. Pero si tras un esfuerzo muy duro la orina sale oscura, como el café, no es la remolacha: consulte. Los nitratos bajan un poco la tensión y los colutorios antisépticos anulan su efecto."
 },
+"00c7e022": {
+"en": "Do strength exercises and build up little by little. Do not stop it suddenly on your own.",
+"es": "Haga ejercicios de fuerza y suba poco a poco. No lo deje de golpe por su cuenta."
+},
 "00d32e0d": {
 "en": "Combining with fibrates (gemfibrozil above all), colchicine or some antibiotics increases the risk of muscle damage. Check the list of interactions.",
 "es": "Combinar con fibratos (gemfibrozilo sobre todo), colchicina o algunos antibióticos aumenta el riesgo de daño muscular. Compruebe la lista de interacciones."
@@ -130,6 +134,10 @@
 "012bc506": {
 "en": "The pulse responds normally; you can use it to gauge intensity (nifedipine may speed it up a little at rest).",
 "es": "El pulso responde con normalidad; puede usarlo para medir la intensidad (nifedipino puede acelerarlo algo en reposo)."
+},
+"01346a39": {
+"en": "You may lose muscle as well as fat.",
+"es": "Puede perder músculo además de grasa."
 },
 "0135706e": {
 "en": "Agility and balance while moving",
@@ -286,6 +294,10 @@
 "0399eec7": {
 "en": "Escitalopram",
 "es": "Escitalopram"
+},
+"03a11907": {
+"en": "You may feel dizzy at the end if you stop suddenly.",
+"es": "Puede marearse al terminar, si para de golpe."
 },
 "03b52d5d": {
 "en": "Sherrington 2019, Cochrane",
@@ -451,6 +463,10 @@
 "en": "Treatments after a transplant or in autoimmune diseases. Exercise is safe and recommended (it improves the blood pressure, glucose and muscle mass that these medicines worsen), taking care with infections, sun and interactions.",
 "es": "Tratamientos tras un trasplante o en enfermedades autoinmunes. El ejercicio es seguro y recomendable (mejora la tensión, la glucosa y la masa muscular que estos fármacos deterioran), con cuidado de infecciones, sol e interacciones."
 },
+"05a4ac0c": {
+"en": "It reduces the fat absorbed from food.",
+"es": "Reduce la grasa que se absorbe de la comida."
+},
 "05a938e8": {
 "en": "Potassium channel activator with a nitrate effect: it can lower blood pressure and cause headache; avoid PDE5 inhibitors (sildenafil and similar).",
 "es": "Activador de canales de potasio con efecto nitrato: puede bajar la tensión y dar dolor de cabeza; evite los inhibidores de la PDE5 (sildenafilo y similares)."
@@ -478,6 +494,10 @@
 "05f1ec6a": {
 "en": "Some treatments promote muscle loss or weakening of the bone (long-term corticosteroids, some medicines for weight loss or for prostate cancer).",
 "es": "Algunos tratamientos favorecen que se pierda músculo o que el hueso se debilite (corticoides prolongados, algunos fármacos para adelgazar o para el cáncer de próstata)."
+},
+"05f947ce": {
+"en": "Do not exercise with a fever. Return little by little when you are well.",
+"es": "Con fiebre no entrene. Vuelva poco a poco cuando esté bien."
 },
 "06030d94": {
 "en": "sleepiness and dizziness",
@@ -519,6 +539,10 @@
 "en": "May speed up the heart or cause tremor",
 "es": "Puede acelerar el corazón o provocar temblor"
 },
+"066362e4": {
+"en": "While taking it and for the following month, do not run or jump. If a tendon hurts, stop and see your doctor.",
+"es": "Mientras lo toma y el mes siguiente, no corra ni salte. Si le duele un tendón, pare y consulte."
+},
 "06764b4c": {
 "en": "Anti-CGRP antibodies (erenumab, galcanezumab, fremanezumab) and gepants",
 "es": "Anticuerpos anti-CGRP (erenumab, galcanezumab, fremanezumab) y gepantes"
@@ -546,6 +570,10 @@
 "06ac9045": {
 "en": "The trunk goes straight down, like a lift; the front knee points towards the toes.",
 "es": "El tronco baja recto, como en un ascensor; la rodilla de delante mira a la punta del pie."
+},
+"06ada02c": {
+"en": "What bothers you is the herpes, not the medicine.",
+"es": "Lo que molesta es el herpes, no el medicamento."
 },
 "06b8978b": {
 "en": "Do not combine it without asking your neurologist.",
@@ -651,6 +679,10 @@
 "en": "ISSN caffeine 2021 · IOC consensus 2018 (supplements)",
 "es": "ISSN cafeína 2021 · IOC consensus 2018 (suplementos)"
 },
+"07ec1f18": {
+"en": "A very big effort or an illness uses up more than normal.",
+"es": "Un esfuerzo muy grande o una enfermedad gastan más de lo normal."
+},
 "07f8c792": {
 "en": "4 or more",
 "es": "4 o más"
@@ -694,6 +726,10 @@
 "0836d2f0": {
 "en": "Willow bark contains salicylates, relatives of aspirin. Do not take it if you are allergic to aspirin or have asthma that gets worse with anti-inflammatories, or together with aspirin, other anti-inflammatories or anticoagulants.",
 "es": "La corteza de sauce contiene salicilatos, parientes de la aspirina. No la tome si es alérgico a la aspirina o tiene asma que empeora con antiinflamatorios, ni junto con aspirina, otros antiinflamatorios o anticoagulantes."
+},
+"084295bc": {
+"en": "It opens the arteries of the heart to prevent chest pain.",
+"es": "Abre las arterias del corazón para evitar el dolor de pecho."
 },
 "0842bb0f": {
 "en": "Additional contraceptive method during treatment and for 4 weeks afterwards.",
@@ -755,9 +791,17 @@
 "en": "The back does not move: imagine a glass of water on top of it.",
 "es": "La espalda no se mueve: imagine un vaso de agua encima."
 },
+"0948fcf1": {
+"en": "It can lower blood pressure and make you dizzy.",
+"es": "Puede bajar la tensión y marear."
+},
 "094ce210": {
 "en": " · symptoms recorded: ",
 "es": " · síntomas anotados: "
+},
+"0960ff68": {
+"en": "Exercise as usual. With a fever, do not exercise and see a doctor that day.",
+"es": "Entrene con normalidad. Con fiebre no entrene y consulte ese día."
 },
 "096c5601": {
 "en": "Walking and regular exercise are part of the treatment of constipation. If the laxative gives you diarrhoea or you take stimulant laxatives daily, drink more and add salts in long sessions or in the heat.",
@@ -975,6 +1019,10 @@
 "en": "bone",
 "es": "hueso"
 },
+"0b95694a": {
+"en": "Do not exercise when sleepy or in strong heat. Ask for one that does not make you sleepy.",
+"es": "No entrene con sueño ni con mucho calor. Pregunte por otro que no dé sueño."
+},
 "0b9a239a": {
 "en": "Propolis / royal jelly",
 "es": "Propóleo / jalea real"
@@ -1187,6 +1235,10 @@
 "en": "Right now you do no moderate activity. Starting small already helps: 5 or 10 minutes of easy walking, and build up from there.",
 "es": "Ahora mismo no hace actividad moderada. Empezar por poco ya ayuda: 5 o 10 minutos de paseo ligero y subir desde ahí."
 },
+"0eb3260a": {
+"en": "It calms an inflamed bowel.",
+"es": "Calma el intestino inflamado."
+},
 "0ec2a43a": {
 "en": "In the heat, train early in the day or in a cool indoor space, drink before you feel thirsty and lower the intensity.",
 "es": "Con calor, entrene a primera hora o en un interior fresco, beba antes de tener sed y baje la intensidad."
@@ -1230,6 +1282,10 @@
 "0f1c9845": {
 "en": "In knee osteoarthritis, exercise reduces pain by 12 points out of 100 and improves function by 10, an effect comparable to that of anti-inflammatories; in hip osteoarthritis, 8 and 7 points, and the improvement is maintained months later.",
 "es": "En la artrosis de rodilla, el ejercicio reduce el dolor 12 puntos sobre 100 y mejora la función 10, un efecto comparable al de los antiinflamatorios; en la de cadera, 8 y 7 puntos, y la mejoría se mantiene meses después."
+},
+"0f5b4abe": {
+"en": "Move a little every day, depending on how you feel. With a fever, call your hospital.",
+"es": "Muévase un poco cada día, según se encuentre. Con fiebre, llame a su hospital."
 },
 "0f5bd3ea": {
 "en": "Doing it with pain in the fingers or wrist.",
@@ -1283,6 +1339,10 @@
 "en": "EFSA 2018 (green tea catechins) · Regulation (EU) 2022/2340",
 "es": "EFSA 2018 (catequinas del té verde) · Reglamento (UE) 2022/2340"
 },
+"0fdcccea": {
+"en": "Drink water and do not exercise hard in the heat.",
+"es": "Beba agua y no entrene fuerte con calor."
+},
 "0fe92173": {
 "en": "In people with depression, exercise reduces symptoms with a moderate effect (low certainty) and, in the 10 small trials comparing it with psychotherapy, it probably works similarly (moderate certainty). It is one more help: do not stop your treatment because of it.",
 "es": "En personas con depresión, el ejercicio reduce los síntomas con un efecto moderado (certeza baja) y, en los 10 ensayos pequeños que lo comparan con psicoterapia, probablemente funciona de forma parecida (certeza moderada). Es una ayuda más: no deje por ello su tratamiento."
@@ -1302,6 +1362,10 @@
 "10025c9b": {
 "en": "AEMPS SmPC 4.4/4.5 (vericiguat) · VICTORIA 2020",
 "es": "FT AEMPS 4.4/4.5 (vericiguat) · VICTORIA 2020"
+},
+"10105a85": {
+"en": "It lowers cholesterol and protects the heart.",
+"es": "Baja el colesterol y protege el corazón."
 },
 "1012e9d4": {
 "en": "Recommended because of bone loss (fracture prevention).",
@@ -1338,6 +1402,10 @@
 "109fca49": {
 "en": "Blood sugar and exercise",
 "es": "Azúcar y ejercicio"
+},
+"10a9990d": {
+"en": "Do strength exercise and walk: they strengthen bone too. Do not bend with a rounded back to lift weight.",
+"es": "Haga fuerza y camine: también fortalecen el hueso. No se agache con la espalda doblada para coger peso."
 },
 "10af314b": {
 "en": "Finasteride, dutasteride and mirabegron",
@@ -1591,6 +1659,10 @@
 "en": "Tamoxifen increases the risk of thrombosis: avoid prolonged immobility and seek advice if you have swelling or pain in one leg, or sudden breathlessness.",
 "es": "Tamoxifeno aumenta el riesgo de trombosis: evite la inmovilidad prolongada y consulte ante hinchazón o dolor de una pierna, o falta de aire súbita."
 },
+"1358d81c": {
+"en": "In the days after it you may be sleepier, feel dizzy and cope worse with heat.",
+"es": "Los días después puede tener más sueño, marearse y aguantar peor el calor."
+},
 "136c98ee": {
 "en": "20 % and 40 %",
 "es": "20 % y 40 %"
@@ -1603,6 +1675,10 @@
 "en": "Additive sedation and risk of falls; in older people, orthostatic hypotension.",
 "es": "Sedación y riesgo de caídas aditivos; en mayores, hipotensión ortostática."
 },
+"13831986": {
+"en": "You may feel dizzy or have a headache.",
+"es": "Puede marearse o tener dolor de cabeza."
+},
 "1388b999": {
 "en": "Exercise enhances the effect of this medicine: after a session blood pressure may stay 10–20 mmHg lower for several hours. It is a beneficial effect, but worth knowing about.",
 "es": "El ejercicio potencia el efecto de este fármaco: tras una sesión la tensión puede quedar 10–20 mmHg más baja durante varias horas. Es un efecto beneficioso, pero conviene conocerlo."
@@ -1614,6 +1690,10 @@
 "139c7ac9": {
 "en": "Irbesartan",
 "es": "Irbesartán"
+},
+"13bf5846": {
+"en": "Carry your reliever inhaler. If you have been told to, use it a few minutes before.",
+"es": "Lleve el inhalador de rescate. Si se lo han indicado, úselo unos minutos antes."
 },
 "13c08f78": {
 "en": "Derived from their medication and situation; you will also find it in 'My plan' and in the PDFs.",
@@ -1638,6 +1718,10 @@
 "1406b6f1": {
 "en": "Swollen ankles",
 "es": "Hinchazón de los tobillos"
+},
+"1426f876": {
+"en": "Do not take it “just in case” before exercising. Drink water. If your stools are black, go to the emergency department.",
+"es": "No lo tome «por si acaso» antes de entrenar. Beba agua. Si las heces son negras, vaya a urgencias."
 },
 "1428255b": {
 "en": "YOUR GOAL",
@@ -1755,6 +1839,10 @@
 "en": "Balance: ",
 "es": "Equilibrio: "
 },
+"15710004": {
+"en": "It causes sleepiness and may make you dizzy. Your body copes worse with heat.",
+"es": "Da sueño y puede marear. El cuerpo aguanta peor el calor."
+},
 "1584d515": {
 "en": "The effect is strongest in the first 1–2 hours after taking it and lasts 3 to 6 hours with furosemide (somewhat longer with torasemide): avoid training in that window (need to urinate, drop in blood pressure). The usual approach is to take it in the morning and train mid-morning or in the afternoon.",
 "es": "El efecto es más intenso en las primeras 1–2 horas tras la toma y dura entre 3 y 6 horas con furosemida (algo más con torasemida): evite entrenar en ese tramo (necesidad de orinar, bajada de tensión). Lo habitual es tomarlo por la mañana y entrenar a media mañana o por la tarde."
@@ -1795,6 +1883,10 @@
 "en": "Additive QT.",
 "es": "QT aditivo."
 },
+"15ff4b00": {
+"en": "It helps the heart beat more slowly and strongly.",
+"es": "Ayuda al corazón a latir más despacio y con más fuerza."
+},
 "160d5c80": {
 "en": "Do not train today and seek advice: with these symptoms exercise must wait for an assessment.",
 "es": "No entrene hoy y consulte: con estos síntomas el ejercicio debe esperar a una valoración."
@@ -1818,6 +1910,10 @@
 "164d3bc8": {
 "en": "Oral potassium",
 "es": "Potasio oral"
+},
+"16555a65": {
+"en": "It relieves pain and fever.",
+"es": "Quita el dolor y la fiebre."
 },
 "1662919c": {
 "en": "holds breath",
@@ -1874,6 +1970,10 @@
 "1723c538": {
 "en": "During the antibiotic, measure your glucose before training and carry sugar; reduce the intensity.",
 "es": "Durante el antibiótico, mida la glucosa antes de entrenar y lleve azúcar; reduzca la intensidad."
+},
+"17401363": {
+"en": "It can cause dizziness, sleepiness or confusion.",
+"es": "Puede dar mareo, sueño o confusión."
 },
 "17454535": {
 "en": "By yourself and not using aids, do you have any difficulty walking several hundred metres?",
@@ -1947,6 +2047,10 @@
 "en": "Serotonin syndrome and hypertensive crisis.",
 "es": "Síndrome serotoninérgico y crisis hipertensiva."
 },
+"17efc49b": {
+"en": "They are liquorice or laxative plants.",
+"es": "Son regaliz o plantas laxantes."
+},
 "17f9e46e": {
 "en": "Do not change or stop any medicine on your own in order to exercise: discuss it with your doctor first.",
 "es": "No cambie ni deje ningún fármaco por su cuenta para hacer ejercicio: coméntelo antes con su médico."
@@ -1966,6 +2070,10 @@
 "182e8446": {
 "en": "lithium",
 "es": "litio"
+},
+"18337a3a": {
+"en": "It lowers triglycerides, a fat in the blood.",
+"es": "Baja los triglicéridos, una grasa de la sangre."
 },
 "1839132c": {
 "en": "10 push-ups against the wall or the worktop",
@@ -1998,6 +2106,10 @@
 "1898e65d": {
 "en": "recurrence of seizures; also consider anxiety, restlessness, insomnia and headache",
 "es": "reaparición de las crisis; valorar también ansiedad, inquietud, insomnio y cefalea"
+},
+"18a64c05": {
+"en": "They are plants for memory, pain or circulation.",
+"es": "Son plantas para la memoria, el dolor o la circulación."
 },
 "18af40b0": {
 "en": "Check your feet after each session (chafing, blisters), wear seamless socks and suitable footwear. If you have loss of sensation, prefer cycling, swimming or the elliptical to running, and work on balance.",
@@ -2083,9 +2195,17 @@
 "en": "AEMPS SmPC 4.4/4.8",
 "es": "FT AEMPS 4.4/4.8"
 },
+"19ad618c": {
+"en": "They may make you bleed a little more.",
+"es": "Pueden hacer que sangre un poco más."
+},
 "19d082a6": {
 "en": "Best time to train: ",
 "es": "Mejor momento para entrenar: "
+},
+"19de0b6c": {
+"en": "It stops clots from forming in the blood.",
+"es": "Evita que se formen coágulos en la sangre."
 },
 "19de1aab": {
 "en": "Flecainide",
@@ -2195,6 +2315,10 @@
 "en": "Very intense, short exercise (sprints, HIIT) can temporarily raise glucose; do not correct with insulin without knowing your pattern.",
 "es": "El ejercicio muy intenso y corto (sprints, HIIT) puede subir temporalmente la glucosa; no corrija con insulina sin conocer su patrón."
 },
+"1b0d25f9": {
+"en": "It sometimes weakens the muscles.",
+"es": "A veces debilita los músculos."
+},
 "1b15a773": {
 "en": "Double anticoagulation: it only makes sense in short transitions (bridging); the risk of bleeding multiplies.",
 "es": "Doble anticoagulación: solo tiene sentido en transiciones cortas (puente); el riesgo de sangrado se multiplica."
@@ -2223,6 +2347,14 @@
 "en": "Colberg et al., ADA position statement on exercise and diabetes, Diabetes Care 2016",
 "es": "Colberg et al., posicionamiento de la ADA sobre ejercicio y diabetes, Diabetes Care 2016"
 },
+"1b60c062": {
+"en": "Do strength and balance exercise. If your legs swell or you are short of breath, see your doctor.",
+"es": "Haga fuerza y equilibrio. Si se le hinchan las piernas o le falta el aire, consulte."
+},
+"1b7b0c0c": {
+"en": "You may feel dizzy when you stand up.",
+"es": "Puede marearse al ponerse de pie."
+},
 "1baa0d23": {
 "en": "Have you lost 5 % or more of your weight in the last 12 months?",
 "es": "¿Ha perdido un 5 % o más de su peso en los últimos 12 meses?"
@@ -2246,6 +2378,10 @@
 "1bebb8ae": {
 "en": "Lamotrigine",
 "es": "Lamotrigina"
+},
+"1bf428f3": {
+"en": "Some speed up the pulse and raise blood pressure.",
+"es": "Algunos aceleran el pulso y suben la tensión."
 },
 "1c2b0005": {
 "en": "Naltrexone blocks opioids: if you are injured, say that you take it (opioid painkillers will not work).",
@@ -2278,6 +2414,10 @@
 "1ca50008": {
 "en": "Tizanidine",
 "es": "Tizanidina"
+},
+"1ca938d8": {
+"en": "It lowers blood sugar.",
+"es": "Baja el azúcar de la sangre."
 },
 "1cab29a7": {
 "en": "- Habits: {0}.",
@@ -2355,6 +2495,10 @@
 "en": "Exercise programmes reduce falls by around 23 % (Cochrane review of 108 trials with more than 23 000 people).",
 "es": "Los programas de ejercicio reducen las caídas en torno a un 23 % (revisión Cochrane de 108 ensayos con más de 23 000 personas)."
 },
+"1dba6bdf": {
+"en": "It prevents chest pain on effort.",
+"es": "Evita el dolor de pecho al hacer esfuerzos."
+},
 "1dbcd503": {
 "en": "falls",
 "es": "caídas"
@@ -2382,6 +2526,10 @@
 "1e02ab83": {
 "en": "Breathing faster but being able to talk",
 "es": "Respirar más rápido pero poder hablar"
+},
+"1e110ee3": {
+"en": "It slows the heart without lowering blood pressure.",
+"es": "Frena el corazón sin bajar la tensión."
 },
 "1e15c9d6": {
 "en": "morning drowsiness",
@@ -2430,6 +2578,10 @@
 "1e685bd4": {
 "en": "Walking with your arms loose and gentle rowing with relaxed shoulders.",
 "es": "Caminar con los brazos sueltos y el remo suave con los hombros relajados."
+},
+"1e787c4a": {
+"en": "Press the corner of your eye for a minute when you put them in. If you get breathless with exercise, say so.",
+"es": "Apriete el lagrimal un minuto al ponérselas. Si se ahoga al hacer ejercicio, dígalo."
 },
 "1e7a6b99": {
 "en": "Too high to train today. Rest seated for 5 minutes and measure again; if it is still the same, do not train and seek advice. If you also have chest pain, shortness of breath, a very severe headache, blurred vision or weakness on one side of the body, call 112.",
@@ -2503,6 +2655,10 @@
 "en": "Other antiepileptics. Zonisamide reduces sweating. Perampanel and phenobarbital cause sleepiness and dizziness. Phenytoin and phenobarbital alter the effect of many medicines.",
 "es": "Otros antiepilépticos. Zonisamida reduce el sudor. Perampanel y fenobarbital dan sueño y mareo. Fenitoína y fenobarbital alteran el efecto de muchos fármacos."
 },
+"1f5da39b": {
+"en": "Move every day, little by little. Do not exercise if you are drowsy.",
+"es": "Muévase cada día, poco a poco. No entrene si está adormilado."
+},
 "1f741440": {
 "en": "Avoid it or check your cholesterol.",
 "es": "Evítelo o controle el colesterol."
@@ -2543,6 +2699,10 @@
 "en": "Additive reduction in sweating: risk of heat stroke.",
 "es": "Reducción aditiva de la sudoración: riesgo de golpe de calor."
 },
+"1fb194bd": {
+"en": "Your skin burns sooner in the sun.",
+"es": "La piel se quema antes con el sol."
+},
 "1fc64db7": {
 "en": "Strength training is safe and recommended. Moderate loads with good technique; avoid exercises where the bar or dumbbell could hit you (prefer machines or light dumbbells at first).",
 "es": "El entrenamiento de fuerza es seguro y recomendable. Cargas moderadas con buena técnica; evite ejercicios donde la barra o la mancuerna puedan golpearle (prefiera máquinas o mancuernas ligeras al inicio)."
@@ -2578,6 +2738,10 @@
 "205a1aea": {
 "en": "Everything counts. The WHO stopped requiring minimum bouts: any amount of time adds up.",
 "es": "Todo cuenta. La OMS dejó de exigir tandas mínimas: cualquier rato suma."
+},
+"205b33ad": {
+"en": "It stops the blood forming clots in the arteries.",
+"es": "Evita que la sangre forme coágulos en las arterias."
 },
 "205dde15": {
 "en": "Carbamazepine",
@@ -2627,6 +2791,14 @@
 "en": "If you also take herbal products (St John's wort, ginkgo, ginseng, valerian…), add them to the list one by one: the app recognises them separately and warns about their interactions.",
 "es": "Si además toma plantas (hipérico, ginkgo, ginseng, valeriana…), añádalas una a una a la lista: la aplicación las reconoce por separado y avisa de sus interacciones."
 },
+"20cfdbf5": {
+"en": "It helps you pass urine or lowers blood pressure.",
+"es": "Ayuda a orinar mejor o baja la tensión."
+},
+"20d2bc6d": {
+"en": "It lowers blood pressure and removes some fluid.",
+"es": "Baja la tensión y elimina algo de líquido."
+},
 "20d76487": {
 "en": "Avoid unless indicated.",
 "es": "Evitar salvo indicación."
@@ -2634,6 +2806,10 @@
 "20dc3a81": {
 "en": "Tenofovir (TDF or TAF), emtricitabine, lamivudine, abacavir",
 "es": "Tenofovir (TDF o TAF), emtricitabina, lamivudina, abacavir"
+},
+"20e66c12": {
+"en": "If you take something for your blood, do not take them without asking.",
+"es": "Si toma algo para la sangre, no las tome sin preguntar."
 },
 "20fd68ce": {
 "en": "Reduce caffeine while the antibiotic lasts.",
@@ -2646,6 +2822,10 @@
 "210f0242": {
 "en": "Over-the-counter CBD is not controlled like a medicine: the real amount may differ from the label and some products contain THC, which gives a positive result in a doping test and affects driving.",
 "es": "El CBD de venta libre no se controla como un medicamento: la cantidad real puede ser distinta de la etiqueta y algunos productos llevan THC, que da positivo en un control antidopaje y afecta a la conducción."
+},
+"2117a581": {
+"en": "Drink water, wear sunscreen and avoid the hottest hours.",
+"es": "Beba agua, póngase crema solar y evite las horas de más calor."
 },
 "212a87c8": {
 "en": "Fluvastatin is one of the statins with the lowest risk of muscle damage and the fewest interactions. The warning signs are the same: muscle pain all over the body, weakness or dark urine.",
@@ -2722,6 +2902,10 @@
 "221c1662": {
 "en": "Silva 2017 Br J Sports Med (meta-analysis)",
 "es": "Silva 2017 Br J Sports Med (metaanálisis)"
+},
+"222335e4": {
+"en": "Drink water if you sweat. If you feel sick, see blurry or notice palpitations, call your doctor.",
+"es": "Beba agua si suda. Si tiene náuseas, ve borroso o nota palpitaciones, llame a su médico."
 },
 "22239d2e": {
 "en": "They lower triglycerides. They can damage muscle, especially if combined with statins.",
@@ -2911,6 +3095,10 @@
 "en": "Drink enough water: dehydration raises uric acid and can trigger a gout attack. Very intense, prolonged exercise also raises it temporarily.",
 "es": "Beba agua suficiente: la deshidratación sube el ácido úrico y puede desencadenar un ataque de gota. El ejercicio muy intenso y prolongado también lo sube de forma transitoria."
 },
+"240e0101": {
+"en": "Drink water and eat your usual salt. Do not take ibuprofen without asking. If you shake or walk badly, go to the emergency department.",
+"es": "Beba agua y tome la sal de siempre. No tome ibuprofeno sin preguntar. Si tiembla o anda mal, vaya a urgencias."
+},
 "24149471": {
 "en": "Contraindicated with itraconazole/ketoconazole.",
 "es": "Contraindicado con itraconazol/ketoconazol."
@@ -2934,6 +3122,10 @@
 "242ec156": {
 "en": "The essentials",
 "es": "Lo esencial"
+},
+"24361dc1": {
+"en": "Sometimes your arms or legs ache.",
+"es": "A veces duelen los brazos o las piernas."
 },
 "249d573c": {
 "en": "Echinacea is not recommended in autoimmune diseases under treatment.",
@@ -3027,6 +3219,14 @@
 "en": "Level monitoring.",
 "es": "Control de niveles."
 },
+"255b4602": {
+"en": "You move better with it.",
+"es": "Con él se mueve mejor."
+},
+"256a9ee4": {
+"en": "It reduces inflammation.",
+"es": "Quita la inflamación."
+},
 "256facd9": {
 "en": "On those days, how many minutes on average do you do at that intensity?",
 "es": "Esos días, ¿cuántos minutos hace de media a esa intensidad?"
@@ -3078,6 +3278,10 @@
 "2628dbc1": {
 "en": "Dropping down on the way back.",
 "es": "Dejarse caer al bajar."
+},
+"2634d4d0": {
+"en": "It prevents seizures or calms nerve pain.",
+"es": "Evita las crisis o calma el dolor de los nervios."
 },
 "2634ec66": {
 "en": "Raise your arms slowly out to the sides as you breathe in, and lower them as you breathe out. 5–6 times.",
@@ -3206,6 +3410,10 @@
 "2747c1ca": {
 "en": "With your medication the muscle may be somewhat more sensitive to new or very intense exercise. It is no reason not to train: you progress little by little.",
 "es": "Con su medicación el músculo puede ser algo más sensible al ejercicio nuevo o muy intenso. No es motivo para no entrenar: se progresa poco a poco."
+},
+"275a2bb4": {
+"en": "Wear sunscreen. Go to your eye check-ups.",
+"es": "Use crema solar. Vaya a sus revisiones de la vista."
 },
 "275fc2b8": {
 "en": "Amitriptyline",
@@ -3367,6 +3575,10 @@
 "en": "With current treatment, people with HIV can and should train without restrictions. What matters are the interactions of the boosters (ritonavir, cobicistat) with statins, inhaled corticosteroids and other medicines, and looking after the kidneys and bones with some regimens.",
 "es": "Con el tratamiento actual, las personas con VIH pueden y deben entrenar sin restricciones. Lo relevante son las interacciones de los potenciadores (ritonavir, cobicistat) con estatinas, corticoides inhalados y otros fármacos, y el cuidado del riñón y el hueso con algunas pautas."
 },
+"29207a61": {
+"en": "Do not drink much after taking it. If your head hurts or you are confused, go to the emergency department.",
+"es": "No beba mucho después de tomarla. Si le duele la cabeza o está confuso, vaya a urgencias."
+},
 "2924554c": {
 "en": "Stand up, walk 2.44 m and return",
 "es": "Levantarse, andar 2,44 m y volver"
@@ -3387,6 +3599,10 @@
 "en": "How many strength sessions a week?",
 "es": "¿Cuántas sesiones de fuerza a la semana?"
 },
+"297f1b56": {
+"en": "It improves mood and helps you sleep.",
+"es": "Mejora el ánimo y ayuda a dormir."
+},
 "298fe1ff": {
 "en": "WHO 2020 physical activity",
 "es": "OMS 2020 actividad física"
@@ -3394,6 +3610,10 @@
 "2995941d": {
 "en": "Soy reduces the absorption of levothyroxine.",
 "es": "La soja reduce la absorción de la levotiroxina."
+},
+"29967adf": {
+"en": "Red yeast rice works like a statin: your muscles may ache.",
+"es": "La levadura roja actúa como una estatina: pueden doler los músculos."
 },
 "29c9b40f": {
 "en": "Sotalol",
@@ -3458,6 +3678,10 @@
 "2a72c194": {
 "en": "Avoid it or ask for blood levels.",
 "es": "Evítela o pida niveles en sangre."
+},
+"2a74d9f7": {
+"en": "You bruise where you inject.",
+"es": "Salen moratones donde se pincha."
 },
 "2a873513": {
 "en": "WADA, World Anti-Doping Code · IOC consensus 2018 (supplements)",
@@ -3591,6 +3815,10 @@
 "en": "Higher risk of hypoglycaemia; the insulin often needs to be reduced.",
 "es": "Mayor riesgo de hipoglucemia; a menudo requiere reducir la insulina."
 },
+"2c9bc80b": {
+"en": "It causes sleepiness. You sweat less and cope worse with heat.",
+"es": "Da sueño. Suda menos y aguanta peor el calor."
+},
 "2ca34188": {
 "en": "Highly recommended in the menopause to protect bone and muscle mass.",
 "es": "Muy recomendable en la menopausia para proteger hueso y masa muscular."
@@ -3626,6 +3854,10 @@
 "2ce63daf": {
 "en": "Antacids (almagate, magaldrate, aluminium/magnesium salts)",
 "es": "Antiácidos (almagato, magaldrato, sales de aluminio/magnesio)"
+},
+"2cef12d4": {
+"en": "Increase the effort little by little. If the pain is strong or your urine is dark, see a doctor that day.",
+"es": "Suba el esfuerzo poco a poco. Si el dolor es fuerte o la orina es oscura, consulte ese día."
 },
 "2cf56896": {
 "en": "Increased ranolazine and QT.",
@@ -3767,6 +3999,10 @@
 "en": "It has no influence at all",
 "es": "No influye en nada"
 },
+"2ea6ce7d": {
+"en": "Until it is under control, your heart races, you tire and you cope worse with heat.",
+"es": "Hasta que esté controlado, el corazón va rápido, se cansa y aguanta peor el calor."
+},
 "2ea951a5": {
 "en": "Light, loose, light-coloured clothing; a cap or hat if you go out.",
 "es": "Ropa ligera, holgada y de colores claros; gorra o sombrero si sale."
@@ -3803,6 +4039,10 @@
 "en": "Going up and down abruptly, without controlling the descent.",
 "es": "Subir y bajar de golpe, sin controlar la bajada."
 },
+"2ee9cb20": {
+"en": "Exercise during those good hours. Stand up slowly.",
+"es": "Entrene en esas horas buenas. Levántese despacio."
+},
 "2eeb1144": {
 "en": "Smoking while using the combined pill, patch or ring increases the risk of arterial thrombosis (heart attack, stroke). The summary of product characteristics advises not smoking if they are used and, from the age of 35, changing method if you continue to smoke.",
 "es": "Fumar con la píldora, el parche o el anillo combinados aumenta el riesgo de trombosis arterial (infarto, ictus). La ficha técnica aconseja no fumar si se usan y, a partir de los 35 años, cambiar de método si se sigue fumando."
@@ -3810,6 +4050,10 @@
 "2eeb3b9a": {
 "en": "Mood stabiliser with a narrow safety margin: dehydration from sweating, diuretics and anti-inflammatories raise its levels and can cause toxicity. Exercise is safe with proper hydration.",
 "es": "Estabilizador del ánimo con un margen de seguridad estrecho: la deshidratación por sudor, los diuréticos y los antiinflamatorios suben sus niveles y pueden intoxicar. El ejercicio es seguro con una hidratación bien hecha."
+},
+"2ef53c1f": {
+"en": "It can cause dizziness, sleepiness or unsteadiness.",
+"es": "Puede dar mareo, sueño o inestabilidad."
 },
 "2f09b7b0": {
 "en": "The affected side too",
@@ -3838,6 +4082,10 @@
 "2f5eb513": {
 "en": "Lorazepam is the safe alternative.",
 "es": "Lorazepam es la alternativa segura."
+},
+"2f6d52e7": {
+"en": "It treats anaemia.",
+"es": "Trata la anemia."
 },
 "2f76e011": {
 "en": "Network meta-analysis (391 trials) and randomised trial",
@@ -3886,6 +4134,10 @@
 "30707352": {
 "en": "Several medicines that lower the defences",
 "es": "Varios fármacos que bajan las defensas"
+},
+"3086e33f": {
+"en": "It treats cancer.",
+"es": "Trata el cáncer."
 },
 "308d0909": {
 "en": "INR check after adjustments.",
@@ -4059,6 +4311,10 @@
 "en": "Summary of product characteristics of Adiro 100 mg, 4.5: taking alcohol together with acetylsalicylic acid increases the risk of gastrointestinal bleeding",
 "es": "Ficha técnica de Adiro 100 mg, 4.5: «la administración conjunta de alcohol con ácido acetilsalicílico aumenta el riesgo de hemorragia digestiva»"
 },
+"32ba448f": {
+"en": "What tires you is the cold.",
+"es": "Lo que cansa es el resfriado."
+},
 "32c64805": {
 "en": "Bicarbonate as a supplement (about 0.2 to 0.3 g per kilo, 1 to 3 hours beforehand) often causes diarrhoea and tummy pain. It contains a lot of salt: do not use it if you have high blood pressure, heart failure or kidney disease.",
 "es": "El bicarbonato como suplemento (unos 0,2 a 0,3 g por kilo, de 1 a 3 horas antes) suele dar diarrea y dolor de tripa. Aporta mucha sal: no lo use si tiene hipertensión, insuficiencia cardíaca o enfermedad del riñón."
@@ -4094,6 +4350,10 @@
 "3323cafe": {
 "en": "Avoid intense exercise in high heat or humidity. Prefer the cool hours and air-conditioned indoor spaces in summer.",
 "es": "Evite el ejercicio intenso con calor o humedad altos. Prefiera horas frescas e interiores climatizados en verano."
+},
+"332a53c3": {
+"en": "It eases the stomach or the bowel.",
+"es": "Alivia el estómago o el intestino."
 },
 "332d1e53": {
 "en": "Highly recommended, especially legs; pursed-lip breathing during effort.",
@@ -4191,6 +4451,10 @@
 "en": "If you have not been seizure-free for a year: not alone in water, at height or with dangerous machines",
 "es": "Si no lleva un año sin crisis: no solo en el agua, ni en altura, ni con máquinas peligrosas"
 },
+"34a1fe7e": {
+"en": "Finish slowly. Swollen ankles do not stop you walking: mention it to your doctor.",
+"es": "Termine despacio. Los tobillos hinchados no impiden caminar: coméntelo a su médico."
+},
 "34a9eee9": {
 "en": "Ask your doctor or pharmacist before combining them; see section 4.5 (interactions) of the summaries of product characteristics.",
 "es": "Pregunte a su médico o farmacéutico antes de combinarlos; consulte la sección 4.5 (interacciones) de las fichas técnicas."
@@ -4226,6 +4490,10 @@
 "34dcd2c9": {
 "en": "AEMPS SmPC 4.2 (metformin) · KDIGO 2024",
 "es": "FT AEMPS 4.2 (metformina) · KDIGO 2024"
+},
+"351df99e": {
+"en": "They are sold for your defences.",
+"es": "Se venden para las defensas."
 },
 "3547cddf": {
 "en": "Zinc",
@@ -4367,6 +4635,10 @@
 "en": "Left ventricular ejection fraction: percentage of blood the heart pumps out with each beat (normal ≥ 50 %).",
 "es": "Fracción de eyección del ventrículo izquierdo: porcentaje de sangre que el corazón expulsa en cada latido (normal ≥ 50 %)."
 },
+"36eca0f3": {
+"en": "It relieves allergy or itching, or helps you sleep.",
+"es": "Alivia la alergia o el picor, o ayuda a dormir."
+},
 "3719718c": {
 "en": "AEMPS SmPC 4.4 · ACSM GETP (heat)",
 "es": "FT AEMPS 4.4 · ACSM GETP (calor)"
@@ -4398,6 +4670,14 @@
 "377c4f9e": {
 "en": "Possible postural dizziness with vericiguat; slow transitions.",
 "es": "Posible mareo postural con vericiguat; transiciones lentas."
+},
+"378253ca": {
+"en": "At first it may make you a little dizzy.",
+"es": "Al principio puede marear un poco."
+},
+"378d35bc": {
+"en": "Some cause sleepiness.",
+"es": "Alguno da sueño."
 },
 "3794ce7b": {
 "en": "EMA HMPC, EU monograph (ginkgo, garlic, ginger, turmeric, willow) 4.4/4.5 · ASA (supplements before surgery)",
@@ -4431,6 +4711,10 @@
 "en": "Long 2019, Cochrane",
 "es": "Long 2019, Cochrane"
 },
+"37f90640": {
+"en": "It improves attention.",
+"es": "Mejora la atención."
+},
 "37ff093e": {
 "en": "A flat, measured course: for example, a rectangle of 18.3 × 4.6 m (45.7 m per lap, as in the original) with markers, or a track.",
 "es": "Un recorrido llano y medido: por ejemplo, un rectángulo de 18,3 × 4,6 m (45,7 m por vuelta, como el original) con marcas, o una pista."
@@ -4450,6 +4734,10 @@
 "381f9e1f": {
 "en": "Prepared from your medication. General information for moving safely and talking to your doctor; it does not replace their advice or change any treatment.",
 "es": "Preparado a partir de su medicación. Información general para moverse con seguridad y hablar con su médico; no sustituye su consejo ni cambia ningún tratamiento."
+},
+"38278265": {
+"en": "It replaces a hormone your body does not make.",
+"es": "Sustituye a una hormona que su cuerpo no fabrica."
 },
 "3831ce2f": {
 "en": "Walking, cycling or elliptical",
@@ -4555,6 +4843,10 @@
 "en": "{0} warning · {1} caution · {2} major interactions",
 "es": "{0} atención · {1} precaución · {2} interacciones mayores"
 },
+"3902e3f1": {
+"en": "Exercise inflamed joints gently. Have your blood tests done.",
+"es": "Entrene suave las articulaciones inflamadas. Vaya a sus analíticas."
+},
 "3905ea8d": {
 "en": "ICD",
 "es": "DAI"
@@ -4651,6 +4943,10 @@
 "en": "No maximal efforts, intense isometrics or holding your breath",
 "es": "Sin esfuerzos máximos, isométricos intensos ni aguantar la respiración"
 },
+"3a2a2806": {
+"en": "It helps the body release insulin to lower sugar.",
+"es": "Ayuda al cuerpo a soltar insulina para bajar el azúcar."
+},
 "3a2aa428": {
 "en": "Estimated HRmax {0} bpm (Tanaka 208 − 0.7·age); resting HR {1} bpm; zones by heart rate reserve (Karvonen).",
 "es": "FCmáx estimada {0} lpm (Tanaka 208 − 0,7·edad); FC en reposo {1} lpm; zonas por FC de reserva (Karvonen)."
@@ -4670,6 +4966,10 @@
 "3a4ee603": {
 "en": "If you have visual field loss, train balance with good lighting and support.",
 "es": "Si tiene pérdida de campo visual, entrene el equilibrio con buena iluminación y apoyo."
+},
+"3a560d69": {
+"en": "Some cause sleepiness.",
+"es": "Algunos dan sueño."
 },
 "3a5de703": {
 "en": "The programmes that reduce them are mainly those of balance and functional exercises, alone or with strength work.",
@@ -4698,6 +4998,10 @@
 "3ab4f030": {
 "en": "In pregnancy and breastfeeding, EFSA considers up to 200 mg of caffeine a day to be safe: about 2 cups of filter coffee. With 3 cups you might go slightly over.",
 "es": "En el embarazo y la lactancia, la EFSA considera seguro hasta 200 mg de cafeína al día: unas 2 tazas de café de filtro. Con 3 tazas podría pasarse un poco."
+},
+"3ae70039": {
+"en": "It mixes badly with many medicines.",
+"es": "Se mezcla mal con muchos medicamentos."
 },
 "3af79dbf": {
 "en": "A heavier jug or dumbbell, lowering over 3 seconds.",
@@ -4763,6 +5067,14 @@
 "en": "Several medicines that promote muscle loss",
 "es": "Varios fármacos que favorecen perder músculo"
 },
+"3bd2155c": {
+"en": "They are plants for hot flushes.",
+"es": "Son plantas para los sofocos."
+},
+"3bda7155": {
+"en": "It causes sleepiness and a dry mouth. You may feel dizzy when you get up.",
+"es": "Da sueño y boca seca. Puede marearse al levantarse."
+},
 "3be11561": {
 "en": "Many cold and flu remedies contain paracetamol (between 500 and 1,000 mg per sachet or tablet) and sedating antihistamines: count that dose if you also take paracetamol, and do not take them before training.",
 "es": "Muchos antigripales llevan paracetamol (entre 500 y 1.000 mg por sobre o comprimido) y antihistamínicos sedantes: cuente esa dosis si además toma paracetamol, y no los tome antes de entrenar."
@@ -4782,6 +5094,10 @@
 "3c138895": {
 "en": "Leaning forward, with one hand resting on a firm chair or a table and your back straight. With the other hand, lift the bottle or dumbbell towards your hip. 2 sets of 10–12 per arm.",
 "es": "Inclinado, con una mano apoyada en una silla firme o una mesa y la espalda recta. Con la otra mano, suba la botella o la mancuerna hacia la cadera. 2 series de 10–12 por brazo."
+},
+"3c14286c": {
+"en": "It improves mood and anxiety.",
+"es": "Mejora el ánimo y la ansiedad."
 },
 "3c1596ac": {
 "en": "If I am stable, walk 5-10 minutes, twice a day, at a pace that lets me talk.",
@@ -4855,9 +5171,21 @@
 "en": "Over-the-counter CBD (cannabidiol oils and capsules)",
 "es": "CBD de venta libre (aceites y cápsulas de cannabidiol)"
 },
+"3d04fe29": {
+"en": "You bruise and bleed more easily.",
+"es": "Le salen moratones y sangra con más facilidad."
+},
 "3d0e318d": {
 "en": "Letting go of the band abruptly.",
 "es": "Soltar la banda de golpe."
+},
+"3d0ee30f": {
+"en": "On its own it does not lower sugar too much.",
+"es": "Por sí sola no baja el azúcar demasiado."
+},
+"3d10829a": {
+"en": "Increase exercise as you improve. Check your blood pressure.",
+"es": "Suba el ejercicio según vaya mejorando. Mídase la tensión."
 },
 "3d1819ca": {
 "en": "Commonly used digestive medicines. Metoclopramide can cause sleepiness and tremor or stiffness. Domperidone lengthens the QT interval. Loperamide is not for 'pushing through' gastroenteritis with a fever.",
@@ -4963,6 +5291,10 @@
 "en": "Implantable cardioverter-defibrillator: a device that detects serious arrhythmias and delivers a shock.",
 "es": "Desfibrilador automático implantable: dispositivo que detecta arritmias graves y da una descarga."
 },
+"3e928c6d": {
+"en": "Ask first if you take medicines. If your skin turns yellow, stop them and see your doctor.",
+"es": "Pregunte antes si toma medicación. Si la piel se pone amarilla, déjelas y consulte."
+},
 "3ea1307c": {
 "en": "ACSM GETP 11th ed. (exercise and acute infection)",
 "es": "ACSM GETP 11.ª ed. (ejercicio e infección aguda)"
@@ -4978,6 +5310,10 @@
 "3ea5837b": {
 "en": "A stumble that used to end in just a fright can end in a fall and, in older people, in a hip fracture.",
 "es": "Un tropiezo que antes se quedaba en susto puede acabar en caída y, en mayores, en fractura de cadera."
+},
+"3eaffa51": {
+"en": "In the morning you may still be sleepy.",
+"es": "Por la mañana puede seguir con sueño."
 },
 "3eb4f6dc": {
 "en": "Signs that you are overdoing it: headache, nausea, dizziness or hot, dry skin. If they appear, stop, find shade and cool down.",
@@ -5026,6 +5362,10 @@
 "3f744da0": {
 "en": "Bladderwrack and seaweeds such as kelp contain a lot of iodine and can alter the thyroid (too much or too little). Do not take them if you have thyroid problems or take levothyroxine, amiodarone or lithium.",
 "es": "El fucus y algas como el kelp llevan mucho yodo y pueden alterar el tiroides (por exceso o por defecto). No los tome si tiene problemas de tiroides o toma levotiroxina, amiodarona o litio."
+},
+"3f773ada": {
+"en": "If you have vomited, drink before you move.",
+"es": "Si ha vomitado, beba antes de moverse."
 },
 "3f87031b": {
 "en": "AEMPS SmPC 4.4 · AEMPS 2018 note",
@@ -5155,6 +5495,10 @@
 "en": "So much resistance that you have to stand up from the saddle.",
 "es": "Tanta resistencia que haya que levantarse del sillín."
 },
+"4107b582": {
+"en": "It relieves strong pain and fever.",
+"es": "Quita el dolor fuerte y la fiebre."
+},
 "4116f0fe": {
 "en": "Edoxaban",
 "es": "Edoxabán"
@@ -5182,6 +5526,10 @@
 "416e91d6": {
 "en": "Digoxin",
 "es": "Digoxina"
+},
+"41716a06": {
+"en": "Exercise as usual. During a flare, do something gentle and drink more.",
+"es": "Entrene con normalidad. En un brote, haga algo suave y beba más."
 },
 "4181c2a7": {
 "en": "Fiatarone et al., N Engl J Med 1994",
@@ -5343,6 +5691,10 @@
 "en": "DM",
 "es": "DM"
 },
+"43d3aace": {
+"en": "It slows a thyroid that works too hard.",
+"es": "Frena un tiroides que trabaja demasiado."
+},
 "43eadcef": {
 "en": "↓K",
 "es": "↓K"
@@ -5447,9 +5799,17 @@
 "en": "Back scratch",
 "es": "Rascarse la espalda"
 },
+"44f72b41": {
+"en": "You may feel dizzy in the heat. Your skin burns sooner in the sun.",
+"es": "Puede marearse con calor. La piel se quema antes con el sol."
+},
 "451ca0c1": {
 "en": "Take it 1–2 hours before going to bed; intense exercise in the 2 hours before sleep reduces its effect.",
 "es": "Tómela 1–2 horas antes de acostarse; el ejercicio intenso en las 2 horas previas a dormir reduce su efecto."
+},
+"451d017f": {
+"en": "You lose muscle and bone. You get more tired.",
+"es": "Se pierde músculo y hueso. Se cansa más."
 },
 "452a22d3": {
 "en": "Squeeze your buttocks at the top; do not arch your back.",
@@ -5474,6 +5834,10 @@
 "457658b2": {
 "en": "Zinc stops some antibiotics (ciprofloxacin, levofloxacin, doxycycline) from being absorbed: take it at least 2 hours before or 4 to 6 hours after. Taken for months above 25 mg a day it makes you lose copper, with anaemia and tingling.",
 "es": "El zinc impide que se absorban algunos antibióticos (ciprofloxacino, levofloxacino, doxiciclina): tómelo al menos 2 horas antes o de 4 a 6 horas después. Tomado durante meses por encima de 25 mg al día hace perder cobre, con anemia y hormigueos."
+},
+"45872bda": {
+"en": "As the anaemia improves, you tire less.",
+"es": "Al mejorar la anemia, se cansa menos."
 },
 "45878115": {
 "en": "A higher chair (with a cushion) and help yourself with your hands; go down only as far as you can tolerate.",
@@ -5515,6 +5879,10 @@
 "en": "With reduced LVEF, moderate continuous aerobic training and strength training at low to moderate intensity improve functional capacity and prognosis. Avoid maximal efforts, breath-holding and sustained isometric exercise; progress time before intensity.",
 "es": "Con FEVI reducida el entrenamiento aeróbico continuo moderado y el de fuerza a intensidad baja-moderada mejoran la capacidad funcional y el pronóstico. Evite esfuerzos máximos, apnea y el ejercicio isométrico mantenido; progrese el tiempo antes que la intensidad."
 },
+"45d36612": {
+"en": "Avoid heat and drink water. With a fever, chest pain or severe constipation, see a doctor that day.",
+"es": "Evite el calor y beba agua. Con fiebre, dolor en el pecho o estreñimiento fuerte, consulte ese día."
+},
 "45e9188b": {
 "en": "With this medicine the pulse rises between 20 and 30 beats less than expected. Do not use maximum heart rate formulas or your watch's heart rate zones: go by how hard the effort feels (Borg scale: you should be able to speak in short sentences) or by the talk test.",
 "es": "Con este fármaco el pulso sube entre 20 y 30 latidos menos de lo esperado. No use fórmulas de frecuencia cardíaca máxima ni las zonas de pulso del reloj: guíese por la sensación de esfuerzo (escala de Borg: debe poder hablar con frases cortas) o por la prueba del habla."
@@ -5538,6 +5906,14 @@
 "460f4476": {
 "en": "Palpitations that do not settle",
 "es": "Palpitaciones que no ceden"
+},
+"4615d679": {
+"en": "You sweat less and your heart may beat faster.",
+"es": "Suda menos y el corazón puede ir más rápido."
+},
+"4627777f": {
+"en": "It treats herpes.",
+"es": "Trata el herpes."
 },
 "4636a011": {
 "en": "Rosuvastatin",
@@ -5667,6 +6043,10 @@
 "en": "With some medicines (beta-blockers, verapamil, digoxin, ivabradine…) the pulse does not reflect the effort. The talk test and the Borg scale still work.",
 "es": "Con algunos fármacos (betabloqueantes, verapamilo, digoxina, ivabradina…) el pulso no refleja el esfuerzo. La prueba del habla y la escala de Borg siguen valiendo."
 },
+"47f1233c": {
+"en": "It improves movement in Parkinson's.",
+"es": "Mejora el movimiento en el Parkinson."
+},
 "47f9f957": {
 "en": "Vivifrail · WHO 2020",
 "es": "Vivifrail · OMS 2020"
@@ -5747,6 +6127,10 @@
 "en": "Daily alcohol and paracetamol",
 "es": "Alcohol a diario y paracetamol"
 },
+"48bd89d4": {
+"en": "Move a little every day. If you suddenly get breathless, your chest hurts or you are very tired, call your hospital.",
+"es": "Muévase un poco cada día. Si de pronto se ahoga, le duele el pecho o se cansa mucho, llame a su hospital."
+},
 "48d3e6e2": {
 "en": "As a complement to aerobic exercise",
 "es": "Como complemento del aeróbico"
@@ -5783,9 +6167,17 @@
 "en": "Highly recommended in heart failure. Use light or moderate loads, with many repetitions and without holding your breath.",
 "es": "Muy recomendable en la insuficiencia cardíaca. Use cargas ligeras o moderadas, con muchas repeticiones y sin aguantar la respiración."
 },
+"49666bc9": {
+"en": "You will not usually notice anything when exercising.",
+"es": "No suele notar nada al hacer ejercicio."
+},
 "499ec118": {
 "en": "Strength at any age",
 "es": "Fuerza a cualquier edad"
+},
+"49a08d45": {
+"en": "Exercise with someone. If you faint, see a doctor that day.",
+"es": "Haga ejercicio acompañado. Si se desmaya, consulte ese día."
 },
 "49a3697d": {
 "en": "EULAR 2018 physical activity in arthritis/spondyloarthritis",
@@ -5886,6 +6278,10 @@
 "4ac5d0fb": {
 "en": "Indicated. If you have little appetite, make sure you have eaten something in the 2–3 hours before long sessions.",
 "es": "Indicado. Si tiene poco apetito, asegúrese de haber comido algo en las 2–3 horas previas a sesiones largas."
+},
+"4ac92747": {
+"en": "Exercise as usual. If a tendon hurts, stop and see your doctor.",
+"es": "Entrene con normalidad. Si le duele un tendón, pare y consulte."
 },
 "4ace185b": {
 "en": "do not go by your pulse ({0}); moderate = {1}.",
@@ -6047,9 +6443,17 @@
 "en": "At least 150 minutes a week, or as far as your cardiovascular and physical tolerance allows",
 "es": "Al menos 150 minutos a la semana, o hasta donde lo permita su tolerancia cardiovascular y física"
 },
+"4ca77e60": {
+"en": "They are plants for sleeping or calming down.",
+"es": "Son plantas para dormir o calmarse."
+},
 "4cba966f": {
 "en": "What would you like to be able to do better? Climbing stairs, carrying the shopping, playing with the grandchildren…",
 "es": "¿Qué le gustaría poder hacer mejor? Subir escaleras, llevar la compra, jugar con los nietos…"
+},
+"4cc0962b": {
+"en": "It improves mood.",
+"es": "Mejora el ánimo."
 },
 "4ccf7c73": {
 "en": "If you have osteoporosis, avoid loaded spinal flexion (classic sit-ups, touching your toes with weight) and sudden twists of the trunk; prioritise back extensors, legs and moderate-impact exercises (brisk walking, stairs, small jumps if your doctor allows it).",
@@ -6074,6 +6478,10 @@
 "4cf45464": {
 "en": "5.8% and 5.0%",
 "es": "5,8 % y 5,0 %"
+},
+"4cf89c30": {
+"en": "Do not look at your pulse: go by your breathing and whether you can talk.",
+"es": "No mire el pulso: guíese por cómo respira y si puede hablar."
 },
 "4d0f0e24": {
 "en": "EXERCISE RECOMMENDATION (adapted to drug treatment)",
@@ -6143,6 +6551,10 @@
 "en": "Body weight, bands, dumbbells or machines",
 "es": "Propio peso, bandas, mancuernas o máquinas"
 },
+"4db373b4": {
+"en": "It gives you the oxygen you lack.",
+"es": "Le da el oxígeno que le falta."
+},
 "4dc13ce7": {
 "en": "Thu",
 "es": "Jue"
@@ -6207,6 +6619,10 @@
 "en": "Go up only as far as it does not hurt.",
 "es": "Suba solo hasta donde no duela."
 },
+"4e97e73a": {
+"en": "It lowers eye pressure or helps at high altitude.",
+"es": "Baja la presión del ojo o ayuda en la altura."
+},
 "4eaefb12": {
 "en": "When you move, the muscles take it from the blood by themselves, even if there is little insulin. That is why exercise lowers blood sugar.",
 "es": "Al moverse, los músculos lo toman de la sangre por su cuenta, aunque haya poca insulina. Por eso el ejercicio baja el azúcar."
@@ -6243,6 +6659,10 @@
 "en": "Low potassium + long QT: torsades.",
 "es": "Hipopotasemia + QT largo: torsades."
 },
+"4f30ee24": {
+"en": "Your defences are lower. You may lose muscle.",
+"es": "Tiene menos defensas. Puede perder músculo."
+},
 "4f3819f0": {
 "en": "EMA HMPC, EU monograph (Ginseng radix, Rhodiolae roseae rhizoma)",
 "es": "EMA HMPC, monografía de la UE (Ginseng radix, Rhodiolae roseae rhizoma)"
@@ -6258,6 +6678,10 @@
 "4f5f4a48": {
 "en": "AEMPS SmPC 4.7",
 "es": "FT AEMPS 4.7"
+},
+"4f67496d": {
+"en": "It organises thinking when others do not work.",
+"es": "Ordena el pensamiento cuando otros no funcionan."
 },
 "4fa3e600": {
 "en": "Registration no. ",
@@ -6375,6 +6799,10 @@
 "en": "Up to 150 minutes a week, starting with short bouts and as tolerated",
 "es": "Hasta 150 minutos a la semana, empezando por ratos cortos y según tolere"
 },
+"50d37005": {
+"en": "Do not combine it with a statin. If the pain is strong, see your doctor.",
+"es": "No la junte con una estatina. Si el dolor es fuerte, consulte."
+},
 "50d69b02": {
 "en": "Medication and exercise: what can change",
 "es": "Medicación y ejercicio: qué puede cambiar"
@@ -6382,6 +6810,10 @@
 "50dae540": {
 "en": "As with statins, if after exercise you notice disproportionate muscle pain, weakness or dark urine, stop and seek advice.",
 "es": "Como con las estatinas, si tras el ejercicio nota un dolor muscular desproporcionado, debilidad u orina oscura, pare y consulte."
+},
+"50e182c9": {
+"en": "Do strength exercise. Wash your hands at the gym and wear sunscreen. If you have a fever, see a doctor that day.",
+"es": "Haga fuerza. Lávese las manos en el gimnasio y use crema solar. Si tiene fiebre, consulte ese día."
 },
 "50e3eead": {
 "en": "Do not go above moderate intensity because of your clinical situation. ",
@@ -6406,6 +6838,10 @@
 "511b768d": {
 "en": "Rubak 2005, Br J Gen Pract: motivational interviewing (meta-analysis of 72 trials)",
 "es": "Rubak 2005, Br J Gen Pract: entrevista motivacional (metaanálisis de 72 ensayos)"
+},
+"514d38e8": {
+"en": "One of them, theophylline, speeds up the pulse.",
+"es": "Uno de ellos, la teofilina, acelera el pulso."
 },
 "515daf4e": {
 "en": "If you take them at night, avoid demanding balance exercises first thing in the morning and do them with a support nearby. In older people, added to other sedatives they increase falls.",
@@ -6482,6 +6918,10 @@
 "521a2018": {
 "en": "Less tiredness",
 "es": "Menos cansancio"
+},
+"5221f314": {
+"en": "Do not mix it with anything without asking your pharmacist.",
+"es": "No la mezcle con nada sin preguntar a su farmacéutico."
 },
 "52255f58": {
 "en": "Unsteadiness",
@@ -6775,6 +7215,10 @@
 "en": "After a heart attack, a stent or a bypass, exercise-based rehabilitation reduces heart attacks by 28 % and admissions for any cause by 42 % in the first year; in the long term, possibly cardiovascular mortality as well.",
 "es": "Tras un infarto, un stent o un bypass, la rehabilitación con ejercicio reduce los infartos un 28 % y los ingresos por cualquier causa un 42 % en el primer año; a largo plazo, posiblemente también la mortalidad cardiovascular."
 },
+"55cb5cbd": {
+"en": "They make you lose potassium. You may get cramps or weakness.",
+"es": "Hacen perder potasio. Puede tener calambres o debilidad."
+},
 "55e9d49c": {
 "en": "Risom 2017, Cochrane",
 "es": "Risom 2017, Cochrane"
@@ -6790,6 +7234,10 @@
 "5617ad1a": {
 "en": "Only if you are young",
 "es": "Solo si se es joven"
+},
+"56209004": {
+"en": "Do not take them with immune diseases without asking.",
+"es": "No las tome con enfermedades de las defensas sin preguntar."
 },
 "562bb7d1": {
 "en": "With a band round your ankles, or without touching the floor between repetitions.",
@@ -6826,6 +7274,10 @@
 "5696aa55": {
 "en": "The beta-blocker slows the pulse, but not the benefit. In a trial with 52 people with high blood pressure aged 60 or over (23 on a beta-blocker), twelve weeks of treadmill training lowered 24-hour blood pressure by the same amount with the medicine as without it: 10.6 mmHg systolic in both groups. The training pulse was 18 % lower with a beta-blocker.",
 "es": "El betabloqueante frena el pulso, pero no el beneficio. En un ensayo con 52 personas hipertensas de 60 años o más (23 con betabloqueante), doce semanas de cinta bajaron la tensión de 24 horas lo mismo con el fármaco que sin él: 10,6 mmHg la sistólica en los dos grupos. El pulso de entrenamiento fue un 18 % más bajo con betabloqueante."
+},
+"56971256": {
+"en": "Finish slowly. If you gain weight quickly or are short of breath, see your doctor.",
+"es": "Termine despacio. Si engorda rápido o le falta el aire, consulte."
 },
 "56a4cd11": {
 "en": "Stopping smoking can change the effect of some medicines",
@@ -6935,6 +7387,10 @@
 "en": "Alcohol and medicines that cause sleepiness",
 "es": "Alcohol y medicamentos que dan sueño"
 },
+"57eb4b13": {
+"en": "Do not apply heat to the area. Wash your hands well afterwards.",
+"es": "No ponga calor sobre la zona. Lávese bien las manos después."
+},
 "57fa1b45": {
 "en": "Daily, in several short sessions",
 "es": "Diario, en varias sesiones cortas"
@@ -6978,6 +7434,10 @@
 "588ebbaf": {
 "en": "Betahistine is neutral for exercise; cinnarizine and sulpiride cause drowsiness and, in the long term, parkinsonian symptoms in older people. In vertigo, vestibular rehabilitation (balance exercises) is the most effective treatment.",
 "es": "Betahistina es neutra para el ejercicio; cinarizina y sulpirida producen somnolencia y, a largo plazo, síntomas parkinsonianos en mayores. En el vértigo, la rehabilitación vestibular (ejercicios de equilibrio) es el tratamiento más eficaz."
+},
+"58b38cc3": {
+"en": "Always cover up and wear sunscreen. If you are more breathless than before, see your doctor.",
+"es": "Tápese y use crema solar siempre. Si nota más falta de aire que antes, consulte."
 },
 "58cb070d": {
 "en": "Do not train in the 2–3 hours after a dose, or first thing in the morning if you take a long-acting night-time dose (diazepam, clorazepate): the residual drowsiness increases the risk of falls and injuries.",
@@ -7034,6 +7494,10 @@
 "5a0a9eee": {
 "en": "Bending the knee of the leg that is lifting.",
 "es": "Doblar la rodilla de la pierna que sube."
+},
+"5a116d66": {
+"en": "Carry glucose. Do not take repaglinide if you skip the meal.",
+"es": "Lleve glucosa. No tome repaglinida si se salta la comida."
 },
 "5a1d4080": {
 "en": "tendon",
@@ -7171,6 +7635,10 @@
 "en": "Sulfasalazine turns urine and sweat orange (it can stain sportswear) and increases sensitivity to the sun. Drink enough water (kidney stones).",
 "es": "Sulfasalazina tiñe la orina y el sudor de naranja (puede manchar la ropa deportiva) y aumenta la sensibilidad al sol. Beba agua suficiente (cálculos renales)."
 },
+"5c0b027b": {
+"en": "It cures tuberculosis.",
+"es": "Cura la tuberculosis."
+},
 "5c0cff25": {
 "en": "Indicated and recommended; the effect on mood is greater with regular sessions of 30–45 minutes.",
 "es": "Indicado y recomendable; el efecto sobre el ánimo es mayor con sesiones regulares de 30–45 minutos."
@@ -7198,6 +7666,10 @@
 "5c6ed9a8": {
 "en": "Medication",
 "es": "Medicación"
+},
+"5c78fe6d": {
+"en": "It helps with the prostate or the bladder.",
+"es": "Ayuda con la próstata o la vejiga."
 },
 "5c8060d5": {
 "en": "Canagliflozin",
@@ -7267,6 +7739,10 @@
 "en": "Fitter and lower blood pressure",
 "es": "Más forma y menos tensión"
 },
+"5d733ba5": {
+"en": "If you sweat a lot and do not drink, lithium can rise too much.",
+"es": "Si suda mucho y no bebe, el litio puede subir demasiado."
+},
 "5d79568c": {
 "en": "With {n} blood pressure lowering medicines, your doctor should know that you are going to start an exercise programme: it is often possible to reduce a dose as blood pressure improves with training.",
 "es": "Con {n} fármacos hipotensores, conviene que su médico sepa que va a empezar un programa de ejercicio: a menudo es posible reducir alguna dosis a medida que la tensión mejora con el entrenamiento."
@@ -7318,6 +7794,10 @@
 "5e2a76f8": {
 "en": "Severe low blood pressure: nicorandil has a nitrate effect and the PDE5 inhibitor enhances it.",
 "es": "Hipotensión grave: nicorandil tiene efecto nitrato y el inhibidor de la PDE5 lo potencia."
+},
+"5e340aa0": {
+"en": "If you wake up sleepy, exercise later. Do not get up in the dark.",
+"es": "Si se levanta con sueño, entrene más tarde. No se levante a oscuras."
 },
 "5e49e230": {
 "en": "only pseudoephedrine is on the scale (1); phenylephrine is not",
@@ -7390,6 +7870,10 @@
 "5f1048ca": {
 "en": "Avoid herbal laxatives.",
 "es": "Evite los laxantes de plantas."
+},
+"5f129196": {
+"en": "Move every day: it also improves mood. If you are confused or very tired, see your doctor.",
+"es": "Muévase cada día: también mejora el ánimo. Si está confuso o muy cansado, consulte."
 },
 "5f1c8cfd": {
 "en": "Glucose monitoring.",
@@ -7467,6 +7951,10 @@
 "en": "It upsets the stomach less than other anti-inflammatories, but affects the kidneys and blood pressure just the same. Do not take it regularly for muscle soreness or if you are going to sweat a lot.",
 "es": "Molesta menos al estómago que otros antiinflamatorios, pero afecta igual al riñón y a la tensión. No lo tome de forma habitual para las agujetas ni si va a sudar mucho."
 },
+"5fd59d13": {
+"en": "Do strength exercise and walk. If only one leg swells or hurts, go to the emergency department.",
+"es": "Haga fuerza y camine. Si se hincha o duele una sola pierna, vaya a urgencias."
+},
 "5fda7d90": {
 "en": "Body in a straight line, elbows at 45°, lower your chest towards the support.",
 "es": "Cuerpo en línea recta, codos a 45°, baje el pecho hacia el apoyo."
@@ -7531,6 +8019,10 @@
 "en": "Progestogen only (desogestrel, levonorgestrel IUD, injectable)",
 "es": "Progestágeno solo (desogestrel, DIU levonorgestrel, inyectable)"
 },
+"6097517f": {
+"en": "It calms inflammation in the airways.",
+"es": "Calma la inflamación de los bronquios."
+},
 "60a47073": {
 "en": "Fransen 2015, Cochrane (knee)",
 "es": "Fransen 2015, Cochrane (rodilla)"
@@ -7554,6 +8046,10 @@
 "60e04f3c": {
 "en": "At least 2",
 "es": "Al menos 2"
+},
+"611123b4": {
+"en": "It helps you quit tobacco, alcohol or other drugs.",
+"es": "Ayuda a dejar el tabaco, el alcohol u otras drogas."
 },
 "6138f22a": {
 "en": "Fewer heart attacks and admissions",
@@ -7651,6 +8147,10 @@
 "en": "Omega-3 (icosapent ethyl)",
 "es": "Omega-3 (icosapento de etilo)"
 },
+"621db6e4": {
+"en": "They are sold for cholesterol.",
+"es": "Se venden para el colesterol."
+},
 "622e0980": {
 "en": "Shrugging the shoulders towards the ears.",
 "es": "Encoger los hombros hacia las orejas."
@@ -7667,6 +8167,10 @@
 "en": "While brushing your teeth.",
 "es": "Al lavarse los dientes."
 },
+"624405be": {
+"en": "Exercise as usual. Regular exercise also prevents attacks.",
+"es": "Entrene con normalidad. El ejercicio regular también evita crisis."
+},
 "624adb6e": {
 "en": "Light or moderate intensity: you should be able to talk. Do not do high-intensity interval exercise unless your doctor allows it.",
 "es": "Intensidad ligera o moderada: debe poder hablar. No haga ejercicio de alta intensidad por intervalos salvo que su médico lo autorice."
@@ -7682,6 +8186,10 @@
 "6263d686": {
 "en": "Indicated without limitation.",
 "es": "Indicado sin limitación."
+},
+"6264c962": {
+"en": "Exercise as usual: exercise is calming too.",
+"es": "Entrene con normalidad: el ejercicio también calma."
 },
 "626daff8": {
 "en": "You tolerate heat less well",
@@ -7770,6 +8278,10 @@
 "6325e457": {
 "en": "Severe low blood pressure.",
 "es": "Hipotensión grave."
+},
+"63404f88": {
+"en": "They are sold to lower sugar.",
+"es": "Se venden para bajar el azúcar."
 },
 "63588206": {
 "en": "Holding the backrest, 2 × 10–15",
@@ -7979,6 +8491,10 @@
 "en": "Cumulative effects",
 "es": "Efectos acumulados"
 },
+"65d73fd7": {
+"en": "They change nothing if you are not short of it.",
+"es": "No cambian nada si no le falta."
+},
 "65ea1de2": {
 "en": "Next to a wall or a worktop, walk 10 steps on tiptoe and come back on your heels. 3 there-and-backs.",
 "es": "Junto a una pared o una encimera, camine 10 pasos de puntillas y vuelva sobre los talones. 3 idas y vueltas."
@@ -8002,6 +8518,10 @@
 "6619a618": {
 "en": "Several products that can strain the liver",
 "es": "Varios productos que pueden cargar el hígado"
+},
+"663bb1bd": {
+"en": "Some can raise blood pressure a little.",
+"es": "Alguno puede subir un poco la tensión."
 },
 "66445394": {
 "en": "Coffee in pregnancy or breastfeeding",
@@ -8042,6 +8562,10 @@
 "66a79cda": {
 "en": "Menopausal hormone therapy (oral or transdermal estradiol)",
 "es": "Terapia hormonal de la menopausia (estradiol oral o transdérmico)"
+},
+"66b2773b": {
+"en": "They are hormones for the menopause or to prevent pregnancy.",
+"es": "Son hormonas para la menopausia o para no quedarse embarazada."
 },
 "66b5613a": {
 "en": "Slimming products and fat burners (synephrine, concentrated green tea, bladderwrack, glucomannan, garcinia, yohimbine)",
@@ -8158,6 +8682,10 @@
 "68534991": {
 "en": "If the dizziness comes with chest pain, fainting or palpitations, stop training and seek advice today.",
 "es": "Si el mareo va con dolor en el pecho, desmayo o palpitaciones, deje de entrenar y consulte hoy."
+},
+"6861f3e7": {
+"en": "It calms anxiety.",
+"es": "Calma la ansiedad."
 },
 "6864cace": {
 "en": "The opioid can hide the pain of an injury during exercise: if a new pain appears during training, do not push through it even if it is 'bearable'.",
@@ -8311,6 +8839,10 @@
 "en": "Only the part of the movement that does not hurt, and without weight.",
 "es": "Solo el tramo del movimiento que no duele, y sin peso."
 },
+"6add4d9b": {
+"en": "It is an injection that prevents clots.",
+"es": "Es una inyección que evita coágulos."
+},
 "6ae89ad3": {
 "en": "Because of the combination of medication and situation",
 "es": "Por la combinación de medicación y situación"
@@ -8326,6 +8858,10 @@
 "6afc2faf": {
 "en": "<b>Habits:</b> {0}",
 "es": "<b>Hábitos:</b> {0}"
+},
+"6b073787": {
+"en": "Exercise at the time you are most awake. Avoid heat and drink water.",
+"es": "Entrene a la hora en que esté más despierto. Evite el calor y beba agua."
 },
 "6b10d926": {
 "en": "Waiting until you feel like it",
@@ -8583,9 +9119,17 @@
 "en": "Do not take anti-inflammatories (ibuprofen, naproxen) for muscle soreness: they raise lithium levels. Use paracetamol. The same applies to new diuretics or ACE inhibitors: always with level checks.",
 "es": "No tome antiinflamatorios (ibuprofeno, naproxeno) para las agujetas: suben los niveles de litio. Use paracetamol. Lo mismo con diuréticos o IECA nuevos: siempre con control de niveles."
 },
+"6e49ed4c": {
+"en": "Start when your doctor says you are no longer contagious. If your skin turns yellow, see a doctor that day.",
+"es": "Empiece cuando su médico le diga que ya no contagia. Si la piel se pone amarilla, consulte ese día."
+},
 "6e4a6944": {
 "en": "Flaring the elbows out wide.",
 "es": "Abrir los codos en cruz."
+},
+"6e5b37aa": {
+"en": "It calms nerves or helps you sleep.",
+"es": "Calma los nervios o ayuda a dormir."
 },
 "6e60b424": {
 "en": "It is equivalent to the 150 minutes a week recommended by the WHO.",
@@ -8743,9 +9287,17 @@
 "en": "Antianginal medicines that do not change the pulse or blood pressure. Ranolazine can lengthen the QT interval; trimetazidine can cause tremor or stiffness (parkinsonian symptoms) in older people.",
 "es": "Antianginosos que no cambian el pulso ni la tensión. La ranolazina puede alargar el QT; la trimetazidina puede producir temblor o rigidez (síntomas parkinsonianos) en mayores."
 },
+"700a3a49": {
+"en": "Sit for a minute before getting up. Do not exercise right after the tablet.",
+"es": "Siéntese un minuto antes de levantarse. No entrene justo después de la pastilla."
+},
 "701154b0": {
 "en": "For example, 3.5 kg or more if you weighed 70 kg.",
 "es": "Por ejemplo, 3,5 kg o más si pesaba 70 kg."
+},
+"7021ad34": {
+"en": "Carry fast sugar. If you shake, have a cold sweat or feel very hungry, stop and take it.",
+"es": "Lleve azúcar rápido. Si tiembla, suda frío o tiene mucha hambre, pare y tómelo."
 },
 "702eb480": {
 "en": "Some treatments cause tiredness or reduce exercise capacity: the same walk takes more out of you.",
@@ -8759,9 +9311,17 @@
 "en": "You take {n} medicines that can lengthen the QT interval. Loss of potassium and magnesium through heavy sweating or diuretics increases the risk of arrhythmia. Hydrate with electrolytes in long sessions and seek advice if you notice palpitations, sudden dizziness or fainting during exercise.",
 "es": "Toma {n} fármacos que pueden alargar el intervalo QT. La pérdida de potasio y magnesio con la sudoración intensa o los diuréticos aumenta el riesgo de arritmia. Hidrátese con electrolitos en sesiones largas y consulte si nota palpitaciones, mareo súbito o desmayo durante el ejercicio."
 },
+"70647924": {
+"en": "It changes nothing when you exercise.",
+"es": "No cambia nada al hacer ejercicio."
+},
 "706b5ae4": {
 "en": "Single-leg, or on the edge of a step.",
 "es": "A una pierna, o en el borde de un escalón."
+},
+"706fc4d6": {
+"en": "Do not take salt substitutes or potassium supplements without asking.",
+"es": "No tome sal de régimen ni suplementos de potasio sin preguntar."
 },
 "7076422d": {
 "en": "Chest pain, disproportionate breathlessness, syncope or palpitations that do not settle within a few minutes: 112. Suspected hypoglycaemia (cold sweat, tremor, confusion): glucose and fast-acting sugar.",
@@ -8799,9 +9359,17 @@
 "en": "Lifting maximal loads or holding your breath while straining.",
 "es": "Levantar cargas máximas o aguantar la respiración haciendo fuerza."
 },
+"71005e18": {
+"en": "You pass more urine. You may notice tingling and tiredness.",
+"es": "Orina más. Puede notar hormigueo y cansancio."
+},
 "71089b70": {
 "en": "Framework: WHO 2020 / ACSM GETP 11th ed. Adjust according to functional assessment (SPPB, Vivifrail) and comorbidity. Multicomponent programme; progress volume first and then intensity.",
 "es": "Marco: OMS 2020 / ACSM GETP 11.ª ed. Ajustar según valoración funcional (SPPB, Vivifrail) y comorbilidad. Programa multicomponente; progresar primero el volumen y después la intensidad."
+},
+"710a5250": {
+"en": "Wait until the pain goes. Avoid heat.",
+"es": "Espere a que pase el dolor. Evite el calor."
 },
 "711be309": {
 "en": "EFSA 2015 (isoflavones after the menopause) · AEMPS SmPC 4.5 (levothyroxine)",
@@ -8842,6 +9410,10 @@
 "716fe12a": {
 "en": "Low potassium caused by liquorice increases digoxin toxicity (arrhythmias).",
 "es": "El potasio bajo por el regaliz aumenta la toxicidad de la digoxina (arritmias)."
+},
+"717515cc": {
+"en": "Very hard exercise can cause arrhythmias.",
+"es": "El ejercicio muy fuerte puede provocar arritmias."
 },
 "718a65aa": {
 "en": "Herbal laxative + diuretic (furosemide, torasemide): loss of potassium and fluids.",
@@ -9023,6 +9595,10 @@
 "en": "Without support and turning your head slowly from side to side, or with your eyes closed for a few seconds.",
 "es": "Sin apoyo y girando la cabeza despacio a los lados, o con los ojos cerrados unos segundos."
 },
+"73e41f99": {
+"en": "Exercise as usual. Ask before taking supplements.",
+"es": "Entrene con normalidad. Pregunte antes de tomar suplementos."
+},
 "74051ccb": {
 "en": "The lower back stays flat on the floor; breathe out as you stretch.",
 "es": "La zona lumbar sigue pegada al suelo; suelte el aire al estirar."
@@ -9095,6 +9671,10 @@
 "en": "No limitation. Include the pelvic floor.",
 "es": "Sin limitación. Incluya suelo pélvico."
 },
+"74cd2b47": {
+"en": "Carry your reliever inhaler. With theophylline, drink little coffee.",
+"es": "Lleve el inhalador de rescate. Con teofilina, tome poco café."
+},
 "74de523b": {
 "en": "Priority: legs (squat, rising from a chair, climbing steps), glutes and back. 2–3 sessions a week.",
 "es": "Prioridad: piernas (sentadilla, levantarse de la silla, subir escalones), glúteos y espalda. 2–3 sesiones semanales."
@@ -9150,6 +9730,10 @@
 "754f2fab": {
 "en": "Mottola et al. 2019 Canadian guideline for physical activity throughout pregnancy. Br J Sports Med 2018",
 "es": "Mottola et al. 2019 Canadian guideline for physical activity throughout pregnancy. Br J Sports Med 2018"
+},
+"75584fe6": {
+"en": "It helps the heart or the kidneys.",
+"es": "Ayuda al corazón o al riñón."
 },
 "7567c920": {
 "en": "Sagging at the hips or sticking the bottom out.",
@@ -9226,6 +9810,14 @@
 "763cf49d": {
 "en": "If you have been prescribed salbutamol before exercise, use it 10–15 minutes before starting. Always carry your rescue inhaler when you train.",
 "es": "Si le han pautado salbutamol antes del ejercicio, úselo 10–15 minutos antes de empezar. Lleve siempre el inhalador de rescate al entrenar."
+},
+"7640cfa8": {
+"en": "Do not take high doses on your own. With Sintrom, ask about vitamin K first.",
+"es": "No tome dosis altas por su cuenta. Con Sintrom, pregunte antes por la vitamina K."
+},
+"7644f66d": {
+"en": "Your heart may beat faster. Your legs may swell.",
+"es": "El corazón puede ir más rápido. Se pueden hinchar las piernas."
 },
 "764b3bd0": {
 "en": "(Pauta Activa v{0}; for guidance only, it does not replace clinical assessment.)",
@@ -9354,6 +9946,10 @@
 "77ce6478": {
 "en": "Stop the statin during treatment or use pravastatin/rosuvastatin; avoid intense strength work.",
 "es": "Suspender la estatina durante el tratamiento o usar pravastatina/rosuvastatina; evitar fuerza intensa."
+},
+"77d65e9d": {
+"en": "It sometimes changes the heart's rhythm. It mixes badly with other medicines.",
+"es": "A veces cambia el ritmo del corazón. Se mezcla mal con otros medicamentos."
 },
 "77ddb768": {
 "en": "Oral minoxidil",
@@ -9515,6 +10111,10 @@
 "en": "Alcohol and agomelatine",
 "es": "Alcohol y agomelatina"
 },
+"79e655c5": {
+"en": "Avoid the hottest hours and drink in sips.",
+"es": "Evite las horas de más calor y beba a sorbos."
+},
 "79f54f6a": {
 "en": "The beta-blocker hides the warning signs of hypoglycaemia (palpitations, tremor). If you use insulin or sulfonylureas, measure your glucose before and after training; if you only take metformin or others with no risk of hypoglycaemia, less caution is needed.",
 "es": "El betabloqueante oculta los avisos de hipoglucemia (palpitaciones, temblor). Si usa insulina o sulfonilureas, mida la glucosa antes y después de entrenar; si solo toma metformina u otros sin riesgo de hipoglucemia, la precaución es menor."
@@ -9567,6 +10167,10 @@
 "en": "If water or potassium runs short, dizziness, cramps, weakness or palpitations can appear, and the kidneys suffer.",
 "es": "Si falta agua o potasio pueden aparecer mareo, calambres, debilidad o palpitaciones, y el riñón sufre."
 },
+"7aebdcf2": {
+"en": "It relieves pain and inflammation.",
+"es": "Quita el dolor y la inflamación."
+},
 "7af6ed09": {
 "en": "Methadone lengthens the QT interval and causes drowsiness: replace electrolytes in long sessions, avoid intense exercise in the heat and activities with a risk of falling after the dose.",
 "es": "Metadona alarga el QT y produce somnolencia: reponga electrolitos en sesiones largas, evite el ejercicio intenso con calor y las actividades con riesgo de caída tras la toma."
@@ -9603,6 +10207,10 @@
 "en": "A simple plan for training safely with your treatment",
 "es": "Un plan sencillo para entrenar con seguridad con su tratamiento"
 },
+"7b687db7": {
+"en": "It relieves nerve pain or migraine, or improves mood.",
+"es": "Alivia el dolor de los nervios o la migraña, o mejora el ánimo."
+},
 "7b761ec0": {
 "en": "Doing it only at the weekend, for a long time",
 "es": "Hacerlo solo el fin de semana, mucho rato"
@@ -9614,6 +10222,10 @@
 "7b7cecf5": {
 "en": "Putting all your weight on the backrest.",
 "es": "Cargar todo el peso en el respaldo."
+},
+"7b80841f": {
+"en": "What tires you is the infection, not the antibiotic.",
+"es": "Lo que cansa es la infección, no el antibiótico."
 },
 "7b87d00a": {
 "en": "A harder band, holding for 3 seconds open.",
@@ -9630,6 +10242,10 @@
 "7b9fb879": {
 "en": "Vitamin E (tocopherol)",
 "es": "Vitamina E (tocoferol)"
+},
+"7bb7192c": {
+"en": "It helps get rid of extra fluid.",
+"es": "Ayuda a eliminar el líquido que sobra."
 },
 "7bc41beb": {
 "en": "Why do you burn sooner in the sun?",
@@ -9658,6 +10274,10 @@
 "7c0b1467": {
 "en": "That is the talk test: faster breathing, but with enough air to hold a conversation.",
 "es": "Esa es la prueba del habla: respiración acelerada, pero con aire para conversar."
+},
+"7c1af5f7": {
+"en": "If taken for a long time, it weakens muscles and bones.",
+"es": "Si se toma mucho tiempo, debilita músculos y huesos."
 },
 "7c38ed6a": {
 "en": "Dibben et al., Cochrane Database Syst Rev 2021",
@@ -9690,6 +10310,10 @@
 "7c9d7ec8": {
 "en": "They are useful if there is a deficiency. At high doses or for months they can cause problems: vitamin K cancels out the effect of acenocoumarol, vitamin E adds to bleeding, zinc makes you lose copper and excess vitamin B6 damages the nerves.",
 "es": "Son útiles si hay una carencia. A dosis altas o durante meses pueden dar problemas: la vitamina K anula el efecto del acenocumarol, la vitamina E suma sangrado, el zinc hace perder cobre y el exceso de vitamina B6 daña los nervios."
+},
+"7ca9392e": {
+"en": "It lowers the pressure inside the eye.",
+"es": "Baja la presión dentro del ojo."
 },
 "7cae00e3": {
 "en": "↓Na",
@@ -9735,6 +10359,10 @@
 "en": "Frey et al., J Thromb Haemost 2015",
 "es": "Frey et al., J Thromb Haemost 2015"
 },
+"7d24342a": {
+"en": "Stand up slowly. Do not use salt substitutes without asking.",
+"es": "Levántese despacio. No tome sal de régimen sin preguntar."
+},
 "7d43a2c8": {
 "en": "Safe. Prefer machines or body weight if there is drowsiness or unsteadiness.",
 "es": "Seguro. Prefiera máquinas o peso corporal si hay somnolencia o inestabilidad."
@@ -9770,6 +10398,10 @@
 "7d6fa07a": {
 "en": "Beetroot nitrates help a little in endurance efforts of 10 to 40 minutes. Take them 2 or 3 hours beforehand; the effect is greater in people who are not well trained.",
 "es": "Los nitratos de la remolacha ayudan algo en esfuerzos de resistencia de 10 a 40 minutos. Tómelos 2 o 3 horas antes; el efecto es mayor en personas poco entrenadas."
+},
+"7d790dec": {
+"en": "It makes you sleepy, sometimes in the morning too.",
+"es": "Da sueño, a veces también por la mañana."
 },
 "7d85a2b0": {
 "en": "The considerations for each medicine and each type of exercise are in the app and in the patient's document.",
@@ -9883,9 +10515,17 @@
 "en": "Postural dizziness is common; slow transitions with support.",
 "es": "Mareo postural frecuente; transiciones lentas con apoyo."
 },
+"7eb467c7": {
+"en": "They can damage the heart and the liver.",
+"es": "Pueden dañar el corazón y el hígado."
+},
 "7eb92538": {
 "en": "If you have atrial fibrillation, the pulse is irregular and unreliable for gauging intensity: use how hard the effort feels.",
 "es": "Si tiene fibrilación auricular, el pulso es irregular y poco fiable para medir la intensidad: use la sensación de esfuerzo."
+},
+"7ebf392a": {
+"en": "Tell your pharmacist everything you take. If your muscles ache, see your doctor.",
+"es": "Diga a su farmacéutico todo lo que toma. Si le duelen los músculos, consulte."
 },
 "7ec1dd73": {
 "en": "Arem H, et al. Leisure time physical activity and mortality: a detailed pooled analysis of the dose-response relationship. JAMA Intern Med. 2015;175:959-67",
@@ -9951,9 +10591,17 @@
 "en": "Shoulder flexibility",
 "es": "Flexibilidad de hombros"
 },
+"7fbf6445": {
+"en": "Exercise as usual and have your blood tests done.",
+"es": "Entrene con normalidad y vaya a sus analíticas."
+},
 "7fd85356": {
 "en": "Less range, alternating legs.",
 "es": "Menos recorrido, alternando las piernas."
+},
+"7fde6ca5": {
+"en": "It narrows the arteries slightly for a few hours.",
+"es": "Cierra un poco las arterias durante unas horas."
 },
 "8009baaf": {
 "en": "Squeezing a ball or a towel",
@@ -9978,6 +10626,10 @@
 "8024aaee": {
 "en": "Dizziness on standing, dry mouth, less sweating (poorer heat tolerance) and a faster pulse at rest. Train in a cool place and keep hydrated; the pulse may overestimate the real effort.",
 "es": "Mareo al ponerse de pie, boca seca, menos sudoración (peor tolerancia al calor) y pulso más rápido en reposo. Entrene en ambiente fresco e hidrátese; el pulso puede sobreestimar el esfuerzo real."
+},
+"8035443b": {
+"en": "It calms the immune system in lupus or arthritis.",
+"es": "Calma las defensas en el lupus o la artritis."
 },
 "803b6e09": {
 "en": "Start with light loads in the first weeks, without going to failure, and increase when you can do it with good technique.",
@@ -10051,9 +10703,17 @@
 "en": "NCCIH (royal jelly) · published cases of anaphylaxis",
 "es": "NCCIH (jalea real) · casos de anafilaxia publicados"
 },
+"812c5dcf": {
+"en": "Ask your cardiologist how far you can go. If you notice palpitations or feel dizzy, stop.",
+"es": "Pregunte a su cardiólogo hasta dónde puede llegar. Si nota palpitaciones o se marea, pare."
+},
 "81303ff0": {
 "en": "Clinical report: medication and exercise",
 "es": "Informe clínico: medicación y ejercicio"
+},
+"81488621": {
+"en": "When a craving comes, walk for 10 minutes.",
+"es": "Cuando le entren ganas, camine 10 minutos."
 },
 "814af82a": {
 "en": "Tolterodine",
@@ -10106,6 +10766,10 @@
 "81aaeafc": {
 "en": "Risk of falling because of postural dizziness and drowsiness; train with support.",
 "es": "Riesgo de caída por mareo postural y somnolencia; entrene con apoyo."
+},
+"81aba5f0": {
+"en": "It can cause sleepiness or dizziness.",
+"es": "Puede dar sueño o mareo."
 },
 "81cdacad": {
 "en": "Cornelissen 2013, J Am Heart Assoc",
@@ -10175,9 +10839,17 @@
 "en": "peak of the rapid-acting insulin: risk of hypoglycaemia if you do not reduce the dose or take carbohydrate",
 "es": "pico de la insulina rápida: riesgo de hipoglucemia si no reduce la dosis o toma hidratos"
 },
+"8275f949": {
+"en": "It relieves leg pain when walking caused by poor circulation.",
+"es": "Alivia el dolor de piernas al andar por mala circulación."
+},
 "82a25f59": {
 "en": "While you smoked, tobacco was speeding up the elimination of {farmacos}. After stopping, the effect may increase (for example, more dizziness or sleepiness): mention it to your doctor in case the dose needs adjusting.",
 "es": "Mientras fumaba, el tabaco aceleraba la eliminación de {farmacos}. Tras dejarlo, el efecto puede aumentar (por ejemplo, más mareo o sueño): coméntelo con su médico por si hay que ajustar la dosis."
+},
+"82ab7a2a": {
+"en": "You may retain fluid. Your bones get slightly weaker.",
+"es": "Puede retener líquido. Los huesos se debilitan un poco."
 },
 "82c4b9b0": {
 "en": "Supported row with a bottle",
@@ -10203,6 +10875,10 @@
 "en": "If you have a defibrillator (ICD): fitter and fewer shocks",
 "es": "Si lleva un desfibrilador (DAI): más forma y menos descargas"
 },
+"83003f23": {
+"en": "It cures an infection.",
+"es": "Cura una infección."
+},
 "832e4ad1": {
 "en": "Antidepressants that make you sleepy; they are often used for sleep. They can cause drowsiness in the morning. With trazodone, dizziness on getting up.",
 "es": "Antidepresivos que dan sueño; a menudo se usan para dormir. Pueden dar somnolencia por la mañana. Con trazodona, mareo al levantarse."
@@ -10227,9 +10903,17 @@
 "en": "Ivabradine",
 "es": "Ivabradina"
 },
+"8397f501": {
+"en": "Your pulse may be slow. Sometimes it causes dizziness.",
+"es": "El pulso puede ir lento. A veces da mareo."
+},
 "83b7359d": {
 "en": "A priority: 2–3 sessions a week with progressive loads, especially hip, spine (extension) and legs.",
 "es": "Prioritario: 2–3 sesiones semanales con cargas progresivas, especialmente cadera, columna (extensión) y piernas."
+},
+"83c38d01": {
+"en": "It treats gout.",
+"es": "Trata la gota."
 },
 "83cc0104": {
 "en": "SEN guideline on headache 2020",
@@ -10262,6 +10946,10 @@
 "841d8be2": {
 "en": "−4 to −8",
 "es": "−4 a −8"
+},
+"8424febb": {
+"en": "It causes sleepiness and may make you dizzy. It is easier to fall.",
+"es": "Da sueño y puede marear. Es más fácil caerse."
 },
 "8427a820": {
 "en": "At this dose dizziness, unsteadiness and drowsiness are more common: train well away from the dose and avoid activities with a risk of falling until you know how you tolerate it.",
@@ -10399,6 +11087,10 @@
 "en": "Timolol eye drops slow the pulse just like an oral beta-blocker: the pulse rises less than expected with effort and is no use for measuring intensity. Use how hard the effort feels. If you have asthma or notice more fatigue since you started using them, mention it to your ophthalmologist (there are alternatives).",
 "es": "El timolol en colirio frena el pulso igual que un betabloqueante oral: el pulso sube menos de lo esperado con el esfuerzo y no sirve para medir la intensidad. Use la sensación de esfuerzo. Si tiene asma o nota más fatiga desde que lo usa, coméntelo con su oftalmólogo (hay alternativas)."
 },
+"85b93ff1": {
+"en": "Your pulse rises less than normal. You may tire sooner at first.",
+"es": "El pulso sube menos de lo normal. Puede cansarse antes al principio."
+},
 "85bc3d3f": {
 "en": "Over-the-counter CBD is not harmless: it causes drowsiness, can alter liver enzymes and changes the levels of several medicines. Products do not always contain what the label says and some contain THC.",
 "es": "El CBD de venta libre no es inocuo: da somnolencia, puede alterar las enzimas del hígado y cambia los niveles de varios fármacos. Los productos no siempre llevan lo que dice la etiqueta y algunos contienen THC."
@@ -10406,6 +11098,10 @@
 "85c5dfbc": {
 "en": "EULAR 2018 physical activity",
 "es": "EULAR 2018 actividad física"
+},
+"85d1b10c": {
+"en": "It reduces sudden urges to pass urine.",
+"es": "Reduce las ganas urgentes de orinar."
 },
 "85d91164": {
 "en": "Alcohol and methotrexate",
@@ -10619,6 +11315,10 @@
 "en": "High potassium (hyperkalaemia).",
 "es": "Hiperpotasemia."
 },
+"8937dd1b": {
+"en": "Stand up slowly. Do not stop it suddenly.",
+"es": "Levántese despacio. No lo deje de golpe."
+},
 "893e793c": {
 "en": "Long cool-down, get up slowly, hydration; tamsulosin/doxazosin is better taken at night.",
 "es": "Enfriamiento largo, levantarse despacio, hidratación; la tamsulosina/doxazosina mejor por la noche."
@@ -10634,6 +11334,10 @@
 "8974b10c": {
 "en": "Tuberculosis and antiretroviral regimens coordinated by specialists.",
 "es": "Pauta antituberculosa y antirretroviral coordinadas por especialistas."
+},
+"89788f4b": {
+"en": "Do not look at your pulse and drink water. If you faint or notice palpitations, call 112.",
+"es": "No mire el pulso y beba agua. Si se desmaya o nota palpitaciones, llame al 112."
 },
 "89846600": {
 "en": "Herpes antivirals (aciclovir, valaciclovir, famciclovir)",
@@ -10795,9 +11499,17 @@
 "en": "Watch for muscle symptoms; seek advice if there is generalised pain or dark urine.",
 "es": "Vigilar síntomas musculares; consultar ante dolor generalizado u orina oscura."
 },
+"8bb1c764": {
+"en": "You pass more urine and lose water.",
+"es": "Orina más y pierde agua."
+},
 "8bb5a92d": {
 "en": "{0} days",
 "es": "{0} días"
+},
+"8bc0b851": {
+"en": "They are sold for tiredness or stress.",
+"es": "Se venden contra el cansancio o el estrés."
 },
 "8bc22333": {
 "en": "Valproic acid",
@@ -10963,9 +11675,17 @@
 "en": "Additive QT prolongation: risk of serious arrhythmia, higher with intense effort, low potassium or dehydration.",
 "es": "Prolongación del QT aditiva: riesgo de arritmia grave, mayor con esfuerzo intenso, hipopotasemia o deshidratación."
 },
+"8d4b3805": {
+"en": "Ask before taking it. You may test positive in a drug test.",
+"es": "Pregunte antes de tomarlo. Puede dar positivo en un control."
+},
 "8d505e65": {
 "en": "Blood pressure (systolic)",
 "es": "Tensión (sistólica)"
+},
+"8d694758": {
+"en": "Check your sugar before and after. Always carry fast sugar, such as juice.",
+"es": "Mida el azúcar antes y después. Lleve siempre azúcar rápido, como un zumo."
 },
 "8d6b6a6a": {
 "en": "Moving the neck: the head rests on the floor.",
@@ -10986,6 +11706,10 @@
 "8d921c1c": {
 "en": "Arms",
 "es": "Brazos"
+},
+"8d9f61af": {
+"en": "They do not replace your treatment. Ask before taking them.",
+"es": "No sustituyen a su tratamiento. Pregunte antes de tomarlos."
 },
 "8dac7abd": {
 "en": "2 × 10–12 each arm",
@@ -11071,6 +11795,10 @@
 "en": "Counting all falls (one person may fall several times): 850 per 1000 people without exercise and 655 with exercise, 195 fewer.",
 "es": "Contando todas las caídas (una persona puede caerse varias veces): 850 por cada 1000 personas sin ejercicio y 655 con ejercicio, 195 menos."
 },
+"8ed96bd8": {
+"en": "Walk: it prevents clots too. Do not strain the injection area for a while.",
+"es": "Camine: también evita coágulos. No haga fuerza con la zona del pinchazo ese rato."
+},
 "8edd9d97": {
 "en": "No limitation; with repaglinide, hypoglycaemia precautions.",
 "es": "Sin limitación; con repaglinida, precauciones de hipoglucemia."
@@ -11086,6 +11814,10 @@
 "8f0df39a": {
 "en": "Pain, tightness or burning in the chest, neck, jaw or arm.",
 "es": "Dolor, opresión o quemazón en el pecho, el cuello, la mandíbula o el brazo."
+},
+"8f0eb3af": {
+"en": "It helps insulin work better.",
+"es": "Ayuda a que la insulina funcione mejor."
 },
 "8f1655ab": {
 "en": "Hypoglycaemia and, on very low-carbohydrate diets, ketoacidosis.",
@@ -11110,6 +11842,10 @@
 "8f80027b": {
 "en": "Letting the band rise abruptly.",
 "es": "Dejar subir la banda de golpe."
+},
+"8f880950": {
+"en": "Do not exercise in the hours after taking it. Be careful with falls.",
+"es": "No entrene en las horas después de tomarlo. Tenga cuidado con las caídas."
 },
 "8f8e8fcf": {
 "en": "With reduced filtration, direct anticoagulants build up and the risk of bleeding is higher: precautions against knocks and falls are stricter and the dose must be adjusted to kidney function.",
@@ -11195,6 +11931,10 @@
 "en": "Glucomannan and satiating fibres",
 "es": "Glucomanano y fibras saciantes"
 },
+"90d64fa4": {
+"en": "It may lower blood pressure a little.",
+"es": "Puede bajar un poco la tensión."
+},
 "90de6156": {
 "en": "Indicated; in arthritis, work through a pain-free range and respect inflamed joints.",
 "es": "Indicado; en artritis, trabaje con amplitud sin dolor y respete las articulaciones inflamadas."
@@ -11266,6 +12006,10 @@
 "91cc21e3": {
 "en": "EMA HMPC (ginkgo) 4.5 · AEMPS SmPC 4.5",
 "es": "EMA HMPC (ginkgo) 4.5 · FT AEMPS 4.5"
+},
+"91d6ad97": {
+"en": "It relieves a cold or a cough.",
+"es": "Alivia el resfriado o la tos."
 },
 "91d934f3": {
 "en": "Vasodilators used in heart disease",
@@ -11431,6 +12175,14 @@
 "en": "Insulin",
 "es": "Insulina"
 },
+"942e0017": {
+"en": "You may need the toilet urgently after a fatty meal.",
+"es": "Puede tener prisa por ir al baño tras una comida grasa."
+},
+"94364afc": {
+"en": "Exercise as usual and drink water. If you get a rash, see a doctor right away.",
+"es": "Entrene con normalidad y beba agua. Si le sale un sarpullido, consulte enseguida."
+},
 "943853d1": {
 "en": "Rosas-Carrasco et al. Adaptation and validation of the FRAIL scale in Spanish (Mexico). J Am Med Dir Assoc 2016",
 "es": "Rosas-Carrasco et al. Adaptación y validación de la escala FRAIL en español (México). J Am Med Dir Assoc 2016"
@@ -11458,6 +12210,10 @@
 "9467bc3f": {
 "en": "No limitation. Breathe continuously; get up slowly.",
 "es": "Sin limitación. Respiración continua; incorpórese despacio."
+},
+"947369a3": {
+"en": "It prevents migraine attacks.",
+"es": "Evita las crisis de migraña."
 },
 "948aa190": {
 "en": "Pushing off with the leg that stays down.",
@@ -11507,6 +12263,10 @@
 "en": "famotidine scores 1; ranitidine scores 2",
 "es": "la famotidina puntúa 1; la ranitidina puntúa 2"
 },
+"9508651c": {
+"en": "Drink water. Do not exercise hard if you have not eaten. If you vomit or feel very ill, see a doctor that day.",
+"es": "Beba agua. No entrene fuerte si está sin comer. Si vomita o se encuentra muy mal, consulte ese día."
+},
 "9508c891": {
 "en": "Cetirizine can cause some drowsiness in sensitive people; bilastine and loratadine do not. Useful for rhinitis when exercising outdoors.",
 "es": "Cetirizina puede dar algo de somnolencia en personas sensibles; bilastina y loratadina no. Útiles para la rinitis del ejercicio al aire libre."
@@ -11522,6 +12282,10 @@
 "95105360": {
 "en": "Magnesium can cause diarrhoea at high doses; take it apart from exercise and from other medicines (levothyroxine, antibiotics) by at least 2 hours.",
 "es": "El magnesio puede dar diarrea a dosis altas; tómelo separado del ejercicio y de otros fármacos (levotiroxina, antibióticos) al menos 2 horas."
+},
+"952e0912": {
+"en": "They are products to perform better.",
+"es": "Son productos para rendir más."
 },
 "9547aada": {
 "en": "May lower blood pressure (dizziness, especially when standing up or when finishing exercise)",
@@ -11683,6 +12447,10 @@
 "en": "Exercise is almost never contraindicated: it is adapted.",
 "es": "El ejercicio casi nunca está contraindicado: se adapta."
 },
+"97a77586": {
+"en": "It lowers blood pressure by opening the arteries.",
+"es": "Baja la tensión abriendo las arterias."
+},
 "97a99d6a": {
 "en": "Normal potassium and magnesium; avoid intense effort on ondansetron days.",
 "es": "Potasio y magnesio normales; evite el esfuerzo intenso los días de ondansetrón."
@@ -11730,6 +12498,10 @@
 "983c4148": {
 "en": "Smith BE et al. Br J Sports Med 2017;51:1679-87",
 "es": "Smith BE et al. Br J Sports Med 2017;51:1679-87"
+},
+"983fabd4": {
+"en": "It lowers blood pressure a lot by opening the arteries.",
+"es": "Baja mucho la tensión abriendo las arterias."
 },
 "984be5cb": {
 "en": "Anticholinergic effect (dryness, less sweating, confusion in older people)",
@@ -11895,6 +12667,10 @@
 "en": "Breathe continuously, breathing out as you push",
 "es": "Respirar de forma continua, soltando el aire al empujar"
 },
+"9a84e32c": {
+"en": "It replaces salts your body loses.",
+"es": "Repone sales que su cuerpo pierde."
+},
 "9a9cba35": {
 "en": "Measure your blood pressure at rest from time to time and note it in the diary.",
 "es": "Mídase la tensión en reposo de vez en cuando y anótela en el diario."
@@ -11935,6 +12711,10 @@
 "en": "Very light weight or no weight.",
 "es": "Peso muy ligero o sin peso."
 },
+"9b2bf6d8": {
+"en": "With a fever or a chesty cough, rest. Decongestants raise blood pressure.",
+"es": "Con fiebre o tos en el pecho, descanse. Los que descongestionan suben la tensión."
+},
 "9b4277a0": {
 "en": "Do not add new medicines without mentioning it: some antibiotics and antifungals raise the risk.",
 "es": "No añada fármacos nuevos sin comentarlo: algunos antibióticos y antifúngicos suben el riesgo."
@@ -11970,6 +12750,10 @@
 "9b6cd93b": {
 "en": "No bouncing and no pain: only until you feel a slight pull.",
 "es": "Sin rebotes y sin dolor: solo hasta notar que tira un poco."
+},
+"9b7c829e": {
+"en": "Do strength exercise two or three days a week. That is what helps most.",
+"es": "Haga fuerza dos o tres días por semana. Es lo que más ayuda."
 },
 "9b7fbfcf": {
 "en": "Hydromorphone",
@@ -12022,6 +12806,10 @@
 "9c31947c": {
 "en": "Ginkgo might lower the seizure threshold and the levels of some antiepileptics.",
 "es": "El ginkgo podría bajar el umbral de las crisis y los niveles de algunos antiepilépticos."
+},
+"9c45ee73": {
+"en": "On those days do something gentle. Avoid heat and drink water.",
+"es": "Esos días haga algo suave. Evite el calor y beba agua."
 },
 "9c466e70": {
 "en": "Opposite effects: the anticholinergic cancels out part of the cognitive benefit.",
@@ -12191,6 +12979,10 @@
 "en": "BALANCE",
 "es": "EQUILIBRIO"
 },
+"9e3a9448": {
+"en": "It is an injection that organises thinking for weeks.",
+"es": "Es una inyección que ordena el pensamiento durante semanas."
+},
 "9e4352c5": {
 "en": "Methotrexate",
 "es": "Metotrexato"
@@ -12243,6 +13035,10 @@
 "en": "Zoledronic acid",
 "es": "Ácido zoledrónico"
 },
+"9ed1f14e": {
+"en": "If you have had breast cancer, ask before taking them.",
+"es": "Si ha tenido cáncer de mama, pregunte antes de tomarlas."
+},
 "9eda3908": {
 "en": "Co-trimoxazole raises potassium, especially if you also take an ACE inhibitor/ARB or spironolactone: avoid potassium supplements and seek advice if you have weakness or palpitations.",
 "es": "Cotrimoxazol sube el potasio, sobre todo si además toma IECA/ARA-II o espironolactona: evite suplementos de potasio y consulte ante debilidad o palpitaciones."
@@ -12250,6 +13046,14 @@
 "9eee2b82": {
 "en": "Additive vasodilation: dizziness and syncope on standing.",
 "es": "Vasodilatación aditiva: mareo y síncope al incorporarse."
+},
+"9f1a9854": {
+"en": "Exercise as usual. If you notice palpitations or feel very tired, ask for a blood test.",
+"es": "Entrene con normalidad. Si nota palpitaciones o mucho cansancio, pida una analítica."
+},
+"9f221a3b": {
+"en": "It dries the skin, which burns in the sun. Your muscles may ache.",
+"es": "Seca la piel, que se quema con el sol. Pueden doler los músculos."
 },
 "9f42d867": {
 "en": "Turning the whole body abruptly.",
@@ -12275,9 +13079,21 @@
 "en": "Roflumilast can cause diarrhoea, weight loss and tiredness: look after your food intake and hydration if you train.",
 "es": "Roflumilast puede dar diarrea, pérdida de peso y cansancio: cuide la ingesta y la hidratación si entrena."
 },
+"9f9e668b": {
+"en": "Your heart may beat a bit faster for a while.",
+"es": "El corazón puede ir algo más rápido un rato."
+},
 "9fa6229d": {
 "en": "Itraconazole can worsen heart failure: if you notice more breathlessness or leg swelling, seek advice.",
 "es": "Itraconazol puede empeorar la insuficiencia cardíaca: si nota más falta de aire o hinchazón de piernas, consulte."
+},
+"9fa91739": {
+"en": "It helps you breathe better.",
+"es": "Ayuda a respirar mejor."
+},
+"9fad1995": {
+"en": "With diarrhoea or vomiting, do not exercise: drink and rest.",
+"es": "Con diarrea o vómitos no entrene: beba y descanse."
 },
 "9fb1e4ce": {
 "en": "Start small and build up slowly: 10 minutes almost every day is better than an hour one day and nothing the rest.",
@@ -12379,6 +13195,10 @@
 "en": "falls in the last year",
 "es": "caídas en el último año"
 },
+"a115a7cd": {
+"en": "Move every day: it also improves mood. Ask before taking a supplement.",
+"es": "Muévase cada día: también mejora el ánimo. Pregunte antes de tomar un suplemento."
+},
 "a128988a": {
 "en": "Antacids stop many medicines from being absorbed properly, such as iron, levothyroxine, quinolones or bisphosphonates. Take them 2–4 hours apart.",
 "es": "Los antiácidos impiden absorber bien muchos fármacos, como hierro, levotiroxina, quinolonas o bifosfonatos. Tómelos con 2–4 horas de separación."
@@ -12406,6 +13226,10 @@
 "a17d62c0": {
 "en": "Statin + fibrate",
 "es": "Estatina + fibrato"
+},
+"a17d8ebd": {
+"en": "Your pulse rises less than normal.",
+"es": "El pulso sube menos de lo normal."
 },
 "a18c4709": {
 "en": "Drowsiness and dizziness (cough suppressants, the antihistamines in cold and flu remedies) increase the risk of falling in older people: do balance work with support or postpone it while you are taking them.",
@@ -12519,6 +13343,10 @@
 "en": "Complex interaction with acenocoumarol; reduces DOACs.",
 "es": "Interacción compleja con acenocumarol; reduce ACOD."
 },
+"a3035e3b": {
+"en": "It calms the immune system in diseases such as arthritis.",
+"es": "Calma las defensas en enfermedades como la artritis."
+},
 "a3059d44": {
 "en": "Vardenafil",
 "es": "Vardenafilo"
@@ -12550,6 +13378,14 @@
 "a3365475": {
 "en": "Other antiepileptics (lacosamide, zonisamide, brivaracetam, perampanel, phenytoin, phenobarbital)",
 "es": "Otros antiepilépticos (lacosamida, zonisamida, brivaracetam, perampanel, fenitoína, fenobarbital)"
+},
+"a338fa1a": {
+"en": "Use it every day even if you feel well. Rinse your mouth afterwards.",
+"es": "Úselo todos los días aunque esté bien. Enjuáguese la boca después."
+},
+"a341e75b": {
+"en": "It lowers blood pressure and protects the heart and kidneys.",
+"es": "Baja la tensión y protege el corazón y el riñón."
 },
 "a34fd825": {
 "en": "The pulse responds normally. Long warm-up (10 minutes) and progression up to the threshold you have been given.",
@@ -12619,6 +13455,10 @@
 "en": "Fast only on the way up. The set ends when you can no longer rise fast, not when you cannot do any more.",
 "es": "Rápido solo al subir. La serie termina cuando ya no sube rápido, no cuando no puede más."
 },
+"a45a27ea": {
+"en": "Exercise as usual. Iron can turn your stools black.",
+"es": "Entrene con normalidad. El hierro puede dejar las heces negras."
+},
 "a46cea13": {
 "en": "Metformin",
 "es": "Metformina"
@@ -12639,6 +13479,10 @@
 "en": "Dizziness on getting up or when I finish",
 "es": "Mareo al levantarme o al terminar"
 },
+"a4e6d1db": {
+"en": "It replaces the missing male hormone.",
+"es": "Repone la hormona masculina que falta."
+},
 "a4fd7043": {
 "en": "Cyclobenzaprine",
 "es": "Ciclobenzaprina"
@@ -12650,6 +13494,10 @@
 "a518fe49": {
 "en": "pain points (out of 100), knee",
 "es": "puntos de dolor (de 100), rodilla"
+},
+"a51cf3e2": {
+"en": "It replaces the hormone your thyroid is missing.",
+"es": "Sustituye a la hormona que le falta al tiroides."
 },
 "a523d43a": {
 "en": "How many days of strength work a week?",
@@ -12682,6 +13530,10 @@
 "a570b366": {
 "en": "Ramos et al. CRIDECO Anticholinergic Load Scale: an updated anticholinergic burden scale. J Pers Med 2022",
 "es": "Ramos et al. CRIDECO Anticholinergic Load Scale: an updated anticholinergic burden scale. J Pers Med 2022"
+},
+"a5a75661": {
+"en": "It relieves pain in one area, on the skin.",
+"es": "Alivia el dolor en una zona, sobre la piel."
 },
 "a5acf2cb": {
 "en": "Rotating the hip as you lift the leg.",
@@ -12731,6 +13583,10 @@
 "en": "ESC/ERS: supervised rehabilitation",
 "es": "ESC/ERS: rehabilitación supervisada"
 },
+"a6498269": {
+"en": "With diabetes medicines, your sugar may drop too much.",
+"es": "Con medicación para la diabetes, el azúcar puede bajar demasiado."
+},
 "a67c58e6": {
 "en": "only cinnarizine is on the scale (1); flunarizine is not",
 "es": "solo la cinarizina figura en la escala (1); la flunarizina, no"
@@ -12742,6 +13598,10 @@
 "a68a2ac8": {
 "en": "No increased risk",
 "es": "Sin riesgo aumentado"
+},
+"a68a8ae2": {
+"en": "Work on balance with support. Do not swim alone.",
+"es": "Trabaje el equilibrio con apoyo. No nade solo."
 },
 "a6a96de6": {
 "en": "Straighten the leg and hold for 2 s, 2 × 10 each side",
@@ -12787,6 +13647,10 @@
 "en": "Does not suggest sarcopenia",
 "es": "No sugiere sarcopenia"
 },
+"a72726ed": {
+"en": "It lowers blood pressure and helps the heart without losing potassium.",
+"es": "Baja la tensión y ayuda al corazón sin perder potasio."
+},
 "a72b6977": {
 "en": "Protein powder (whey, casein, plant-based)",
 "es": "Proteína en polvo (suero, caseína, vegetal)"
@@ -12826,6 +13690,10 @@
 "a783ec92": {
 "en": "At high doses vitamin E can add a little to bleeding.",
 "es": "A dosis altas la vitamina E puede sumar algo de sangrado."
+},
+"a7911910": {
+"en": "Rest that day. If you notice chest pain, call 112.",
+"es": "Descanse ese día. Si nota dolor en el pecho, llame al 112."
 },
 "a798617c": {
 "en": "Physical activity vital sign",
@@ -13123,6 +13991,10 @@
 "en": "Avoid regular NSAID use; paracetamol.",
 "es": "Evitar AINE de forma habitual; paracetamol."
 },
+"ab56ce29": {
+"en": "If your chest hurts, stop. If it does not go away in 5 minutes, call 112.",
+"es": "Si le duele el pecho, pare. Si no se le pasa en 5 minutos, llame al 112."
+},
 "ab710b04": {
 "en": "Less range; sit down onto a high chair.",
 "es": "Menos recorrido; siéntese en una silla alta."
@@ -13183,6 +14055,10 @@
 "en": "Most frequent groups: {0}.",
 "es": "Grupos más frecuentes: {0}."
 },
+"abe7a45c": {
+"en": "It organises thinking or calms agitation.",
+"es": "Ordena el pensamiento o calma la agitación."
+},
 "abf1ef04": {
 "en": "With your arms up, add a gentle lean to each side.",
 "es": "Con los brazos arriba, añada una inclinación suave a cada lado."
@@ -13227,6 +14103,10 @@
 "en": "recurrence of depression, anxiety, irritability and insomnia; also consider headache, malaise and digestive symptoms",
 "es": "reaparición de la depresión, ansiedad, irritabilidad e insomnio; valorar también cefalea, malestar y síntomas digestivos"
 },
+"ac8cb116": {
+"en": "Carry your spray if it has been prescribed. If your chest hurts, stop. If it does not go away in 5 minutes, call 112.",
+"es": "Lleve su espray si se lo han recetado. Si le duele el pecho, pare. Si no se le pasa en 5 minutos, llame al 112."
+},
 "ac9f2a71": {
 "en": "It does not slow the elimination of other medicines the way ritonavir-boosted ones do, so it has fewer interactions. In the first weeks watch for skin rashes and fever.",
 "es": "No frena la eliminación de otros fármacos como los potenciados con ritonavir, así que tiene menos interacciones. Las primeras semanas vigile erupciones en la piel y fiebre."
@@ -13266,6 +14146,10 @@
 "ad2adecf": {
 "en": "DPP-4 inhibitors (sitagliptin, linagliptin, vildagliptin)",
 "es": "Inhibidores de DPP-4 (sitagliptina, linagliptina, vildagliptina)"
+},
+"ad2f9b74": {
+"en": "It provides iron, calcium or vitamin D.",
+"es": "Aporta hierro, calcio o vitamina D."
 },
 "ad462656": {
 "en": "; with an ICD, pulse < {0} bpm",
@@ -13331,6 +14215,10 @@
 "en": "Exercise is indicated; what changes is avoiding knocks and falls. That is why balance is so important for you.",
 "es": "El ejercicio está indicado; lo que cambia es evitar golpes y caídas. Por eso el equilibrio es tan importante para usted."
 },
+"ae0efeee": {
+"en": "It lowers uric acid to prevent gout.",
+"es": "Baja el ácido úrico para evitar la gota."
+},
 "ae2ce491": {
 "en": "Watch the pulse; consider an ophthalmological alternative.",
 "es": "Vigilar pulso; valorar alternativa oftalmológica."
@@ -13351,9 +14239,21 @@
 "en": "<div class=\"hc-cab\"><div><h1>What we have talked about</h1><p>Your plan to move more, taking your medication into account.</p></div><p>{0}<br><span class=\"hc-nombre\">Name: </span></p></div>\n  <section class=\"hc-obj\"><h2>My goal for the coming weeks</h2><p>{1}</p></section>\n  {2}\n  {3}\n  <div class=\"hc-dos\"><section><h2>With my medication, take care with</h2><ul>{4}</ul></section>\n  <section class=\"hc-alarma\"><h2>Stop and seek advice if you notice</h2><ul>{5}</ul></section></div>\n  {6}\n  <section class=\"hc-rev\"><h2>Next review</h2><p>In {7} weeks, around {8}. Record what you do in the app and bring it to your appointment.</p></section>\n  <p class=\"hc-pie\">Pauta Activa · v{9} · For guidance only: it does not replace your doctor's assessment.</p>",
 "es": "<div class=\"hc-cab\"><div><h1>Lo que hemos hablado</h1><p>Su plan para moverse más, con su medicación en cuenta.</p></div><p>{0}<br><span class=\"hc-nombre\">Nombre: </span></p></div>\n  <section class=\"hc-obj\"><h2>Mi objetivo para las próximas semanas</h2><p>{1}</p></section>\n  {2}\n  {3}\n  <div class=\"hc-dos\"><section><h2>Con mi medicación, cuidado con</h2><ul>{4}</ul></section>\n  <section class=\"hc-alarma\"><h2>Pare y consulte si nota</h2><ul>{5}</ul></section></div>\n  {6}\n  <section class=\"hc-rev\"><h2>Próxima revisión</h2><p>Dentro de {7} semanas, hacia el {8}. Anote lo que hace en la aplicación y tráigalo a la consulta.</p></section>\n  <p class=\"hc-pie\">Pauta Activa · v{9} · Orientativo: no sustituye la valoración de su médico.</p>"
 },
+"ae503135": {
+"en": "It helps you sleep or relieves allergy with hardly any sleepiness.",
+"es": "Ayuda a dormir o alivia la alergia sin dar apenas sueño."
+},
 "ae678900": {
 "en": "Additive risk of hypoglycaemia.",
 "es": "Riesgo aditivo de hipoglucemia."
+},
+"ae728764": {
+"en": "It helps with erections or with passing urine.",
+"es": "Ayuda a la erección o a orinar mejor."
+},
+"ae7d667f": {
+"en": "You pass more urine. With heat or sweat you may feel dizzy or get cramps.",
+"es": "Orina más. Con calor o sudor puede marearse o tener calambres."
 },
 "ae8023ea": {
 "en": "The elbow stays close to the body: only the forearm moves.",
@@ -13387,6 +14287,10 @@
 "en": "Atorvastatin",
 "es": "Atorvastatina"
 },
+"aea6684a": {
+"en": "Do not exceed the daily dose you were given. Check whether your other medicines also contain it.",
+"es": "No pase de la dosis diaria que le han dicho. Mire si otros medicamentos también lo llevan."
+},
 "aeaa7be0": {
 "en": "GOLD 2024 / pulmonary rehabilitation",
 "es": "GOLD 2024 / rehabilitación respiratoria"
@@ -13402,6 +14306,10 @@
 "aeecfb5e": {
 "en": "Cool down for 5–10 minutes at the end, without stopping abruptly.",
 "es": "Enfríe 5–10 minutos al final, sin pararse de golpe."
+},
+"aeed308b": {
+"en": "It lowers sugar after eating.",
+"es": "Baja el azúcar después de comer."
 },
 "aef38e7f": {
 "en": "If you hold your breath while straining (what is called the Valsalva manoeuvre), blood pressure shoots up for a few seconds.",
@@ -13463,6 +14371,10 @@
 "en": "Trying to get up without first bringing one foot forward.",
 "es": "Intentar levantarse sin adelantar antes un pie."
 },
+"af853202": {
+"en": "Stand up slowly, drink water and avoid strong heat.",
+"es": "Levántese despacio, beba agua y evite el calor fuerte."
+},
 "af89c7e7": {
 "en": "Fewer admissions",
 "es": "Menos ingresos"
@@ -13507,9 +14419,17 @@
 "en": "Considerations by medicine",
 "es": "Consideraciones por fármaco"
 },
+"b03188a9": {
+"en": "Your pulse rises less. Your skin burns very easily.",
+"es": "El pulso sube menos. La piel se quema con mucha facilidad."
+},
 "b031f895": {
 "en": "At treatment doses (shingles, genital herpes) the medicine is cleared by the kidneys and can harm them if you become dehydrated: drink plenty of water (if you have a fluid limit because of your heart or kidneys, stick to the one you have been given) and avoid exercising in the heat while the treatment lasts, especially if you are older or have reduced kidney function.",
 "es": "A dosis de tratamiento (zóster, herpes genital) el fármaco se elimina por el riñón y puede dañarlo si se deshidrata: beba abundante agua (si tiene un límite de líquidos por el corazón o el riñón, el que le hayan marcado) y evite entrenar con calor mientras dure el tratamiento, sobre todo si es mayor o tiene la función renal reducida."
+},
+"b039dc11": {
+"en": "Exercise as usual.",
+"es": "Entrene con normalidad."
 },
 "b03bc1e7": {
 "en": "5 days/week (min. 3)",
@@ -13567,6 +14487,10 @@
 "en": "Text for the clinical record",
 "es": "Texto para la historia clínica"
 },
+"b105cc3f": {
+"en": "Use it when exercising if you have been told to. Do not change the flow on your own or go near flames.",
+"es": "Úselo al hacer ejercicio si se lo han indicado. No cambie el flujo por su cuenta ni se acerque a llamas."
+},
 "b10eb78a": {
 "en": "The peak effect is in the 2–4 hours after the dose: avoid training in that window (need to urinate, drop in blood pressure). The usual approach is to take it in the morning and train mid-morning or in the afternoon.",
 "es": "El efecto máximo es en las 2–4 horas siguientes a la toma: evite entrenar en esa ventana (necesidad de orinar, bajada de tensión). Lo habitual es tomarlo por la mañana y entrenar a media mañana o por la tarde."
@@ -13610,6 +14534,10 @@
 "b15fb4d2": {
 "en": "Legs and back extensors; no loaded spinal flexion",
 "es": "Piernas y extensores de la espalda; sin flexiones de columna con carga"
+},
+"b18875c9": {
+"en": "With asthma under control, you exercise better.",
+"es": "Con el asma controlada, se entrena mejor."
 },
 "b190da63": {
 "en": "Possible additional drop in blood pressure. Long-acting nitrates were used alongside vericiguat in the main trial with no sign of risk; sublingual nitroglycerin has not been well studied.",
@@ -13722,6 +14650,10 @@
 "b27b9138": {
 "en": "Reading the image… {0} %",
 "es": "Leyendo la imagen… {0} %"
+},
+"b27e0994": {
+"en": "Eat well first. Ask if it mixes badly with your medicines.",
+"es": "Coma bien primero. Pregunte si se mezcla mal con su medicación."
 },
 "b2a0d3b2": {
 "en": "To gain muscle it is enough to reach about 1.6 g of protein per kilo per day, counting food; more adds nothing. Spread it over 3 or 4 servings of 20 to 40 g. The shake is food, not medicine: it is not essential.",
@@ -13943,6 +14875,10 @@
 "en": "Testosterone (replacement)",
 "es": "Testosterona (sustitutiva)"
 },
+"b53b7d10": {
+"en": "They provide a missing vitamin or mineral.",
+"es": "Aportan una vitamina o un mineral que falta."
+},
 "b55fac26": {
 "en": "Above 300 mg a day (about 450 IU), vitamin E can increase bleeding if you take anticoagulants or antiplatelets. It has not been shown to protect the heart or improve performance.",
 "es": "Por encima de 300 mg al día (unas 450 UI), la vitamina E puede aumentar el sangrado si toma anticoagulantes o antiagregantes. No ha demostrado proteger el corazón ni mejorar el rendimiento."
@@ -14019,9 +14955,17 @@
 "en": "Pelvic floor training and weight loss reduce urinary symptoms.",
 "es": "El entrenamiento del suelo pélvico y la pérdida de peso reducen los síntomas urinarios."
 },
+"b6790f1a": {
+"en": "Do not look at your pulse. Avoid strong heat and drink water.",
+"es": "No mire el pulso. Evite el calor fuerte y beba agua."
+},
 "b68029b6": {
 "en": "Thyroid hormone replacement. Well adjusted, it does not interfere with exercise; poorly adjusted, it changes the pulse, heat tolerance and strength.",
 "es": "Hormona tiroidea de sustitución. Bien ajustada no interfiere con el ejercicio; mal ajustada cambia el pulso, la tolerancia al calor y la fuerza."
+},
+"b68dd0e8": {
+"en": "Your sugar may drop too much with exercise.",
+"es": "El azúcar puede bajar demasiado con el ejercicio."
 },
 "b68e0e3d": {
 "en": "Lawford 2024, Cochrane (knee)",
@@ -14063,9 +15007,17 @@
 "en": "Training in intense heat or without water to hand.",
 "es": "Entrenar con calor intenso o sin agua a mano."
 },
+"b6da084d": {
+"en": "Your pulse does not tell you how hard you are working.",
+"es": "El pulso no sirve para saber si se esfuerza mucho."
+},
 "b6ed728f": {
 "en": "Sit with your hands on your thighs and one foot slightly in front of the other.",
 "es": "Siéntese con las manos sobre los muslos y un pie un poco por delante del otro."
+},
+"b6efc57e": {
+"en": "It can raise blood pressure or turn your urine orange.",
+"es": "Puede subir la tensión o teñir la orina de naranja."
 },
 "b6fa641b": {
 "en": "Very slow. Do not train today and seek advice, unless your doctor already knows about that pulse and you feel well. With dizziness, fainting or chest pain, call 112.",
@@ -14114,6 +15066,10 @@
 "b79152b9": {
 "en": "Entacapone / opicapone (COMT inhibitors)",
 "es": "Entacapona / opicapona (ICOMT)"
+},
+"b796611f": {
+"en": "Do not exercise with a fever. Tell your pharmacist everything you take.",
+"es": "Con fiebre no entrene. Diga a su farmacéutico todo lo que toma."
 },
 "b7b97839": {
 "en": "Seek advice before taking it.",
@@ -14187,6 +15143,10 @@
 "en": "Take it on an empty stomach, 30–60 minutes before breakfast. You can train in that interval without any problem.",
 "es": "Tómela en ayunas, 30–60 minutos antes del desayuno. Puede entrenar en ese intervalo sin problema."
 },
+"b87190b0": {
+"en": "Do exercise, but without knocks or falls. If you hit your head, go to the emergency department.",
+"es": "Haga ejercicio, pero sin golpes ni caídas. Si se golpea la cabeza, vaya a urgencias."
+},
 "b884ea57": {
 "en": "Do not combine this medicine with very low-carbohydrate diets or prolonged fasting and intense exercise: ketoacidosis with normal glucose can appear. Nausea, vomiting, abdominal pain or rapid breathing after exercise mean you must seek advice.",
 "es": "No combine este fármaco con dietas muy bajas en hidratos o ayunos prolongados y ejercicio intenso: puede aparecer cetoacidosis con glucosa normal. Náuseas, vómitos, dolor abdominal o respiración acelerada tras el ejercicio obligan a consultar."
@@ -14214,6 +15174,10 @@
 "b8d4ca89": {
 "en": "Pregabalin",
 "es": "Pregabalina"
+},
+"b8ebe073": {
+"en": "Slow down little by little and drink water. Stand up slowly.",
+"es": "Baje el ritmo poco a poco y beba agua. Levántese despacio."
 },
 "b8f8124d": {
 "en": "They remove fluid and salts powerfully. What matters for exercise is hydration, potassium and planning the time of the session around the dose.",
@@ -14267,9 +15231,17 @@
 "en": "With intensive exercise (5 or 6 sessions a week) and diet",
 "es": "Con ejercicio intensivo (5 o 6 sesiones por semana) y dieta"
 },
+"b962fa1f": {
+"en": "It relieves vertigo.",
+"es": "Alivia el vértigo."
+},
 "b969dae9": {
 "en": "Respiratory depression, deep sedation and risk of death.",
 "es": "Depresión respiratoria, sedación profunda y riesgo de muerte."
+},
+"b96f47d4": {
+"en": "We do not recommend them. They test positive in a drug test.",
+"es": "No los recomendamos. Dan positivo en un control."
 },
 "b9751977": {
 "en": "At home counts too: the chair, a step or dancing. In the heat, early in the morning and with water.",
@@ -14315,6 +15287,10 @@
 "en": "Next to a wall or chair, 10–20 s each leg, 3 times",
 "es": "Junto a una pared o silla, 10–20 s cada pierna, 3 veces"
 },
+"b9e6bd68": {
+"en": "It protects the stomach.",
+"es": "Protege el estómago."
+},
 "b9f1ce66": {
 "en": "Drink water and avoid training in the hours of peak effect of the dose and in the first days after a dose change.",
 "es": "Beba agua y evite entrenar en las horas de máximo efecto de la dosis y los primeros días tras un cambio de dosis."
@@ -14359,6 +15335,10 @@
 "en": "Drink before, during and after exercise. Loss of potassium and magnesium promotes cramps and, in extreme cases, arrhythmias. If you have frequent cramps, weakness or palpitations, mention it to your doctor (you may need a blood test).",
 "es": "Beba antes, durante y después del ejercicio. La pérdida de potasio y magnesio favorece calambres y, en casos extremos, arritmias. Si tiene calambres frecuentes, debilidad o palpitaciones, coméntelo con su médico (puede necesitar un análisis)."
 },
+"ba6fb64d": {
+"en": "It causes sleepiness and mixes badly with some medicines.",
+"es": "Da sueño y se mezcla mal con algunos medicamentos."
+},
 "ba773c83": {
 "en": "Numbers do not tell the whole story: if you feel unwell, do not train even if they look fine. And if they look fine but are not your usual ones, mention it.",
 "es": "Los números no lo dicen todo: si se encuentra mal, no entrene aunque salgan bien. Y si le salen bien pero no son los suyos de siempre, coméntelo."
@@ -14383,6 +15363,10 @@
 "en": "Dropping into the seat instead of lowering under control.",
 "es": "Dejarse caer al sentarse en lugar de bajar controlando."
 },
+"babed5a1": {
+"en": "It is tiring. The skin of your hands and feet may be sensitive.",
+"es": "Cansa. Puede tener la piel de manos y pies sensible."
+},
 "bac02af3": {
 "en": "Nothing specific because of the medication.",
 "es": "Nada específico por la medicación."
@@ -14394,6 +15378,10 @@
 "bac707a3": {
 "en": "Avoid, or reduce azathioprine to 25 % with haematological monitoring.",
 "es": "Evitar o reducir azatioprina al 25 % con control hematológico."
+},
+"badc946d": {
+"en": "Start gently and build up little by little. If the pain is strong or your urine is dark, see a doctor that day.",
+"es": "Empiece suave y suba poco a poco. Si el dolor es fuerte o la orina es oscura, consulte ese día."
 },
 "bae31d8f": {
 "en": "AEMPS SmPC 4.3/4.4 · EMA 2013 (diclofenac)",
@@ -14487,6 +15475,14 @@
 "en": "Sacubitril/valsartan",
 "es": "Sacubitrilo/valsartán"
 },
+"bc3e1735": {
+"en": "Drink water and stand up slowly. If you have a fever, mouth sores or a sore throat, go to the emergency department.",
+"es": "Beba agua y levántese despacio. Si tiene fiebre, llagas en la boca o dolor de garganta, vaya a urgencias."
+},
+"bc54e705": {
+"en": "Timolol drops can slow your pulse a little and cause breathlessness if you have asthma.",
+"es": "Las gotas de timolol pueden frenar algo el pulso y dar ahogo si tiene asma."
+},
 "bc6b26fd": {
 "en": "Knowler et al., N Engl J Med 2002 (Diabetes Prevention Program)",
 "es": "Knowler et al., N Engl J Med 2002 (Diabetes Prevention Program)"
@@ -14494,6 +15490,10 @@
 "bc74e9e6": {
 "en": "osteoarthritis",
 "es": "artrosis"
+},
+"bc78c941": {
+"en": "You may be tired. It changes the effect of other medicines.",
+"es": "Puede estar cansado. Cambia el efecto de otros medicamentos."
 },
 "bc7fb1e9": {
 "en": "Solifenacin",
@@ -14547,6 +15547,10 @@
 "en": "Physiotherapy to learn adapted strength and impact work.",
 "es": "Fisioterapia para aprender la fuerza y el impacto adaptados."
 },
+"bd0f5959": {
+"en": "It lowers blood pressure.",
+"es": "Baja la tensión."
+},
 "bd13b79e": {
 "en": "The review gives the difference (how many people need to be treated to avoid one case), not the figures for each group: that is why there are not two columns here.",
 "es": "La revisión da la diferencia (a cuántas personas hay que tratar para evitar un caso), no las cifras de cada grupo: por eso aquí no hay dos columnas."
@@ -14558,6 +15562,10 @@
 "bd268760": {
 "en": "Moving is safe for the great majority, even with heart disease. Even so, there are signs that mean you must stop.",
 "es": "Moverse es seguro para la gran mayoría, incluso con enfermedades del corazón. Aun así, hay señales que obligan a parar."
+},
+"bd270e31": {
+"en": "Do not exercise in the hours after taking it. Work on balance with support.",
+"es": "No entrene en las horas después de tomarla. Trabaje el equilibrio con apoyo."
 },
 "bd3e3916": {
 "en": "Reaches 150 minutes",
@@ -14598,6 +15606,10 @@
 "bdaf63d1": {
 "en": "When an episode ends or during the adverts.",
 "es": "Al acabar un capítulo o en los anuncios."
+},
+"bdb39098": {
+"en": "It keeps the heart's rhythm.",
+"es": "Mantiene el ritmo del corazón."
 },
 "bdbfafb4": {
 "en": "ESC guideline on atrial fibrillation 2024",
@@ -14875,6 +15887,10 @@
 "en": "Cochrane review of 44 trials (5783 people)",
 "es": "Revisión Cochrane de 44 ensayos (5783 personas)"
 },
+"c08d6c2a": {
+"en": "It lowers cholesterol.",
+"es": "Baja el colesterol."
+},
 "c0a0de67": {
 "en": "You take {n} medicines with an anticholinergic effect (dryness, less sweating, constipation and, in older people, confusion and falls). Take care in the heat and have your medication reviewed by your doctor, especially if you are over 65.",
 "es": "Toma {n} fármacos con efecto anticolinérgico (sequedad, menos sudoración, estreñimiento y, en mayores, confusión y caídas). Cuidado con el calor y revisión de la medicación con su médico, sobre todo si tiene más de 65 años."
@@ -14886,6 +15902,10 @@
 "c0c6955b": {
 "en": "Non-selective ones, more than selective ones.",
 "es": "Los no selectivos, más que los selectivos."
+},
+"c0c7b306": {
+"en": "Some speed up the pulse and others cause sleepiness.",
+"es": "Unas aceleran el pulso y otras dan sueño."
 },
 "c0cd859f": {
 "en": "Avoid the NSAID; if it is essential, a few days only, hydration and monitoring of potassium and creatinine.",
@@ -14931,6 +15951,10 @@
 "en": "of visceral fat without losing weight",
 "es": "de grasa visceral sin bajar de peso"
 },
+"c12de02c": {
+"en": "You may bruise more.",
+"es": "Le pueden salir más moratones."
+},
 "c13fa668": {
 "en": "Signs of a low: cold sweat, tremor, sudden hunger or confusion. With a beta-blocker, tremor and palpitations may not warn you; sweating does.",
 "es": "Señales de bajada: sudor frío, temblor, hambre repentina o confusión. Con un betabloqueante, el temblor y las palpitaciones pueden no avisar; el sudor sí."
@@ -14946,6 +15970,10 @@
 "c15a67aa": {
 "en": "Cochrane review of 108 trials (23 407 people)",
 "es": "Revisión Cochrane de 108 ensayos (23 407 personas)"
+},
+"c17c1b19": {
+"en": "Move around on long journeys. If only one leg swells or hurts, go to the emergency department.",
+"es": "Muévase en los viajes largos. Si se hincha o duele una sola pierna, vaya a urgencias."
 },
 "c1807fbb": {
 "en": "Increased dabigatran levels and bleeding risk.",
@@ -15051,6 +16079,10 @@
 "en": "In chronic kidney disease (also on dialysis or with a transplant), regular exercise improves fitness and walking capacity, lowers blood pressure (systolic by 6 mmHg) and the resting pulse and improves quality of life.",
 "es": "En la enfermedad renal crónica (también en diálisis o con trasplante), el ejercicio regular mejora la forma física y la capacidad de andar, baja la tensión (6 mmHg la sistólica) y el pulso en reposo y mejora la calidad de vida."
 },
+"c2b3d5a3": {
+"en": "Your ankles may swell. You may feel dizzy when you stop.",
+"es": "Se pueden hinchar los tobillos. Puede marearse al parar."
+},
 "c2b924c3": {
 "en": "From a chair, 8–10 times, with your hands on your chest if you can",
 "es": "De una silla, 8–10 veces, con las manos en el pecho si puede"
@@ -15134,6 +16166,10 @@
 "c3c34c95": {
 "en": "Dihydropyridine calcium channel blockers (amlodipine, nifedipine…)",
 "es": "Calcioantagonistas dihidropiridínicos (amlodipino, nifedipino…)"
+},
+"c3cf4f35": {
+"en": "With heat and little water it can harm the kidneys. It can also irritate the stomach.",
+"es": "Con calor y poca agua puede dañar el riñón. También puede irritar el estómago."
 },
 "c3df44cf": {
 "en": "EFSA 2018 (green tea catechins)",
@@ -15231,6 +16267,10 @@
 "en": "The summary of product characteristics advises against combining agomelatine and alcohol; in addition, drinking heavily is a risk factor for the liver with this medicine.",
 "es": "La ficha técnica desaconseja combinar agomelatina y alcohol; además, beber bastante es un factor de riesgo para el hígado con este fármaco."
 },
+"c5223e84": {
+"en": "You may be tired the day after taking it.",
+"es": "Puede estar cansado al día siguiente de tomarlo."
+},
 "c5245a5f": {
 "en": "Vildagliptin",
 "es": "Vildagliptina"
@@ -15258,6 +16298,10 @@
 "c55b37ca": {
 "en": "Tying exercise to something you already do every day is one of the things that works best.",
 "es": "Atar el ejercicio a algo que ya hace cada día es de lo que mejor funciona."
+},
+"c55fde10": {
+"en": "It lowers blood pressure and slows the heart.",
+"es": "Baja la tensión y frena el corazón."
 },
 "c57fa3a9": {
 "en": "Turning the toes outwards.",
@@ -15291,6 +16335,10 @@
 "en": "The summary of product characteristics of Sintrom (acenocoumarol) asks you to avoid alcohol: it can slow its elimination and increase the risk of bleeding. If you drink, keep it small and without sudden changes, and say so at your INR check. With exercise, take care with knocks and falls.",
 "es": "La ficha técnica de Sintrom (acenocumarol) pide evitar el alcohol: puede frenar su eliminación y aumentar el riesgo de sangrado. Si bebe, que sea poco y sin cambios bruscos, y dígalo en su control de INR. Con el ejercicio, cuide los golpes y las caídas."
 },
+"c59b6741": {
+"en": "Your muscles may ache.",
+"es": "Pueden doler los músculos."
+},
 "c59f5a87": {
 "en": "Increased digoxin levels and additive bradycardia.",
 "es": "Aumento de la digoxinemia y bradicardia aditiva."
@@ -15315,6 +16363,10 @@
 "en": "Brisk walking",
 "es": "Caminar a paso ligero"
 },
+"c6233230": {
+"en": "They are sold for weight loss.",
+"es": "Se venden para adelgazar."
+},
 "c62a145d": {
 "en": "Milliequivalents: the unit in which potassium and other electrolytes are measured.",
 "es": "Miliequivalentes: unidad en que se miden el potasio y otros electrolitos."
@@ -15330,6 +16382,10 @@
 "c63df1de": {
 "en": "If you miss a day, it does not matter: what counts is picking it up again. That is why your streak forgives a week of rest.",
 "es": "Si falla un día, no pasa nada: lo que cuenta es retomarlo. Por eso su racha perdona una semana de descanso."
+},
+"c63fa68d": {
+"en": "It is an oil sold for pain or sleep.",
+"es": "Es un aceite que se vende para el dolor o el sueño."
 },
 "c64530be": {
 "en": "How do you tell muscle soreness from a muscle problem?",
@@ -15363,9 +16419,25 @@
 "en": "Older generations, more than the newer ones; the risk varies with the sedative effect.",
 "es": "Los de generaciones antiguas, más que los nuevos; el riesgo varía con el efecto sedante."
 },
+"c6adf5e9": {
+"en": "You pass more urine. Your body may run short of water and you may feel dizzy.",
+"es": "Orina más. Puede quedarse con poca agua en el cuerpo y marearse."
+},
 "c6c4269d": {
 "en": "Avoid it or ask for a thyroid check.",
 "es": "Evítela o pida un control de tiroides."
+},
+"c6dc670e": {
+"en": "Exercise as usual, preferably in the daytime.",
+"es": "Entrene con normalidad, mejor de día."
+},
+"c6efe076": {
+"en": "It keeps your mood stable.",
+"es": "Mantiene estable el ánimo."
+},
+"c7029f72": {
+"en": "Your joints may ache and your bones may weaken.",
+"es": "Pueden doler las articulaciones y debilitarse los huesos."
 },
 "c704ff63": {
 "en": "With your hands on your thighs and less range.",
@@ -15374,6 +16446,10 @@
 "c708a9a7": {
 "en": "Seated knee extension",
 "es": "Extensión de rodilla sentado"
+},
+"c717212f": {
+"en": "It slows prostate cancer.",
+"es": "Frena el cáncer de próstata."
 },
 "c71bae4e": {
 "en": "Explicit criteria",
@@ -15423,6 +16499,10 @@
 "en": "You take {f}. Painkillers can mask pain while they are working: check the traffic light again when it wears off and the next morning. Do not take one just to get through the session.",
 "es": "Toma {f}. Los analgésicos pueden tapar el dolor mientras hacen efecto: valore el semáforo también cuando se pase y a la mañana siguiente. No tome uno solo para aguantar la sesión."
 },
+"c7d8834e": {
+"en": "It opens the airways so you breathe better.",
+"es": "Abre los bronquios para respirar mejor."
+},
 "c7f048d1": {
 "en": "Clarithromycin sends monacolin K levels soaring: risk of severe muscle damage.",
 "es": "La claritromicina dispara los niveles de monacolina K: riesgo de daño muscular grave."
@@ -15450,6 +16530,14 @@
 "c8257af7": {
 "en": "No limitation. At high, sustained doses anti-inflammatories can blunt muscle gain in young adults; that effect has not been seen in older people.",
 "es": "Sin limitación. A dosis altas y mantenidas los antiinflamatorios pueden atenuar la ganancia de músculo en adultos jóvenes; en mayores no se ha visto ese efecto."
+},
+"c82f2fd8": {
+"en": "Ask when to increase the dose. Always carry a spare tablet. If you vomit and cannot take it, go to the emergency department.",
+"es": "Pregunte cuándo subir la dosis. Lleve siempre una pastilla de más. Si vomita y no puede tomarla, vaya a urgencias."
+},
+"c835bce4": {
+"en": "Exercise as usual and avoid hard knocks.",
+"es": "Haga ejercicio con normalidad y evite los golpes fuertes."
 },
 "c83f32f6": {
 "en": "Caffeine lowers lithium in the blood. What matters is not to change suddenly: if you give up coffee or drink much more, your lithium level can rise or fall. Keep the amount stable and tell your doctor before changing it.",
@@ -15522,6 +16610,10 @@
 "c90938bb": {
 "en": "Red yeast rice and coenzyme Q10",
 "es": "Levadura roja de arroz y coenzima Q10"
+},
+"c9124b95": {
+"en": "Exercise as usual. Ask every year if you still need it.",
+"es": "Entrene con normalidad. Pregunte cada año si aún lo necesita."
 },
 "c91ac072": {
 "en": "ACSM screening: can continue with moderate or vigorous exercise.",
@@ -15599,6 +16691,10 @@
 "en": "No moderate activity",
 "es": "Sin actividad moderada"
 },
+"c9c2b0a1": {
+"en": "They are plants to get rid of fluid.",
+"es": "Son plantas para eliminar líquido."
+},
 "c9cf7051": {
 "en": "There is no age limit: it also works in very old people",
 "es": "No hay edad: sirve también en personas muy mayores"
@@ -15614,6 +16710,10 @@
 "c9e75033": {
 "en": "An injection every 2–12 weeks. The same effects as the oral route (sedation, dizziness, heat, weight gain) with more stable levels; they may be more noticeable in the days after the injection.",
 "es": "Inyección cada 2–12 semanas. Mismos efectos que la vía oral (sedación, mareo, calor, aumento de peso) con niveles más estables; los días siguientes a la inyección pueden notarse más."
+},
+"c9f92df4": {
+"en": "Walk until it hurts, rest and carry on. That is what helps most.",
+"es": "Camine hasta que le duela, descanse y siga. Eso es lo que más ayuda."
 },
 "ca1018c8": {
 "en": "Light shoulder press",
@@ -15727,6 +16827,10 @@
 "en": "Goal: about {0} minutes a week spread over {1} days. I start with 10–20 minutes and build up little by little.",
 "es": "Objetivo: unos {0} minutos a la semana repartidos en {1} días. Empiezo con 10–20 minutos y subo poco a poco."
 },
+"cb8d6509": {
+"en": "Do strength exercise two or three days a week and eat protein at every meal.",
+"es": "Haga fuerza dos o tres días por semana y coma proteína en cada comida."
+},
 "cb8ecf86": {
 "en": "Elbows tucked in; if it bothers you, a softer band.",
 "es": "Codos pegados; si molesta, banda más suave."
@@ -15755,6 +16859,10 @@
 "en": "Testosterone suppression causes rapid loss of muscle and bone, tiredness, fat gain and cardiovascular risk. Strength training is the most effective treatment against these effects.",
 "es": "La supresión de testosterona produce pérdida rápida de músculo y hueso, fatiga, aumento de grasa y riesgo cardiovascular. El entrenamiento de fuerza es el tratamiento más eficaz contra estos efectos."
 },
+"cbd5cab0": {
+"en": "Do strength exercise and walk: it eases the pain and protects bone.",
+"es": "Haga fuerza y camine: alivia el dolor y protege el hueso."
+},
 "cbe511d2": {
 "en": "Potassium-sparing diuretics (spironolactone, eplerenone)",
 "es": "Diuréticos ahorradores de potasio (espironolactona, eplerenona)"
@@ -15782,6 +16890,10 @@
 "cc2a7b71": {
 "en": "no changes",
 "es": "sin cambios"
+},
+"cc300a54": {
+"en": "It causes a dry mouth. You sweat less and cope worse with heat.",
+"es": "Da boca seca. Suda menos y aguanta peor el calor."
 },
 "cc319c1d": {
 "en": "Are admitted to hospital for any cause",
@@ -15899,6 +17011,10 @@
 "en": "They lower blood pressure by widening the arteries. They do not slow the pulse. The main points: a drop in blood pressure when you finish and ankle swelling that is not due to exercise.",
 "es": "Bajan la tensión dilatando las arterias. No frenan el pulso. Lo principal: bajada de tensión al terminar e hinchazón de tobillos que no es por el ejercicio."
 },
+"cdb981e5": {
+"en": "It relieves cramps in the belly.",
+"es": "Quita los retortijones."
+},
 "cddac48a": {
 "en": "Stretching until you feel pain.",
 "es": "Estirar hasta notar dolor."
@@ -15935,6 +17051,10 @@
 "en": "Once a month",
 "es": "Una al mes"
 },
+"ce48c575": {
+"en": "It removes sugar in the urine. It also protects the heart and kidneys.",
+"es": "Elimina azúcar por la orina. También cuida el corazón y el riñón."
+},
 "ce57099d": {
 "en": "RPE 14–17 (short sentences)",
 "es": "RPE 14–17 (frases cortas)"
@@ -15946,6 +17066,10 @@
 "ce68446e": {
 "en": "EMA HMPC, EU monograph (ginseng) 4.4/4.5 · NCCIH",
 "es": "EMA HMPC, monografía de la UE (ginseng) 4.4/4.5 · NCCIH"
+},
+"ce6b5849": {
+"en": "We do not recommend them. Do not exercise hard if you have taken them.",
+"es": "No los recomendamos. No entrene fuerte si los ha tomado."
 },
 "ce73c5f2": {
 "en": "Avoid strong sun: the skin burns more easily. Drink enough water.",
@@ -15978,6 +17102,10 @@
 "ce8cd52b": {
 "en": "Severe dizziness or fainting",
 "es": "Mareos intensos o desmayos"
+},
+"ce95ddcf": {
+"en": "Do not look at your pulse: if you can talk while moving, you are doing well. In hot weather, slow down. Finish slowly.",
+"es": "No mire el pulso: si puede hablar mientras se mueve, va bien. Con calor, baje el ritmo. Termine despacio."
 },
 "ce9f05c7": {
 "en": "Fast chair stand",
@@ -16067,6 +17195,10 @@
 "en": "QT prolongation.",
 "es": "Prolongación del QT."
 },
+"cfaae7c6": {
+"en": "It does not change your pulse or blood pressure.",
+"es": "No cambia el pulso ni la tensión."
+},
 "cfdaa2a2": {
 "en": "Systematic review and meta-analysis (248 studies)",
 "es": "Revisión sistemática y metanálisis (248 estudios)"
@@ -16110,6 +17242,10 @@
 "d0a714a3": {
 "en": "The full prescription",
 "es": "La prescripción completa"
+},
+"d0c54ec8": {
+"en": "Exercise as usual and drink water. If you vomit or have diarrhoea, ask before you keep taking it.",
+"es": "Entrene con normalidad y beba agua. Si vomita o tiene diarrea, consulte antes de seguir tomándola."
 },
 "d0d7133c": {
 "en": "EMA HMPC (liquorice root) 4.5 · CredibleMeds (QT)",
@@ -16166,6 +17302,10 @@
 "d16cc37c": {
 "en": "No specific limitation.",
 "es": "Sin limitación específica."
+},
+"d16f9b94": {
+"en": "At first you may feel a little dizzy or sweat more.",
+"es": "Al principio puede marearse un poco o sudar más."
 },
 "d17647f1": {
 "en": "With more fragile bone, work on balance too so as not to fall, always with a support.",
@@ -16263,6 +17403,10 @@
 "en": "Increase the load little by little. In the first weeks avoid intense eccentric work, such as lowering weights very slowly or long descents.",
 "es": "Aumente la carga poco a poco. Las primeras semanas evite el trabajo excéntrico intenso, como bajar pesos muy despacio o las bajadas largas."
 },
+"d340ebdf": {
+"en": "Do not take more potassium or salt substitutes on your own.",
+"es": "No tome más potasio ni sal de régimen por su cuenta."
+},
 "d34ababa": {
 "en": "At a pace at which you can talk but not sing. Start with 10 minutes and add 5 each week.",
 "es": "A un ritmo en el que puede hablar pero no cantar. Empiece con 10 minutos y sume 5 cada semana."
@@ -16315,9 +17459,17 @@
 "en": "Ferrimannitol ovalbumin (oral iron)",
 "es": "Ferrimanitol ovoalbúmina (hierro oral)"
 },
+"d3ddf3b3": {
+"en": "It is a plant for low mood.",
+"es": "Es una planta para el ánimo."
+},
 "d3ebf4f2": {
 "en": "cetirizine, loratadine and desloratadine score 1; bilastine and ebastine are not on the scale",
 "es": "cetirizina, loratadina y desloratadina puntúan 1; bilastina y ebastina no figuran en la escala"
+},
+"d403eb28": {
+"en": "If you are drowsy, exercise later. Stand up slowly.",
+"es": "Si está adormilado, entrene más tarde. Levántese despacio."
 },
 "d404f390": {
 "en": "Meta-analysis of 93 trials (5223 people)",
@@ -16326,6 +17478,10 @@
 "d42e744e": {
 "en": "You take {n} medicines that can raise blood pressure. Check your blood pressure at home regularly and avoid sustained isometric effort (pushing or holding a weight without moving, breath-holding).",
 "es": "Toma {n} fármacos que pueden subir la tensión arterial. Controle la tensión en casa de forma periódica y evite el esfuerzo isométrico mantenido (empujar o sostener peso sin moverse, apnea)."
+},
+"d44af167": {
+"en": "Work on balance with support. Do not swim alone if you have epilepsy.",
+"es": "Trabaje el equilibrio con apoyo. No nade solo si tiene epilepsia."
 },
 "d44f38e2": {
 "en": "With dehydration they can worsen kidney function.",
@@ -16342,6 +17498,10 @@
 "d464cb32": {
 "en": "Dexchlorpheniramine",
 "es": "Dexclorfeniramina"
+},
+"d4657faa": {
+"en": "It stops a migraine attack.",
+"es": "Corta la crisis de migraña."
 },
 "d477d290": {
 "en": "possible fall in blood pressure",
@@ -16411,6 +17571,10 @@
 "en": "mmHg with high blood pressure",
 "es": "mmHg con hipertensión"
 },
+"d5238eeb": {
+"en": "Do not exercise right after the tablet. Ask how much water you should drink.",
+"es": "No entrene justo después de la pastilla. Pregunte cuánta agua debe beber."
+},
 "d536e232": {
 "en": "Saunders 2025, Cochrane (strength)",
 "es": "Saunders 2025, Cochrane (fuerza)"
@@ -16458,6 +17622,10 @@
 "d5cf2e24": {
 "en": "On the flat and with short steps; for now, avoid downhill slopes and stairs.",
 "es": "En llano y con pasos cortos; por ahora, evite las cuestas abajo y las escaleras."
+},
+"d5eb63dc": {
+"en": "Do not use them in the heat or to lose weight.",
+"es": "No las use con calor ni para perder peso."
 },
 "d60f69af": {
 "en": "If pain appears in the heel, calf, shoulder or elbow, stop and seek advice.",
@@ -16543,6 +17711,10 @@
 "en": "Sherrington et al., Cochrane Database Syst Rev 2019",
 "es": "Sherrington et al., Cochrane Database Syst Rev 2019"
 },
+"d6c4e03c": {
+"en": "Do not look at your pulse: if you can talk while moving, you are doing well.",
+"es": "No mire el pulso: si puede hablar mientras se mueve, va bien."
+},
 "d6ed1366": {
 "en": " Unfavourable pre-session check in {0} session(s).",
 "es": " Chequeo previo desfavorable en {0} sesión(es)."
@@ -16562,6 +17734,10 @@
 "d6fe5bb5": {
 "en": "Gradual progression if you also take a statin.",
 "es": "Progresión gradual si toma también estatina."
+},
+"d70f3f8c": {
+"en": "Walk every day and drink water: that helps too.",
+"es": "Camine cada día y beba agua: también ayuda."
 },
 "d7107d0f": {
 "en": "Very fast for being at rest. Rest for 10 minutes and repeat; if it is still 120 or more, do not train today and seek advice.",
@@ -16591,6 +17767,10 @@
 "en": "It causes less sleepiness and less weight gain than other antipsychotics. Restlessness in the legs (akathisia) usually improves with gentle activity; if it is intense, mention it to your psychiatrist.",
 "es": "Da menos sueño y engorda menos que otros antipsicóticos. La inquietud en las piernas (acatisia) suele mejorar con actividad suave; si es intensa, coméntelo con su psiquiatra."
 },
+"d79b3001": {
+"en": "You may feel a little dizzy after the injection.",
+"es": "Puede marearse un poco tras la inyección."
+},
 "d7a265e9": {
 "en": "active/recent cancer",
 "es": "neoplasia activa/reciente"
@@ -16598,6 +17778,10 @@
 "d7b5bfc8": {
 "en": "Raise your arms as you breathe in and lower them as you breathe out.",
 "es": "Suba los brazos cogiendo aire y bájelos soltándolo."
+},
+"d7b89c27": {
+"en": "You move better when the tablet is working. Sometimes it causes dizziness or sleepiness.",
+"es": "Se mueve mejor cuando la pastilla hace efecto. A veces marea o da sueño."
 },
 "d7d68bd0": {
 "en": "Additive nephrotoxicity and high potassium.",
@@ -16719,6 +17903,14 @@
 "en": "osteoporosis",
 "es": "osteoporosis"
 },
+"d9699a0b": {
+"en": "Never combine it with nitrates for the heart. If your chest hurts, say that you have taken it.",
+"es": "Nunca lo junte con nitratos para el corazón. Si le duele el pecho, diga que lo ha tomado."
+},
+"d96a943d": {
+"en": "Do not mix them with sleeping tablets or alcohol.",
+"es": "No las mezcle con pastillas para dormir ni con alcohol."
+},
 "d980b52d": {
 "en": "Moxifloxacin",
 "es": "Moxifloxacino"
@@ -16766,6 +17958,10 @@
 "da274d60": {
 "en": "Exercise-based rehabilitation probably reduces recurrences of atrial fibrillation (moderate certainty) and may improve exercise capacity and symptoms (low certainty). No clear effect on mortality has been seen.",
 "es": "La rehabilitación con ejercicio probablemente reduce las recaídas de la fibrilación auricular (certeza moderada) y puede mejorar la capacidad de esfuerzo y los síntomas (certeza baja). No se ha visto un efecto claro en la mortalidad."
+},
+"da421f30": {
+"en": "They change nothing when you exercise.",
+"es": "No cambian nada al hacer ejercicio."
 },
 "da479dd0": {
 "en": "ESC 2021 heart failure",
@@ -16975,6 +18171,10 @@
 "en": "Bupropion can raise blood pressure and the pulse and cause insomnia: train in the morning or mid-afternoon, not at night, and check your blood pressure from time to time. It lowers the seizure threshold: avoid dehydration and exhausting exercise while fasted.",
 "es": "Bupropión puede subir la tensión y el pulso y dar insomnio: entrene por la mañana o a media tarde, no de noche, y controle la tensión de vez en cuando. Reduce el umbral de convulsiones: evite la deshidratación y el ejercicio extenuante en ayunas."
 },
+"dcb77945": {
+"en": "It makes other medicines work less well. Your skin burns sooner.",
+"es": "Hace que otros medicamentos funcionen peor. La piel se quema antes."
+},
 "dcc0ef3d": {
 "en": "Straining the neck: the head follows the trunk.",
 "es": "Forzar el cuello: la cabeza acompaña al tronco."
@@ -17031,9 +18231,17 @@
 "en": "No hurry: a pause at each step and a few seconds standing before walking.",
 "es": "Sin prisa: una pausa en cada paso y unos segundos de pie antes de andar."
 },
+"dd9d984d": {
+"en": "It treats severe acne.",
+"es": "Trata el acné grave."
+},
 "dda58e7e": {
 "en": "Strength",
 "es": "Fuerza"
+},
+"dda62856": {
+"en": "Your body holds on to water.",
+"es": "El cuerpo guarda agua."
 },
 "dda75548": {
 "en": "ml/kg/min of fitness",
@@ -17055,6 +18263,10 @@
 "en": "STOPPFall is a consensus of 24 European experts (Delphi method). Its effect on fall prevention has yet to be evaluated in intervention studies, and its authors propose it within a multifactorial strategy, not as a stand-alone measure.",
 "es": "STOPPFall es un consenso de 24 expertos europeos (método Delphi). Su efecto en la prevención de caídas está por evaluar en estudios de intervención, y sus autores lo plantean dentro de una estrategia multifactorial, no como medida aislada."
 },
+"dde70c34": {
+"en": "They can cause allergy, especially if you have asthma.",
+"es": "Pueden dar alergia, sobre todo si tiene asma."
+},
 "ddeb70cf": {
 "en": "Along the corridor or to the front door, at an easy pace.",
 "es": "Por el pasillo o hasta el portal, a paso tranquilo."
@@ -17074,6 +18286,10 @@
 "de23d78a": {
 "en": "quality-of-life points",
 "es": "puntos de calidad de vida"
+},
+"de2dcb9a": {
+"en": "It helps you go to the toilet.",
+"es": "Ayuda a ir al baño."
 },
 "de2e98fe": {
 "en": "The studies include people over 90: muscle always responds.",
@@ -17179,6 +18395,10 @@
 "en": "Turmeric in capsules can add a little to the effect on platelets.",
 "es": "La cúrcuma en cápsulas puede sumar algo de efecto sobre las plaquetas."
 },
+"df9d29cd": {
+"en": "It makes bones stronger.",
+"es": "Hace los huesos más fuertes."
+},
 "dfa65abf": {
 "en": "INR check 3–5 days after starting the antibiotic.",
 "es": "Control de INR a los 3–5 días de iniciar el antibiótico."
@@ -17283,6 +18503,10 @@
 "en": "Donnelly et al. ACSM position stand: physical activity for weight loss and prevention of weight regain. Med Sci Sports Exerc 2009",
 "es": "Donnelly et al. ACSM position stand: physical activity for weight loss and prevention of weight regain. Med Sci Sports Exerc 2009"
 },
+"e12d7c9d": {
+"en": "It helps you fall asleep.",
+"es": "Ayuda a dormirse."
+},
 "e164cae6": {
 "en": "Kidney disease",
 "es": "Enfermedad renal"
@@ -17350,6 +18574,10 @@
 "e2289e11": {
 "en": "ACSM guideline on exercise and cancer 2019",
 "es": "Guía ACSM ejercicio y cáncer 2019"
+},
+"e23b551c": {
+"en": "It stops nausea.",
+"es": "Quita las náuseas."
 },
 "e24583eb": {
 "en": "Resistance",
@@ -17467,6 +18695,10 @@
 "en": "Pre-exercise screening not completed.",
 "es": "Cribado previo sin completar."
 },
+"e3da971a": {
+"en": "It makes you sleepy and slows your reflexes. It is easier to fall.",
+"es": "Da sueño y hace más lentos los reflejos. Es más fácil caerse."
+},
 "e3db1639": {
 "en": "hospital admissions",
 "es": "ingresos en el hospital"
@@ -17486,6 +18718,10 @@
 "e3ef80dd": {
 "en": "I kneel down and get up leaning on a chair.",
 "es": "Me arrodillo y me levanto apoyándome en una silla."
+},
+"e3f5c7ac": {
+"en": "Exercise reduces cravings and nerves.",
+"es": "El ejercicio quita las ganas y los nervios."
 },
 "e3fdb0b3": {
 "en": "Seated marching on the spot, lifting the knees.",
@@ -17523,9 +18759,17 @@
 "en": "Talk test: moderate = can talk but not sing; vigorous = short sentences only.",
 "es": "Prueba del habla: moderado = puede hablar pero no cantar; vigoroso = solo frases cortas."
 },
+"e44041fd": {
+"en": "Your pulse rises less. Losing a lot of salt through sweat can cause problems.",
+"es": "El pulso sube menos. Perder mucha sal al sudar puede dar problemas."
+},
 "e449a045": {
 "en": "Balance exercises 2–3 days a week.",
 "es": "Ejercicios de equilibrio 2–3 días por semana."
+},
+"e44a87dc": {
+"en": "They cause some sleepiness.",
+"es": "Dan algo de sueño."
 },
 "e44ee025": {
 "en": "If you take a statin, light loads during the treatment.",
@@ -17602,6 +18846,10 @@
 "e5079b1e": {
 "en": "Measure your glucose beforehand and carry fast-acting sugar.",
 "es": "Mida la glucosa antes y lleve azúcar de acción rápida."
+},
+"e50a86a2": {
+"en": "They are sold to gain muscle.",
+"es": "Se venden para ganar músculo."
 },
 "e51d68a4": {
 "en": "one avoided for every 12 people (relative risk 0.58)",
@@ -17731,6 +18979,10 @@
 "en": "Severe dizziness, fainting or feeling that you are going to faint.",
 "es": "Mareo intenso, desmayo o sensación de que se va a desmayar."
 },
+"e6ba88b8": {
+"en": "Your defences against infection are lower.",
+"es": "Tiene menos defensas contra las infecciones."
+},
 "e6c053c1": {
 "en": "Go down only a little and hold for 10 seconds.",
 "es": "Baje solo un poco y aguante 10 segundos."
@@ -17778,6 +19030,10 @@
 "e7acc7a6": {
 "en": "If you have diabetes, glucose rises above all in the afternoon after the morning dose: training at that time helps to control it.",
 "es": "Si tiene diabetes, la glucosa sube sobre todo por la tarde tras la toma matutina: entrenar a esa hora ayuda a controlarla."
+},
+"e7b608c0": {
+"en": "You may notice palpitations or a headache.",
+"es": "Puede notar palpitaciones o dolor de cabeza."
 },
 "e7ba48f1": {
 "en": "Strength exercises 2–3 days a week (standing up from a chair, climbing steps, pushing and pulling).",
@@ -17850,6 +19106,10 @@
 "e8981a4e": {
 "en": "Increased digoxin levels and bradycardia.",
 "es": "Aumento de digoxinemia y bradicardia."
+},
+"e8b9c6d0": {
+"en": "It causes sleepiness, weakness and dizziness.",
+"es": "Da sueño, flojera y mareo."
 },
 "e8e43e46": {
 "en": "Indicated. Strength training also improves depressive symptoms.",
@@ -17999,6 +19259,14 @@
 "en": "Tramadol",
 "es": "Tramadol"
 },
+"ea6408ab": {
+"en": "Do gentle exercise until your blood test is right. If you have a fever or a sore throat, see a doctor that day.",
+"es": "Haga ejercicio suave hasta que la analítica esté bien. Si tiene fiebre o dolor de garganta, consulte ese día."
+},
+"ea6bf0c0": {
+"en": "Do not take them for many days in a row. Ask if you take diuretics or digoxin.",
+"es": "No las tome muchos días seguidos. Pregunte si toma diuréticos o digoxina."
+},
 "ea78124a": {
 "en": "Light or moderate intensity exercise. Warm up for 10 minutes and finish slowly. Do not make maximal or sudden efforts unless your doctor says so.",
 "es": "Ejercicio de intensidad ligera o moderada. Caliente durante 10 minutos y termine despacio. No haga esfuerzos máximos ni bruscos salvo que su médico lo indique."
@@ -18087,6 +19355,10 @@
 "en": "Adds to the effect on platelets: more bruising and bleeding.",
 "es": "Suma efecto sobre las plaquetas: más hematomas y sangrado."
 },
+"eba362ca": {
+"en": "Wear sunscreen. Ease off if your muscles ache.",
+"es": "Use crema solar. Baje el esfuerzo si le duelen los músculos."
+},
 "ebaaa07e": {
 "en": "AEMPS SmPC 4.5 · ESC (bradycardia / AV block)",
 "es": "FT AEMPS 4.5 · ESC (bradicardia / bloqueo AV)"
@@ -18167,6 +19439,10 @@
 "en": "Easier bruising and bleeding that takes longer to stop. Avoid intense contact sports. After a knock to the head or bleeding that does not stop, go to the emergency department.",
 "es": "Hematomas más fáciles y sangrados que tardan más en parar. Evite deportes de contacto intenso. Ante golpe en la cabeza o sangrado que no cede, acuda a urgencias."
 },
+"ed060f65": {
+"en": "If the dose is right, you notice nothing.",
+"es": "Si la dosis es la correcta, no se nota nada."
+},
 "ed1cb893": {
 "en": "Recommended to preserve muscle during weight loss.",
 "es": "Recomendable para conservar músculo durante la pérdida de peso."
@@ -18183,6 +19459,14 @@
 "en": "10–15 min, with a support nearby",
 "es": "10–15 min, con un apoyo cerca"
 },
+"ed3ce919": {
+"en": "Exercise during your good hours. Stand up slowly.",
+"es": "Entrene en sus horas buenas. Levántese despacio."
+},
+"ed3f04bb": {
+"en": "It loosens tense muscles.",
+"es": "Afloja los músculos tensos."
+},
 "ed40545f": {
 "en": "Lipman et al. Emerg Med J 2017 (NSAIDs and kidney injury in exercise)",
 "es": "Lipman et al. Emerg Med J 2017 (AINE y daño renal en ejercicio)"
@@ -18198,6 +19482,18 @@
 "ed5b7430": {
 "en": "the most important points for each medicine; the detail is in the app",
 "es": "lo más importante de cada fármaco; el detalle, en la aplicación"
+},
+"ed5c9d4a": {
+"en": "It slows arthritis.",
+"es": "Frena la artritis."
+},
+"ed758c9f": {
+"en": "It calms the immune system in arthritis or psoriasis.",
+"es": "Calma las defensas en la artritis o la psoriasis."
+},
+"ed7d1c79": {
+"en": "Drink water. Return when you have no fever or open sores.",
+"es": "Beba agua. Vuelva cuando no tenga fiebre ni heridas abiertas."
 },
 "ed81985e": {
 "en": "Deflazacort",
@@ -18238,6 +19534,10 @@
 "ee328868": {
 "en": "8–15 repetitions, 2–3 sets, RPE 5–7/10; progress when you complete the repetitions with good technique.",
 "es": "8–15 repeticiones, 2–3 series, RPE 5–7/10; progresar cuando complete las repeticiones con técnica."
+},
+"ee3840ed": {
+"en": "Your heart beats faster and blood pressure may rise.",
+"es": "El corazón va más rápido y puede subir la tensión."
 },
 "ee50dfdd": {
 "en": "Risk of angioedema; duplication.",
@@ -18287,6 +19587,10 @@
 "en": "Sotalol and dronedarone",
 "es": "Sotalol y dronedarona"
 },
+"eefd6427": {
+"en": "It reduces urine, especially at night.",
+"es": "Reduce la orina, sobre todo por la noche."
+},
 "ef09e465": {
 "en": "Recommended, with special emphasis on legs and back to protect the bone.",
 "es": "Recomendable, con especial énfasis en piernas y espalda para proteger el hueso."
@@ -18323,9 +19627,17 @@
 "en": "I climb one flight holding the handrail, at my own pace.",
 "es": "Subo un tramo agarrado a la barandilla, a mi ritmo."
 },
+"ef8dbf12": {
+"en": "It stops the body rejecting a transplant.",
+"es": "Evita que el cuerpo rechace un trasplante."
+},
 "ef95a910": {
 "en": "If you sweat a lot (heat, long sessions), the loss of potassium adds up. If you have cramps that do not ease, weakness or palpitations, stop and seek advice: it may be low potassium.",
 "es": "Si suda mucho (calor, sesiones largas), la pérdida de potasio se suma. Si tiene calambres que no ceden, debilidad o palpitaciones, pare y consulte: puede ser el potasio bajo."
+},
+"ef9678db": {
+"en": "Do the balance exercises you are given: they help most. Take it only for the days you need it.",
+"es": "Haga los ejercicios de equilibrio que le indiquen: son lo que más ayuda. Tómelo solo los días necesarios."
 },
 "efaaba9d": {
 "en": "Short bouts count: several over the day add up just the same. At what point in your day would a 10-minute one fit?",
@@ -18451,6 +19763,14 @@
 "en": "Indicated at moderate intensity, with gradual progression. Avoid untreated water (rivers, lakes) because of the risk of infection.",
 "es": "Indicado a intensidad moderada, con progresión gradual. Evite aguas no tratadas (ríos, lagos) por el riesgo de infección."
 },
+"f0de7ca9": {
+"en": "You gain some strength. It can raise blood pressure.",
+"es": "Gana algo de fuerza. Puede subir la tensión."
+},
+"f0e870ef": {
+"en": "It lowers sugar and reduces hunger. It helps you lose weight.",
+"es": "Baja el azúcar y quita el hambre. Ayuda a perder peso."
+},
 "f0e8c449": {
 "en": "Take repaglinide only if you are going to eat; if you train within 2 hours of a meal with repaglinide, carry sugar and watch for symptoms of a low.",
 "es": "Tome repaglinida solo si va a comer; si entrena en las 2 horas siguientes a una comida con repaglinida, lleve azúcar y vigile síntomas de bajada."
@@ -18535,6 +19855,10 @@
 "en": "Coffee, tea and iron",
 "es": "Café, té y hierro"
 },
+"f2391119": {
+"en": "Do not eat fatty food before exercising.",
+"es": "No coma graso antes de entrenar."
+},
 "f2401c34": {
 "en": "Statin",
 "es": "Estatina"
@@ -18574,6 +19898,10 @@
 "f2996a58": {
 "en": "Calcium and other minerals prevent the absorption of the oral bisphosphonate.",
 "es": "El calcio y otros minerales impiden la absorción del bifosfonato oral."
+},
+"f2ab1b69": {
+"en": "It controls HIV.",
+"es": "Controla el VIH."
 },
 "f2b49896": {
 "en": "Frequency",
@@ -18619,6 +19947,10 @@
 "en": "Warfarin",
 "es": "Warfarina"
 },
+"f33a2c3c": {
+"en": "It causes a lot of sleepiness, constipation and dizziness. Your heart beats fast.",
+"es": "Da mucho sueño, estreñimiento y mareo. El corazón va rápido."
+},
 "f35c575b": {
 "en": "Prefer sertraline, escitalopram or venlafaxine.",
 "es": "Preferir sertralina, escitalopram o venlafaxina."
@@ -18654,6 +19986,10 @@
 "f3abeafe": {
 "en": "AEMPS SmPC 4.5 (simvastatin, atorvastatin) · EMA HMPC (St John's wort, CYP3A4/P-gp inducer)",
 "es": "FT AEMPS 4.5 (simvastatina, atorvastatina) · EMA HMPC (hipérico, inductor CYP3A4/P-gp)"
+},
+"f3b6da44": {
+"en": "It protects the heart and lowers blood pressure.",
+"es": "Cuida el corazón y baja la tensión."
 },
 "f3b9ea23": {
 "en": "With 150 minutes of activity a week and 7 % less weight",
@@ -18706,6 +20042,14 @@
 "f4312945": {
 "en": "Train balance 2–3 times a week, with a support within reach.",
 "es": "Entrene el equilibrio 2–3 veces por semana, con un apoyo al alcance."
+},
+"f442ef0e": {
+"en": "Most make little difference. Caffeine speeds up the pulse.",
+"es": "La mayoría se nota poco. La cafeína acelera el pulso."
+},
+"f44cef5d": {
+"en": "It relieves strong pain.",
+"es": "Quita el dolor fuerte."
 },
 "f450d45d": {
 "en": "Regular aerobic exercise lowers blood pressure by 5–8 mmHg and moderate strength work also helps. Always breathe during strength work (without holding your breath) and avoid maximal loads. With a resting blood pressure of 180/110 or higher, do not train until it is controlled; with 160/100 or more, only light to moderate intensity until the treatment is adjusted. Measure your blood pressure at home from time to time and discuss the values with your doctor.",
@@ -18798,6 +20142,10 @@
 "f5ad0bdc": {
 "en": "Indicated and beneficial. One trial found a smaller improvement in fitness with simvastatin 40 mg, but it is a small study and no reason to change anything: the benefit of combining a statin and exercise is clear. Do not stop your statin for this reason.",
 "es": "Indicado y beneficioso. Un ensayo encontró menor mejora de la forma física con simvastatina 40 mg, pero es un estudio pequeño y no es motivo para cambiar nada: el beneficio de combinar estatina y ejercicio es claro. No deje la estatina por este motivo."
+},
+"f5b3b26f": {
+"en": "Tendons become weaker, especially at the heel.",
+"es": "Los tendones se vuelven más débiles, sobre todo el del talón."
 },
 "f5d01a5d": {
 "en": "When you hear 'Go!', lift the weight by bending the elbow and turning the palm upwards; then lower it until the arm is fully straight.",
@@ -18931,6 +20279,10 @@
 "en": "Micronised progesterone",
 "es": "Progesterona micronizada"
 },
+"f73732f4": {
+"en": "It cures a fungal infection.",
+"es": "Cura una infección por hongos."
+},
 "f75c2bb3": {
 "en": "Knee or hip osteoarthritis",
 "es": "Artrosis de rodilla o cadera"
@@ -18954,6 +20306,10 @@
 "f787153a": {
 "en": "Diarrhoea and nausea are common at the start: keep well hydrated and train at a gentle intensity on those days. It can cause fluid retention; if you gain weight suddenly or are short of breath, seek advice.",
 "es": "Diarrea y náuseas son frecuentes al inicio: hidrátese bien y entrene a intensidad suave esos días. Puede retener líquido; si aumenta de peso de golpe o le falta el aire, consulte."
+},
+"f78ab853": {
+"en": "It prevents seizures.",
+"es": "Evita las crisis."
 },
 "f7930174": {
 "en": "Halve the digoxin dose and monitor levels.",
@@ -19002,6 +20358,10 @@
 "f82fe495": {
 "en": "Ginkgo biloba",
 "es": "Ginkgo biloba"
+},
+"f8368fc7": {
+"en": "Exercise also lowers sugar. It can drop too much, even at night.",
+"es": "El ejercicio también baja el azúcar. Puede bajar demasiado, incluso por la noche."
 },
 "f8411d05": {
 "en": "This is usually a therapeutic duplication; mention it to your doctor or pharmacist.",
@@ -19087,6 +20447,10 @@
 "en": "Do not take it without seeking advice.",
 "es": "No la tome sin consultar."
 },
+"f909fc07": {
+"en": "It is taken ONE day a week. Keep the next day for something gentle.",
+"es": "Se toma UN día a la semana. Deje el día siguiente para algo suave."
+},
 "f90c0220": {
 "en": "Inhaled or nasal fluticasone and budesonide with ritonavir/cobicistat: Cushing's syndrome and adrenal insufficiency.",
 "es": "Fluticasona y budesonida inhaladas o nasales con ritonavir/cobicistat: síndrome de Cushing e insuficiencia suprarrenal."
@@ -19118,6 +20482,10 @@
 "f9409e04": {
 "en": "Adds to the vasodilating effect: dizziness and a drop in blood pressure.",
 "es": "Suma efecto vasodilatador: mareo y bajada de tensión."
+},
+"f9448c7e": {
+"en": "Your muscles may ache, especially with new exercise.",
+"es": "Pueden doler los músculos, sobre todo con ejercicio nuevo."
 },
 "f9574944": {
 "en": "You notice tremor and a cold sweat while walking. What do you do?",
@@ -19151,6 +20519,10 @@
 "en": "LVEF {0} %",
 "es": "FEVI {0} %"
 },
+"f9c303e6": {
+"en": "It helps your defences fight cancer.",
+"es": "Ayuda a las defensas a luchar contra el cáncer."
+},
 "f9ce356c": {
 "en": "Most antibiotics do not limit exercise; what limits it is the infection they treat. Doxycycline sensitises the skin to the sun and co-trimoxazole raises potassium.",
 "es": "La mayoría de los antibióticos no limitan el ejercicio; lo que limita es la infección que tratan. Doxiciclina sensibiliza al sol y cotrimoxazol sube el potasio."
@@ -19170,6 +20542,10 @@
 "f9fb49fa": {
 "en": "ACSM: Guidelines for Exercise Testing and Prescription, 11th ed., appendix A (medications)",
 "es": "ACSM: Guidelines for Exercise Testing and Prescription, 11.ª ed., apéndice A (medicación)"
+},
+"f9fcfdcc": {
+"en": "It is an antibiotic.",
+"es": "Es un antibiótico."
 },
 "f9fe8ab3": {
 "en": "Stopping it abruptly causes rebound rises in blood pressure.",
@@ -19270,6 +20646,10 @@
 "faf1be67": {
 "en": "Measure your glucose beforehand; if it is low, take carbohydrate before starting, and always carry fast-acting sugar.",
 "es": "Mida la glucosa antes; si está baja, tome hidratos antes de empezar, y lleve siempre azúcar de acción rápida."
+},
+"faf1da5c": {
+"en": "It is tiring. Sometimes it inflames organs.",
+"es": "Cansa. A veces inflama órganos."
 },
 "fafe82a3": {
 "en": "Fragala et al., NSCA position statement on resistance training for older adults, J Strength Cond Res 2019",
@@ -19435,6 +20815,10 @@
 "en": "Avoid; paracetamol as an alternative.",
 "es": "Evitar; paracetamol como alternativa."
 },
+"fd484c47": {
+"en": "It helps memory.",
+"es": "Ayuda a la memoria."
+},
 "fd57daaf": {
 "en": "<p>If there is no specific programme, activity groups at the health centre or run by the council (<a href=\"{0}\" target=\"_blank\" rel=\"noopener\">{1}</a>).</p>",
 "es": "<p>Si no hay un programa específico, grupos de actividad del centro de salud o del municipio (<a href=\"{0}\" target=\"_blank\" rel=\"noopener\">{1}</a>).</p>"
@@ -19450,6 +20834,10 @@
 "fd8b119c": {
 "en": "Moderate: 40–59 % of heart rate reserve or RPE 12–13; progress to vigorous if tolerated.",
 "es": "Moderada: 40–59 % FC de reserva o RPE 12–13; progresar a vigorosa si tolera."
+},
+"fd904b76": {
+"en": "Exercise gently if a joint is inflamed. If you notice weakness or diarrhoea, see your doctor.",
+"es": "Entrene suave si tiene la articulación inflamada. Si nota debilidad o diarrea, consulte."
 },
 "fd921076": {
 "en": "Arm curl (30 seconds)",
@@ -19538,6 +20926,10 @@
 "fe9c390a": {
 "en": "Modern migraine preventives. They do not affect the pulse or exercise capacity; erenumab can raise blood pressure and cause constipation.",
 "es": "Preventivos modernos de la migraña. No afectan al pulso ni a la capacidad de esfuerzo; erenumab puede subir la tensión y dar estreñimiento."
+},
+"fe9f5639": {
+"en": "It stops breast cancer coming back.",
+"es": "Evita que vuelva el cáncer de mama."
 },
 "feb0b9d5": {
 "en": "I walk for 30 minutes without stopping and can talk as I go.",

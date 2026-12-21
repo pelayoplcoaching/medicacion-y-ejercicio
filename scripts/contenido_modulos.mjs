@@ -6,7 +6,7 @@
 // No incluye la interfaz (TXT, ya en cinco idiomas).
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), DIR = path.join(ROOT, "app/js");
-export const MODS = "rato paseo dolor vuelta primeros cuerpo preguntas mitos cien numeros enfermedad frid escalas receta pregunta sensores camara pulso movil pasar recibir cuidador".split(" ");
+export const MODS = "rato paseo dolor vuelta primeros cuerpo preguntas mitos cien numeros enfermedad frid escalas receta pregunta sensores camara pulso movil pasar recibir cuidador facil".split(" ");
 const FUERA = new Set(["app", "i18n", "tr", "contenido", "version"]);
 export const esProsa = (s) => s.length > 3 && /[a-záéíóúñ]/.test(s) && (/\s/.test(s) || /[áéíóúñ¿¡]/.test(s) || /^[A-ZÁÉÍÓÚ][a-záéíóúñ]+$/.test(s)) && !/^(https?:|10\.\d{4}|[a-z0-9_.:-]+$)/.test(s) && !/^[\d\s.,:;()–-]+$/.test(s) && !/^M-?\d/.test(s); // (ni rutas, ni cifras sueltas, ni trazos SVG)
 /** Cadenas de texto de un objeto (o de lo que exporta un módulo), sin repetir. */

@@ -3,8 +3,8 @@
    - Pantalla de bloqueo: el teléfono solo enseña mandos si algo suena, así que de fondo suena un silencio (assets/silencio.wav).
    - Manos libres: solo con reconocimiento de voz EN el dispositivo (SpeechRecognition con processLocally). Si el navegador tiene que
      mandar el audio fuera, no se ofrece: se dice por qué. */
-import { idioma } from "./i18n.js?v=202612212119";
-import { textos, estilo } from "./ventana.js?v=202612212119";
+import { idioma } from "./i18n.js?v=202612212130";
+import { textos, estilo } from "./ventana.js?v=202612212130";
 
 const TXT = {
   es: { grande: "Ver en grande", salir: "Salir de pantalla grande", manos: "Manos libres", oye: "Le escucho: diga «siguiente», «pausa», «sigue», «repite» o «cuánto queda».", no_oye: "He dejado de escuchar.", sin: "Este navegador mandaría su voz fuera del teléfono para entenderla, y la aplicación no lo permite. Funciona en los navegadores que la entienden en el propio dispositivo.", bajando: "Descargando el reconocimiento de voz de su idioma. Pruebe en un minuto.", ahora: "Ahora", luego: "Después", fin: "Sesión completa", micro: "Hace falta permiso para usar el micrófono." },

@@ -2,6 +2,11 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.4.3 · 2026-12-21 · En pocas palabras: cada medicamento en tres frases
+- **En pocas palabras** (`js/facil.js`, `js/faciltxt.js`, `scripts/facil.py`): para qué sirve, qué se nota al moverse y qué hacer, en lectura fácil, para las 126 familias (en español e inglés). Se escucha, se imprime en grande y permite consultar cualquier otro medicamento. Los textos llevan la marca de borrador hasta que se apunten en `data/facil/revisado.txt`; entonces salen también en la enciclopedia.
+- `scripts/facil.py --hoja` genera la hoja de revisión en Excel y comprueba que no falte ninguna señal importante de las reglas ya revisadas.
+- Medir con el móvil: el tiempo aguantado nunca pasa del que se pide.
+
 ## 1.4.2 · 2026-12-21 · En su móvil: recordatorios, copias, compartir y pasar los datos; modo cuidador
 - **En su móvil** (`js/movil.js`, `js/segundo.js`, `js/almacen.js`): instalar paso a paso, recordatorios que llegan con la aplicación cerrada (sincronización periódica de Chrome con la app instalada, y punto en el icono), copia interna cifrada, copia semanal con contraseña en la carpeta que se elija, y un interruptor para sonidos y vibraciones.
 - **Pasar a otro móvil** (`js/pasar.js`): códigos QR que van cambiando; sin internet, sin cuenta y sin límite de tamaño. Los generadores y lectores de QR van con la aplicación (`assets/qr/`), ya no se piden a cdnjs.

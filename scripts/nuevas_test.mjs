@@ -6,7 +6,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), APP = path.join(ROOT, "app"), PORT = 8796;
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), APP = path.join(ROOT, "app"), PORT = Number(process.env.PUERTO) || 8796; // otro puerto para lanzarlas a mano mientras corre la batería completa
 const SOLO = (() => { const i = process.argv.indexOf("--solo"); return i > -1 ? process.argv[i + 1].toLowerCase() : null; })();
 globalThis.matchMedia ||= () => ({ matches: false });
 let fallos = 0, total = 0;
@@ -69,7 +69,7 @@ bloque("Textos y archivos", async () => {
 
 /* ---------- En el navegador ---------- */
 let nav = null, serv = null;
-const abre = async (p, m, arg = null) => { await p.evaluate(([m, a]) => { const b = document.createElement("button"); b.dataset.abre = m; if (a) b.dataset.arg = a; document.body.append(b); b.click(); b.remove(); }, [m, arg]); await p.waitForSelector(`#${m}[open]`, { timeout: 8000 }); await p.waitForTimeout(350); };
+const abre = async (p, m, arg = null) => { await p.evaluate(([m, a]) => { const b = document.createElement("button"); b.dataset.abre = m; if (a) b.dataset.arg = a; document.body.append(b); b.click(); b.remove(); }, [m, arg]); await p.waitForSelector(`#${m}[open]`, { timeout: 25000 }); await p.waitForTimeout(350); };
 async function pagina({ meds = ["bisoprolol", "enalapril", "metformina", "acenocumarol", "atorvastatina", "lorazepam", "furosemida"], conds = ["hipertension", "diabetes"], edad = 74, ls = {}, perms = [], idioma = "es-ES", ancho = 390, alto = 844, antes = null, extra = {} } = {}) {
   if (!nav) {
     serv = spawn("python3", ["-m", "http.server", String(PORT), "--directory", APP], { stdio: "ignore" }); await new Promise((r) => setTimeout(r, 800));
@@ -144,6 +144,16 @@ bloque("Con la aplicación cerrada (service worker)", async () => {
   // el Chromium de las pruebas se cae al poner el punto del icono desde un service worker (también con una página vacía): se sustituye y se comprueba que se pide
   const r = await p.context().serviceWorkers()[0].evaluate(async () => { let puntos = 0; Object.defineProperty(self.navigator, "setAppBadge", { configurable: true, value: async () => { puntos++; } }); const S = []; self.registration.showNotification = async (t, o) => { S.push([t, o.body]); }; const dia = new Date(2026, 11, 21, 19, 0), reg = { on: true, hora: "18:00", hecho: null, ultimo: null, dias: Array(7).fill({ t: "Hoy toca", c: "Fuerza, 39 min" }) }; const pon = (v) => idb("readwrite", (s) => s.put(v, "recordatorio")); const out = []; await pon(reg); out.push(await recordar(new Date(2026, 11, 21, 17, 0))); out.push(await recordar(dia)); out.push(await recordar(dia)); await pon({ ...reg, hecho: "2026-12-21" }); out.push(await recordar(dia)); await pon({ ...reg, on: false }); out.push(await recordar(dia)); return [out, S.length, puntos]; });
   check("el aviso sale una sola vez: ni antes de la hora, ni repetido, ni si ya entrenó, ni apagado", r[0].join() === "false,true,false,false,false" && r[1] === 1 && r[2] === 1, r); check("sin errores", !p.errores.length, p.errores);
+});
+bloque("En pocas palabras", async () => {
+  const F = await imp("faciltxt.js"), kb = json("kb.json"), fila = (f) => leer("../data/facil/" + f).trim().split("\n").map((l) => l.split("|"));
+  check(`las ${kb.clases.length} familias tienen sus tres frases, y el módulo es el de data/facil/es.txt`, kb.clases.every((c) => F.FACIL[c.id]?.length === 3) && fila("es.txt").every((f) => JSON.stringify(F.FACIL[f[0]]) === JSON.stringify(f.slice(1))));
+  const frases = Object.values(F.FACIL).flat().flatMap((t) => t.split(/(?<=[.:?])\s+/)), larga = frases.filter((x) => x.split(/\s+/).length > 18); check("frases cortas: ninguna pasa de 18 palabras", larga.length === 0, larga);
+  const jerga = Object.entries(F.FACIL).filter(([, t]) => /\b(hipotensi|bradicardi|hiperpotasemi|hipoglucemi|QT|miopat|rabdomi|anticolin[eé]rgic|ortost|isqu[eé]mi|farmacocin|nefro|hepatotox)/i.test(t.join(" "))); check("sin palabras técnicas", jerga.length === 0, jerga.map((x) => x[0]));
+  const p = await pagina(); await abre(p, "facil"); check("una tarjeta por familia de la lista, con la marca de borrador mientras no esté revisada", (await p.$$("#facil .fc-t")).length === 7 && (await p.$$("#facil .vn-borr")).length === 7 - ["betabloqueantes", "ieca_ara2", "metformina", "anticoagulantes", "estatinas", "benzodiacepinas", "diureticos_asa"].filter((k) => F.REVISADAS.has(k)).length);
+  await p.fill("#fc-q", "voltaren"); await p.waitForSelector("#fc-r button"); await p.click("#fc-r button"); check("se puede consultar otro medicamento por su marca", /iclofenaco/.test(await p.textContent("#facil .fc-t h3")) && /por si acaso/.test(await p.textContent("#facil .fc-t"))); check("cabe en el móvil", await cabe(p, "facil"));
+  await p.evaluate(() => { window.print = () => { window.__imp = document.querySelector("#fc-hoja")?.innerText.length; }; }); await p.evaluate(() => document.querySelector('#facil [data-a="imprimir"]').click()); await p.waitForTimeout(400); check("se imprime en grande", (await p.evaluate(() => window.__imp)) > 0 || (await p.$$("#fc-hoja section")).length === 8);
+  const en = await pagina({ idioma: "en-GB", ls: { "medex.idioma": "en" } }); await abre(en, "facil"); check("en inglés, todo en inglés", /protects the heart/.test(await en.textContent("#facil")) && !/Para qué|corazón/.test(await en.textContent("#facil"))); check("sin errores", !p.errores.length && !en.errores.length, [...p.errores, ...en.errores]);
 });
 /* NUEVOS BLOQUES */
 for (const [t, fn] of bloques) { if (SOLO && !t.toLowerCase().includes(SOLO)) continue; console.log(t); try { await fn(); } catch (e) { fallos++; total++; console.log(`  ✘ excepción: ${e.message.split("\n").slice(0, 3).join(" ")}`); } }

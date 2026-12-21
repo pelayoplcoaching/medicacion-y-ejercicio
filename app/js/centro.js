@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612212119";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212119";
+import { t, idioma } from "./i18n.js?v=202612212130";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612212130";
 
 const TXT = {
   es: { titulo: "Herramientas", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -124,6 +124,7 @@ const P = {
   pregunta: "M4 5h16v11H11l-4 4v-4H4zM9.600 8.600a2.400 2.400 0 1 1 3.500 2.100c-.700.400-1.100.900-1.100 1.500M12 14h.01",
   camara: "M4 7h3l2-2.500h6L17 7h3v12H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z",
   pulso: "M12 20s-7-4.400-7-9.600A4.100 4.100 0 0 1 12 8a4.100 4.100 0 0 1 7 2.400C19 15.600 12 20 12 20zM8 12.500h2l1.500-2.500 1.500 4 1-1.500h2",
+  facil: "M4 5h16v11H9l-5 4zM8 9h8M8 12.500h5",
   cuidador: "M9 10.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.500 19c0-3 2.500-5 5.500-5M16.500 19.500s-4-2.300-4-5a2.200 2.200 0 0 1 4-1.300 2.200 2.200 0 0 1 4 1.300c0 2.700-4 5-4 5z",
   movil: "M7 3h10v18H7zM11 18h2M12 7v5M9.800 10l2.200 2.200 2.200-2.200",
   pasar: "M3 5h7v13H3zM14 6h7v13h-7zM10.500 9.500h3M12.500 8l1.500 1.500-1.500 1.500",
@@ -140,6 +141,8 @@ export const HERRAMIENTAS = [
   { id: "aprende", g: "entender", k: "apr.menu", d: "aprende", p: "lecciones aprender curso preguntas" },
   { id: "porque", g: "entender", l: "l_porque", vista: "porque", p: "mecanismo explicacion animacion por que" },
   { id: "cuerpo", g: "entender", k: "cuerpo.btn", d: "abre", dv: "cuerpo", meds: true, p: "cuerpo figura organos corazon cerebro musculo tendon hueso rinon higado piel sangre azucar donde actua zonas efectos" },
+  { id: "facil", g: "entender", d: "abre", dv: "facil", p: "lectura facil pocas palabras sencillo para que sirve escuchar leer imprimir grande", n: ["En pocas palabras", "In a few words", "En poques paraules", "En poucas palabras", "Hitz gutxitan"],
+    x: ["Cada medicamento en tres frases, para leer u oír", "Each medicine in three sentences, to read or hear", "Cada medicament en tres frases, per llegir o escoltar", "Cada medicamento en tres frases, para ler ou oír", "Sendagai bakoitza hiru esalditan, irakurtzeko edo entzuteko"] },
   { id: "mitos", g: "entender", k: "mitos.btn", d: "abre", dv: "mitos", p: "mitos verdad falso creencias bulos estatinas betabloqueante sintrom anticoagulante ibuprofeno insulina metformina osteoporosis antidepresivo dormir dejar pastillas" },
   { id: "beneficios", g: "entender", l: "l_beneficios", f: "irBeneficios", meds: true, p: "beneficios estudios cifras evidencia" },
   { id: "cien", g: "entender", k: "cien.btn", d: "abre", dv: "cien", p: "de cada 100 personas numeros absolutos riesgo caidas ingresos infarto fibrilacion diabetes cifras caja de datos nnt" },
@@ -215,7 +218,7 @@ export const nombreDe = nombre, queHace = que;
 
 /** Favoritas guardadas (solo ids que siguen existiendo). */
 /** Herramientas de la segunda tanda: llevan la etiqueta «Nuevo» hasta que se abren una vez. */
-const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores", "cuidador", "movil", "pasar"]);
+const NUEVAS = new Set(["rato", "pildoras", "paseo", "dolor", "vuelta", "primeros", "cuerpo", "preguntas", "mitos", "cien", "numeros", "enfermedad", "frid", "escalas", "receta", "programa", "biblioteca", "enciclopedia", "pregunta", "camara", "pulso", "sensores", "cuidador", "movil", "pasar", "facil"]);
 export function leerVistas() { try { const l = JSON.parse(localStorage.getItem("medex.herr") || "{}").vistas; return Array.isArray(l) ? l : []; } catch { return []; } }
 export function leerUltima() { try { return JSON.parse(localStorage.getItem("medex.herr") || "{}").ultima || null; } catch { return null; } }
 function apuntarUso(id) { if (!POR_ID[id]) return; try { const v = leerVistas(); localStorage.setItem("medex.herr", JSON.stringify({ vistas: v.includes(id) ? v : [...v, id], ultima: id })); } catch { /* sin almacenamiento: no pasa nada */ } }

@@ -20,6 +20,8 @@ fichas = json.loads((APP / "data/fichas.json").read_text(encoding="utf-8"))
 i18n = (APP / "js/i18n.js").read_text(encoding="utf-8")
 
 e = lambda s: html.escape(str(s), quote=True)
+FACIL = {l.split("|")[0]: l.split("|")[1:] for l in (ROOT / "data/facil/es.txt").read_text(encoding="utf-8").strip().split("\n")}
+FACIL_OK = set((ROOT / "data/facil/revisado.txt").read_text(encoding="utf-8").split()) if (ROOT / "data/facil/revisado.txt").exists() else set()
 slug = lambda pid: pid.replace("_", "-")
 AMBITOS = [("general", "En general"), ("aerobico", "Ejercicio aeróbico"), ("fuerza", "Ejercicio de fuerza"), ("equilibrio", "Equilibrio y caídas")]
 NIVEL = {k: v["etiqueta"] for k, v in kb["niveles"].items()}
@@ -274,7 +276,11 @@ def main():
             cab = f"""<h1>{e(nom)} y ejercicio físico</h1>
 {marcas_html}
 <p class="sub">{etq}Familia: <b>{e(c['nombre'])}</b></p>"""
-            cuerpo = f"""<p class="resumen">{e(c['resumen'])}</p>
+            # «En pocas palabras»: solo las familias que Pelayo ya ha revisado (data/facil/revisado.txt)
+            f3 = FACIL.get(c["id"]) if c["id"] in FACIL_OK else None
+            pocas = f"""<section class="pocas"><h2>En pocas palabras</h2><ul><li>{e(f3[0])}</li><li>{e(f3[1])}</li><li>{e(f3[2])}</li></ul></section>
+""" if f3 else ""
+            cuerpo = f"""{pocas}<p class="resumen">{e(c['resumen'])}</p>
 {nota_html}{horario}
 {efectos_html}
 {''.join(secciones)}

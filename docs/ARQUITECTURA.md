@@ -52,6 +52,8 @@ app/
     camara.js           cuenta levantadas de la silla y flexiones de codo con la cámara (MediaPipe Pose en assets/pose/, fuera de la precarga); no graba ni envía
     sensores.js         balanceo de pie y velocidad de la marcha con el acelerómetro
     pulso.js            Web Bluetooth: banda de pulso, tensiómetro y glucómetro (perfiles estándar 0x180D, 0x1810 y 0x1808)
+    facil.js            «En pocas palabras»: tres frases de lectura fácil por medicamento, para leer, oír o imprimir en grande
+    faciltxt.js      sus textos, generados por scripts/facil.py desde data/facil/es.txt (inglés en data/facil/en.txt; revisados, en data/facil/revisado.txt)
     almacen.js          IndexedDB («pauta-activa» / «cosas»): lo que también lee sw.js y el espejo de los datos
     segundo.js          en segundo plano: espejo cifrado, copia de la semana con contraseña y datos del recordatorio (se carga a los 4 s)
     movil.js            «En su móvil»: instalar, recordatorios, copias, sonidos y espacio
