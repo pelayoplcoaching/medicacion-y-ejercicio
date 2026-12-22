@@ -5,9 +5,9 @@
    - Marcha: detecta el primer y el último paso de un recorrido de longitud conocida y calcula la velocidad. El corte de 0,8 m/s
      (velocidad habitual en 4 m) es el del consenso europeo de sarcopenia (EWGSOP2 2019), el mismo que usa la prueba SPPB.
    Historial en localStorage («medex.sensores»): { eq: [{ f, p, s, mg }], ma: [{ f, m, s }] }. */
-import { idioma } from "./i18n.js?v=202612220739";
-import { textos, esc, num, ventana } from "./ventana.js?v=202612220739";
-import { prepara, suena } from "./sonido.js?v=202612220739";
+import { idioma } from "./i18n.js?v=202612220859";
+import { textos, esc, num, ventana } from "./ventana.js?v=202612220859";
+import { prepara, suena } from "./sonido.js?v=202612220859";
 
 const TXT = {
   es: { titulo: "Medir con el móvil", eq: "Equilibrio", ma: "Velocidad al andar", eq_intro: "El teléfono nota cuánto se balancea su cuerpo al estar de pie. Repítalo cada dos o tres semanas, con la misma postura y el mismo calzado, y compárese consigo mismo.", ma_intro: "Mida un recorrido recto en casa o en un pasillo. Ponga el móvil en el bolsillo del pantalón, salga con la señal a su paso de siempre y párese al llegar.",
@@ -48,7 +48,8 @@ const TXT = {
 };
 export const tx = textos(TXT);
 export const POSTURAS = [["juntos", 30], ["semi", 30], ["tandem", 30], ["una", 20]];
-export const CORTE_MARCHA = 0.8, G = 9.81;
+export const CORTE_MARCHA = 0.8;
+export const G = 9.81;
 
 /* ---------- cálculo (sin pantalla, para poder probarlo) ---------- */
 /** Balanceo: aceleración horizontal eficaz en mg. La dirección de la gravedad sale de la media de la propia medida, así que da igual

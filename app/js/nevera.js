@@ -1,9 +1,11 @@
 /* La semana en una hoja, para la nevera (tercera tanda, 49): siete columnas con lo que toca cada día, el dibujo de los ejercicios, casillas para
    marcar y lo que hay que recordar. Una sola cara, apaisada. La medicación solo sale si se pide: la hoja va a estar a la vista. */
-import { APP_VERSION } from "./version.js?v=202612220739";
-import { idioma } from "./i18n.js?v=202612220739";
-import { loEsencial, ALARMA } from "./engine.js?v=202612220739";
-import { textos, esc, ventana } from "./ventana.js?v=202612220739";
+import { APP_VERSION } from "./version.js?v=202612220859";
+import { idioma } from "./i18n.js?v=202612220859";
+import { loEsencial, ALARMA } from "./engine.js?v=202612220859";
+import { textos, esc, ventana } from "./ventana.js?v=202612220859";
+import { trazo } from "./pictos.js?v=202612220859";
+import { papel, traerPapel } from "./laminas.js?v=202612220859";
 const TXT = {
   es: { titulo: "La semana, para la nevera", intro: "Una hoja apaisada con su semana y casillas para marcar. Se imprime o se guarda como PDF.", meds: "Incluir mi medicación (la hoja estará a la vista)", recuerda: "Incluir lo que debo recordar", imprimir: "Imprimir o guardar en PDF", sin: "Todavía no hay plan: añada su medicación primero.", mi: "Mi semana de ejercicio", descansa: "Descanso", descansa_x: "Un paseo corto también vale", hecho: "Hecho", nombre: "Nombre", semana: "Semana del", rec: "Recuerde", para: "Pare y llame al 112 si nota", med: "Mi medicación", hora: "Mejor hora: {h}", pie: "Información orientativa: no sustituye a su médico." },
   en: { titulo: "The week, for the fridge", intro: "A landscape sheet with your week and boxes to tick. Print it or save it as a PDF.", meds: "Include my medicines (the sheet will be in view)", recuerda: "Include what I should remember", imprimir: "Print or save as PDF", sin: "There is no plan yet: add your medicines first.", mi: "My exercise week", descansa: "Rest", descansa_x: "A short walk counts too", hecho: "Done", nombre: "Name", semana: "Week of", rec: "Remember", para: "Stop and call 112 if you notice", med: "My medicines", hora: "Best time: {h}", pie: "For guidance only: it does not replace your doctor." },
@@ -22,12 +24,12 @@ const CSS = `
 .nv-d .c { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-top: 1.5px dashed #c9c3ea; font-weight: 700; } .nv-d .c i { width: 24px; height: 24px; border: 2.5px solid #593ede; border-radius: 6px; }
 .nv-p { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; } .nv-p section { padding: 8px 10px; border-radius: 10px; background: #eeecff; font-size: .9em; } .nv-p section.r { background: #fbeaed; color: #7c1426; } .nv-p h3 { margin: 0 0 3px !important; font: 800 1.08em/1.2 var(--font) !important; letter-spacing: 0; text-transform: none; color: inherit; } .nv-p h3::after { display: none !important; } .nv-p ul { margin: 0; padding-left: 16px; } .nv-h footer { color: #6d6a86; font-size: 10px; }
 #nv-hoja { display: none; }
-@media print { body.nv-imprime > *:not(#nv-hoja) { display: none !important; } body.nv-imprime { padding: 0 !important; background: #fff !important; } body.nv-imprime #nv-hoja { display: block !important; } #nv-hoja .nv-h { zoom: .97; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media print { body.nv-imprime > *:not(#nv-hoja) { display: none !important; } body.nv-imprime { padding: 0 !important; background: #fff !important; } html:has(> body.nv-imprime) { background: #fff !important; } body.nv-imprime #nv-hoja { display: block !important; } #nv-hoja .nv-h { zoom: .97; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 `;
-let V = null, A = null, op = { meds: false, rec: true }, img = null;
+let V = null, A = null, op = { meds: false, rec: true }, LAM = null; // LAM: ilustraciones de papel que han llegado
 const diaTxt = (k) => new Date(2026, 0, 5 + k).toLocaleDateString(idioma(), { weekday: "long" }); // 5/1/2026 fue lunes
 export function hoja() {
-  const plan = A.planActual(), f = A.esFragil(), res = A.res(), ese = loEsencial(res, 3), fr = A.franjaHoy?.(), dib = (id) => img?.(id, A.dibujo(id)) || A.dibujo(id);
+  const plan = A.planActual(), f = A.esFragil(), res = A.res(), ese = loEsencial(res, 3), fr = A.franjaHoy?.(), dib = (id) => (LAM?.has(id) ? papel(id) : trazo(id) || A.dibujo(id));
   const dias = [1, 2, 3, 4, 5, 6, 0].map((d, k) => { const s = plan[d] && plan[d] !== "descanso" ? A.sesionDe(plan[d], { fragil: f, minutosAer: f ? 10 : 30 }) : null; return `<div class="${s ? "" : "off"}"><h2>${diaTxt(k)}</h2>${s ? `<p class="t" style="margin:0">${esc(s.titulo)}</p><p class="m" style="margin:0">${s.min} min</p><ul>${s.bloques.slice(0, 8).map((b) => `<li>${dib(b.pict)}<span>${esc(b.nombre.replace(/ \(.*\)/, ""))}</span></li>`).join("")}</ul><div class="c"><i></i>${tx("hecho")}</div>` : `<p class="t" style="margin:0">${tx("descansa")}</p><ul><li style="grid-template-columns:1fr">${tx("descansa_x")}</li></ul>`}</div>`; }).join("");
   const l = A.lunesDe(), lun = (l instanceof Date ? l : new Date(l)).toLocaleDateString(idioma(), { day: "numeric", month: "long" });
   return `<div class="nv-h" lang="${idioma()}"><header><img src="assets/logo-80.png" alt=""><h1>${tx("mi")}</h1><p>${tx("nombre")}: ____________________ &nbsp; ${tx("semana")} ${lun}${typeof fr === "string" && fr ? ` &nbsp; ${tx("hora", { h: fr })}` : ""}</p></header><div class="nv-d">${dias}</div>
@@ -48,5 +50,6 @@ function imprimir() {
 export async function abrir(api) {
   A = api; if (!V) { V = ventana({ id: "nevera", css: CSS, clic: (ev, b) => { if (b.dataset.a === "imprimir") { V.d.close(); imprimir(); } } }); V.cu.addEventListener("change", (ev) => { if (ev.target.id === "nv-rec") op.rec = ev.target.checked; if (ev.target.id === "nv-meds") op.meds = ev.target.checked; pintar(); V.cu.querySelector("#" + ev.target.id)?.focus(); }); addEventListener("resize", () => { if (V.d.open) pintar(); }); }
   V.abre(tx("titulo"), A.cerrar()); pintar();
-  if (!img && (!navigator.webdriver || window.__pa3d)) try { const Vi = await import("./visor.js?v=202612220739"); img = (id, r) => Vi.imagen(id, r, "nv-i"); if (V.d.open) pintar(); } catch { /* se quedan los dibujos */ }
+  if (!A.medsActivos().length) return; const plan = A.planActual(), f = A.esFragil(), ids = Object.values(plan).filter((x) => x && x !== "descanso").flatMap((x) => A.sesionDe(x, { fragil: f, minutosAer: f ? 10 : 30 }).bloques.map((b) => b.pict));
+  LAM = await traerPapel(ids); if (V.d.open) pintar();
 }

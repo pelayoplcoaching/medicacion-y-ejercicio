@@ -576,11 +576,12 @@ dialog.sesion h2 small { color: var(--muted); font-weight: 600; }
 .bloques.grande .variantes button { font-size: .82rem; padding: 5px 8px; min-height: 34px; }
 /* pictogramas de ejercicio */
 .picto { width: 48px; height: 48px; flex: 0 0 48px; color: var(--fg); background: var(--accent-soft); border-radius: 12px; padding: 3px; }
+.picto-f { padding: 0; object-fit: cover; background: #1a0648; }
 .picto .fig { stroke: currentColor; stroke-width: 3.6; } .picto .prop { stroke: currentColor; stroke-width: 2.2; opacity: .5; } .picto .mov { stroke: var(--accent); stroke-width: 2.6; }
-.bloques.con-picto li { grid-template-columns: 44px 48px 1fr; }
+.bloques.con-picto li { grid-template-columns: 44px 56px 1fr; } .bloques .picto-f { width: 56px; height: 56px; flex-basis: 56px; }
 .bloques.grande.con-picto li { grid-template-columns: minmax(0, 1fr); }
 .bloques.grande.con-picto label { align-items: flex-start; }
-.bloques.grande .picto { width: 72px; height: 72px; flex-basis: 72px; }
+.bloques.grande .picto { width: 84px; height: 84px; flex-basis: 84px; }
 /* iconos por grupo terapéutico */
 #lista-meds .med-nombre { display: flex; gap: 10px; align-items: flex-start; }
 #lista-meds .med-nombre > div { min-width: 0; display: grid; }

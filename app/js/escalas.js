@@ -14,8 +14,8 @@
      y avisarles; solo se enlaza su web.
    Las preguntas son traducción de la aplicación del original en inglés (hay versiones validadas en español de México de FRAIL y SARC-F).
    Contenido en español, como la base; la interfaz, en cinco idiomas. */
-import { idioma, t } from "./i18n.js?v=202612220739";
-import { tL } from "./tr.js?v=202612220739";
+import { idioma, t } from "./i18n.js?v=202612220859";
+import { tL } from "./tr.js?v=202612220859";
 
 const TXT = {
   es: { titulo: "Escalas rápidas", borrador: "Borrador pendiente de revisión clínica", intro: "Cuatro cuestionarios cortos de cribado, traducidos por esta aplicación. Orientan, no diagnostican.", preguntas: "{n} preguntas", ultimo: "Último: {x} · {f}", sin_hacer: "Sin hacer", volver: "Todas las escalas", faltan: "Faltan {n} respuestas", resultado: "Resultado", de: "{p} de {m}", anterior: "La vez anterior: {x} ({f})", guardado: "Guardado en este dispositivo.", borrar: "Borrar este resultado", borrado: "Resultado borrado.",
@@ -78,7 +78,8 @@ export const CATEGORIAS = {
   caidas: { no: { n: "Sin riesgo aumentado", v: "ok" }, riesgo: { n: "Riesgo aumentado", v: "alerta" } },
   pavs: { cumple: { n: "Llega a 150 minutos", v: "ok" }, insuficiente: { n: "Por debajo de 150 minutos", v: "aviso" }, inactivo: { n: "Sin actividad moderada", v: "alerta" } },
 };
-export const META_PAVS = 150, META_FUERZA = 2;
+export const META_PAVS = 150;
+export const META_FUERZA = 2;
 /** Qué decir con cada resultado (borrador clínico). */
 export const CONT = {
   cribado: "Es un cuestionario de cribado: orienta, no es un diagnóstico.",

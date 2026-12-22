@@ -55,8 +55,20 @@ export const PICTOS = {
   respirar: `${suelo()}${cab(48, 20)}${fig("M48 26v28M48 54l-7 30M48 54l7 30M48 34l-14 4M48 34l14 4")}${arco(22, 30, 30, 16, 10, 1)}${arco(74, 30, 66, 16, 10, 0)}`,
 };
 
-/** SVG inline listo para insertar; `tam` en píxeles (por defecto hereda del CSS). */
-export function picto(id, { clase = "picto", tam = null } = {}) {
+/** Dibujo lineal en SVG, listo para insertar; `tam` en píxeles (por defecto hereda del CSS). Es la reserva de las ilustraciones. */
+export function trazo(id, { clase = "picto", tam = null } = {}) {
   const d = PICTOS[id]; if (!d) return "";
   return `<svg class="${clase}" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"${tam ? ` width="${tam}" height="${tam}"` : ""}>${d}</svg>`;
 }
+
+/* Ejercicios con ilustración (v1.10.0; las demás medidas y versiones, en js/laminas.js). */
+const CON_LAMINA = new Set("abduccion_pie curl_femoral extension_cadera talones tandem unpie zancada abduccion_sentado agarre giro_sentado marcha_sentado rodilla sentadilla silla_rapida silla talones_sentado bisagra brazo elevacion_lateral hombro jalon_banda press_sentado remo_mancuerna remo_sentado remo triceps escalon estirar_gemelo flexion_inclinada pared sentadilla_pared bocaarriba cuadrupedia levantarse_suelo plancha puente bici estirar giro marcha paseo_carga paso_lateral puntillas respirar talonpunta".split(" "));
+/** Archivo de la ilustración de un ejercicio: sin cola, la escena entera; «-m», la miniatura; «-p», la de papel. */
+export const rutaLamina = (id, cola = "") => `assets/img/ej-${id.replace(/_/g, "-")}${cola}.webp`;
+/** Miniatura para las listas; si el ejercicio no tiene ilustración, el dibujo lineal. */
+export function picto(id, o = {}) {
+  if (!CON_LAMINA.has(id)) return trazo(id, o);
+  return `<img class="${o.clase || "picto"} picto-f" data-ej="${id}" src="${rutaLamina(id, "-m")}" alt="" width="176" height="176" loading="lazy" decoding="async">`;
+}
+// si una miniatura no llega (sin conexión la primera vez), queda el dibujo lineal
+if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("error", (ev) => { const i = ev.target; if (i?.matches?.("img.picto-f")) i.outerHTML = trazo(i.dataset.ej, { clase: i.className.replace(" picto-f", "") }) || "<span class=\"picto\"></span>"; }, true);

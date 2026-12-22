@@ -2,8 +2,9 @@
    y la de llegada, con cómo se hace, versión más fácil y más difícil, errores frecuentes y, según su medicación, con qué
    tener cuidado. El movimiento empieza al abrir o al pulsar «Ver otra vez» (animación SVG, también en Safari) y, con
    «reducir movimiento», se ven las dos posturas quietas, una junto a otra. Se carga al abrir un ejercicio. */
-import { t } from "./i18n.js?v=202612220739";
-import { tC } from "./tr.js?v=202612220739";
+import { t } from "./i18n.js?v=202612220859";
+import { tC } from "./tr.js?v=202612220859";
+import { lamina, altoLamina } from "./laminas.js?v=202612220859";
 
 /* ---------- piezas (mismo trazo que pictos.js: figura gruesa, apoyos finos, movimiento en el color de acento) ---------- */
 const prop = (d) => `<path class="prop" d="${d}"/>`;
@@ -197,18 +198,35 @@ const CSS = `
 .ej-errores { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .ej-errores li::marker { color: var(--alerta); }
 .ej-dlg .hoy-cuidados { margin-top: 6px; }
-.ej-3d { margin: 4px 0 10px; }
+.ej-3d { margin: 0; }
+/* la ilustración, con el botón que la cambia por la figura en movimiento */
+.ej-lam { margin: 4px 0 12px; } .ej-lam .ej-escena { margin: 0; }
+.ej-foto { margin: 0; border-radius: var(--r-md); overflow: hidden; background: #1a0648; } .ej-foto img { display: block; width: 100%; height: auto; max-height: min(420px, 60dvh); object-fit: contain; }
+.ej-lam .v3-m { margin: 8px 0 0; font-weight: 600; } .ej-lam .v3-m::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .45em; border-radius: 50%; background: #ff6b29; vertical-align: -.08em; }
+.ej-lam .ej-ctrl { flex-wrap: wrap; gap: 8px; justify-content: flex-start; margin: 10px 0 0; }
 /* tableta y escritorio: la figura a la izquierda, siempre a la vista, y la técnica a la derecha */
-@media (min-width: 900px) { .ej-dlg { width: min(1080px, calc(100vw - 48px)); max-width: none; } .ej-dlg .ficha-cuerpo { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: repeat(13, min-content) 1fr; column-gap: 28px; } .ej-dlg .ficha-cuerpo > * { grid-column: 2; min-width: 0; } .ej-dlg .ficha-cuerpo > :is(.ej-3d, .ej-escena) { grid-column: 1; grid-row: 1 / span 14; align-self: start; position: sticky; top: 0; margin: 0; } .ej-dlg .ej-3d .v3 canvas { height: min(520px, 62dvh); } .ej-dlg .ej-svg { max-width: 380px; } }
+@media (min-width: 900px) { .ej-dlg { width: min(1080px, calc(100vw - 48px)); max-width: none; } .ej-dlg .ficha-cuerpo { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: repeat(13, min-content) 1fr; column-gap: 28px; } .ej-dlg .ficha-cuerpo > * { grid-column: 2; min-width: 0; } .ej-dlg .ficha-cuerpo > :is(.ej-lam, .ej-escena) { grid-column: 1; grid-row: 1 / span 14; align-self: start; position: sticky; top: 0; margin: 0; } .ej-dlg .ej-3d .v3 canvas { height: min(520px, 62dvh); } .ej-dlg .ej-svg { max-width: 380px; } }
 .ej-nota { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
 :root[data-theme="contrast"] .ej-escena { background: var(--surface); }
 @media (forced-colors: active) { .ej-svg .fig, .ej-svg .prop { stroke: CanvasText; } .ej-svg .mov { stroke: Highlight; } }
 `;
-let dlg = null, visor = null;
-/** La figura en 3D (js/visor.js) ocupa el sitio del dibujo cuando ha cargado; si no hay WebGL o falla, se queda el dibujo. */
-async function en3d(id, quietoAhora) {
-  const caja = dlg.querySelector(".ej-escena"); if (!caja || (navigator.webdriver && !window.__pa3d)) return;
-  try { const V = await import("./visor.js?v=202612220739"); if (!dlg.open || !caja.isConnected || !V.hay(id)) return; const n = document.createElement("div"); n.className = "ej-3d"; caja.before(n); visor = V.montar(n, id, { quieto: quietoAhora }); if (visor) { caja.remove(); dlg.querySelector(".ej-ctrl")?.remove(); } else n.remove(); } catch { /* se queda el dibujo */ }
+let dlg = null, visor = null, turno = 0;
+/** El visor de la figura en 3D; en las pruebas automáticas, solo si lo piden. */
+const traerVisor = () => (navigator.webdriver && !window.__pa3d ? Promise.reject(new Error("sin visor")) : import("./visor.js?v=202612220859"));
+const dosPosturas = (id) => (EJ[id].huellas ? postura(id, 0) : `<div class="ej-dos"><figure>${postura(id, 0)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado1" : "ej.inicio")}</figcaption></figure><figure>${postura(id, 1)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado2" : "ej.final")}</figcaption></figure></div>`);
+/** Bloque de la ilustración: la imagen y, con el botón, la figura en 3D (o el dibujo animado si el dispositivo no puede con ella). */
+function montarLamina(caja, id) {
+  const marco = caja.querySelector(".ej-marco"), mus = caja.querySelector(".v3-m"), bot = caja.querySelector("[data-mover]"), otra = caja.querySelector("[data-otra]"), mio = ++turno, src = lamina(id); let en = false;
+  const dibujar = () => { const q = quieto(); marco.innerHTML = `<div class="ej-escena" aria-hidden="true">${q ? dosPosturas(id) : animado(id)}</div>`; otra.hidden = q; if (!q) requestAnimationFrame(() => mover(marco.querySelector("svg.grande"))); };
+  const foto = () => { visor?.quitar(); visor = null; otra.hidden = true; if (!src) { dibujar(); return; } marco.innerHTML = `<figure class="ej-foto"><img src="${src}" alt="" width="960" height="${altoLamina(id)}" decoding="async"></figure>`; marco.querySelector("img").addEventListener("error", dibujar, { once: true }); };
+  const cambiar = async () => {
+    en = !en; bot.textContent = t(en ? "ej.foto" : "ej.mover"); bot.setAttribute("aria-pressed", String(en)); mus.hidden = !mus.textContent; if (!en) { foto(); return; }
+    let V = null; try { V = await traerVisor(); } catch { /* sin visor: el dibujo animado */ } if (mio !== turno || !en || !dlg.open) return;
+    const n = document.createElement("div"); n.className = "ej-3d"; marco.replaceChildren(n); try { visor = V?.hay(id) ? V.montar(n, id, { quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }) : null; } catch { visor = null; }
+    if (visor) mus.hidden = true; else dibujar(); // el visor ya dice qué músculos trabajan
+  };
+  foto(); bot.hidden = !src; bot.addEventListener("click", cambiar); otra.addEventListener("click", () => mover(marco.querySelector("svg.grande")));
+  import("./visor.js?v=202612220859").then((V) => { if (mio !== turno || !V.hay(id)) return; mus.textContent = V.musculos(id); mus.hidden = !mus.textContent || (en && !!visor); }).catch(() => {});
 }
 function crear() {
   if (!document.getElementById("ej-css")) { const st = document.createElement("style"); st.id = "ej-css"; st.textContent = CSS; document.head.append(st); }
@@ -217,7 +235,7 @@ function crear() {
   dlg.innerHTML = `<div class="ficha-cab"><p>${t("ej.ver")}</p><button type="button" class="btn-sec sm" id="ej-cerrar">${t("ficha.cerrar")}</button></div><div class="ficha-cuerpo" id="ej-cuerpo"></div>`;
   document.body.append(dlg);
   if (typeof dlg.showModal !== "function") { dlg.showModal = () => dlg.setAttribute("open", ""); dlg.close = () => dlg.removeAttribute("open"); }
-  dlg.addEventListener("close", () => { visor?.quitar(); visor = null; });
+  dlg.addEventListener("close", () => { if (dlg.open) return; turno++; visor?.quitar(); visor = null; });
   dlg.querySelector("#ej-cerrar").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
 }
@@ -225,24 +243,17 @@ function crear() {
 export function abrir(b, { presentes = [], variante = "normal" } = {}) {
   if (!dlg) crear();
   visor?.quitar(); visor = null;
-  const id = b.pict, sinMov = quieto() || !EJ[id];
-  const cuid = cuidados(id, presentes), err = errores(id);
-  const escena = !EJ[id] ? "" : sinMov
-    ? (EJ[id].huellas ? postura(id, 0) : `<div class="ej-dos"><figure>${postura(id, 0)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado1" : "ej.inicio")}</figcaption></figure><figure>${postura(id, 1)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado2" : "ej.final")}</figcaption></figure></div>`)
-    : animado(id);
+  const id = b.pict, cuid = cuidados(id, presentes), err = errores(id);
   dlg.querySelector("#ej-cuerpo").innerHTML = `
     <h2 id="ej-tit">${b.nombre}${b.min ? ` <small>${b.min}′</small>` : ""}</h2>
-    ${escena ? `<div class="ej-escena" aria-hidden="true">${escena}</div>` : ""}
-    ${escena && !sinMov ? `<div class="ej-ctrl"><button type="button" class="btn-sec sm" id="ej-otra">${t("ej.repetir")}</button></div>` : ""}
+    ${EJ[id] ? `<div class="ej-lam"><div class="ej-marco"></div><p class="v3-m" hidden></p><div class="ej-ctrl"><button type="button" class="btn-sec sm" data-mover aria-pressed="false">${t("ej.mover")}</button><button type="button" class="btn-sec sm" data-otra hidden>${t("ej.repetir")}</button></div></div>` : ""}
     <h3>${t("ej.como")}</h3>
     <p>${b.detalle}</p>${b.clave ? `<p class="clave">${t("ej.clave")}: ${b.clave}</p>` : ""}
     ${b.facil || b.dificil ? `<div class="ej-var">${b.facil ? `<div class="${variante === "facil" ? "elegida" : ""}"><b>${t("ej.facil")}</b>${b.facil}</div>` : ""}${b.dificil ? `<div class="${variante === "dificil" ? "elegida" : ""}"><b>${t("ej.dificil")}</b>${b.dificil}</div>` : ""}</div>` : ""}
     ${err.length ? `<h3>${t("ej.errores")}</h3><ul class="ej-errores">${err.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
     ${cuid.length ? `<h3>${t("ej.cuidado")}</h3><ul class="hoy-cuidados">${cuid.map((m) => `<li><span>${t("cuid." + m)}</span><button type="button" class="pq-mini" data-porque="${m}" aria-label="${t("pq.titulo")} ${t("pq.b." + m)}">${t("pq.titulo")}</button></li>`).join("")}</ul>` : ""}
     <p class="ej-nota">${t("ej.nota")}</p>`;
-  const svg = dlg.querySelector(".ej-escena svg.grande");
-  dlg.querySelector("#ej-otra")?.addEventListener("click", () => mover(svg));
   if (!dlg.open) dlg.showModal();
   dlg.querySelector("#ej-cuerpo").scrollTop = 0;
-  requestAnimationFrame(() => mover(svg)); en3d(id, matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const lam = dlg.querySelector(".ej-lam"); if (lam) montarLamina(lam, id);
 }

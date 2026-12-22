@@ -32,7 +32,8 @@ export function esqueleto(P) {
 }
 
 /* ---------- malla ---------- */
-export const COL = { piel: [0.93, 0.80, 0.72], camiseta: [0.36, 0.25, 0.86], pantalon: [0.24, 0.2, 0.46], zapato: [0.94, 0.72, 0.34], pelo: [0.55, 0.52, 0.62], musculo: [1, 0.42, 0.16] };
+// los mismos colores que las ilustraciones de los ejercicios (assets/img/ej-*.webp)
+export const COL = { piel: [1, 0.70, 0.54], camiseta: [0.64, 0.48, 0.97], pantalon: [0.35, 0.19, 0.66], zapato: [0.95, 0.90, 0.97], pelo: [0.93, 0.88, 0.97], musculo: [1, 0.42, 0.16] };
 const mixc = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const interp = (T, s) => { let i = 1; while (i < T.length - 1 && T[i][0] < s) i++; const a = T[i - 1], b = T[i], k = suave((s - a[0]) / (b[0] - a[0] || 1)); return a.slice(1).map((x, j) => x + (b[j + 1] - x) * k); };
 export class Malla {

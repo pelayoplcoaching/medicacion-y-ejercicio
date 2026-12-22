@@ -5,9 +5,9 @@
    original -> id del que lo sustituye) y la aplicación lo aplica al plan, a la sesión guiada y a la hoja imprimible.
    Los dibujos y la ficha animada viven en movimiento.js; la aplicación se los pasa (un módulo bajo demanda no importa a otro).
    Textos de la interfaz en cinco idiomas; los de cada ejercicio, en español como el resto del contenido de las sesiones. */
-import { idioma } from "./i18n.js?v=202612220739";
-import { sesionTipo, normalizar } from "./engine.js?v=202612220739";
-import { tC } from "./tr.js?v=202612220739";
+import { idioma } from "./i18n.js?v=202612220859";
+import { sesionTipo, normalizar } from "./engine.js?v=202612220859";
+import { tC } from "./tr.js?v=202612220859";
 
 const TXT = {
   es: { titulo: "Biblioteca de ejercicios", intro: "{n} ejercicios con su dibujo. Toque uno para ver cómo se hace.", zona: "Zona", material: "Con qué", postura: "Postura", todo: "Todo", cualquiera: "Cualquiera",
@@ -169,9 +169,9 @@ const CSS = `
 .bib-cuenta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .bib-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 .bib-lista > li { display: grid; }
-.bib-t { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px; align-items: center; align-content: center; width: 100%; padding: 8px 10px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.bib-t { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; align-items: center; align-content: center; width: 100%; padding: 8px 10px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 button.bib-t:hover { border-color: var(--accent); background: var(--surface-2); }
-.bib-t .picto, .bib-dib .picto { grid-row: span 3; width: 64px; height: 64px; flex-basis: 64px; }
+.bib-t .picto, .bib-dib .picto { grid-row: span 3; width: 84px; height: 84px; flex-basis: 84px; }
 .bib-t b { font-size: .95rem; line-height: 1.2; }
 .bib-t small { color: var(--muted); font-size: .78rem; line-height: 1.3; }
 .bib-niv { display: flex; align-items: center; gap: 6px; font-size: .74rem; color: var(--muted); }
@@ -181,7 +181,7 @@ button.bib-t:hover { border-color: var(--accent); background: var(--surface-2); 
 .bib-chip { justify-self: start; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep, var(--accent)); font-size: .68rem; font-weight: 700; white-space: nowrap; }
 .bib-chip.plan { background: var(--info-soft); color: var(--info-ink); }
 .bib-tit-fila { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-div.bib-t { grid-template-columns: 64px minmax(0, 1fr) auto; cursor: default; }
+div.bib-t { grid-template-columns: 84px minmax(0, 1fr) auto; cursor: default; }
 div.bib-t > .bib-tit-fila, div.bib-t > small, div.bib-t > .bib-niv { grid-column: 2; }
 div.bib-t.actual { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .bib-dib { grid-row: span 3; position: relative; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer; }
@@ -190,7 +190,7 @@ div.bib-t .btn-sec, div.bib-t .btn { grid-row: 1 / span 3; grid-column: 3; align
 .bib-vacio { margin: 6px 0 0; padding: 14px; border: 1px dashed var(--line-strong); border-radius: var(--r-md); color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .bib-nota { margin: 14px 0 0; font-size: .8rem; color: var(--muted); }
 .bib-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-@media (max-width: 520px) { .bib-fila { grid-template-columns: 1fr; gap: 0; } .bib-lista { grid-template-columns: 1fr; } div.bib-t { grid-template-columns: 56px minmax(0, 1fr); } div.bib-t .btn-sec, div.bib-t .btn { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 4px; } .bib-t .picto, .bib-dib .picto { width: 56px; height: 56px; } .bib-t { grid-template-columns: 56px minmax(0, 1fr); } }
+@media (max-width: 520px) { .bib-fila { grid-template-columns: 1fr; gap: 0; } .bib-lista { grid-template-columns: 1fr; } div.bib-t { grid-template-columns: 84px minmax(0, 1fr); } div.bib-t .btn-sec, div.bib-t .btn { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 4px; } }
 :root[data-theme="contrast"] .bib-chips button[aria-pressed="true"] { outline: 2px solid var(--fg); }
 @media (forced-colors: active) { .bib-chips button[aria-pressed="true"] { border: 3px solid Highlight; } }
 @media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .bib-lista > li { animation: bib-entra .26s var(--ease-salida, ease-out) both; } }

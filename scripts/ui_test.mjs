@@ -262,7 +262,11 @@ try {
   check("iconos de grupo terapéutico en la lista", (await p.$$("#lista-meds .ic-grupo.g-corazon")).length >= 1 && (await p.$$("#lista-meds .ic-grupo.g-azucar")).length >= 1);
   check("pictogramas, claves y variantes en los ejercicios", (await p.$$(".plan-dia .picto")).length >= 3 && (await p.$$(".plan-dia .variantes")).length >= 1 && (await p.$$(".plan-dia .clave")).length >= 1);
   await p.click(".plan-dia .picto-btn >> nth=1"); await p.waitForSelector("#ejercicio[open]", { timeout: 5000 }).catch(() => {});
-  check("tocar el dibujo abre su ficha: las dos posturas (en pruebas, quietas), cómo se hace y errores frecuentes", await p.$eval("#ejercicio", (d) => d.open).catch(() => false) && (await p.$$("#ejercicio .ej-dos figure")).length === 2 && (await p.$$("#ejercicio .ej-errores li")).length >= 3);
+  await p.waitForFunction(() => document.querySelector("#ejercicio .ej-foto img")?.naturalWidth > 0, null, { timeout: 5000 }).catch(() => {});
+  check("tocar el dibujo abre su ficha: la ilustración, cómo se hace y errores frecuentes", await p.$eval("#ejercicio", (d) => d.open).catch(() => false) && (await p.$eval("#ejercicio .ej-foto img", (i) => i.naturalWidth)) === 960 && (await p.$$("#ejercicio .ej-errores li")).length >= 3);
+  await p.click("#ejercicio [data-mover]"); await p.waitForTimeout(250);
+  check("«Ver en movimiento» cambia la ilustración por la figura (en pruebas, las dos posturas quietas) y se vuelve", (await p.$$("#ejercicio .ej-dos figure")).length === 2 && !(await p.$("#ejercicio .ej-foto")) && (await p.getAttribute("#ejercicio [data-mover]", "aria-pressed")) === "true");
+  await p.click("#ejercicio [data-mover]"); await p.waitForTimeout(150); check("y otra vez la ilustración", !!(await p.$("#ejercicio .ej-foto img")) && !(await p.$("#ejercicio .ej-dos")));
   await p.click("#ej-cerrar"); await p.waitForTimeout(150);
   const detalleAntes = await p.textContent(".plan-dia .bloques li:nth-child(2) .detalle");
   await p.click('.plan-dia .bloques li:nth-child(2) .variantes [data-v="facil"]'); await p.waitForTimeout(200);
@@ -402,7 +406,8 @@ try {
 
   console.log("Ilustraciones y hoja «Mi sesión» (v1.0)");
   await p.click('[data-tab="plan"]'); await p.waitForTimeout(300);
-  check("los bloques de la sesión llevan ilustración propia (SVG 96×96 con figura y apoyo)", (await p.$$('#contenido-tab .bloques .picto[viewBox="0 0 96 96"] .fig')).length >= 3);
+  await p.evaluate(() => document.querySelector("#contenido-tab .bloques")?.scrollIntoView()); await p.waitForFunction(() => [...document.querySelectorAll("#contenido-tab .bloques img.picto-f")].filter((i) => i.naturalWidth > 0).length >= 2, null, { timeout: 5000 }).catch(() => {});
+  check("los bloques de la sesión llevan la miniatura de su ilustración", (await p.$$eval("#contenido-tab .bloques img.picto-f", (l) => l.length >= 3 && l.some((i) => i.naturalWidth === 176) && l.every((i) => i.alt === "")))); 
   await p.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; setTimeout(() => window.dispatchEvent(new Event("afterprint")), 50); }; });
   await p.click("#btn-hoja-sesion"); await p.waitForFunction(() => window.__printed === 1, null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150); // la hoja la escribe js/ocasional.js, que se carga al pulsar
   check("«Imprimir mi sesión» rellena la hoja con los ejercicios y llama a imprimir", (await p.evaluate(() => window.__printed)) === 1 && (await p.$$("#hoja-sesion .hoja-ej li")).length >= 3 && !(await p.$eval("body", (b) => b.classList.contains("imprimir-sesion"))));
@@ -514,9 +519,9 @@ try {
     check("«Cambiar» abre las alternativas del mismo tipo, con el ejercicio actual marcado", nAlt >= 3 && (await p.textContent("#bib-cab-t")).includes(original) && (await p.$$("#biblioteca .bib-t.actual")).length === 1, String(nAlt));
     const elegido = await p.$eval("#biblioteca [data-bib-usar]", (b) => b.dataset.bibUsar);
     await p.click("#biblioteca [data-bib-usar]"); await p.waitForSelector(".plan .bloques .ej-de", { timeout: 5000 }).catch(() => {});
-    check("al elegir otro, el plan lo muestra en su sitio con su dibujo y se guarda en el dispositivo", (await p.$$(".plan .bloques .ej-de")).length === 1 && (await p.$eval(".plan .bloques li:has(.ej-de) .picto-btn", (b) => !!b.querySelector("svg.picto"))) && (await p.evaluate(() => localStorage.getItem("medex.cambios"))) === JSON.stringify({ [original]: elegido }) && (await p.$$(".plan .bloques .ej-cambiar")).length === nCambiar);
+    check("al elegir otro, el plan lo muestra en su sitio con su dibujo y se guarda en el dispositivo", (await p.$$(".plan .bloques .ej-de")).length === 1 && (await p.$eval(".plan .bloques li:has(.ej-de) .picto-btn", (b) => !!b.querySelector("img.picto-f"))) && (await p.evaluate(() => localStorage.getItem("medex.cambios"))) === JSON.stringify({ [original]: elegido }) && (await p.$$(".plan .bloques .ej-cambiar")).length === nCambiar);
     await p.click(".plan .bloques li:has(.ej-de) .picto-btn"); await p.waitForSelector("#ejercicio[open] #ej-tit", { timeout: 5000 }).catch(() => {});
-    check("la ficha del ejercicio cambiado se abre con su dibujo y sus errores frecuentes", (await p.$$("#ejercicio .ej-escena svg")).length >= 1 && (await p.$$("#ejercicio .ej-errores li")).length === 3);
+    check("la ficha del ejercicio cambiado se abre con su dibujo y sus errores frecuentes", (await p.$$("#ejercicio .ej-foto img")).length === 1 && (await p.$$("#ejercicio .ej-errores li")).length === 3);
     await p.click("#ej-cerrar"); await p.waitForTimeout(150);
     await p.click(".plan .bloques li:has(.ej-de) .ej-cambiar"); await p.waitForSelector("#biblioteca[open] [data-bib-original]", { timeout: 5000 }).catch(() => {});
     await p.click("#biblioteca [data-bib-original]"); await p.waitForTimeout(400);
@@ -797,7 +802,7 @@ try {
     await p.uncheck('#dolor [data-dl-alarma="esfinter"]');
     check("semáforo del dolor: 3 amarillo, 7 rojo, 1 verde; si no cede a la mañana siguiente, rojo; con señal de alarma, no entrenar y 112", k3 === "amarillo" && k7 === "rojo" && k1 === "verde" && kNo === "rojo" && kAl === "alarma" && /112/.test(txtAl), [k3, k7, k1, kNo, kAl].join());
     const nCambia = (await p.$$("#dl-plan li.cambia")).length, nAdapta = (await p.$$("#dl-plan li.adapta")).length;
-    check("su plan con dolor lumbar: unos ejercicios se cambian por otro (con su dibujo) y otros se hacen de otra manera", nCambia >= 1 && nAdapta >= 1 && (await p.$$("#dl-plan li.cambia .dl-por svg.picto")).length === nCambia, `${nCambia} ${nAdapta}`);
+    check("su plan con dolor lumbar: unos ejercicios se cambian por otro (con su dibujo) y otros se hacen de otra manera", nCambia >= 1 && nAdapta >= 1 && (await p.$$("#dl-plan li.cambia .dl-por .picto")).length === nCambia, `${nCambia} ${nAdapta}`);
     await p.click('#dolor [data-dl="aplicar"]'); await p.waitForSelector("#dolor .dl-activo", { timeout: 4000 }).catch(() => {});
     const cam = await p.evaluate(() => JSON.parse(localStorage.getItem("medex.cambios") || "{}"));
     check("«Adaptar mi plan» guarda los cambios, lo deja indicado y marca lo hecho en la lista", Object.keys(cam).length === nCambia && (await p.$$("#dl-plan li.hecho")).length >= nCambia && (await p.$$("#dl-plan li")).length === nCambia + nAdapta && (await p.evaluate(() => JSON.parse(localStorage.getItem("medex.dolor")).aplicado?.zona)) === "lumbar");

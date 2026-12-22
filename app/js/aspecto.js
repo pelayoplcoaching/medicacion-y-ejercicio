@@ -1,6 +1,6 @@
 /* Aspecto (tercera tanda, 39): color principal a elegir y modo noche según la hora. Los colores cumplen el contraste AA en claro y en oscuro
    (lo comprueba scripts/nuevas_test.mjs). Se guarda en «medex.acento» y «medex.temahora»; app.js carga esto al abrir solo si hay algo elegido. */
-import { textos, estilo, ventana } from "./ventana.js?v=202612220739";
+import { textos, estilo, ventana } from "./ventana.js?v=202612220859";
 const TXT = {
   es: { titulo: "Aspecto", color: "Color", violeta: "Violeta", azul: "Azul", verde: "Verde", granate: "Granate", teja: "Teja", tema: "Claro u oscuro", auto: "Como el móvil", hora: "Oscuro de noche", light: "Claro", dark: "Oscuro", contrast: "Alto contraste", hora_x: "«Oscuro de noche» cambia solo: claro de 8 a 21 h y oscuro el resto.", muestra: "Así se ve", boton: "Un botón", letra: "Tamaño de letra" },
   en: { titulo: "Appearance", color: "Colour", violeta: "Violet", azul: "Blue", verde: "Green", granate: "Maroon", teja: "Terracotta", tema: "Light or dark", auto: "Same as phone", hora: "Dark at night", light: "Light", dark: "Dark", contrast: "High contrast", hora_x: "“Dark at night” changes by itself: light from 8 to 21 h and dark the rest.", muestra: "This is how it looks", boton: "A button", letra: "Text size" },

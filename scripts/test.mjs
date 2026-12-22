@@ -673,6 +673,12 @@ console.log("\nBiblioteca de ejercicios: catálogo, dibujos, alternativas y camb
   const malas = figs.filter(([, , a, b, resto]) => estructura(a) !== estructura(b) || [...resto.matchAll(/attr: "d", v: \["([^"]+)", "([^"]+)"\]/g)].some((x) => estructura(x[1]) !== estructura(x[2]))).map((m) => m[1]);
   check(`las dos posturas de los ${figs.length} dibujos animados tienen la misma estructura`, figs.length === 44 && malas.length === 0, malas.join());
   check("el dibujo quieto usa el aspecto de los pictogramas de la lista", M.estatico("zancada").startsWith('<svg class="picto"') && M.estatico("escalon") === M.postura("escalon", 0).replace('class="ej-svg"', 'class="picto"'));
+  // ilustraciones (v1.10.0): tres archivos por ejercicio y las medidas apuntadas en laminas.js son las reales
+  const Pi = { ...(await import(pathToFileURL(path.join(ROOT, "app/js/pictos.js")).href)), ...(await import(pathToFileURL(path.join(ROOT, "app/js/laminas.js")).href)) }, IMG = path.join(ROOT, "app/assets/img");
+  const medidas = (f) => { const b = fs.readFileSync(f), t = b.toString("latin1", 12, 16); return t === "VP8 " ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : t === "VP8L" ? [(b.readUInt32LE(21) & 0x3fff) + 1, ((b.readUInt32LE(21) >> 14) & 0x3fff) + 1] : [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; };
+  const malasL = cat.filter((e) => { const L = Pi.LAMINAS[e.id], r = path.join(IMG, "ej-" + e.id.replace(/_/g, "-")); if (!L || !["", "-m", "-p"].every((c) => fs.existsSync(r + c + ".webp"))) return true; const [n, k, w, h, alto] = L, a = medidas(r + ".webp"), m = medidas(r + "-m.webp"), p = medidas(r + "-p.webp"); return !(a[0] === 960 && a[1] === alto && m[0] === 176 && m[1] === 176 && p[0] === n * w && p[1] === h && k < n); }).map((e) => e.id);
+  check("los 45 ejercicios tienen su ilustración, su miniatura y su versión para papel, con las medidas apuntadas", Object.keys(Pi.LAMINAS).length === 45 && malasL.length === 0, malasL.join());
+  check("la miniatura y el papel salen de su ilustración; el dibujo lineal queda de reserva", Pi.picto("silla").startsWith('<img class="picto picto-f"') && Pi.picto("silla").includes("ej-silla-m.webp") && Pi.papel("press_sentado").includes("ej-press-sentado-p.webp") && Pi.trazo("silla").startsWith('<svg class="picto"') && Pi.picto("no_existe") === "" && cat.every((e) => Pi.picto(e.id).startsWith("<img")));
   // los 13 primeros toman sus textos de las sesiones tipo del motor
   const ses = sesionTipo("fuerza", { fragil: false });
   check("los ejercicios de las sesiones tipo están en el catálogo con sus mismos textos", ses.bloques.filter((b) => b.clave).every((b) => { const e = B.porNombre(b.nombre); return e && e.detalle === b.detalle && e.clave === b.clave; }));
@@ -1478,10 +1484,13 @@ console.log("\nPeso y funcionamiento sin conexión (service worker)");
   const fuentes = ["index.html", "css/style.css", ...fs.readdirSync(path.join(APP, "js")).filter((f) => f.endsWith(".js")).map((f) => "js/" + f)].map((f) => fs.readFileSync(path.join(APP, f), "utf8")).join("\n");
   const imgs = fs.readdirSync(path.join(APP, "assets/img")).filter((f) => f.endsWith(".webp"));
   const usadas = imgs.filter((f) => fuentes.includes(f.replace(/\.webp$/, "")) || fuentes.includes(f.replace(/-[a-z]+\.webp$/, "-${")));
-  const sinPrecarga = usadas.filter((f) => !sw.IMAGENES.includes("assets/img/" + f));
+  const sinPrecarga = usadas.filter((f) => !/^ej-.*-p\.webp$/.test(f) && !sw.IMAGENES.includes("assets/img/" + f)); // las de papel (490 KB) se guardan la primera vez que se imprime
   check(`las ${usadas.length} ilustraciones de la app están en la precarga`, usadas.length >= 25 && sinPrecarga.length === 0, sinPrecarga.join());
   check("los módulos con sello de versión están todos en la precarga", fs.readdirSync(path.join(APP, "js")).filter((f) => f.endsWith(".js")).every((f) => sw.SELLADOS.includes("js/" + f)) && ["en", "ca", "gl", "eu"].every((l) => sw.SELLADOS.includes(`js/i18n/${l}.js`)));
   check("las capturas de la guía y la presentación no se precargan (se guardan al visitarlas)", !lista.some((f) => /assets\/(guia|presentacion)\//.test(f)) && !lista.includes("assets/logo-app.png") && !lista.includes("assets/icon-512.png"));
+  // scripts/build_artifact.py solo ve el primer nombre de «export const a = …, b = …»: el segundo no llegaría a la copia de claude.ai
+  const dobles = []; for (const f of fs.readdirSync(path.join(APP, "js")).filter((x) => x.endsWith(".js") && x !== "app.js")) { const s = fs.readFileSync(path.join(APP, "js", f), "utf8"), M = await import(pathToFileURL(path.join(APP, "js", f)).href).catch(() => null); if (!M) continue; const vistos = new Set([...s.matchAll(/^export (?:async function|function|const|class|let) ([A-Za-z0-9_$]+)/gm)].map((m) => m[1])); for (const k of Object.keys(M)) if (k !== "default" && !vistos.has(k)) dobles.push(`${f}: ${k}`); }
+  check("cada nombre que exporta un módulo lleva su propio «export» (si no, no llega a la copia de claude.ai)", dobles.length === 0, dobles.join());
   const totalPrecarga = lista.reduce((s, f) => s + kbs(f), 0);
   // 3760 desde la v1.1 (21/11/2026): base con 53 suplementos y plantas (+41 KB) y tres tandas de mejoras visuales 231-380 (+24 KB de CSS, +6 KB comprimidos)
   // 3800 desde las mejoras 381-530 (21/11/2026): +45 KB de CSS (+10 KB comprimidos) de movimiento, luz y cristal
@@ -1493,7 +1502,8 @@ console.log("\nPeso y funcionamiento sin conexión (service worker)");
   // de 15-40 KB cada uno, precargados para usarse sin conexión; lo que se descarga al abrir no crece (JS inicial ≤ 400 KB)
   // 5500 desde las bandas ilustradas de las herramientas (bloque de imágenes PA2, 23/11/2026): 17 imágenes de 3-19 KB (unos 190 KB) y doce más por llegar; no se descargan al abrir
   // 6500 desde la tercera tanda (v1.4, 21/12/2026): preguntar al plan, cámara, sensores, Bluetooth, mandos… Unos veinte módulos bajo demanda más, de 5-35 KB; el modelo de la cámara (12 MB) no entra
-  check(`precarga total ≤ 6500 KB sin comprimir (ahora ${Math.round(totalPrecarga)} KB)`, totalPrecarga <= 6500);
+  // 7400 desde las ilustraciones de los 45 ejercicios (v1.10.0, 22/12/2026): 680 KB las grandes y 95 KB las miniaturas; no se descargan al abrir
+  check(`precarga total ≤ 7400 KB sin comprimir (ahora ${Math.round(totalPrecarga)} KB)`, totalPrecarga <= 7400);
   // presupuesto de peso de lo que se descarga al abrir la app (sin comprimir)
   const html = fs.readFileSync(path.join(APP, "index.html"), "utf8");
   const precargados = [...html.matchAll(/rel="modulepreload" href="(js\/[a-z0-9]+\.js)/g)].map((m) => m[1]);

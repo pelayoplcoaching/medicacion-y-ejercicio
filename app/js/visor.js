@@ -1,10 +1,10 @@
 /* Visor de los ejercicios en 3D (tercera tanda, 33 y 34): pone la figura de js/figura.js a hacer el ejercicio, con sus músculos encendidos.
    Se gira con el dedo o con las flechas, se ve despacio o paso a paso y se para sola al minuto. Lo usan la ficha de cada ejercicio
    (js/movimiento.js) y la pantalla grande de la sesión (js/mandos.js). montar() devuelve null si el dispositivo no tiene WebGL. */
-import { idioma } from "./i18n.js?v=202612220739";
-import { textos, estilo } from "./ventana.js?v=202612220739";
-import { escena, mezcla, esqueleto } from "./figura.js?v=202612220739";
-import { POSES, secuencia } from "./poses.js?v=202612220739";
+import { idioma } from "./i18n.js?v=202612220859";
+import { textos, estilo } from "./ventana.js?v=202612220859";
+import { escena, mezcla, esqueleto } from "./figura.js?v=202612220859";
+import { POSES, secuencia } from "./poses.js?v=202612220859";
 
 const TXT = {
   es: { pausa: "Pausar", sigue: "Mover", lento: "Despacio", normal: "Normal", frente: "De frente", lado: "De lado", atras: "De espaldas", gira: "Gire la figura con el dedo", paso: "Paso a paso", trabaja: "Trabaja: {m}", y: " y ", img: "Figura en 3D haciendo el ejercicio. Use las flechas para girarla.",
@@ -20,9 +20,9 @@ const TXT = {
 };
 export const tx = textos(TXT);
 const CSS = `
-.v3 { width: 100%; } .v3-esc { position: relative; border-radius: var(--r-md); overflow: hidden; background: radial-gradient(120% 90% at 50% 20%, var(--surface) 0%, var(--accent-soft) 100%); }
+.v3 { width: 100%; } .v3-esc { position: relative; border-radius: var(--r-md); overflow: hidden; background: radial-gradient(70% 38% at 50% 88%, #45208a 0%, transparent 100%), #1a0648; }
 .v3 canvas { display: block; width: 100%; height: min(330px, 46dvh); touch-action: pan-y; cursor: grab; } .v3 canvas:active { cursor: grabbing; } .v3 canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-.v3-gira { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: .8rem; color: var(--muted); pointer-events: none; }
+.v3-gira { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: .8rem; color: #e4dcff; pointer-events: none; }
 .v3-m { margin: 8px 0 0; font-weight: 600; } .v3-m::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .45em; border-radius: 50%; background: #ff6b29; vertical-align: -.08em; }
 .v3-b { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; } .v3-p { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: .9rem; } .v3-p input { flex: 1; accent-color: var(--accent); } :root:not(#_) .v3-p input[type="range"] { background: var(--line-strong); }
 `;
@@ -33,9 +33,9 @@ const RITMO = { ida: [1.5, 0.35, 1.7, 0.4], lento: [2.6, 0.5, 2.6, 0.5], aguanta
 export function fase(e, t) { if (e.r === "ciclo") return (t / (e.dur || 2)) % 1; const R = RITMO[e.r] || RITMO.ida, k = (e.dur || 0) ? e.dur / (R[0] + R[1] + R[2] + R[3]) : 1, T = R.map((x) => x * k), c = T[0] + T[1] + T[2] + T[3]; let x = t % c; if (x < T[0]) return suave(x / T[0]); x -= T[0]; if (x < T[1]) return 1; x -= T[1]; if (x < T[2]) return 1 - suave(x / T[2]); return 0; }
 /** Postura en una fase: entre las dos posturas vecinas (en los ciclos, la última enlaza con la primera). */
 export function en(id, u) { const S = secuencia(id), n = S.length, c = POSES[id].r === "ciclo", x = c ? (u % 1) * n : Math.min(0.99999, Math.max(0, u)) * (n - 1), i = Math.floor(x); return mezcla(S[i], S[c ? (i + 1) % n : Math.min(n - 1, i + 1)], x - i); }
-export const hay = (id) => !!POSES[id], ciclico = (id) => POSES[id]?.r === "ciclo";
+export const hay = (id) => !!POSES[id];
+export const ciclico = (id) => POSES[id]?.r === "ciclo";
 export const musculos = (id) => { const m = POSES[id].m.map((x) => tx(x)); return m.length ? tx("trabaja", { m: m.length > 1 ? m.slice(0, -1).join(", ") + tx("y") + m.at(-1) : m[0] }) : ""; };
-const oscuro = () => { const t = document.documentElement.dataset.theme; return t === "dark" || t === "contrast" || (!t && matchMedia("(prefers-color-scheme: dark)").matches) || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches); };
 
 /** Foto fija (PNG) para las hojas impresas: la postura que mejor explica el ejercicio, o la del momento «u» (0 a 1). null sin WebGL. */
 const FOTOS = new Map();
@@ -46,11 +46,11 @@ export function foto(id, lado = 420, u0 = null) {
 /** Imagen lista para una hoja impresa, o el dibujo de siempre si no se puede. */
 export const imagen = (id, reserva = "", clase = "v3-foto") => { const u = foto(id); return u ? `<img class="${clase}" src="${u}" alt="">` : reserva; };
 
-export function montar(caja, id, { quieto = false, mandos = true, noche = null } = {}) {
+export function montar(caja, id, { quieto = false, mandos = true, noche = true } = {}) {
   if (!hay(id)) return null; estilo("v3-css", CSS);
   const e = POSES[id]; caja.innerHTML = `<div class="v3"><div class="v3-esc"><canvas tabindex="0" role="img" aria-label="${tx("img")}"></canvas>${mandos ? `<p class="v3-gira">${tx("gira")}</p>` : ""}</div>${mandos ? `${musculos(id) ? `<p class="v3-m">${musculos(id)}</p>` : ""}<div class="v3-b"><button type="button" class="btn-sec sm" data-v="pausa"></button><button type="button" class="btn-sec sm" data-v="lento" aria-pressed="false">${tx("lento")}</button><button type="button" class="btn-sec sm" data-v="vista"></button></div><label class="v3-p"><span>${tx("paso")}</span><input type="range" min="0" max="100" value="0"></label>` : ""}</div>`;
   const cv = caja.querySelector("canvas"), xs = secuencia(id).flatMap((P) => { const S = esqueleto(P); return [S.cabeza, S.pierna_n.b, S.pierna_f.b, S.brazo_n.b, S.brazo_f.b, S.cad].map((q) => q[0]); }), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const E = escena(cv, { yaw: e.v[0], dist: e.v[1], centro: [cx * 0.8, e.v[2], 0], oscuro: noche ?? oscuro(), objetos: (M, S, P, k) => { for (const o of e.o) o(M, S, P, k); } }); if (!E) { caja.innerHTML = ""; return null; }
+  const E = escena(cv, { yaw: e.v[0], dist: e.v[1], centro: [cx * 0.8, e.v[2], 0], oscuro: noche, objetos: (M, S, P, k) => { for (const o of e.o) o(M, S, P, k); } }); if (!E) { caja.innerHTML = ""; return null; }
   E.musculos(e.m); let t = 0, vel = 1, anda = !quieto, antes = 0, vivo = true, u = quieto ? (e.r === "ciclo" ? 0 : 1) : 0, total = 0, yaw = e.v[0], meta = null, sucio = true;
   const $ = (s) => caja.querySelector(s), pasos = $("input"), bp = $("[data-v=pausa]"), bv = $("[data-v=vista]"), VISTAS = [["frente", 90], ["atras", -90], ["lado", e.v[0]]]; let vi = Math.abs(e.v[0]) > 50 ? 1 : 0; if (Math.abs(e.v[0]) > 50) VISTAS[2] = ["lado", 8];
   const rotulos = () => { if (!mandos) return; bp.textContent = tx(anda ? "pausa" : "sigue"); bv.textContent = tx(VISTAS[vi][0]); };

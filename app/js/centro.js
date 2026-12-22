@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612220739";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612220739";
+import { t, idioma } from "./i18n.js?v=202612220859";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612220859";
 
 const TXT = {
   es: { titulo: "Herramientas", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -247,7 +247,8 @@ const LENGUAS = ["es", "en", "ca", "gl", "eu"];
 const enIdioma = (l) => l[Math.max(0, LENGUAS.indexOf(idioma()))] || l[0];
 const nombre = (h) => (h.n ? enIdioma(h.n) : h.k ? t(h.k) : tx(h.l));
 const que = (h) => (h.x ? enIdioma(h.x) : tx("d_" + h.id));
-export const nombreDe = nombre, queHace = que;
+export const nombreDe = nombre;
+export const queHace = que;
 
 /** Favoritas guardadas (solo ids que siguen existiendo). */
 /** Herramientas de la segunda tanda: llevan la etiqueta «Nuevo» hasta que se abren una vez. */

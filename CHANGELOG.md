@@ -2,6 +2,15 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.10.0 · 2026-12-22 · ilustraciones nuevas en los 45 ejercicios
+- Ilustraciones propias para los 45 ejercicios, generadas por Pelayo con las posturas de referencia de la app y comprobadas una a una. De cada una hay tres archivos en `app/assets/img`: la escena (`ej-<id>.webp`, 960 px), la miniatura (`-m`, 176 px) y la de papel (`-p`, fondo blanco, una tira con todas las posturas). Medidas y ayudas en `js/laminas.js`; las miniaturas las pone `js/pictos.js`.
+- Ficha del ejercicio: primero la ilustración y los músculos; la figura en 3D pasa al botón «Ver en movimiento» y no arranca sola. Sin WebGL, el botón enseña el dibujo animado de siempre.
+- La figura en 3D lleva los mismos colores que las ilustraciones, y tres ejercicios hacen lo que dice su texto: «Abrir las rodillas con banda» no mueve los pies, la zancada tiene la silla al lado y «Caminar de puntillas y de talones» también camina sobre los talones (y enciende la espinilla).
+- Hojas impresas (mi sesión, cuaderno y nevera): las ilustraciones sobre blanco, sin gastar tinta en el fondo. Se guardan para usarlas sin conexión la primera vez que se imprimen.
+- Pantalla grande de la sesión: la ilustración, y un botón para la figura en movimiento que se recuerda durante la sesión.
+- La copia de claude.ai perdía el segundo nombre de `export const a = …, b = …` (cinco casos: el cuaderno y «Pregunte a su plan» no iban finos allí). Corregido, con su prueba.
+- Precarga: hasta 7400 KB (775 KB de ilustraciones). Lo que se descarga al abrir no cambia.
+
 ## 1.9.0 · 2026-12-22 · avisos y umbrales según ficha técnica, y «En pocas palabras» revisado
 - Auditoría con CIMA, segunda parte, con el visto bueno de Pelayo (22/12/2026): 28 cambios de avisos y 65 umbrales de «dosis alta». Detalle, con ficha y apartado, en `data/revision/cima_20261222_clinica.json`; se aplican con `scripts/auditoria_cima_clinica.py`.
 - La alerta «potasio bajo + QT largo» y el aviso «varios fármacos que bajan el potasio» no llegaban a saltar: diuréticos del asa, tiazidas y corticoides por boca no llevaban la señal. Ya la llevan.
