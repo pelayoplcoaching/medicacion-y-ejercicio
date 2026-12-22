@@ -5,14 +5,13 @@
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sirve } from "./servidor.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = 8790;
 let fallos = 0, total = 0;
 const check = (nombre, cond, detalle = "") => { total++; if (cond) console.log(`  ✔ ${nombre}`); else { fallos++; console.log(`  ✘ ${nombre} ${detalle}`); } };
 
-const servidor = spawn("python3", ["-m", "http.server", String(PORT), "--directory", path.join(ROOT, "app")], { stdio: "ignore" });
-await new Promise((r) => setTimeout(r, 800));
+const servidor = await sirve(path.join(ROOT, "app")), PORT = servidor.puerto; // en un puerto libre y listo al momento (scripts/servidor.mjs)
 
 let playwright;
 try { playwright = await import("playwright"); } catch { playwright = await import(process.env.PLAYWRIGHT_PATH || "/opt/npm-tools/node_modules/playwright/index.mjs"); }
@@ -1123,6 +1122,6 @@ try {
 for (const buf of await paralelos) for (const l of buf) console.log(l);
 check("sin errores de JavaScript en la página", errores.length === 0, errores.join(" | ").slice(0, 300));
 await navegador.close();
-servidor.kill();
+await servidor.cierra();
 console.log(`\n${total - fallos}/${total} pruebas de interfaz correctas`);
 process.exit(fallos ? 1 : 0);

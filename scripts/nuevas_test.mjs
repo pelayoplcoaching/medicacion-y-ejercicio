@@ -5,8 +5,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { sirve } from "./servidor.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), APP = path.join(ROOT, "app"), PORT = Number(process.env.PUERTO) || 8796; // otro puerto para lanzarlas a mano mientras corre la batería completa
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), APP = path.join(ROOT, "app");
+let PORT = Number(process.env.PUERTO) || 0; // 0: un puerto libre, el que dé el sistema (scripts/servidor.mjs); PUERTO lo fija para depurar
 const SOLO = (() => { const i = process.argv.indexOf("--solo"); return i > -1 ? process.argv[i + 1].toLowerCase() : null; })();
 globalThis.matchMedia ||= () => ({ matches: false });
 let fallos = 0, total = 0;
@@ -77,7 +79,7 @@ let nav = null, serv = null;
 const abre = async (p, m, arg = null) => { await p.evaluate(([m, a]) => { const b = document.createElement("button"); b.dataset.abre = m; if (a) b.dataset.arg = a; document.body.append(b); b.click(); b.remove(); }, [m, arg]); await p.waitForSelector(`#${m}[open]`, { timeout: 25000 }); await p.waitForTimeout(350); };
 async function pagina({ meds = ["bisoprolol", "enalapril", "metformina", "acenocumarol", "atorvastatina", "lorazepam", "furosemida"], conds = ["hipertension", "diabetes"], edad = 74, ls = {}, perms = [], idioma = "es-ES", ancho = 390, alto = 844, antes = null, extra = {} } = {}) {
   if (!nav) {
-    serv = spawn("python3", ["-m", "http.server", String(PORT), "--directory", APP], { stdio: "ignore" }); await new Promise((r) => setTimeout(r, 800));
+    serv = await sirve(APP, { puerto: PORT }); PORT = serv.puerto;
     let pw; try { pw = await import("playwright"); } catch { pw = await import(process.env.PLAYWRIGHT_PATH || "/opt/npm-tools/node_modules/playwright/index.mjs"); }
     nav = await pw.chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   }
@@ -333,8 +335,40 @@ bloque("Diseño 1.15: campos, buscador, papel y pantallas grandes (pantalla)", a
   await q.keyboard.press("Control+k"); await q.waitForSelector("#centro[open]"); await q.waitForTimeout(400); check("Ctrl + K abre las herramientas en un panel a la derecha y el informe se sigue viendo", await q.evaluate(() => { const r = document.querySelector("#centro").getBoundingClientRect(); return Math.round(r.right) === innerWidth && r.left > innerWidth * .35 && r.height === innerHeight && document.activeElement.id === "ce-q"; }));
   await q.keyboard.press("Escape"); await q.setViewportSize({ width: 800, height: 900 }); await q.waitForTimeout(400); check("al estrechar, «Hoy» vuelve a su sitio", await q.evaluate(() => !document.querySelector(".col-lado") && !!document.querySelector("#hoy"))); check("sin errores en el ordenador", !q.errores.length, q.errores);
 });
+bloque("Primera visita: la bienvenida, desde la primera pintura (pantalla)", async () => {
+  if (!nav) { const z = await pagina(); await z.context().close(); }
+  const U = `http://localhost:${PORT}/`, lista = (p) => p.waitForFunction(() => document.querySelector("#kb-version")?.textContent.includes("principios"), null, { timeout: 20000 });
+  const nuevo = async (ini = null) => { const c = await nav.newContext({ viewport: { width: 390, height: 844 }, locale: "es-ES", serviceWorkers: "block" }); if (ini) await c.addInitScript(ini); const p = await c.newPage(); p.errores = []; p.on("pageerror", (e) => p.errores.push(e.message)); return p; };
+  const oculta = () => getComputedStyle(document.querySelector("#tour")).display === "none";
+  // sin el guion de la aplicación: lo que hay en la primera pintura
+  const a = await nuevo(); await a.route(/\/js\/app\.js/, () => {}); await a.goto(U, { waitUntil: "commit" });
+  const vista = await a.waitForSelector("#tour-titulo", { state: "visible", timeout: 8000 }).then(() => true, () => false);
+  check("la bienvenida se ve antes de que llegue el guion de la aplicación", vista && await a.evaluate(() => document.querySelector("#tour-titulo").textContent === "Pauta Activa" && document.querySelector("#tour-sig").getBoundingClientRect().height >= 48));
+  check("con su ilustración", vista && await a.waitForFunction(() => { const i = document.querySelector("#tour-img"); return /inicio-vacio/.test(i.currentSrc || i.src) && i.naturalWidth > 0 && i.getBoundingClientRect().width > 120; }, null, { timeout: 8000 }).then(() => true, () => false));
+  check("si el guion no llegara nunca, se aparta sola a los 12 segundos", await a.evaluate(() => { const e = getComputedStyle(document.querySelector("#tour")); return e.animationName === "tour-rescate" && e.animationDelay === "12s"; }));
+  await a.context().close();
+  // un toque antes de que llegue el guion: se guarda y se cumple al llegar
+  const b = await nuevo(); let suelta; const espera = new Promise((r) => { suelta = r; }); await b.route(/\/js\/app\.js/, async (r) => { await espera; r.continue(); }); await b.goto(U, { waitUntil: "commit" });
+  const pudo = await b.click("#guia-cerrar", { timeout: 8000 }).then(() => true, () => false); suelta(); await lista(b).catch(() => {}); await b.waitForFunction(oculta, null, { timeout: 8000 }).catch(() => {});
+  check("un toque en «Saltar el recorrido» antes de que llegue el guion no se pierde", pudo && await b.evaluate(() => document.querySelector("#tour").hidden && localStorage.getItem("medex.guia") === "1") && await b.evaluate(oculta));
+  await b.context().close();
+  // con el guion: sigue donde estaba y responde
+  const c = await nuevo(); await c.goto(U, { waitUntil: "load" }); await lista(c); await c.waitForFunction(() => !document.querySelector("#tour").hidden, null, { timeout: 8000 }).catch(() => {});
+  check("al llegar el guion sigue en la misma pantalla, sin volver a animarla", await c.evaluate(() => !document.querySelector("#tour").hidden && !document.documentElement.classList.contains("primera") && !document.querySelector(".tour-caja").classList.contains("va") && document.querySelector("#tour-titulo").textContent === "Pauta Activa"));
+  await c.click("#tour-sig"); await c.waitForTimeout(300); check("«Siguiente» pasa a la segunda pantalla, ya con su entrada", (await c.textContent("#tour-titulo")) === "Primero, sus datos" && await c.evaluate(() => document.querySelector(".tour-caja").classList.contains("va")));
+  await c.click("#guia-cerrar"); await c.waitForTimeout(300); check("al saltarla queda cerrada y la página, a la vista", await c.evaluate(oculta)); check("sin errores en la primera visita", !c.errores.length, c.errores);
+  await c.context().close();
+  // quien vuelve, y quien llega con un enlace
+  const d0 = await pagina({ meds: ["bisoprolol"], conds: [] }), est = await d0.evaluate(() => localStorage.getItem("medex.estado")); await d0.context().close();
+  const d = await nuevo(`try { if (!localStorage.getItem("medex.estado")) { localStorage.setItem("medex.estado", ${JSON.stringify(est)}); localStorage.setItem("medex.guia", "1"); } } catch {}`); await d.goto(U, { waitUntil: "load" }); await lista(d); await d.waitForTimeout(700);
+  check("quien vuelve con su lista no ve la bienvenida ni descarga su imagen ni su guion", await d.evaluate(oculta) && await d.evaluate(() => !performance.getEntriesByType("resource").some((e) => /tour\.js|inicio-vacio/.test(e.name))));
+  await d.context().close();
+  const e = await nuevo(); await e.goto(U + "#abre=calor", { waitUntil: "load" }); await lista(e); await e.waitForSelector("#calor[open]", { timeout: 15000 }).catch(() => {});
+  check("quien llega con un enlace a una herramienta no ve la bienvenida", await e.evaluate(() => !document.documentElement.classList.contains("primera")) && await e.evaluate(oculta));
+  await e.context().close();
+});
 /* NUEVOS BLOQUES */
 for (const [t, fn] of bloques) { if (SOLO && !t.toLowerCase().includes(SOLO)) continue; console.log(t); try { await fn(); } catch (e) { fallos++; total++; console.log(`  ✘ excepción: ${e.message.split("\n").slice(0, 3).join(" ")}`); } }
-await nav?.close(); serv?.kill();
+await nav?.close(); await serv?.cierra();
 console.log(`\n${total - fallos}/${total} pruebas de la tercera tanda correctas`);
 process.exit(fallos ? 1 : 0);

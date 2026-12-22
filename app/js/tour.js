@@ -1,6 +1,6 @@
 /* Recorrido guiado sobre los elementos reales (primera visita o desde «¿Cómo funciona?»).
    Sale de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1): se carga al iniciarlo. */
-import { t } from "./i18n.js?v=202612221420";
+import { t } from "./i18n.js?v=202612221534";
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -31,17 +31,20 @@ export function iniciar(a) {
     window.addEventListener("resize", () => { if (!bien && !$("#tour").hidden && TOUR[tourI]) colocar($(TOUR[tourI].sel)); });
   }
   A = a; bien = !!a.bienvenida; $("#tour").classList.toggle("bienvenida", bien);
-  if (bien) { tourI = -1; $("#tour-flecha").hidden = true; colocar(null); $("#tour").hidden = false; return pantalla(1); }
+  // 1.15.3: la primera vez, la primera pantalla ya viene pintada desde index.html (html.primera): se recoge tal cual, sin repetir su entrada, y se cumple el toque que se diera antes de llegar
+  const raiz = document.documentElement, puesta = raiz.classList.contains("primera"), toque = puesta ? window.paToque : null; raiz.classList.remove("primera"); window.paToque = null;
+  for (const id of ["#tour-titulo", "#tour-texto"]) $(id).removeAttribute("data-i18n"); // desde aquí los textos los pone este módulo
+  if (bien) { tourI = -1; $("#tour-flecha").hidden = true; colocar(null); $("#tour").hidden = false; pantalla(1, puesta); if (toque === "guia-cerrar") cerrar(); else if (toque === "tour-sig") pantalla(1); return; }
   tourI = -1; $("#tour").hidden = false; document.documentElement.classList.remove("retorno"); tourPaso(1);
 }
-function pantalla(dir) {
+function pantalla(dir, quieta = false) {
   tourI += dir;
   const p = BIENVENIDA[tourI]; if (!p) return cerrar();
   const img = $("#tour-img"), caja = $(".tour-caja"); img.hidden = false; img.src = `assets/img/${p[0]}.webp`;
   $("#tour-paso").innerHTML = `<span class="sr-only">${t("tour.paso", { n: tourI + 1, t: BIENVENIDA.length })}</span>${BIENVENIDA.map((_, i) => `<i class="${i === tourI ? "si" : ""}"></i>`).join("")}`;
   $("#tour-titulo").textContent = t(p[1]); $("#tour-texto").textContent = t(p[2]);
   $("#tour-sig").textContent = t(tourI === BIENVENIDA.length - 1 ? "tour.fin" : "tour.sig");
-  caja.classList.remove("va", "vuelve"); void caja.offsetWidth; caja.classList.add(dir > 0 ? "va" : "vuelve");
+  caja.classList.remove("va", "vuelve"); if (!quieta) { void caja.offsetWidth; caja.classList.add(dir > 0 ? "va" : "vuelve"); }
   setTimeout(() => $("#tour-sig").focus({ preventScroll: true }), 50);
 }
 function tourPaso(dir) {

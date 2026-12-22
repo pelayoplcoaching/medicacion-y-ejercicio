@@ -16,12 +16,12 @@ import path from "node:path";
 import os from "node:os";
 import { spawn, execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { sirve } from "./servidor.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, def = null) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : def; };
 const BASE = arg("--base", "HEAD"), SOLO = arg("--solo"), SALIDA = path.resolve(arg("--salida", path.join(ROOT, ".visual"))), HILOS = Number(arg("--hilos", 4)), ESTRICTO = process.argv.includes("--estricto");
 const UMBRAL = 0.005; // fracción de píxeles distintos a partir de la cual se considera un cambio
-const P_BASE = 8801, P_ACT = 8802;
 
 let playwright;
 try { playwright = await import("playwright"); } catch { playwright = await import(process.env.PLAYWRIGHT_PATH || "/opt/npm-tools/node_modules/playwright/index.mjs"); }
@@ -32,8 +32,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pa-visual-"));
 // con un índice aparte y no con «git archive»: así salen también los archivos que .gitattributes deja fuera de las copias (la página legal)
 execSync(`git -C "${ROOT}" read-tree "${BASE}" && git -C "${ROOT}" ls-files -z app | git -C "${ROOT}" checkout-index -z --stdin --prefix="${tmp}/"`, { stdio: ["ignore", "ignore", "inherit"], shell: "/bin/bash", env: { ...process.env, GIT_INDEX_FILE: path.join(tmp, ".indice") } });
 const hashBase = execSync(`git -C "${ROOT}" rev-parse --short "${BASE}"`).toString().trim();
-const servidores = [spawn("python3", ["-m", "http.server", String(P_BASE), "--directory", path.join(tmp, "app")], { stdio: "ignore" }), spawn("python3", ["-m", "http.server", String(P_ACT), "--directory", path.join(ROOT, "app")], { stdio: "ignore" })];
-await new Promise((r) => setTimeout(r, 900));
+const servidores = [await sirve(path.join(tmp, "app")), await sirve(path.join(ROOT, "app"))], P_BASE = servidores[0].puerto, P_ACT = servidores[1].puerto; // cada uno en un puerto libre (scripts/servidor.mjs)
 
 /* ---------- pantallas ---------- */
 const menu = (attr) => async (p) => { await p.evaluate((a) => { document.querySelector("#menu-mas").open = true; document.querySelector(`#menu-mas [${a}]`).click(); }, attr); };
@@ -196,7 +195,7 @@ async function trabajador() {
 console.log(`Pruebas visuales: ${PANTALLAS.length} pantallas, ahora frente a ${BASE} (${hashBase})`);
 await Promise.all(Array.from({ length: Math.max(1, HILOS) }, trabajador));
 await navegador.close();
-servidores.forEach((s) => s.kill());
+await Promise.all(servidores.map((s) => s.cierra()));
 fs.rmSync(tmp, { recursive: true, force: true });
 
 /* ---------- informe ---------- */

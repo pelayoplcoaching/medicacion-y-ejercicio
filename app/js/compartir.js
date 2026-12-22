@@ -1,6 +1,6 @@
 /* Hoja de compartir (mejora 922): enseña tal cual lo que se va a enviar y deja elegir por dónde. Cada opción pulsa el botón que ya
    existe al final del informe (WhatsApp, correo, copiar, enlace de solo lectura y QR). Nada sale del dispositivo hasta elegir. */
-import { textos, esc } from "./ventana.js?v=202612221420";
+import { textos, esc } from "./ventana.js?v=202612221534";
 const TXT = {
   es: { previa: "Esto es lo que se envía", nota: "Revíselo antes: lleva su lista de medicación." },
   en: { previa: "This is what will be sent", nota: "Check it first: it includes your medication list." },

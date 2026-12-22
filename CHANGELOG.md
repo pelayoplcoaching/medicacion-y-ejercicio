@@ -2,6 +2,15 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.15.3 · 2026-12-22 · la bienvenida, desde el primer momento, y pruebas más firmes
+- La primera vez que se abre la aplicación, la bienvenida va ya en la primera pintura (index.html y css/style.css) y `js/tour.js` la recoge al llegar, sin repetir su entrada. En un móvil lento con 4G lento, lo principal de la pantalla pasa de verse a los 3,9 s a verse a los 2,4 s, y ya no asoma la página de detrás antes de la bienvenida.
+- Un toque en «Siguiente» o «Saltar el recorrido» antes de que llegue el guion se guarda y se cumple al llegar. Si el guion no llegara, la bienvenida se aparta sola a los 12 segundos.
+- El botón «Siguiente» de la bienvenida mide 56 px también en el móvil: una regla general lo dejaba en 48 al cargar la segunda hoja de estilos y la pantalla daba un salto de 8 px.
+- Los datos (`kb.json`, `ddi_curated.json`) se piden con prioridad baja para que la hoja de estilos y el guion lleguen antes.
+- Pruebas: servidor propio dentro de cada prueba, en un puerto libre y listo al momento (`scripts/servidor.mjs`), en lugar de arrancar Python en un puerto fijo y esperar 0,8 s a ojo. Dos pruebas a la vez ya no pueden pisarse el puerto.
+- Pruebas: los grupos corren de tantos en tantos como núcleos tiene la máquina, los largos primero (`scripts/pruebas.mjs`), en vez de los siete a la vez.
+- La «tercera tanda» de pruebas (sensores, 3D, diseño y primera visita) entra también en las comprobaciones de GitHub.
+
 ## 1.15.2 · 2026-12-22 · su color, en todas partes
 - El color que elija en «Aspecto» tiñe también los anillos de la semana, el mapa de 12 semanas, las medallas y las gráficas (n.º 1005). La segunda línea de la gráfica de tensión cambia con él para que no se confundan, también con daltonismo.
 - Prueba nueva que lo comprueba.

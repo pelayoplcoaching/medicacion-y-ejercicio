@@ -3841,13 +3841,15 @@ body.sin-meds .ilustracion { margin: 8px 0 -8px; }
 #sin-meds .acciones { display: grid; justify-items: center; gap: 4px; margin-top: 16px; } #sin-meds #btn-primero { width: 100%; max-width: 420px; min-height: 58px; font-size: var(--t4); }
 #sin-meds #btn-ejemplo { min-height: 48px; border: 0; background: none; font-size: var(--t3); text-decoration: underline; text-underline-offset: 3px; }
 /* 889. Bienvenida de tres pantallas */
+/* 1.15.3: la primera vez la bienvenida va en la primera pintura; el guion la recoge al llegar y, si no llega, se aparta sola */
+html.primera #tour[hidden] { display: block !important; animation: tour-rescate 1ms 12s forwards; } @keyframes tour-rescate { to { visibility: hidden; } }
 .bienvenida .tour-fondo { background: var(--noche-malla), #140b3a; }
 .bienvenida .tour-caja { inset: 0; top: 0; right: 0; transform: none; display: grid; grid-template-rows: minmax(0, 1fr) auto auto auto auto; justify-items: center; align-content: end; gap: 12px; width: 100%; max-width: 480px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 26px calc(24px + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 0; background: none; box-shadow: none; color: #fff; text-align: center; touch-action: pan-y; }
 .bienvenida .tour-caja::before { display: none; }
 .bienvenida .tour-img { float: none; align-self: center; width: min(300px, 74vw, 42dvh); height: auto; margin: 0; border-radius: 0; box-shadow: none; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); }
 .bienvenida .tour-caja h2 { margin: 0; color: #fff; font-size: var(--t7); } .bienvenida #tour-texto { max-width: 40ch; color: #dcd8f8; font-size: var(--t4); }
 .bienvenida .tour-paso { order: 4; display: flex; gap: 8px; padding: 10px 0; background: none; } .bienvenida .tour-paso i { width: 8px; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, .35); transition: width .3s; } .bienvenida .tour-paso i.si { width: 26px; background: #fff; }
-.bienvenida .acciones { order: 5; display: grid; gap: 6px; width: 100%; margin: 0; } .bienvenida .acciones .btn { min-height: 56px; background: #fff; color: #2f1c93; font-size: var(--t4); } .bienvenida .acciones .btn-sec { min-height: 48px; border: 0; background: none; color: #dcd8f8; }
+.bienvenida .acciones { order: 5; display: grid; gap: 6px; width: 100%; margin: 0; } .tour.bienvenida .acciones .btn { min-height: 56px; background: #fff; color: #2f1c93; font-size: var(--t4); } .bienvenida .acciones .btn-sec { min-height: 48px; border: 0; background: none; color: #dcd8f8; }
 @media (prefers-reduced-motion: no-preference) { .bienvenida .va > :is(img, h2, #tour-texto) { animation: pa-viene .45s var(--ease-salida) both; } .bienvenida .vuelve > :is(img, h2, #tour-texto) { animation: pa-viene .45s var(--ease-salida) both; --dx: -44px; } .bienvenida h2 { animation-delay: .05s !important; } .bienvenida #tour-texto { animation-delay: .1s !important; } }
 @keyframes pa-viene { from { opacity: 0; translate: var(--dx, 44px) 0; } }
 @media (max-height: 560px) { .bienvenida .tour-img { display: none; } }

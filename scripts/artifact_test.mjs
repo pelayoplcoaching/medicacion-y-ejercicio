@@ -10,9 +10,9 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { sirve } from "./servidor.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = 8804;
 let chromium;
 try { ({ chromium } = await import("playwright")); }
 catch { ({ chromium } = createRequire("/opt/npm-tools/node_modules/")("playwright")); }
@@ -25,8 +25,7 @@ if (!process.argv.includes("--sin-empaquetar")) {
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pa-artefacto-"));
 fs.copyFileSync(path.join(ROOT, "dist/artifact.html"), path.join(dir, "index.html"));
 for (const d of ["data", "assets"]) fs.symlinkSync(path.join(ROOT, "app", d), path.join(dir, d));
-const srv = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: dir, stdio: "ignore" });
-await new Promise((r) => setTimeout(r, 900));
+const srv = await sirve(dir, { host: "127.0.0.1" }), PORT = srv.puerto; // en un puerto libre y listo al momento (scripts/servidor.mjs)
 
 let fallos = 0, total = 0;
 const check = (n, v, extra = "") => { total++; if (!v) fallos++; console.log(`  ${v ? "✔" : "✘"} ${n}${!v && extra ? " — " + extra : ""}`); };
@@ -60,6 +59,6 @@ try {
     await p.keyboard.press("Escape");
   }
   check("sin errores de JavaScript en el artefacto", errs.length === 0, errs.slice(0, 4).join(" | "));
-} finally { await b.close(); srv.kill(); fs.rmSync(dir, { recursive: true, force: true }); }
+} finally { await b.close(); await srv.cierra(); fs.rmSync(dir, { recursive: true, force: true }); }
 console.log(`${total - fallos}/${total} pruebas del artefacto correctas`);
 process.exit(fallos ? 1 : 0);

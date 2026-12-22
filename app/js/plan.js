@@ -2,10 +2,10 @@
    estrena las mejoras visuales 926-940: anillos con degradado y destello, mapa con ejemplo, mini anillos en la tira de días, la
    sesión del día como billete, la planta de la racha y las medallas. Las cuentas son las de engine.js y semana.js: aquí solo se dibuja.
    pintar(cont, A): A trae de app.js lo que necesita (apiPlan). Textos nuevos, en los cinco idiomas, en TXT. */
-import { t, idioma } from "./i18n.js?v=202612221420";
-import { objetivoSemanal, rachaSemanas, progresion, minutosPorSemana, constantesRelevantes } from "./engine.js?v=202612221420";
-import { prescripcion } from "./informes.js?v=202612221420";
-import { textos } from "./ventana.js?v=202612221420";
+import { t, idioma } from "./i18n.js?v=202612221534";
+import { objetivoSemanal, rachaSemanas, progresion, minutosPorSemana, constantesRelevantes } from "./engine.js?v=202612221534";
+import { prescripcion } from "./informes.js?v=202612221534";
+import { textos } from "./ventana.js?v=202612221534";
 
 const TXT = {
   es: { ejercicios: "Ejercicios", minutos: "Minutos", hora: "Mejor hora", cualquiera: "Cualquiera", planta: "Su planta", planta0: "Se planta con su primera sesión.", planta_x: "Crece con cada semana activa seguida.", planta_sig: "Cambia a las {n} semanas.", planta_fin: "En flor: doce semanas activas seguidas.", vitrina: "Sus medallas", m_racha: "semanas seguidas", m_racha1: "semana seguida", m_ses: "sesiones", m_ok: "semanas con el objetivo", m_ok1: "semana con el objetivo", lograda: "conseguida", falta: "va por {n}", aqui: "Aquí se pintará su primera sesión.", obj: "objetivo" },

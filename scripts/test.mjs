@@ -1214,7 +1214,7 @@ console.log("\nEnciclopedia pública «X y ejercicio» (segunda tanda, 19)");
   const sm = fs.readFileSync(path.join(ROOT, "app/sitemap.xml"), "utf8"), robots = fs.readFileSync(path.join(ROOT, "app/robots.txt"), "utf8");
   check("el mapa del sitio lleva las 460 direcciones, una vez cada una, y son indexables", (sm.match(/\/enciclopedia\/(?!en\/|comparar\/)/g) || []).length === fich.length && fich.every((f) => sm.includes(f === "index.html" ? "/enciclopedia/</loc>" : `/enciclopedia/${f}</loc>`)) && /Allow: \//.test(robots) && fich.every((f) => !/noindex/.test(todo[f])));
   const appJs = fs.readFileSync(path.join(ROOT, "app/js/app.js"), "utf8"), sw = fs.readFileSync(path.join(ROOT, "app/sw.js"), "utf8");
-  check("la aplicación atiende los enlaces de entrada (#farmaco= y #abre=), sin recorrido de bienvenida, y enlaza la enciclopedia desde el menú y el centro", /location\.hash\.match\(\/\^#\(farmaco\|abre\)=/.test(appJs) && /!h && !he\) setTimeout\(\(\) => iniciarTour\(true\)/.test(appJs) && /href="enciclopedia\/" data-i18n="cab\.enciclopedia"/.test(fs.readFileSync(path.join(ROOT, "app/index.html"), "utf8")) && C.HERRAMIENTAS.some((h) => h.id === "enciclopedia" && h.url === "enciclopedia/"));
+  check("la aplicación atiende los enlaces de entrada (#farmaco= y #abre=), sin recorrido de bienvenida, y enlaza la enciclopedia desde el menú y el centro", /location\.hash\.match\(\/\^#\(farmaco\|abre\)=/.test(appJs) && /!h && !he && !cargarTour\.p\) iniciarTour\(true\)/.test(appJs) && /href="enciclopedia\/" data-i18n="cab\.enciclopedia"/.test(fs.readFileSync(path.join(ROOT, "app/index.html"), "utf8")) && C.HERRAMIENTAS.some((h) => h.id === "enciclopedia" && h.url === "enciclopedia/"));
   check("la enciclopedia no entra en la precarga (se guarda al visitarla) y su hoja de estilos es propia y pequeña", !sw.includes("enciclopedia") && fs.statSync(path.join(dir, "enc.css")).size < 13000 &&fs.statSync(path.join(dir, "enc.js")).size < 1500);
   // v1.8: interacciones, preguntas frecuentes, comparadores y páginas en inglés
   const dirEn = path.join(dir, "en"), cmp = fs.readdirSync(path.join(dir, "comparar")), en = fs.readdirSync(dirEn).filter((f) => f.endsWith(".html")), cmpEn = fs.readdirSync(path.join(dirEn, "comparar")), leeEn = (f) => fs.readFileSync(path.join(dirEn, f), "utf8"), ap = todo["apixaban.html"];
@@ -1557,6 +1557,21 @@ console.log("\nPeso y funcionamiento sin conexión (service worker)");
   const enLinea = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
   const { createHash } = await import("node:crypto");
   check("la huella CSP coincide con el script en línea", csp === createHash("sha256").update(enLinea, "utf8").digest("base64"));
+}
+
+/* ---------- servidor de las pruebas con navegador (scripts/servidor.mjs): dentro del proceso y en un puerto libre ---------- */
+{
+  const { sirve } = await import("./servidor.mjs");
+  const a = await sirve(path.join(ROOT, "app")), b = await sirve(path.join(ROOT, "app"));
+  const pide = async (u) => { const r = await fetch(u, { redirect: "manual" }); return { e: r.status, t: r.headers.get("content-type") || "", l: r.headers.get("location") || "", b: await r.text() }; };
+  check("servidor de pruebas: dos a la vez, cada uno en su puerto libre", a.puerto > 0 && b.puerto > 0 && a.puerto !== b.puerto, [a.puerto, b.puerto].join());
+  const idx = await pide(a.url), js = await pide(a.url + "js/app.js?v=1"), man = await pide(a.url + "manifest.webmanifest"), no = await pide(a.url + "no-existe.js"), dir = await pide(a.url + "enciclopedia");
+  const fuera = await new Promise((ok) => { import("node:http").then((H) => H.get({ host: "127.0.0.1", port: a.puerto, path: "/../scripts/test.mjs" }, (r) => { r.resume(); ok(r.statusCode); }).on("error", () => ok(0))); });
+  check("servidor de pruebas: la portada, los módulos con su tipo y el manifiesto", idx.e === 200 && /text\/html/.test(idx.t) && /<title>/.test(idx.b) && js.e === 200 && /javascript/.test(js.t) && js.b.length > 1000 && man.e === 200 && /manifest\+json/.test(man.t), [idx.e, idx.t, js.e, js.t, man.e, man.t].join());
+  check("servidor de pruebas: lo que no existe es un 404 y nada sale de su carpeta", no.e === 404 && fuera !== 200, [no.e, fuera].join());
+  check("servidor de pruebas: una carpeta sin barra final lleva a su portada", dir.e === 301 && /enciclopedia\/$/.test(dir.l) && (await pide(a.url + "enciclopedia/")).e === 200, [dir.e, dir.l].join());
+  await a.cierra(); await b.cierra();
+  check("servidor de pruebas: al cerrarlo deja de contestar", await fetch(a.url).then(() => false, () => true));
 }
 
 console.log(`\n${total - fallos}/${total} pruebas correctas`);

@@ -9,17 +9,16 @@ import os from "node:os";
 import path from "node:path";
 import { spawn, execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { sirve } from "./servidor.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = 8803;
 const CACHE = path.join(os.homedir(), ".cache", "pauta-activa-pruebas");
 let axePath = process.env.AXE_PATH || path.join(CACHE, "node_modules", "axe-core", "axe.min.js");
 if (!fs.existsSync(axePath)) { console.log("Instalando axe-core 4.10.2 (solo la primera vez)…"); fs.mkdirSync(CACHE, { recursive: true }); execSync(`npm i --prefix "${CACHE}" axe-core@4.10.2 --silent --no-audit --no-fund`, { stdio: "inherit" }); }
 const AXE = fs.readFileSync(axePath, "utf8");
 let playwright;
 try { playwright = await import("playwright"); } catch { playwright = await import(process.env.PLAYWRIGHT_PATH || "/opt/npm-tools/node_modules/playwright/index.mjs"); }
-const servidor = spawn("python3", ["-m", "http.server", String(PORT), "--directory", path.join(ROOT, "app")], { stdio: "ignore" });
-await new Promise((r) => setTimeout(r, 800));
+const servidor = await sirve(path.join(ROOT, "app")), PORT = servidor.puerto; // en un puerto libre y listo al momento (scripts/servidor.mjs)
 const b = await playwright.chromium.launch();
 const hace = (k) => { const d = new Date(Date.now() - k * 864e5); return d.toISOString().slice(0, 10); };
 const ANIO = Array.from({ length: 60 }, (_, i) => ({ id: "a" + i, fecha: hace(2 + i * 3), tipo: i % 3 ? "aerobico" : "fuerza", min: 25 + (i % 5) * 6, rpe: 5, sintomas: [] }));
@@ -189,6 +188,6 @@ async function trabajador() {
   }
 }
 await Promise.all(Array.from({ length: Math.max(1, HILOS) }, trabajador));
-await b.close(); servidor.kill();
+await b.close(); await servidor.cierra();
 console.log(`\n${esc.length} escenarios en ${Math.round((Date.now() - t0) / 1000)} s · violaciones de accesibilidad: ${total}`);
 process.exit(total ? 1 : 0);

@@ -13,6 +13,7 @@ s = re.sub(r'(href="css/[a-z]+\.css)(\?v=\d+)?"', rf'\1?v={v}"', s)
 s = re.sub(r'(src="js/app\.js)(\?v=\d+)?"', rf'\1?v={v}"', s)
 s = re.sub(r'(rel="modulepreload" href="js/[a-z0-9]+\.js)(\?v=\d+)?"', rf'\1?v={v}"', s)
 s = re.sub(r'(\+"\.js\?v=)\d+"', rf'\g<1>{v}"', s)  # precarga del diccionario del idioma (script en línea)
+s = re.sub(r'(\.href="js/[a-z0-9]+\.js)(\?v=\d+)?"', rf'\1?v={v}"', s)  # precarga de la bienvenida en la primera visita (script en línea)
 m = re.search(r"<script>(.*?)</script>", s, re.S)
 if m:  # la CSP solo permite ese script en línea por su huella: recalcularla
     h = base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode()
