@@ -1,6 +1,6 @@
 /* Reconocimiento de medicación en texto libre (lista pegada o texto extraído de un PDF). */
-import { pdfjs } from "./libs.js?v=202612220732";
-import { normalizar } from "./engine.js?v=202612220732";
+import { pdfjs } from "./libs.js?v=202612220739";
+import { normalizar } from "./engine.js?v=202612220739";
 
 let catalogo = null; // [{norm, pid, tipo, dosis, unidad}] ordenado por longitud desc
 

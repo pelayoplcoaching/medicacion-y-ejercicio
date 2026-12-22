@@ -1,11 +1,11 @@
 /* Herramientas de uso ocasional que salen de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1):
    SPPB guiado, escáner de códigos de barras, copia cifrada y paso a otro dispositivo. Se cargan al pulsar su botón;
    app.js les pasa en «a» lo que necesitan de la aplicación. Nada sale del dispositivo. */
-import { t, idioma } from "./i18n.js?v=202612220732";
-import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612220732";
-import { picto } from "./pictos.js?v=202612220732";
-import { cargarScript } from "./libs.js?v=202612220732";
-import { APP_VERSION } from "./version.js?v=202612220732";
+import { t, idioma } from "./i18n.js?v=202612220739";
+import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612220739";
+import { picto } from "./pictos.js?v=202612220739";
+import { cargarScript } from "./libs.js?v=202612220739";
+import { APP_VERSION } from "./version.js?v=202612220739";
 
 const $ = (s) => document.querySelector(s);
 const hechos = new Set();
@@ -73,7 +73,7 @@ export async function abrirBarras(a) {
     video.srcObject = barrasStream; dlg.showModal(); estadoEl.textContent = t("barras.buscando");
     // si el navegador no trae lector de códigos (iPhone, Firefox), el nuestro
     const nativo = "BarcodeDetector" in window && (await window.BarcodeDetector.getSupportedFormats?.().catch(() => []) || []).includes("ean_13");
-    const det = nativo ? new window.BarcodeDetector({ formats: ["ean_13"] }) : (await import("./ean.js?v=202612220732")).detector();
+    const det = nativo ? new window.BarcodeDetector({ formats: ["ean_13"] }) : (await import("./ean.js?v=202612220739")).detector();
     barrasTimer = setInterval(async () => {
       try {
         const codes = await det.detect(video);
@@ -243,7 +243,7 @@ export function calendario(a) {
 /** a = { ses (sesión ya armada), variantes ({ nombre: "facil" | "dificil" }), esencial ([{ titulo, texto }]), dibujo(id) -> svg }. */
 export async function hojaSesion(a) {
   // en papel, la figura en 3D en lugar del dibujo (si el dispositivo puede); en las pruebas automáticas, el dibujo
-  if (!navigator.webdriver || window.__pa3d) try { const V = await import("./visor.js?v=202612220732"), d = a.dibujo; a = { ...a, dibujo: (id) => V.imagen(id, d(id), "picto picto-hoja") }; } catch { /* se quedan los dibujos */ }
+  if (!navigator.webdriver || window.__pa3d) try { const V = await import("./visor.js?v=202612220739"), d = a.dibujo; a = { ...a, dibujo: (id) => V.imagen(id, d(id), "picto picto-hoja") }; } catch { /* se quedan los dibujos */ }
   const hoja = $("#hoja-sesion"), ses = a.ses;
   hoja.innerHTML = `
     <header class="hoja-cab"><div><h1>${t("hoja.titulo")} · ${ses.titulo}</h1><p>${ses.min} min · ${t("hoja.nombre")}: ____________________ · ${t("hoja.fecha")}: ____ / ____ / ______</p></div><img src="assets/logo-80.png" alt="" width="48" height="48"></header>

@@ -2,6 +2,16 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.9.0 · 2026-12-22 · avisos y umbrales según ficha técnica, y «En pocas palabras» revisado
+- Auditoría con CIMA, segunda parte, con el visto bueno de Pelayo (22/12/2026): 28 cambios de avisos y 65 umbrales de «dosis alta». Detalle, con ficha y apartado, en `data/revision/cima_20261222_clinica.json`; se aplican con `scripts/auditoria_cima_clinica.py`.
+- La alerta «potasio bajo + QT largo» y el aviso «varios fármacos que bajan el potasio» no llegaban a saltar: diuréticos del asa, tiazidas y corticoides por boca no llevaban la señal. Ya la llevan.
+- QT: se marcan escitalopram, donepezilo, galantamina, tamoxifeno, hormonoterapia de próstata, osimertinib, apomorfina, fluoxetina, mirtazapina y trazodona. Se quita en aprepitant, terbinafina, trimetazidina, palbociclib y teofilina.
+- Avisos nuevos: aorta y azúcar con fluoroquinolonas, tendones con inhibidores de la aromatasa, azúcar bajo con hidroxicloroquina, deshidratación con GLP-1, caídas con trimetazidina, músculos con ezetimiba, pies con iSGLT2, sueño con triptanes, infarto e ictus con romosozumab, y la marca de sol en fluoroquinolonas, tiazidas, amiodarona, metotrexato y bosutinib.
+- Avisos que sobraban, heredados de su familia: trombosis, tensión y cansancio con vitamina B12 y ácido fólico; pulso y tensión con memantina; potasio con magnesio y vericiguat; defensas con nintedanib, entre otros (`senales_no`).
+- 65 fármacos salían como «dosis alta» con su dosis habitual (dapagliflozina 10 mg, sitagliptina 100 mg, enalapril 20 mg…): umbral corregido.
+- A propuesta del validador externo: urgencias ante síntomas de cetoacidosis con iSGLT2 y ante un desmayo con donepezilo, rivastigmina o galantamina; dos minutos de presión en el lagrimal con timolol.
+- «En pocas palabras»: las 126 familias, revisadas; se quita la marca de borrador y pasan también a la enciclopedia. El nombre del medicamento vuelve a verse en grande.
+
 ## 1.8.2 · 2026-12-22 · «En pocas palabras», revisado por un validador externo
 - «En pocas palabras»: el validador externo da por buenas 59 familias y corrige 67; aplicadas 71 (97 frases), en español y en inglés. Citas comprobadas en CIMA. La hoja, en `data/revision/validacion_externa_20261222_en-pocas-palabras.xlsx`.
 - Entran avisos que faltaban: qué hacer ante un sangrado que no para, un desmayo, dolor en el muslo con bifosfonatos, calor sobre un parche de opioide, vómitos o diarrea con diuréticos, iSGLT2 y litio, y no dejar de golpe betabloqueantes, benzodiacepinas o baclofeno.
