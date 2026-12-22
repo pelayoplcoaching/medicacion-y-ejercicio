@@ -2,6 +2,10 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.15.2 · 2026-12-22 · su color, en todas partes
+- El color que elija en «Aspecto» tiñe también los anillos de la semana, el mapa de 12 semanas, las medallas y las gráficas (n.º 1005). La segunda línea de la gráfica de tensión cambia con él para que no se confundan, también con daltonismo.
+- Prueba nueva que lo comprueba.
+
 ## 1.15.1 · 2026-12-22 · dos retoques del repaso final
 - En modo oscuro, los campos de número ya no llevan un recuadro más oscuro dentro.
 - En el ordenador, los tres pasos caben en una línea.
