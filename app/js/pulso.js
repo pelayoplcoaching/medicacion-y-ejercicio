@@ -3,9 +3,9 @@
    marca que los siga; los que solo hablan con su propia aplicación no aparecen. Conexión directa del aparato al teléfono: no hay
    servidor ni cuenta. Solo Chrome y Edge (Android y ordenador): Safari y el iPhone no dejan que una página use el Bluetooth.
    Las zonas salen de zonaIntensidad(), el mismo cálculo del informe; si la medicación invalida el pulso, se enseña sin zonas. */
-import { textos, num, esc, ventana } from "./ventana.js?v=202612220705";
-import { zonaIntensidad } from "./engine.js?v=202612220705";
-import { prepara, suena } from "./sonido.js?v=202612220705";
+import { textos, num, esc, ventana } from "./ventana.js?v=202612220708";
+import { zonaIntensidad } from "./engine.js?v=202612220708";
+import { prepara, suena } from "./sonido.js?v=202612220708";
 
 const TXT = {
   es: { titulo: "Pulso en directo y aparatos", intro: "Conecte una banda de pecho o un reloj que emita el pulso, un tensiómetro o un medidor de glucosa. Se conectan directamente a este dispositivo.", c_pulso: "Conectar el pulso", c_ta: "Leer el tensiómetro", c_glu: "Leer el glucómetro",

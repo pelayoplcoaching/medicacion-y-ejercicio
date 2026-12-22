@@ -1,9 +1,9 @@
 /* La semana en una hoja, para la nevera (tercera tanda, 49): siete columnas con lo que toca cada día, el dibujo de los ejercicios, casillas para
    marcar y lo que hay que recordar. Una sola cara, apaisada. La medicación solo sale si se pide: la hoja va a estar a la vista. */
-import { APP_VERSION } from "./version.js?v=202612220705";
-import { idioma } from "./i18n.js?v=202612220705";
-import { loEsencial, ALARMA } from "./engine.js?v=202612220705";
-import { textos, esc, ventana } from "./ventana.js?v=202612220705";
+import { APP_VERSION } from "./version.js?v=202612220708";
+import { idioma } from "./i18n.js?v=202612220708";
+import { loEsencial, ALARMA } from "./engine.js?v=202612220708";
+import { textos, esc, ventana } from "./ventana.js?v=202612220708";
 const TXT = {
   es: { titulo: "La semana, para la nevera", intro: "Una hoja apaisada con su semana y casillas para marcar. Se imprime o se guarda como PDF.", meds: "Incluir mi medicación (la hoja estará a la vista)", recuerda: "Incluir lo que debo recordar", imprimir: "Imprimir o guardar en PDF", sin: "Todavía no hay plan: añada su medicación primero.", mi: "Mi semana de ejercicio", descansa: "Descanso", descansa_x: "Un paseo corto también vale", hecho: "Hecho", nombre: "Nombre", semana: "Semana del", rec: "Recuerde", para: "Pare y llame al 112 si nota", med: "Mi medicación", hora: "Mejor hora: {h}", pie: "Información orientativa: no sustituye a su médico." },
   en: { titulo: "The week, for the fridge", intro: "A landscape sheet with your week and boxes to tick. Print it or save it as a PDF.", meds: "Include my medicines (the sheet will be in view)", recuerda: "Include what I should remember", imprimir: "Print or save as PDF", sin: "There is no plan yet: add your medicines first.", mi: "My exercise week", descansa: "Rest", descansa_x: "A short walk counts too", hecho: "Done", nombre: "Name", semana: "Week of", rec: "Remember", para: "Stop and call 112 if you notice", med: "My medicines", hora: "Best time: {h}", pie: "For guidance only: it does not replace your doctor." },
@@ -48,5 +48,5 @@ function imprimir() {
 export async function abrir(api) {
   A = api; if (!V) { V = ventana({ id: "nevera", css: CSS, clic: (ev, b) => { if (b.dataset.a === "imprimir") { V.d.close(); imprimir(); } } }); V.cu.addEventListener("change", (ev) => { if (ev.target.id === "nv-rec") op.rec = ev.target.checked; if (ev.target.id === "nv-meds") op.meds = ev.target.checked; pintar(); V.cu.querySelector("#" + ev.target.id)?.focus(); }); addEventListener("resize", () => { if (V.d.open) pintar(); }); }
   V.abre(tx("titulo"), A.cerrar()); pintar();
-  if (!img && (!navigator.webdriver || window.__pa3d)) try { const Vi = await import("./visor.js?v=202612220705"); img = (id, r) => Vi.imagen(id, r, "nv-i"); if (V.d.open) pintar(); } catch { /* se quedan los dibujos */ }
+  if (!img && (!navigator.webdriver || window.__pa3d)) try { const Vi = await import("./visor.js?v=202612220708"); img = (id, r) => Vi.imagen(id, r, "nv-i"); if (V.d.open) pintar(); } catch { /* se quedan los dibujos */ }
 }
