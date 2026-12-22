@@ -2,7 +2,7 @@
    propio servidor. Se lanzan tantos grupos a la vez como núcleos tiene la máquina, los más largos primero.
    Hasta la v1.15.2 iban los siete a la vez: en noviembre de 2026, con pruebas pequeñas, salía a cuenta; con las de hoy, en una
    máquina de 2 núcleos se quitaban el procesador unas a otras, alguna espera se quedaba corta y casi siempre había que repetir un
-   grupo (de 8 a 15 minutos). De dos en dos pasan a la primera y tardan menos.
+   grupo (de 8 a 15 minutos). De dos en dos pasan a la primera, en unos 12 minutos.
    Uso:  node scripts/pruebas.mjs [--sin-axe] [--sin-visual] [--base <commit>] [--estricto] [--a-la-vez <n>]
    - --base:     versión con la que se comparan las pantallas (HEAD por defecto).
    - --estricto: los cambios visuales por encima del umbral también cuentan como fallo.

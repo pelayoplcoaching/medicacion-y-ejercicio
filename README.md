@@ -93,7 +93,7 @@ node scripts/nuevas_test.mjs     # sensores, 3D, diseño y primera visita (261 c
 node scripts/artifact_test.mjs   # el artefacto de claude.ai (dist/artifact.html) arranca y sus módulos responden
 node scripts/axe_test.mjs        # accesibilidad WCAG 2.1 AA con axe-core en 207 escenarios
 node scripts/visual_test.mjs     # 70 pantallas comparadas con la última versión guardada (informe en .visual/index.html)
-node scripts/pruebas.mjs         # todas, de tantas en tantas como núcleos tenga la máquina, con resumen (unos 13 min con 2 núcleos)
+node scripts/pruebas.mjs         # todas, de tantas en tantas como núcleos tenga la máquina, con resumen (unos 12 min con 2 núcleos)
 ```
 Las cinco primeras se ejecutan en GitHub Actions en cada cambio (`.github/workflows/tests.yml`).
 
