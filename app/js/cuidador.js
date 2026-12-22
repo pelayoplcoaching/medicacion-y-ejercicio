@@ -1,10 +1,10 @@
 /* «Ayudo a otra persona» (tercera tanda, 32): la misma aplicación contada a quien acompaña. Qué toca hoy, qué vigilar por su medicación (del
    informe, ya revisado), cómo ayudar en el ejercicio, las preguntas de la semana y un resumen para el resto de la familia.
    Lo guardado: cómo llama a la persona, las respuestas de la semana y en qué semanas se cayó (12 meses), en «medex.cuidador» (solo en este dispositivo). */
-import { idioma } from "./i18n.js?v=202612220957";
-import { ALARMA, loEsencial, minutosPorSemana } from "./engine.js?v=202612220957";
-import { textos, esc, ventana, borrador } from "./ventana.js?v=202612220957";
-import { rasgos } from "./rasgos.js?v=202612220957";
+import { idioma } from "./i18n.js?v=202612221018";
+import { ALARMA, loEsencial, minutosPorSemana } from "./engine.js?v=202612221018";
+import { textos, esc, ventana } from "./ventana.js?v=202612221018";
+import { rasgos } from "./rasgos.js?v=202612221018";
 
 const TXT = {
   es: { titulo: "Ayudo a otra persona", intro: "Para quien cuida: rellene la aplicación con los datos de la persona a la que ayuda. En esta pantalla tendrá lo de cada día.", como: "¿A quién ayuda?", como_ph: "p. ej. mi madre", guardar: "Guardar", hoy: "Hoy toca", descanso: "Hoy descansa. Un paseo corto o levantarse de la silla cada hora también cuenta, con ayuda si la necesita.", hecha: "La sesión de hoy ya está anotada.", juntos: "Hacerla juntos", ver: "Ver el plan", vigilar: "Qué vigilar por su medicación", sin: "Añada su medicación para ver qué vigilar.", ayudar: "Cómo ayudar en el ejercicio", apuntar: "Apuntarlo para la consulta", apuntado: "Apuntado en sus preguntas.", alarma: "Paren y llamen al 112 si aparece", compartir: "Enviar el resumen a la familia", copiado: "Copiado.", quien: "la persona a la que ayuda", quitar: "Dejar de usar este modo", enfermo: "Plan para los días de enfermedad",
@@ -69,9 +69,9 @@ function pintar() {
   V.cu.innerHTML = `<p class="vn-intro">${tx("intro")}</p><form class="cd-f"><label for="cd-como" class="sr-only">${tx("como")}</label><input class="vn-campo" id="cd-como" maxlength="40" value="${esc(o.como)}" placeholder="${tx("como")} ${tx("como_ph")}" autocomplete="off"><button type="submit" class="btn-sec">${tx("guardar")}</button></form>
     <section class="vn-caja"><h3 style="margin-top:0">${tx("hoy")}</h3>${s ? `<div class="cd-hoy"><span><b>${esc(s.titulo)}</b> · ${s.min} min${hecha ? `<br><small>${tx("hecha")}</small>` : ""}</span>${hecha ? "" : `<button type="button" class="btn" data-a="juntos">${tx("juntos")}</button>`}</div>` : `<p style="margin:0">${tx("descanso")}</p>`}<div class="vn-acc"><button type="button" class="btn-sec" data-a="plan">${tx("ver")}</button></div></section>
     <h3>${tx("vigilar")}</h3>${ese.length ? `<ul class="cd-l">${ese.map((e) => `<li><b>${esc(e.titulo)}.</b> ${e.texto}</li>`).join("")}</ul>` : `<p>${tx("sin")}</p>`}
-    <h3>${tx("semana")}</h3>${borrador()}<ul class="cd-q">${Q.map((q) => `<li><span id="cd-${q}">${tx("q_" + q)}</span><span class="vn-segm" role="group" aria-labelledby="cd-${q}"><button type="button" data-a="q" data-q="${q}" data-v="1" aria-pressed="${sem[q] === true}">${tx("si")}</button><button type="button" data-a="q" data-q="${q}" data-v="0" aria-pressed="${sem[q] === false}">${tx("no")}</button></span></li>`).join("")}</ul>
+    <h3>${tx("semana")}</h3><ul class="cd-q">${Q.map((q) => `<li><span id="cd-${q}">${tx("q_" + q)}</span><span class="vn-segm" role="group" aria-labelledby="cd-${q}"><button type="button" data-a="q" data-q="${q}" data-v="1" aria-pressed="${sem[q] === true}">${tx("si")}</button><button type="button" data-a="q" data-q="${q}" data-v="0" aria-pressed="${sem[q] === false}">${tx("no")}</button></span></li>`).join("")}</ul>
     <div role="status">${con.map((c) => `<p class="vn-aviso${c.rojo ? " rojo" : ""}" style="margin-top:10px">${tx(c.t)}</p>${c.t === "r_come_m" ? `<div class="vn-acc"><button type="button" class="btn-sec sm" data-abre="enfermedad">${tx("enfermo")}</button></div>` : ""}`).join("")}${con.length ? `<div class="vn-acc"><button type="button" class="btn-sec" data-a="apuntar">${tx("apuntar")}</button></div>` : Q.every((q) => sem[q] === false) ? `<p style="margin-top:10px">${tx("todo_bien")}</p>` : ""}</div>
-    <h3>${tx("ayudar")}</h3>${borrador()}<ul class="cd-l">${[1, 2, 3, 4, 5, 6].map((n) => `<li>${tx("a" + n)}</li>`).join("")}</ul>
+    <h3>${tx("ayudar")}</h3><ul class="cd-l">${[1, 2, 3, 4, 5, 6].map((n) => `<li>${tx("a" + n)}</li>`).join("")}</ul>
     <h3>${tx("alarma")}</h3><ul class="cd-l">${ALARMA.map((x) => `<li>${x}</li>`).join("")}</ul>
     <div class="vn-acc"><button type="button" class="btn" data-a="compartir">${tx("compartir")}</button>${o.como ? `<button type="button" class="btn-sec" data-a="quitar">${tx("quitar")}</button>` : ""}</div>`;
 }
@@ -79,7 +79,7 @@ async function clic(ev, b) {
   const a = b.dataset.a, o = leer(), k = claveSem(), sem = o.sem.k === k ? o.sem : { k };
   if (a === "q") { sem[b.dataset.q] = b.dataset.v === "1"; o.sem = sem; if (b.dataset.q === "caida") o.caidas = [...o.caidas.filter((x) => x !== k), ...(sem.caida ? [k] : [])].sort(); guardar(o); const y = V.cu.scrollTop; pintar(); V.cu.scrollTop = y; V.cu.querySelector(`[data-q="${b.dataset.q}"][data-v="${b.dataset.v}"]`)?.focus({ preventScroll: true }); }
   else if (a === "juntos") { V.d.close(); A.abrirSesion(); } else if (a === "plan") { V.d.close(); A.irTab("plan"); } else if (a === "quitar") { localStorage.removeItem(CLAVE); A.render(); pintar(); }
-  else if (a === "apuntar") { const P = await import("./preguntas.js?v=202612220957"); for (const q of preguntas(suyo()).filter((x) => sem[x] === true)) P.apuntar?.(tx("s_" + q).replace(/^./, (x) => x.toUpperCase())); A.toast(tx("apuntado"), { ms: 3000 }); }
+  else if (a === "apuntar") { const P = await import("./preguntas.js?v=202612221018"); for (const q of preguntas(suyo()).filter((x) => sem[x] === true)) P.apuntar?.(tx("s_" + q).replace(/^./, (x) => x.toUpperCase())); A.toast(tx("apuntado"), { ms: 3000 }); }
   else if (a === "compartir") { const d = A.leerDiario().filter((x) => new Date(x.fecha + "T12:00") >= lunes()), txt = resumen({ como: o.como, ses: d.length, min: d.reduce((n, x) => n + (Number(x.min) || 0), 0), sem, L: suyo() }); try { if (navigator.share) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); A.toast(tx("copiado"), { ms: 3000 }); } } catch { /* cancelado */ } }
 }
 export function abrir(api) { A = api; if (!V) { V = ventana({ id: "cuidador", css: CSS, clic }); V.cu.addEventListener("submit", (ev) => { ev.preventDefault(); const o = leer(); o.como = V.cu.querySelector("#cd-como").value.trim().slice(0, 40); guardar(o); A.render(); A.toast("✓", { ms: 1500 }); pintar(); }); } pintar(); V.abre(tx("titulo"), A.cerrar()); }

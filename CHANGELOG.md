@@ -2,6 +2,10 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.11.1 · 2026-12-22 · cinco ilustraciones nuevas y sin la marca de borrador en el diario y el cuidador
+- Cinco ilustraciones repetidas por Pelayo tras la validación externa: giros (gira también el tronco), giro de tronco sentado (giran los hombros con la cabeza), sentadilla en la pared (menos profunda y con una silla al lado), pasos laterales (paso corto, junto a una encimera) y pierna al lado, de pie (la punta del pie mira al frente). Las tres versiones de cada una (escena, miniatura y papel) sustituyen a las que había; las cuatro primeras se veían mientras tanto con la figura en 3D.
+- «Lo que dice su diario» y «Ayudo a otra persona» ya no llevan la marca «Borrador pendiente de revisión clínica»: revisados por un validador externo y con el visto bueno de Pelayo (22/12/2026).
+
 ## 1.11.0 · 2026-12-22 · diario, ayuda al cuidador y ejercicios, tras la validación externa
 - Validación externa de las cuatro partes (hoja en `data/revision/validacion_externa_20261222_cuatro-partes.xlsx`): diario, ayuda al cuidador, ejercicios y parche de lidocaína.
 - «Lo que dice su diario»: cada coincidencia dice ahora qué hacer, y arriba salen en rojo, sin esperar a las 12 sesiones, el dolor en el pecho (hasta que la persona marca «Ya lo he consultado»), las glucosas bajas (dos escalones: una sola de 54 a 69 mg/dL, o repetidas o por debajo de 54), las palpitaciones, la tensión alta o baja repetida, la glucosa de 300 o más, los sangrados con un fármaco que los facilita y los síntomas de bajada de azúcar con insulina, sulfonilurea o repaglinida. Lo que ya sale en rojo no se repite abajo con un consejo más tibio.

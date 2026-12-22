@@ -61,7 +61,8 @@ app/
     visitas.js          compara dos visitas; actualizarPerfil() de app.js guarda la anterior en «visitas» de cada perfil (hasta 12)
     derivacion.js       hoja de derivación A4 con QR de solo lectura (imprime #dv-hoja)
     docente.js          los casos de data/casos.json como preguntas; la respuesta la calcula el motor
-    patrones.js         «Lo que dice su diario»: buscar(diario) saca coincidencias con mínimos de medidas; lleva «Borrador»
+    patrones.js         «Lo que dice su diario»: buscar(diario) saca coincidencias con mínimos de medidas; avisos(…) saca lo que no espera (dolor en el pecho, cifras extremas…); sin «Borrador» desde la v1.11.1
+    rasgos.js           qué hay en la lista de medicación que cambia el consejo del diario y del cuidador (azúcar, sangrado, golpe en la cabeza, comer o beber poco)
     salud.js            trae sesiones de la exportación de Salud (ZIP leído a trozos) y de TCX o GPX; nunca añade sin enseñarlo antes
     traducir.js         lo esencial en otro idioma con el traductor del propio navegador (Translator API); si no lo hay, lo dice
     ean.js              lector propio de EAN-13 para el escáner de cajas donde no hay BarcodeDetector
