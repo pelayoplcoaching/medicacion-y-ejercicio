@@ -2,6 +2,13 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.8.1 · 2026-12-22 · la base, cotejada con las fichas técnicas de la AEMPS (primera parte)
+- Auditoría con CIMA: 384 de los 390 fármacos de la base, comparados con su ficha técnica por apartados. Esta versión lleva solo lo que no cambia ningún consejo; los cambios clínicos esperan revisión.
+- Nomenclátor: los laxantes de macrogol (Movicol, Molaxole…) y el yodo del embarazo (Yodocefol, Natifar…) ya no cuentan como suplemento de potasio; Riptanax es almotriptán (salía como eletriptán); Tanakene, Tavonin y Tebofortan son ginkgo (salían como multivitamínico).
+- 390 presentaciones de fármacos ya revisados (captopril, indometacina, eslicarbazepina…) dejan de salir como «clasificado solo por grupo». Las listas guardadas siguen funcionando.
+- Fichas técnicas: 88 enlaces corregidos o nuevos (`data/fichas_fijas.json`). Había colirios, pediátricos y algún medicamento distinto.
+- Citas: 144 frases de ejercicio que decían salir de la ficha técnica pasan a «Criterio clínico»; 14 apuntan ahora a su apartado correcto.
+
 ## 1.8.0 · 2026-12-21 · la enciclopedia en inglés y con comparadores, su cuaderno de ejercicio y el escáner de cajas en el iPhone
 - Escáner de cajas en cualquier móvil con cámara: el lector propio (`js/ean.js`) lo abre también en el iPhone y en Firefox, con los 14 694 códigos nacionales que ya lleva la base.
 - «Mi cuaderno de ejercicio» (`js/cuaderno.js`): documento para imprimir o guardar en PDF con portada, la semana, cada ejercicio con la figura en 3D al empezar y al terminar, y un registro de ocho semanas.

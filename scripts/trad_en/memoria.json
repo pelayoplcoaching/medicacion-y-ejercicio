@@ -2427,6 +2427,10 @@
 "en": "{farmacos} {has|have} been linked to cases of liver damage, and drinking daily adds to the load. Discuss with your doctor whether you really need {it|them}. Warning signs: intense tiredness, dark urine and yellow skin or eyes.",
 "es": "{farmacos} {se ha|se han} relacionado con casos de daño en el hígado, y beber a diario le suma carga. Valore con su médico si de verdad {lo necesita|los necesita}. Señales de alarma: cansancio intenso, orina oscura y piel u ojos amarillos."
 },
+"1cb982fd": {
+"en": "AEMPS SmPC 4.7/4.8",
+"es": "FT AEMPS 4.7/4.8"
+},
 "1cc9dcca": {
 "en": "I climb a long hill at my own pace.",
 "es": "Subo una cuesta larga a mi ritmo."
@@ -14655,6 +14659,10 @@
 "en": "Eat well first. Ask if it mixes badly with your medicines.",
 "es": "Coma bien primero. Pregunte si se mezcla mal con su medicación."
 },
+"b29dc027": {
+"en": "AEMPS SmPC 4.5/4.7/4.8",
+"es": "FT AEMPS 4.5/4.7/4.8"
+},
 "b2a0d3b2": {
 "en": "To gain muscle it is enough to reach about 1.6 g of protein per kilo per day, counting food; more adds nothing. Spread it over 3 or 4 servings of 20 to 40 g. The shake is food, not medicine: it is not essential.",
 "es": "Para ganar músculo basta con llegar a unos 1,6 g de proteína por kilo y día, sumando la comida; más no aporta. Repártala en 3 o 4 tomas de 20 a 40 g. El batido es comida, no medicina: no es imprescindible."
@@ -16050,6 +16058,10 @@
 "c24e3d4f": {
 "en": "CKD",
 "es": "ERC"
+},
+"c25225e3": {
+"en": "Clinical judgement (the SmPC sets no limits on exercise)",
+"es": "Criterio clínico (la ficha técnica no describe límites para el ejercicio)"
 },
 "c26e4199": {
 "en": "Ankle swelling and headache are common effects, not signs that exercise is going badly.",
@@ -18402,6 +18414,10 @@
 "dfa65abf": {
 "en": "INR check 3–5 days after starting the antibiotic.",
 "es": "Control de INR a los 3–5 días de iniciar el antibiótico."
+},
+"dfb25651": {
+"en": "AEMPS SmPC 4.3/4.8",
+"es": "FT AEMPS 4.3/4.8"
 },
 "dfc35e55": {
 "en": "Follow the plan on this sheet; the app guides you through each session with drawings and voice.",

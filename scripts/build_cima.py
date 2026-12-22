@@ -5,6 +5,7 @@ Uso (desde la raíz del repositorio):
     python3 scripts/build_cima.py                              # descarga el nomenclátor y lo procesa
     python3 scripts/build_cima.py data/raw/prescripcion.zip    # usa el zip ya descargado
     python3 scripts/build_cima.py data/raw/Prescripcion.xml    # usa el XML ya extraído
+    python3 scripts/build_cima.py --corregir                   # aplica las correcciones a mano a los ficheros ya generados
     python3 scripts/build_cima.py --inspeccionar               # solo muestra la estructura del XML (sin escribir)
 
 Fuente: https://listadomedicamentos.aemps.gob.es/prescripcion.zip  (actualización diaria, público, sin clave)
@@ -32,6 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 KB = ROOT / "app" / "data" / "kb.json"
 OUT = ROOT / "app" / "data" / "marcas.json"
 OUT_FICHAS = ROOT / "app" / "data" / "fichas.json"
+# Fichas elegidas a mano: mandan sobre la primera presentación comercializada
+FIJAS = json.loads((ROOT / "data/fichas_fijas.json").read_text(encoding="utf-8"))["fichas"]
 URL = "https://listadomedicamentos.aemps.gob.es/prescripcion.zip"
 URL_DICC_PA = "https://listadomedicamentos.aemps.gob.es/DICCIONARIO_PRINCIPIOS_ACTIVOS.xml"
 
@@ -58,6 +61,87 @@ PISTAS = {
     "pa_dosis": ["dosis"],
     "pa_unidad": ["unidad"],
 }
+
+
+# Lo que el nomenclátor clasifica mal (auditoría con CIMA, 22/12/2026). Se aplica a cada presentación antes de guardarla; con --corregir, al fichero ya generado.
+# (expresión del nombre comercial, principios que quedan; None = la presentación no se guarda porque su principio no está en la base)
+CORRIGE = [
+    (r"^RIPTANAX\b", ["almotriptan"]),                                    # salía como eletriptán
+    (r"^(TANAKENE|TAVONIN|TEBOFORTAN|GINKGO)\b", ["ginkgo"]),             # salían como multivitamínico: se perdía el aviso de sangrado
+    (r"^KILOR\b", ["ferrimanitol_ovoalbumina"]),
+    (r"^YODUK \d", None),                                                # yoduro potásico en microgramos: es yodo, no un suplemento de potasio
+    (r"^VELPHORO\b", None),                                              # captor de fósforo: el hierro no se absorbe
+]
+# Lo que el código ATC mete en un grupo que no le toca: principio activo → {"principios"} (es uno de la base), {"clase"} (otro grupo) o None (fuera)
+CORRIGE_PA = {
+    "acido folico hidrato": {"principios": ["acido_folico"]}, "hidroxocobalamina": {"principios": ["vitamina_b12"]}, "pidolato magnesio": {"principios": ["magnesio_oral"]},
+    "ciproheptadina": {"clase": "antihistaminicos_sedantes"}, "ketotifeno": {"clase": "antihistaminicos_sedantes"},          # estaban con los antihistamínicos que no dan sueño
+    "mianserina": {"clase": "otros_antidepresivos"}, "reboxetina": {"clase": "otros_antidepresivos"},                        # no son ISRS
+    "alprostadil": None,                # no es un inhibidor de la PDE5: heredaba la contraindicación con nitratos
+    "goma guar": None, "dihidrogenofosfato sodio": None,
+}
+
+
+def corrige(fila):
+    """Devuelve la fila corregida, o None si no debe guardarse."""
+    n = fila["nombre"]
+    for rx, pas in CORRIGE:
+        if re.search(rx, n):
+            if pas is None:
+                return None
+            for q in ("atc", "pa", "clase", "ft"):
+                fila.pop(q, None)
+            fila["principios"] = list(pas)
+            fila["dosis"] = fila.get("dosis", [])[:1]
+            return fila
+    if fila.get("pa"):
+        c = CORRIGE_PA.get(quitar_acentos(fila["pa"]), 0)
+        if fila["clase"] == "analgesicos_topicos" and quitar_acentos(fila["pa"]) in ("aceclofenaco", "etofenamato", "indometacina", "piketoprofeno", "piroxicam"):
+            c = {"principios": ["aine_topico"]}  # en gel o crema: no es el mismo que por boca
+        if c is None:
+            return None
+        if c and "clase" in c:
+            fila["clase"] = c["clase"]
+        pid = (c["principios"][0] if c and "principios" in c else None) or PRINCIPIO_DE.get((quitar_acentos(fila["pa"]), fila["clase"]))
+        if pid:  # el principio ya está en la base con sus reglas revisadas
+            for q in ("atc", "pa", "clase", "ft"):
+                fila.pop(q, None)
+            fila["principios"] = [pid]
+            if UNIDAD_KB.get(pid, "mg") != "mg":
+                fila.pop("dosis", None)
+        return fila
+    pas = fila.get("principios") or []
+    # el potasio de los laxantes de macrogol (unos miligramos) y el yoduro potásico del embarazo no son un suplemento de potasio
+    if "potasio_oral" in pas and ("macrogol" in pas or "acido_folico" in pas):
+        d = fila.get("dosis") or []
+        fila["dosis"] = [d[i] for i, x in enumerate(pas) if x != "potasio_oral" and i < len(d)]
+        fila["principios"] = [x for x in pas if x != "potasio_oral"]
+    return fila
+
+
+PRINCIPIO_DE = {}  # (nombre del principio sin acentos, grupo) → id de la base
+
+
+def cargar_principio_de():
+    alias = cargar_alias_kb()
+    de = {p["id"]: c["id"] for c in json.loads(KB.read_text(encoding="utf-8"))["clases"] for p in c["principios"]}
+    for f in json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []:
+        if f.get("pa"):
+            pid = resolver(f["pa"], alias)
+            if de.get(pid) == f["clase"]:
+                PRINCIPIO_DE[(quitar_acentos(f["pa"]), f["clase"])] = pid
+
+
+def corregir_ficheros():
+    """--corregir: aplica CORRIGE y data/fichas_fijas.json a los ficheros ya generados, sin volver a descargar el nomenclátor."""
+    cargar_principio_de()
+    M = json.loads(OUT.read_text(encoding="utf-8"))
+    M2 = [x for x in (corrige(json.loads(json.dumps(m))) for m in M) if x]
+    OUT.write_text(json.dumps(M2, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    F = json.loads(OUT_FICHAS.read_text(encoding="utf-8")); F.update(FIJAS)
+    OUT_FICHAS.write_text(json.dumps(dict(sorted(F.items())), ensure_ascii=False, indent=0), encoding="utf-8")
+    viejos = {json.dumps(m, ensure_ascii=False) for m in M}
+    print(f"{len(M)} → {len(M2)} presentaciones; corregidas {sum(json.dumps(m, ensure_ascii=False) not in viejos for m in M2)}; {len(FIJAS)} fichas elegidas a mano")
 
 
 def quitar_acentos(s: str) -> str:
@@ -427,6 +511,8 @@ def texto(el, tag):
 
 
 def main(argv):
+    if "--corregir" in argv:
+        return corregir_ficheros()
     solo_inspeccionar = "--inspeccionar" in argv
     args = [a for a in argv if not a.startswith("--")]
     origen = args[0] if args else None
@@ -545,6 +631,9 @@ def main(argv):
         vistos[clave] = fila
         salida.append(fila)
 
+    cargar_principio_de()
+    salida = [x for x in map(corrige, salida) if x]
+    fichas.update(FIJAS)
     salida.sort(key=lambda x: x["nombre"])
     if not salida:
         inspeccionar(root)

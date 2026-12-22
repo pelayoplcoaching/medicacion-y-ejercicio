@@ -1410,7 +1410,7 @@ console.log("\nZona de intensidad, carga por fármaco, SPPB y escáner (beta 0)"
 
 console.log("\nSuplementos y plantas (v1.1)");
 {
-  const { tipoProducto, unidadPorDia, unidadPorToma } = await import(pathToFileURL(path.join(ROOT, "app/js/engine.js")).href);
+  const { tipoProducto, unidadPorDia, unidadPorToma, normalizar } = await import(pathToFileURL(path.join(ROOT, "app/js/engine.js")).href);
   const marcas = JSON.parse(fs.readFileSync(path.join(ROOT, "app/data/marcas.json"), "utf8"));
   const idx = construirIndice(JSON.parse(JSON.stringify(kb)), marcas);
   const d2 = { kb, ddiCurado, ddi: { pares: [] }, indice: idx };
@@ -1425,6 +1425,16 @@ console.log("\nSuplementos y plantas (v1.1)");
   check("nomenclátor: COLA DE CABALLO ARKOPHARMA ya no se clasifica como ahorrador de potasio", marcas.some((m) => /COLA DE CABALLO/.test(m.nombre) && m.principios?.[0] === "plantas_diureticas") && !marcas.some((m) => m.pa === "Equisetum arvense"));
   check("nomenclátor: laxantes de sen, cáscara y frángula → laxantes de plantas (hipopotasemia)", marcas.filter((m) => m.principios?.includes("laxantes_plantas")).length >= 10);
   check("dosis habituales del suplemento sin nomenclátor (creatina 3 y 5 g)", JSON.stringify(idx.dosisPorPid.get("creatina")) === "[3,5]");
+  // auditoría con CIMA (22/12/2026)
+  const deMarca = (rx) => marcas.filter((m) => rx.test(m.nombre)), soloP = (rx, p) => deMarca(rx).length > 0 && deMarca(rx).every((m) => JSON.stringify(m.principios) === JSON.stringify(p));
+  check("nomenclátor: los laxantes de macrogol y el yodo del embarazo no cuentan como suplemento de potasio", soloP(/^(MOVICOL|MOLAXOLE|ATOLAXANT|BIMOTIL|NORMONLAX)\b/, ["macrogol"]) && soloP(/^(NATIFAR|YODOCEFOL|YOFOLVIT|YODUK COMPLEX)/, ["acido_folico", "vitamina_b12"]) && !deMarca(/^YODUK \d/).length);
+  check("nomenclátor: Riptanax es almotriptán y Tanakene, ginkgo", soloP(/^RIPTANAX/, ["almotriptan"]) && soloP(/^(TANAKENE|TAVONIN|GINKGO)/, ["ginkgo"]));
+  { const con = evaluar(d2, [{ pid: "enalapril", dosis: 20, tomas: 1 }, { pid: "macrogol", dosis: 13, tomas: 1 }], {}); check("enalapril con Movicol no da ninguna alerta de potasio", !con.interacciones.some((x) => x.nivel === "mayor") && !con.combinadas.some((r) => r.id === "hiperpotasemia")); }
+  { const norma = (t) => normalizar(t), rev = new Map(kb.clases.flatMap((c) => c.principios.filter((p) => !p.sintetico).map((p) => [norma(p.nombre.replace(/\(.*?\)/g, "").trim()) + "|" + c.id, p.id])));
+    const sueltas = marcas.filter((m) => m.pa && rev.has(norma(m.pa) + "|" + m.clase)); check("ninguna marca de un principio revisado queda «clasificada solo por grupo»", !sueltas.length, sueltas.slice(0, 5).map((m) => m.nombre).join(" | ")); }
+  check("las listas guardadas con el nombre «por grupo» siguen abriendo el medicamento de la base", idx.porId.get("atc:captopril")?.principio.id === "captopril" && idx.porId.get("atc:indometacina")?.principio.id === "indometacina");
+  { const fic = JSON.parse(fs.readFileSync(path.join(ROOT, "app/data/fichas.json"), "utf8")), fij = JSON.parse(fs.readFileSync(path.join(ROOT, "data/fichas_fijas.json"), "utf8")).fichas; check(`las ${Object.keys(fij).length} fichas técnicas elegidas a mano mandan (eletriptán no abre la de naratriptán)`, Object.entries(fij).every(([k, v]) => fic[k] === v) && !/61828/.test(fic.eletriptan)); }
+  check("ningún «Sin limitación» a secas dice salir de la ficha técnica", !kb.clases.filter((c) => !c.tipo).some((c) => ["general", "aerobico", "fuerza", "equilibrio"].some((a) => (c[a] || []).some((r) => /^Sin limitación( específica)?\.$/.test(r.texto) && /^FT/.test(r.fuente)))));
   check("unidades: «g/día» no se duplica y «mcg/h» no lleva «/día»", unidadPorDia("g/día") === "g/día" && unidadPorDia("mg") === "mg/día" && unidadPorDia("mcg/h") === "mcg/h" && unidadPorToma("g/día") === "g" && unidadPorToma("mg") === "mg");
   const ev = (meds, ctx = {}) => evaluar(d2, meds, { edad: 50, condiciones: new Set(), ...ctx, condiciones: new Set(ctx.condiciones || []) });
   const r1 = ev([{ pid: "hiperico" }, { pid: "apixaban", dosis: 5, tomas: 2 }]);
