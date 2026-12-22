@@ -4,10 +4,10 @@
    tal cual, dice de dónde sale y, si no lo tiene, lo dice y ofrece apuntar la pregunta para la consulta. Nada sale del dispositivo.
    Lo urgente (dolor en el pecho, no poder respirar…) se reconoce antes de buscar nada. Interfaz en cinco idiomas; el contenido, como
    en el resto de la aplicación, en español o en inglés. */
-import { idioma } from "./i18n.js?v=202612221228";
-import { normalizar, ALARMA, unidadPorDia } from "./engine.js?v=202612221228";
-import { tL } from "./tr.js?v=202612221228";
-import { textos, esc, ventana } from "./ventana.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { normalizar, ALARMA, unidadPorDia } from "./engine.js?v=202612221305";
+import { tL } from "./tr.js?v=202612221305";
+import { textos, esc, ventana } from "./ventana.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Pregunte a su plan", intro: "Escriba su duda con sus palabras. La aplicación busca la respuesta entre sus textos revisados y se la enseña tal cual: no se inventa nada y nada sale de su teléfono.", campo: "Su pregunta", ph: "Por ejemplo: ¿puedo tomar ibuprofeno para las agujetas?", buscar: "Buscar", ejemplos: "Pruebe con", de: "De su informe", de_mito: "Mitos", de_lecc: "Lecciones", de_pq: "¿Por qué?", de_herr: "Herramienta", de_ddi: "Interacción", de_base: "No está en su lista", abrir: "Abrir", ficha: "Ver la ficha",
@@ -138,27 +138,27 @@ export const ejemplos = (senales = new Set(), en = false) => { const l = [...EJ.
 
 const CSS = `
 .pr-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 0 0 12px; }
-.pr-form label { grid-column: 1 / -1; font-size: .88rem; font-weight: 700; }
+.pr-form label { grid-column: 1 / -1; font-size: var(--t2); font-weight: 700; }
 .pr-ej { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .pr-ej small { flex: 1 1 100%; color: var(--muted); }
 .pr-res { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .pr-res > li { padding: 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-md); background: var(--surface); }
 .pr-res > li.alerta, .pr-res > li.mayor { border-left-color: var(--alerta); } .pr-res > li.precaucion, .pr-res > li.moderada { border-left-color: var(--precaucion); }
-.pr-res h4 { margin: 4px 0 6px; font: inherit; font-weight: 700; font-size: 1.04rem; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--fg); }
+.pr-res h4 { margin: 4px 0 6px; font: inherit; font-weight: 700; font-size: var(--t4); line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--fg); }
 .pr-res p { margin: 0; line-height: 1.5; }
-.pr-de { font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pr-de { font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pr-res mark { background: var(--accent-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
 .pr-res .vn-acc { margin-top: 10px; }
 .pr-n { margin: 0 0 8px; font-weight: 700; }
 .pr-112 { padding: 14px; border-radius: var(--r-md); border: 2px solid var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); margin: 0 0 14px; }
-.pr-112 h4 { margin: 0 0 6px; font: inherit; font-weight: 800; font-size: 1.12rem; line-height: 1.25; letter-spacing: 0; text-transform: none; color: inherit; } .pr-112 p { margin: 0 0 8px; } .pr-112 ul { margin: 8px 0 0; padding-left: 20px; }
+.pr-112 h4 { margin: 0 0 6px; font: inherit; font-weight: 800; font-size: var(--t5); line-height: 1.25; letter-spacing: 0; text-transform: none; color: inherit; } .pr-112 p { margin: 0 0 8px; } .pr-112 ul { margin: 8px 0 0; padding-left: 20px; }
 :root[data-theme="contrast"] .pr-res mark { outline: 1px solid var(--fg); }
 `;
 let V = null, A = null, FIJOS = null, ultima = "";
 const marcar = (x, q) => { const s = new Set(palabras(q)); return esc(x).replace(/[\p{L}\p{N}]+/gu, (w) => (w.length > 3 && s.has(raiz(normalizar(w))) ? `<mark>${w}</mark>` : w)); };
 async function fijos() {
   if (FIJOS) return FIJOS;
-  const [m, l, p, c] = await Promise.all([import("./mitos.js?v=202612221228"), import("./aprende.js?v=202612221228"), import("./porque.js?v=202612221228"), import("./centro.js?v=202612221228")]);
+  const [m, l, p, c] = await Promise.all([import("./mitos.js?v=202612221305"), import("./aprende.js?v=202612221305"), import("./porque.js?v=202612221305"), import("./centro.js?v=202612221305")]);
   A.datos?.en?.trObj(m); A.datos?.en?.trObj(l); A.datos?.en?.trObj(p);
   return (FIJOS = { docs: docsFijos({ mitos: m.MITOS, lecciones: l.LECCIONES, porques: p.PORQUE, herramientas: c.HERRAMIENTAS.filter((h) => h.g !== "ajustes" && h.id !== "pregunta").map((h) => ({ id: h.id, nombre: c.nombreDe(h), que: c.queHace(h), p: h.p })) }), centro: c });
 }

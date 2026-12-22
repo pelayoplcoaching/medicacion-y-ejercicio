@@ -1,8 +1,8 @@
 /* «Su medicación en el cuerpo», en 3D (tercera tanda, 33): figura de cristal con los órganos dentro. Cada zona con medicamentos se enciende; al
    elegir una, la figura gira para enseñarla. Es un dibujo orientativo, no un atlas: lo que importa es dónde actúa cada cosa.
    Los once puntos y su contenido son los de js/cuerpo.js; esto solo los dibuja. montar() devuelve null si no hay WebGL. */
-import { escena, postura, esqueleto, V } from "./figura.js?v=202612221228";
-import { estilo, quieto } from "./ventana.js?v=202612221228";
+import { escena, postura, esqueleto, V } from "./figura.js?v=202612221305";
+import { estilo, quieto } from "./ventana.js?v=202612221305";
 const P = postura({ n: { f: [0, 0.08, 0.13] }, f: { f: [0, 0.08, -0.13] }, bn: { h: [0.05, 0.9, 0.42], e: [-1, -0.2, 0.6] }, bf: { h: [0.05, 0.9, -0.42], e: [-1, -0.2, -0.6] } });
 delete P.bn.l; delete P.bf.l;
 const S0 = esqueleto(P), en = (d, u, l) => V.s(S0.cad, V.s(V.s(V.e(S0.e0.del, d), V.e(S0.e0.up, u)), V.e(S0.e0.lado, l))); // delante, arriba, a su derecha
@@ -33,7 +33,7 @@ const CSS = `
 #cuerpo .ficha-cuerpo:has(.tresd) > .mh-banda { display: none; }
 .cp-fig.tresd { width: 100%; aspect-ratio: auto; height: 420px; } .cp-3d { position: absolute; inset: 0; } .cp-3d canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; } .cp-3d svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .cp-3d line { stroke: var(--line-strong); stroke-width: 1.2; } .cp-3d line.con { stroke: var(--accent); stroke-width: 1.6; }
 @media (max-width: 759px) { .cp-cuerpo:has(.tresd) { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 760px) { .cp-cuerpo:has(.tresd) { grid-template-columns: 250px 190px minmax(0, 1fr); gap: 14px; } #cuerpo .cp-det h3 { font-size: 1rem; overflow-wrap: anywhere; } .cp-fig.tresd { height: 470px; } }
+@media (min-width: 760px) { .cp-cuerpo:has(.tresd) { grid-template-columns: 250px 190px minmax(0, 1fr); gap: 14px; } #cuerpo .cp-det h3 { font-size: var(--t4); overflow-wrap: anywhere; } .cp-fig.tresd { height: 470px; } }
 `;
 const oscuro = () => { const t = document.documentElement.dataset.theme; return t === "dark" || t === "contrast" || ((!t || t === "auto") && matchMedia("(prefers-color-scheme: dark)").matches); };
 export function montar() {

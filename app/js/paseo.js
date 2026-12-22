@@ -6,7 +6,7 @@
    - Con fármacos que frenan el pulso avisa de que el pulso no sirve de guía. Al terminar, lo apunta en el diario.
    Preferencias y avance del programa en localStorage («medex.paseo»). Cifras de cadencia y prueba del habla comprobadas en
    PubMed (22/11/2026). El programa de 8 semanas es una progresión orientativa propia, no la de un estudio. */
-import { t, idioma } from "./i18n.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Paseo guiado", m_libre: "Paseo libre", m_prog: "Programa de 8 semanas", intro: "Un paseo con ritmo: el móvil marca el paso, avisa de los cambios y cuenta el tiempo.", cuanto: "¿Cuánto rato?", min: "{n} min",
@@ -129,17 +129,17 @@ const CSS = `
 .ps-tabs button[aria-selected="true"] { background: var(--accent); color: var(--surface); }
 .ps-dlg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ps-intro { margin: 0 0 10px; color: var(--muted); }
-.ps-dlg h3 { margin: 14px 0 8px; font-size: 1rem; }
+.ps-dlg h3 { margin: 14px 0 8px; font-size: var(--t4); }
 .ps-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ps-chips button { padding: 8px 14px; min-height: 44px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--fg); font: inherit; font-family: var(--mono); font-weight: 700; cursor: pointer; }
 .ps-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--surface); }
-.ps-sub { margin: 6px 0 0; font-size: .84rem; color: var(--muted); }
+.ps-sub { margin: 6px 0 0; font-size: var(--t2); color: var(--muted); }
 .ps-ops { display: grid; gap: 6px; margin: 12px 0 0; }
 .ps-ops label { display: flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 600; cursor: pointer; }
 .ps-ops input { width: 20px; height: 20px; accent-color: var(--accent); }
 .ps-ops small { font-weight: 400; color: var(--muted); }
 .ps-semana { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
-.ps-semana b { font-size: 1.05rem; }
+.ps-semana b { font-size: var(--t4); }
 .ps-semana p { margin: 4px 0 0; }
 .ps-pasos8 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 8px 0; padding: 0; list-style: none; }
 .ps-pasos8 li { height: 8px; border-radius: 999px; background: var(--line-strong); }
@@ -148,29 +148,29 @@ const CSS = `
 .ps-barra i { display: block; height: 100%; }
 .ps-barra i.k-ligero { background: var(--accent); } .ps-barra i.k-suave { background: var(--info-soft); } .ps-barra i.k-calienta, .ps-barra i.k-enfria { background: var(--surface-2); }
 .ps-barra i + i { border-left: 1px solid var(--surface); }
-.ps-cuida { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .9rem; }
+.ps-cuida { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t3); }
 .ps-cuida b { display: block; margin-bottom: 2px; }
 .ps-cuida ul { margin: 0; padding-left: 1.1em; }
 .ps-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
-.ps-nota { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
-.ps-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .82rem; color: var(--muted); }
+.ps-nota { margin: 12px 0 0; font-size: var(--t2); color: var(--muted); }
+.ps-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--t2); color: var(--muted); }
 .ps-fuentes a { color: var(--accent-deep, var(--accent)); }
 .ps-marcha { display: grid; justify-items: center; gap: 6px; text-align: center; }
-.ps-seg { margin: 0; padding: 6px 18px; border-radius: 999px; background: var(--surface-2); font-size: 1.25rem; font-weight: 800; }
+.ps-seg { margin: 0; padding: 6px 18px; border-radius: 999px; background: var(--surface-2); font-size: var(--t5); font-weight: 800; }
 .ps-marcha[data-k="ligero"] .ps-seg { background: var(--accent); color: var(--surface); }
 .ps-reloj { position: relative; width: min(240px, 62vw); aspect-ratio: 1; }
 .ps-reloj svg { width: 100%; height: 100%; rotate: -90deg; }
 .ps-reloj circle { fill: none; stroke-width: 9; }
 .ps-reloj .f { stroke: var(--line-strong); } .ps-reloj .v { stroke: var(--accent); stroke-linecap: round; }
 .ps-reloj > div { position: absolute; inset: 0; display: grid; place-content: center; }
-.ps-reloj b { font-family: var(--mono); font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.ps-reloj b { font-family: var(--mono); font-size: var(--t7); line-height: 1; font-variant-numeric: tabular-nums; }
 .ps-reloj small { color: var(--muted); }
-.ps-sig { margin: 0; color: var(--muted); font-size: .92rem; min-height: 1.4em; }
+.ps-sig { margin: 0; color: var(--muted); font-size: var(--t3); min-height: 1.4em; }
 .ps-cad { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-.ps-cad button { width: 48px; height: 48px; border: 1.5px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--fg); font: inherit; font-size: 1.5rem; font-weight: 700; line-height: 1; cursor: pointer; }
-.ps-cad span b { font-family: var(--mono); font-size: 1.6rem; }
+.ps-cad button { width: 48px; height: 48px; border: 1.5px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--fg); font: inherit; font-size: var(--t6); font-weight: 700; line-height: 1; cursor: pointer; }
+.ps-cad span b { font-family: var(--mono); font-size: var(--t6); }
 .ps-pulso { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); opacity: .25; }
-.ps-datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: .9rem; color: var(--muted); }
+.ps-datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: var(--t3); color: var(--muted); }
 .ps-datos b { font-family: var(--mono); color: var(--fg); }
 .ps-habla { width: 100%; padding: 12px; border: 2px solid var(--accent); border-radius: var(--r-md); background: var(--accent-soft); text-align: left; }
 .ps-habla b { display: block; } .ps-habla p { margin: 2px 0 8px; }
@@ -180,18 +180,18 @@ const CSS = `
 .ps-marcha .ps-acc button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .ps-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
 .ps-cifras div { padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-align: center; }
-.ps-cifras b { display: block; font-family: var(--mono); font-size: 1.6rem; line-height: 1.1; color: var(--accent-deep, var(--accent)); }
-.ps-cifras small { color: var(--muted); font-size: .78rem; }
+.ps-cifras b { display: block; font-family: var(--mono); font-size: var(--t6); line-height: 1.1; color: var(--accent-deep, var(--accent)); }
+.ps-cifras small { color: var(--muted); font-size: var(--t2); }
 .ps-rpe { display: grid; gap: 6px; margin: 0 0 12px; }
 .ps-rpe input { width: 100%; accent-color: var(--accent); }
-.ps-rpe output { font-family: var(--mono); font-size: 1.4rem; font-weight: 700; }
+.ps-rpe output { font-family: var(--mono); font-size: var(--t6); font-weight: 700; }
 :root[data-theme="contrast"] .ps-semana, :root[data-theme="contrast"] .ps-habla { background: var(--surface); }
 @media (forced-colors: active) { .ps-reloj .v { stroke: Highlight; } .ps-barra i.k-ligero { background: Highlight; } }
 @media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .ps-marcha.suena .ps-pulso { animation: ps-late var(--ps-paso, .6s) infinite; } }
 @keyframes ps-late { 0% { opacity: 1; scale: 1.25; } 60%, 100% { opacity: .25; scale: 1; } }
 /* 850-851: «Asi sera» en tres tonos con su leyenda; el anillo y el rotulo toman el color del tramo */
 .ps-barra i.k-calienta { background: var(--precaucion-soft); } .ps-barra i.k-enfria { background: var(--azul-soft, var(--surface-2)); } .ps-barra i.k-suave { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
-.ps-ley { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 4px; font-size: .74rem; color: var(--muted); }
+.ps-ley { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 4px; font-size: var(--t1); color: var(--muted); }
 .ps-ley span { display: inline-flex; align-items: center; gap: 5px; }
 .ps-ley span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line-strong); background: var(--surface-2); }
 .ps-ley .k-calienta::before { background: var(--precaucion-soft); } .ps-ley .k-ligero::before { background: var(--accent); border-color: var(--accent); } .ps-ley .k-suave::before { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); } .ps-ley .k-enfria::before { background: var(--azul-soft, var(--surface-2)); }

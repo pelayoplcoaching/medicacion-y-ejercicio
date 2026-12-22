@@ -6,8 +6,8 @@
    Guarda en el dispositivo la última elección («medex.rato») y las píldoras de cada día («medex.pildoras»: { "AAAA-MM-DD": n }).
    Las cifras de las fuentes están comprobadas en PubMed (22/11/2026). Textos de la interfaz en cinco idiomas; los de cada
    píldora, en español como el resto del contenido de ejercicios. */
-import { t, idioma } from "./i18n.js?v=202612221228";
-import { tL } from "./tr.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
+import { tL } from "./tr.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Hoy tengo…", p_sesion: "Una sesión", p_pildoras: "Píldoras de movimiento", cuanto: "¿Cuánto tiempo tiene?", que: "¿De qué?", min: "{n} min", t_hoy: "Lo de hoy", t_fuerza: "Fuerza", t_paseo: "Paseo", t_equilibrio: "Equilibrio",
@@ -129,50 +129,50 @@ const CSS = `
 .rt-tabs button[aria-selected="true"] { background: var(--accent); color: var(--surface); }
 .rt-tabs button:focus-visible, .rt-chips button:focus-visible, .rt-pil-acc button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .rt-intro { margin: 0 0 12px; color: var(--muted); }
-.rt-dlg h3 { margin: 14px 0 8px; font-size: 1rem; }
+.rt-dlg h3 { margin: 14px 0 8px; font-size: var(--t4); }
 .rt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .rt-chips button { padding: 8px 16px; min-height: 44px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--fg); font: inherit; font-weight: 700; cursor: pointer; }
-.rt-chips.grandes button { min-width: 74px; font-family: var(--mono); font-size: 1.05rem; }
+.rt-chips.grandes button { min-width: 74px; font-family: var(--mono); font-size: var(--t4); }
 .rt-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--surface); }
 .rt-chips button:disabled { opacity: .45; cursor: not-allowed; }
-.rt-sub { margin: 6px 0 0; font-size: .84rem; color: var(--muted); }
+.rt-sub { margin: 6px 0 0; font-size: var(--t2); color: var(--muted); }
 .rt-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .rt-lista li { display: grid; grid-template-columns: 44px 48px minmax(0, 1fr); align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .rt-lista .rt-m { font-family: var(--mono); font-weight: 700; color: var(--accent-deep, var(--accent)); text-align: center; }
-.rt-lista b { display: block; font-size: .95rem; line-height: 1.25; }
-.rt-lista small { color: var(--muted); font-size: .82rem; line-height: 1.3; }
+.rt-lista b { display: block; font-size: var(--t3); line-height: 1.25; }
+.rt-lista small { color: var(--muted); font-size: var(--t2); line-height: 1.3; }
 .rt-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 0; }
 .rt-hoy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
-.rt-hoy b { font-family: var(--mono); font-size: 1.6rem; line-height: 1; color: var(--accent-deep, var(--accent)); }
+.rt-hoy b { font-family: var(--mono); font-size: var(--t6); line-height: 1; color: var(--accent-deep, var(--accent)); }
 .rt-puntos { display: inline-flex; gap: 6px; }
 .rt-puntos i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); }
 .rt-puntos i.on { background: var(--accent); }
 .rt-hoy small { color: var(--muted); }
 .rt-pil { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 14px; align-items: center; padding: 14px; border: 1.5px solid var(--accent); border-radius: var(--r-md); background: var(--surface); }
 .rt-pil .picto { grid-row: span 3; width: 96px; height: 96px; flex-basis: 96px; }
-.rt-pil b { font-size: 1.1rem; line-height: 1.25; }
-.rt-pil p { margin: 0; font-size: .92rem; }
-.rt-pil .rt-cuando { color: var(--muted); font-size: .84rem; font-style: italic; }
+.rt-pil b { font-size: var(--t5); line-height: 1.25; }
+.rt-pil p { margin: 0; font-size: var(--t3); }
+.rt-pil .rt-cuando { color: var(--muted); font-size: var(--t2); font-style: italic; }
 .rt-pil-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; }
 .rt-crono { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 700; }
 .rt-crono .anillo-crono { width: 40px; height: 40px; }
-.rt-cuida { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .88rem; }
+.rt-cuida { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t2); }
 .rt-cuida b { margin-right: 6px; }
 .rt-sem { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
-.rt-sem li { display: grid; gap: 2px; justify-items: center; padding: 6px 2px; border-radius: var(--r-sm); background: var(--surface-2); font-size: .72rem; color: var(--muted); }
-.rt-sem li b { font-family: var(--mono); font-size: 1rem; color: var(--fg); }
+.rt-sem li { display: grid; gap: 2px; justify-items: center; padding: 6px 2px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--t1); color: var(--muted); }
+.rt-sem li b { font-family: var(--mono); font-size: var(--t4); color: var(--fg); }
 .rt-sem li.cumple { background: var(--accent-soft); } .rt-sem li.cumple b { color: var(--accent-deep, var(--accent)); }
 .rt-sem li.hoy-d { box-shadow: inset 0 0 0 2px var(--accent); }
-.rt-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .82rem; color: var(--muted); }
+.rt-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--t2); color: var(--muted); }
 .rt-fuentes a { color: var(--accent-deep, var(--accent)); }
-.rt-nota { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
+.rt-nota { margin: 12px 0 0; font-size: var(--t2); color: var(--muted); }
 :root[data-theme="contrast"] .rt-hoy { background: var(--surface); }
 @media (max-width: 520px) { .rt-pil { grid-template-columns: 72px minmax(0, 1fr); } .rt-pil .picto { width: 72px; height: 72px; } .rt-lista li { grid-template-columns: 38px 44px minmax(0, 1fr); } }
 @media (forced-colors: active) { .rt-puntos i.on { background: Highlight; } .rt-chips button[aria-pressed="true"], .rt-tabs button[aria-selected="true"] { border: 3px solid Highlight; } }
 /* 852-853: la sesion como linea de tiempo; las pildoras del dia, como anillos que se marcan */
 .rt-lista li { position: relative; }
 .rt-lista li + li::before { content: ""; position: absolute; left: 31px; top: -7px; width: 2px; height: 7px; background: var(--line-strong); }
-.rt-lista .rt-m { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-soft); font-size: .84rem; }
+.rt-lista .rt-m { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-soft); font-size: var(--t2); }
 .rt-puntos { gap: 8px; }
 .rt-puntos i { position: relative; width: 26px; height: 26px; border-width: 2.5px; transition: background-color .25s; }
 .rt-puntos i.on::after { content: ""; position: absolute; left: 6.500px; top: 2.500px; width: 6px; height: 11px; border-right: 2.5px solid var(--surface); border-bottom: 2.5px solid var(--surface); rotate: 45deg; }

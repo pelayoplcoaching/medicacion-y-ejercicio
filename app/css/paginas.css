@@ -1,12 +1,12 @@
 /* Lo que solo usan las paginas secundarias (acerca, guia, legal, novedades, presentacion y estilo). */
 .paso-guia h2 b { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--marca-clara))); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); font-family: var(--mono); }
-.paso-guia img { border: 6px solid var(--surface-2); outline: 1px solid var(--line); outline-offset: 0; border-radius: 20px; }
+.paso-guia img { border: 6px solid var(--surface-2); outline: 1px solid var(--line); outline-offset: 0; border-radius: var(--r-md); }
 .faq details[open] > summary { color: var(--accent-deep); }
 :root[data-theme="contrast"] .paso-guia h2 b { background: var(--accent); }
 .pres .hero { position: relative; isolation: isolate; }
 .pres .hero::before { content: ""; position: absolute; inset: -10px -20px 0; z-index: -1; pointer-events: none; border-radius: var(--r-lg); background: radial-gradient(60% 70% at 85% 30%, rgba(89, 62, 222, .16), transparent 70%), var(--rejilla); -webkit-mask-image: radial-gradient(80% 90% at 70% 40%, #000, transparent 75%); mask-image: radial-gradient(80% 90% at 70% 40%, #000, transparent 75%); }
 .pres .hero h1 { background: linear-gradient(110deg, var(--accent-deep) 20%, var(--accent) 60%, color-mix(in srgb, var(--accent) 60%, var(--marca-clara))); -webkit-background-clip: text; background-clip: text; color: transparent; font-stretch: 118%; }
-.pres .hero figure img { border: 6px solid var(--surface); outline: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 50px -26px rgba(20, 11, 58, .6), 0 0 0 1px rgba(164, 156, 255, .25); }
+.pres .hero figure img { border: 6px solid var(--surface); outline: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 24px 50px -26px rgba(20, 11, 58, .6), 0 0 0 1px rgba(164, 156, 255, .25); }
 .pres .tarjeta .ic-big { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--marca-clara))); color: var(--accent-fg); font-family: var(--mono); box-shadow: 0 .5rem 1.2rem -.6rem var(--accent); }
 .pres .funcion img { transition: transform .35s ease; transform-origin: top center; }
 .pres .funcion:hover img { transform: scale(1.03); }
@@ -27,15 +27,15 @@
 :root[data-theme="contrast"] .pres .pasos3 li::before { background: var(--accent); box-shadow: none; }
 main.acerca #estado-kb { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
 main.acerca #estado-kb > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 12px; border-radius: var(--r-md); background: var(--accent-soft); }
-main.acerca #estado-kb dd { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.15; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
-main.acerca #estado-kb dd small { display: block; margin-top: 2px; font-size: .74rem; font-weight: 500; color: var(--muted); }
-main.acerca #estado-kb dt { font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main.acerca #estado-kb dd { margin: 0; font-size: var(--t6); font-weight: 800; line-height: 1.15; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+main.acerca #estado-kb dd small { display: block; margin-top: 2px; font-size: var(--t1); font-weight: 500; color: var(--muted); }
+main.acerca #estado-kb dt { font-family: var(--mono); font-size: var(--t1); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .guia-abrir { display: flex; justify-content: center; margin: 22px 0 6px; }
 .guia-abrir .btn { min-height: 48px; padding-inline: 26px; box-shadow: 0 .8rem 1.8rem -1rem var(--accent); }
 @media (max-width: 719px) { .guia-abrir { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 6; } }
 @media (max-width: 719px) { .guia-abrir .btn { width: 100%; justify-content: center; } }
 #estado-kb dd { font-variant-numeric: tabular-nums; }
-#validacion-lista { font-size: .9rem; line-height: 1.5; }
+#validacion-lista { font-size: var(--t3); line-height: 1.5; }
 .pres .funcion img { border-radius: var(--r-md); }
 .paso-guia img { transition: outline-color .25s, box-shadow .3s; }
 @media (hover: hover) { .paso-guia img:hover { outline-color: var(--marca-clara); box-shadow: 0 0 24px -8px var(--marca-clara); } }
@@ -125,7 +125,7 @@ main.acerca #estado-kb dt { font-family: var(--mono); font-size: .66rem; font-we
     html:not(.pa-quieto) .pres .tarjeta .ic-big { animation: pa-gira linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 50px); }
   }
 }
-#estado-kb dd { font-size: 1.15rem; font-weight: 800; color: var(--accent-deep); }
+#estado-kb dd { font-size: var(--t5); font-weight: 800; color: var(--accent-deep); }
 @media (hover: hover) {
   .pres .tarjeta .ic-big { transition: translate .3s var(--ease-muelle); }
 }

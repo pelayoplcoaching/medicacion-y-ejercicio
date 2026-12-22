@@ -3,8 +3,8 @@
    desde los 65 años o tras una caída). Cada tarjeta: la cifra, qué significa en lenguaje llano, el tipo de estudio, la
    certeza cuando la revisión la da (GRADE) y la fuente con su DOI. Cifras comprobadas en PubMed el 21/11/2026, una a una,
    en el resumen de cada artículo. Tras la validación externa del 23/11/2026 se pasaron a la última versión de sus revisiones Cochrane la insuficiencia cardiaca (Molloy 2024), la fibrilación auricular (Buckley 2024) y la artrosis (Lawford 2024 y Hall 2026), comprobadas de nuevo en PubMed. Contenido en español (como el resto del contenido clínico), revisado por un clínico el 22/11/2026; la interfaz, en cinco idiomas. Se carga al pintar «Antes de empezar». */
-import { idioma, t } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { idioma, t } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 const F = (txt, doi) => ({ txt, doi });
 /** Por situación: id de la situación (los de «Situación clínica») → tarjetas. «todos» y «mayores» se añaden solos. */
@@ -98,23 +98,23 @@ const CSS = `
 .ben-banda { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; max-height: 190px; object-fit: cover; margin: 0 0 12px; border-radius: var(--r-md, 12px); background: var(--surface-2); }
 @media (max-width: 520px) { .ben-banda { max-height: 132px; } }
 @media print { .ben-banda { display: none !important; } }
-.ben-intro { margin: 0 0 6px; color: var(--muted); font-size: .9rem; }
+.ben-intro { margin: 0 0 6px; color: var(--muted); font-size: var(--t3); }
 .ben-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .ben-t { position: relative; display: grid; align-content: start; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: linear-gradient(165deg, var(--surface), var(--surface-2)); overflow: hidden; }
 .ben-t::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--info)); opacity: .8; }
-.ben-sit { justify-self: start; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
+.ben-sit { justify-self: start; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: var(--t1); font-weight: 700; letter-spacing: .02em; }
 .ben-cifra { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 2px 0 0; }
 .ben-cifra b { font: 800 1.9rem/1 var(--mono); color: var(--accent-deep); letter-spacing: -.02em; }
-.ben-cifra span { font-size: .82rem; color: var(--muted); font-weight: 600; }
-.ben-t h4 { margin: 0; font-size: 1rem; }
-.ben-t p { margin: 0; font-size: .88rem; line-height: 1.45; }
-.ben-pie { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 4px; font-size: .76rem; color: var(--muted); }
+.ben-cifra span { font-size: var(--t2); color: var(--muted); font-weight: 600; }
+.ben-t h4 { margin: 0; font-size: var(--t4); }
+.ben-t p { margin: 0; font-size: var(--t2); line-height: 1.45; }
+.ben-pie { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 4px; font-size: var(--t1); color: var(--muted); }
 .ben-cert { padding: 1px 8px; border-radius: 999px; background: var(--info-soft); color: var(--info-ink); font-weight: 700; }
-.ben-fuentes { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: .76rem; }
+.ben-fuentes { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--t1); }
 .ben-fuentes a { color: var(--accent-deep); text-underline-offset: 2px; }
 .ben-mas { margin-top: 10px; }
 .ben-rejilla.cerrada > li:nth-child(n+5) { display: none; }
-.ben-marque { margin: 10px 0 0; font-size: .84rem; color: var(--muted); }
+.ben-marque { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
 .ben-cien { margin: 12px 0 0; }
 @media print { .ben-cien { display: none; } }
 :root[data-theme="contrast"] .ben-t { background: var(--surface); }

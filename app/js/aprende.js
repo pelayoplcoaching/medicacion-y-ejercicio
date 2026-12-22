@@ -2,8 +2,8 @@
    Contenido en español, como la base, con sus fuentes (las cifras, comprobadas en PubMed el 21/11/2026: OMS 2020,
    Arem 2015, Sherrington 2019, Fragala 2019, Colberg 2016, Gardner 2012) o las mismas guías que citan las reglas.
    Lo que se acierta se guarda solo en este dispositivo («medex.aprende»). Se carga al abrir «Aprende». */
-import { t } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { t } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 const OMS = tC({ txt: "OMS 2020: guía de actividad física y sedentarismo (Bull et al., Br J Sports Med 2020)", doi: "10.1136/bjsports-2020-102955" });
 export const LECCIONES = tC([
@@ -125,37 +125,37 @@ const escribir = (x) => { try { localStorage.setItem("medex.aprende", JSON.strin
 export const hechas = () => Object.keys(leer()).filter((k) => POR_ID[k]).length;
 
 const CSS = `
-.apr-dlg .apr-intro { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+.apr-dlg .apr-intro { margin: 0 0 10px; color: var(--muted); font-size: var(--t3); }
 .apr-prog { height: 8px; margin: 0 0 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .apr-prog > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--marca-clara)); }
 .apr-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .apr-lista button { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 .apr-lista button:hover { border-color: var(--accent); }
-.apr-lista .apr-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); }
+.apr-lista .apr-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--accent-soft); }
 .apr-lista .apr-ic svg { width: 22px; height: 22px; fill: var(--accent-deep); }
-.apr-lista b { display: block; font-size: .98rem; line-height: 1.3; }
-.apr-lista small { color: var(--muted); font-size: .8rem; }
-.apr-lista .apr-chip { padding: 3px 8px; border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .74rem; font-weight: 700; white-space: nowrap; }
+.apr-lista b { display: block; font-size: var(--t3); line-height: 1.3; }
+.apr-lista small { color: var(--muted); font-size: var(--t2); }
+.apr-lista .apr-chip { padding: 3px 8px; border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t1); font-weight: 700; white-space: nowrap; }
 .apr-lista .apr-chip.ok { background: var(--info-soft); color: var(--info-ink); }
 .apr-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.apr-cab small { font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.apr-tarjeta { min-height: 9.5em; margin: 6px 0 10px; padding: 18px; border-radius: var(--r-md); background: linear-gradient(160deg, var(--accent-soft), var(--surface-2)); border: 1px solid var(--line); font-size: 1.12rem; line-height: 1.5; }
+.apr-cab small { font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.apr-tarjeta { min-height: 9.5em; margin: 6px 0 10px; padding: 18px; border-radius: var(--r-md); background: linear-gradient(160deg, var(--accent-soft), var(--surface-2)); border: 1px solid var(--line); font-size: var(--t5); line-height: 1.5; }
 .apr-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .apr-puntos { display: flex; gap: 6px; }
 .apr-puntos i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); }
 .apr-puntos i.on { background: var(--accent); }
-.apr-preg { margin: 6px 0 10px; font-size: 1.08rem; font-weight: 700; line-height: 1.35; }
+.apr-preg { margin: 6px 0 10px; font-size: var(--t4); font-weight: 700; line-height: 1.35; }
 .apr-opciones { display: grid; gap: 8px; }
 .apr-opciones button { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 .apr-opciones button:hover:not(:disabled) { border-color: var(--accent); }
 .apr-opciones button.bien { border-color: var(--info); background: var(--info-soft); color: var(--info-ink); font-weight: 700; }
 .apr-opciones button.mal { border-color: var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); }
 .apr-opciones button:disabled { cursor: default; }
-.apr-expl { margin: 10px 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: .95rem; }
+.apr-expl { margin: 10px 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--t3); }
 .apr-expl b { display: block; }
 .apr-final { text-align: center; padding: 10px 0; }
-.apr-final .apr-nota { font-size: 2.4rem; font-weight: 800; font-family: var(--mono); color: var(--accent-deep); }
-.apr-fuentes { margin: 12px 0 0; padding-left: 1.1em; font-size: .8rem; color: var(--muted); display: grid; gap: 4px; }
+.apr-final .apr-nota { font-size: var(--t7); font-weight: 800; font-family: var(--mono); color: var(--accent-deep); }
+.apr-fuentes { margin: 12px 0 0; padding-left: 1.1em; font-size: var(--t2); color: var(--muted); display: grid; gap: 4px; }
 .apr-fuentes a { color: inherit; }
 .apr-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 :root[data-theme="contrast"] .apr-tarjeta { background: var(--surface); }

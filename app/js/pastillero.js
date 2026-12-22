@@ -5,7 +5,7 @@
    hoja de la semana en A4 apaisado: una casilla por toma y por día para marcarla, y la sesión de cada día.
    Los fármacos semanales o mensuales nunca se ponen en las casillas diarias (el metotrexato semanal tomado a diario
    es un error grave y conocido). Textos de la interfaz en los cinco idiomas dentro del módulo. Se carga al abrirlo. */
-import { t, idioma } from "./i18n.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
 
 export const MOMENTOS = ["desayuno", "comida", "cena", "noche"];
 const hh = (h) => `${String(h).padStart(2, "0")}:00`;
@@ -64,31 +64,31 @@ export function lineaDia(ventana, horas, por, franja) {
 }
 
 const CSS = `
-.pt-dlg .pt-intro { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
-.pt-dlg .pt-intro b { color: var(--fg); font-family: var(--mono); font-size: .86rem; }
+.pt-dlg .pt-intro { margin: 0 0 10px; color: var(--muted); font-size: var(--t3); }
+.pt-dlg .pt-intro b { color: var(--fg); font-family: var(--mono); font-size: var(--t2); }
 .pt-dia { margin: 0 0 14px; padding: 12px 12px 6px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
-.pt-dia h3, .pt-dlg .pt-sec-t { margin: 0 0 14px; font-size: 1rem; }
+.pt-dia h3, .pt-dlg .pt-sec-t { margin: 0 0 14px; font-size: var(--t4); }
 .pt-dlg .pt-sec-t { margin-bottom: 8px; }
-.pt-linea { position: relative; height: 34px; border-radius: 10px; background: var(--surface-2); }
+.pt-linea { position: relative; height: 34px; border-radius: var(--r-xs); background: var(--surface-2); }
 .pt-h { position: absolute; top: 0; bottom: 0; }
 .pt-h.n-verde { background: var(--info-soft); box-shadow: inset 0 -4px 0 var(--info); }
 .pt-h.n-ambar { background: var(--precaucion-soft); box-shadow: inset 0 -4px 0 var(--precaucion); }
 .pt-h.n-rojo { background: var(--alerta-soft); box-shadow: inset 0 -4px 0 var(--alerta); }
 .pt-h.n-neutro { background: transparent; }
-.pt-h:first-child { border-radius: 10px 0 0 10px; }
-.pt-h:nth-child(18) { border-radius: 0 10px 10px 0; }
+.pt-h:first-child { border-radius: var(--r-xs) 0 0 var(--r-xs); }
+.pt-h:nth-child(18) { border-radius: 0 var(--r-xs) var(--r-xs) 0; }
 .pt-toma { position: absolute; top: -10px; translate: -50% 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); border: 2px solid var(--surface); font: 800 .78rem var(--mono); box-shadow: 0 4px 10px -4px var(--accent); }
 .pt-marcas { position: relative; height: 18px; margin-top: 4px; }
 .pt-m { position: absolute; translate: -50% 0; font: 600 .7rem var(--mono); color: var(--muted); }
 .pt-m:first-child { translate: 0 0; }
 .pt-m:last-child { translate: -100% 0; }
-.pt-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 4px; padding: 0; list-style: none; font-size: .8rem; color: var(--muted); }
+.pt-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 4px; padding: 0; list-style: none; font-size: var(--t2); color: var(--muted); }
 .pt-ley i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
 .pt-ley .l-v i { background: var(--info-soft); box-shadow: inset 0 -3px 0 var(--info); }
 .pt-ley .l-a i { background: var(--precaucion-soft); box-shadow: inset 0 -3px 0 var(--precaucion); }
 .pt-ley .l-r i { background: var(--alerta-soft); box-shadow: inset 0 -3px 0 var(--alerta); }
 .pt-ley .l-t i { border-radius: 50%; background: var(--accent); }
-.pt-mejores { margin: 4px 0 6px; font-size: .9rem; }
+.pt-mejores { margin: 4px 0 6px; font-size: var(--t3); }
 .pt-mejores b { font-family: var(--mono); color: var(--info-ink); }
 .pt-cajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; gap: 10px; margin: 0 0 14px; }
 .pt-caja { position: relative; padding: 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-lg); background: linear-gradient(160deg, var(--surface), var(--surface-2)); }
@@ -97,32 +97,32 @@ const CSS = `
 .pt-caja.pt-per { border-color: var(--precaucion); background: var(--precaucion-soft); }
 .pt-caja.pt-per .pt-caja-ic { background: var(--surface); color: var(--precaucion-ink); }
 .pt-caja-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.pt-caja-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-deep); }
+.pt-caja-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent-deep); }
 .pt-caja-cab b { display: block; line-height: 1.2; }
-.pt-caja-cab small { font-family: var(--mono); color: var(--muted); font-size: .78rem; }
+.pt-caja-cab small { font-family: var(--mono); color: var(--muted); font-size: var(--t2); }
 .pt-i { width: 20px; height: 20px; }
 .pt-meds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pt-meds li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); }
 .pt-meds li > svg { width: 22px; height: 22px; }
-.pt-meds li small { display: block; color: var(--muted); font-size: .74rem; }
+.pt-meds li small { display: block; color: var(--muted); font-size: var(--t1); }
 .pt-meds .pt-dosis { font: 700 .82rem var(--mono); color: var(--accent-deep); white-space: nowrap; }
-.pt-per-x { margin: 8px 0 0; font-size: .82rem; color: var(--precaucion-ink); font-weight: 600; }
-.pt-tras { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .82rem; }
+.pt-per-x { margin: 8px 0 0; font-size: var(--t2); color: var(--precaucion-ink); font-weight: 600; }
+.pt-tras { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--t2); }
 .pt-tras li { padding-left: 14px; position: relative; }
 .pt-tras li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--precaucion); }
 .pt-tras li.n-rojo::before { background: var(--alerta); }
 .pt-tras li.n-verde::before { background: var(--info); }
-.pt-tras time { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
-.pt-caja-vacia { margin: 0; font-size: .85rem; color: var(--muted); }
+.pt-tras time { font-family: var(--mono); font-size: var(--t2); color: var(--muted); }
+.pt-caja-vacia { margin: 0; font-size: var(--t2); color: var(--muted); }
 .pt-semana { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 0 0 6px; padding: 0; }
-.pt-semana li { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border-radius: var(--r-sm); background: var(--surface-2); font-size: .84rem; line-height: 1.2; }
+.pt-semana li { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--t2); line-height: 1.2; }
 .pt-semana li.hoy-pt { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
 .pt-semana li.descanso { color: var(--muted); }
 .pt-semana b { flex: none; min-width: 2.6em; font: 800 .76rem var(--mono); text-transform: uppercase; color: var(--accent-deep); }
 .pt-ti { flex: none; width: 18px; height: 18px; fill: currentColor; color: var(--accent); }
 .pt-semana li.descanso .pt-ti { color: var(--muted); }
 .pt-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 6px; }
-.pt-nota { margin: 8px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
+.pt-nota { margin: 8px 0 0; font-size: var(--t2); color: var(--muted); text-align: center; }
 :root[data-theme="contrast"] .pt-caja { background: var(--surface); }
 @media (forced-colors: active) { .pt-h.n-rojo { background: CanvasText; } .pt-h.n-ambar { background: GrayText; } .pt-toma { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
 @media screen and (prefers-reduced-motion: no-preference) {

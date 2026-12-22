@@ -1,10 +1,10 @@
 /* Pasar todo a otro móvil enseñándole la pantalla (tercera tanda, 29): los datos se comprimen, se parten en trozos y cada trozo es un
    código QR que va pasando; el otro móvil los lee con la cámara, en cualquier orden, hasta tenerlos todos. Sin internet, sin cuenta y sin
    pasar por ningún servidor. Los lectores y generadores de QR van con la aplicación (assets/qr/). */
-import { textos, ventana, quieto } from "./ventana.js?v=202612221228";
-import { cargarScript } from "./libs.js?v=202612221228";
-import { empaquetarTodo, comprimir, recibirSync } from "./ocasional.js?v=202612221228";
-import { prepara, suena } from "./sonido.js?v=202612221228";
+import { textos, ventana, quieto } from "./ventana.js?v=202612221305";
+import { cargarScript } from "./libs.js?v=202612221305";
+import { empaquetarTodo, comprimir, recibirSync } from "./ocasional.js?v=202612221305";
+import { prepara, suena } from "./sonido.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Pasar a otro móvil", intro: "Todo lo suyo (medicación, plan, diario y medidas) pasa de una pantalla a otra. No hace falta internet ni cuenta, y no pasa por ningún servidor.", ensenar: "Este móvil tiene los datos", ensenar_x: "Enseña los códigos en la pantalla", leer: "Este móvil los recibe", leer_x: "Lee los códigos con la cámara", paso_e: "En el otro móvil abra Pauta Activa, entre en «Pasar a otro móvil» y elija «Este móvil los recibe». Ponga las dos pantallas frente a frente.", paso_l: "Apunte a la pantalla del otro móvil hasta que el círculo se complete.", trozo: "Código {i} de {n}", faltan: "Faltan {n}", completo: "Recibido", mas_lento: "Más despacio", mas_rapido: "Más deprisa", volver: "Volver", no_cam: "No se ha podido usar la cámara. Dé permiso en el navegador.", vacio: "Todavía no hay nada que pasar.", error: "No se han podido preparar los códigos.", otro: "Es un código de otra tanda: empiezo de nuevo.", aviso: "Quien lea estos códigos tendrá sus datos: enséñelos solo a su otro móvil." },

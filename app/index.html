@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wWTgOPXnrTxtCbWDO/wbEI39ZXkDmyBww3Sxrd5nsTw=' https://cdnjs.cloudflare.com blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; media-src 'self' blob: data: mediastream:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5T5bL6eJMowu34A1UvVQhFLW2toZ86qxc2hzqhkRf4Q=' https://cdnjs.cloudflare.com blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; media-src 'self' blob: data: mediastream:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com blob: data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>try{var l=localStorage.getItem("medex.idioma")||navigator.language||"es";if(/^(en|ca|gl|eu)/i.test(l)){document.documentElement.classList.add("i18n-espera");setTimeout(function(){document.documentElement.classList.remove("i18n-espera")},2500);var p=document.createElement("link");p.rel="modulepreload";p.href="js/i18n/"+l.slice(0,2).toLowerCase()+".js?v=202612221228";document.head.appendChild(p)}if(!(window.CSS&&CSS.supports&&CSS.supports("color","color-mix(in srgb,red,red)"))){var r=document.createElement("link");r.rel="stylesheet";r.href="css/reserva.css?v=202612221228";document.head.appendChild(r)}}catch(e){}</script>
+<script>try{if(localStorage.getItem("medex.visto")==="1")document.documentElement.classList.add("retorno");if(/"(pid|libre)"/.test(localStorage.getItem("medex.estado")||""))document.documentElement.classList.add("con-lista")}catch(e){}try{var l=localStorage.getItem("medex.idioma")||navigator.language||"es";if(/^(en|ca|gl|eu)/i.test(l)){document.documentElement.classList.add("i18n-espera");setTimeout(function(){document.documentElement.classList.remove("i18n-espera")},2500);var p=document.createElement("link");p.rel="modulepreload";p.href="js/i18n/"+l.slice(0,2).toLowerCase()+".js?v=202612221305";document.head.appendChild(p)}if(!(window.CSS&&CSS.supports&&CSS.supports("color","color-mix(in srgb,red,red)"))){var r=document.createElement("link");r.rel="stylesheet";r.href="css/reserva.css?v=202612221305";document.head.appendChild(r)}}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Pauta Activa · Medicación y Ejercicio</title>
 <meta name="description" content="Pauta Activa: introduce tu medicación habitual con la dosis y descubre qué tener en cuenta para hacer ejercicio aeróbico, de fuerza y de equilibrio, y las interacciones entre tus fármacos. Herramienta gratuita del Dr. Pelayo Fdez. Cidón (Fuerza Basada en Evidencia).">
@@ -58,18 +58,18 @@
 }
 </script>
 <link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="js/version.js?v=202612221228">
-<link rel="modulepreload" href="js/libs.js?v=202612221228">
-<link rel="modulepreload" href="js/i18n.js?v=202612221228">
-<link rel="modulepreload" href="js/tr.js?v=202612221228">
-<link rel="modulepreload" href="js/pictos.js?v=202612221228">
-<link rel="modulepreload" href="js/engine.js?v=202612221228">
-<link rel="modulepreload" href="js/informes.js?v=202612221228">
+<link rel="modulepreload" href="js/version.js?v=202612221305">
+<link rel="modulepreload" href="js/libs.js?v=202612221305">
+<link rel="modulepreload" href="js/i18n.js?v=202612221305">
+<link rel="modulepreload" href="js/tr.js?v=202612221305">
+<link rel="modulepreload" href="js/pictos.js?v=202612221305">
+<link rel="modulepreload" href="js/engine.js?v=202612221305">
+<link rel="modulepreload" href="js/informes.js?v=202612221305">
 <link rel="preload" href="data/kb.json" as="fetch" crossorigin>
 <link rel="preload" href="data/ddi_curated.json" as="fetch" crossorigin>
 <meta name="theme-color" content="#140B3A">
-<link rel="stylesheet" href="css/style.css?v=202612221228">
-<link rel="stylesheet" href="css/papel.css?v=202612221228" media="print">
+<link rel="stylesheet" href="css/style.css?v=202612221305">
+<link rel="stylesheet" href="css/papel.css?v=202612221305" media="print">
 </head>
 <body class="cargando" data-modo="paciente">
 
@@ -78,6 +78,7 @@
   <div class="titulo">
     <h1><span data-i18n="meta.titulo">Pauta Activa</span> <span class="badge-pro solo-pro" data-i18n="modo.badge">Profesional</span></h1>
     <p class="subtitulo" data-i18n="meta.subtitulo">Medicación y Ejercicio</p>
+    <button type="button" class="chip-modo" id="chip-modo" aria-haspopup="dialog"><span></span></button>
     <p class="autor" data-i18n="cab.autor" data-i18n-html>By <strong>Pelayo Fdez. Cidón</strong>. Médico especialista en Medicina Interna y prescriptor de ejercicio físico.</p>
   </div>
   <p class="intro" data-i18n="cab.intro">Introduzca su medicación habitual con la dosis y obtenga qué tener en cuenta para hacer ejercicio aeróbico, de fuerza y de equilibrio, y las interacciones entre sus fármacos.</p>
@@ -87,23 +88,24 @@
   </blockquote>
   <div class="utiles">
     <button type="button" class="btn-sec sm" id="btn-como" data-i18n="cab.como">¿Cómo funciona?</button>
-    <label class="idioma"><span class="sr-only" data-i18n="cab.idioma">Idioma</span><select id="idioma" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="ca">CA</option><option value="gl">GL</option><option value="eu">EU</option></select></label>
+    <label class="idioma"><span class="sr-only" data-i18n="cab.idioma">Idioma</span><svg class="ic-tira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9.5h17M3.5 14.5h17M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><select id="idioma" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="ca">CA</option><option value="gl">GL</option><option value="eu">EU</option></select></label>
     <button type="button" class="btn-sec sm btn-centro" data-centro="" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm10 0h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zm10 0h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></svg><span data-i18n="ce.btn">Herramientas</span></button>
     <details class="menu-mas" id="menu-mas">
       <summary class="btn-sec sm" aria-haspopup="true"><span aria-hidden="true">⋯</span> <span data-i18n="cab.mas">Más</span></summary>
       <div class="menu-lista" role="menu">
-        <button type="button" role="menuitem" class="menu-centro" data-centro=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><span data-i18n="ce.menu">Todas las herramientas</span></button>
+        <button type="button" role="menuitem" class="menu-centro" data-centro=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><span data-i18n="ce.menu">Todas las herramientas</span></button>
+        <button type="button" role="menuitem" class="solo-tira" data-como=""><span class="ic-menu" aria-hidden="true"><span>?</span></span><span data-i18n="cab.como">¿Cómo funciona?</span></button>
         <button type="button" role="menuitem" id="btn-letra" aria-pressed="false" data-i18n-title="cab.letra" title="Tamaño de letra"><span class="ic-menu" aria-hidden="true">A<span class="mas">+</span></span><span data-i18n="cab.letra">Tamaño de letra</span><small id="letra-estado"></small></button>
         <button type="button" role="menuitem" data-aprende=""><span class="ic-menu" aria-hidden="true"><span>?</span></span><span data-i18n="apr.menu">Aprende en 2 minutos</span></button>
-        <button type="button" role="menuitem" data-pruebas=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span data-i18n="sft.menu">Pruebas de forma física</span></button>
-        <button type="button" role="menuitem" data-metas=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><span data-i18n="metas.menu">Mis metas</span></button>
-        <button type="button" role="menuitem" data-mes=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></span><span data-i18n="mes.menu">Resumen del mes</span></button>
-        <button type="button" role="menuitem" data-calor-ver=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v7"/></svg></span><span data-i18n="calor.menu">Calor y medicación</span></button>
-        <button type="button" role="menuitem" data-constantes=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20h18M5 16l4-6 4 3 6-8"/></svg></span><span data-i18n="ct.menu">Mis constantes</span></button>
-        <button type="button" role="menuitem" data-pastillero=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16v12H4zM4 10h16M9.3 10v8M14.7 10v8"/></svg></span><span data-i18n="pt.menu">Mi pastillero</span></button>
-        <button type="button" role="menuitem" data-simula=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7h11M4 17h7M19 7h1M15 17h5M15 4v6M11 14v6"/></svg></span><span data-i18n="sim.menu">¿Qué cambia si…?</span></button>
-        <button type="button" role="menuitem" data-dosis=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20h18M4 17c3-8 6-11 9-11s5 2 7 2"/></svg></span><span data-i18n="ds.menu">¿Cuánto movimiento hace falta?</span></button>
-        <button type="button" role="menuitem" class="solo-pro" data-conversa=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-3"/></svg></span><span data-i18n="cv.menu">Guía de conversación</span></button>
+        <button type="button" role="menuitem" data-pruebas=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span data-i18n="sft.menu">Pruebas de forma física</span></button>
+        <button type="button" role="menuitem" data-metas=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><span data-i18n="metas.menu">Mis metas</span></button>
+        <button type="button" role="menuitem" data-mes=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></span><span data-i18n="mes.menu">Resumen del mes</span></button>
+        <button type="button" role="menuitem" data-calor-ver=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v7"/></svg></span><span data-i18n="calor.menu">Calor y medicación</span></button>
+        <button type="button" role="menuitem" data-constantes=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20h18M5 16l4-6 4 3 6-8"/></svg></span><span data-i18n="ct.menu">Mis constantes</span></button>
+        <button type="button" role="menuitem" data-pastillero=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16v12H4zM4 10h16M9.3 10v8M14.7 10v8"/></svg></span><span data-i18n="pt.menu">Mi pastillero</span></button>
+        <button type="button" role="menuitem" data-simula=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7h11M4 17h7M19 7h1M15 17h5M15 4v6M11 14v6"/></svg></span><span data-i18n="sim.menu">¿Qué cambia si…?</span></button>
+        <button type="button" role="menuitem" data-dosis=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20h18M4 17c3-8 6-11 9-11s5 2 7 2"/></svg></span><span data-i18n="ds.menu">¿Cuánto movimiento hace falta?</span></button>
+        <button type="button" role="menuitem" class="solo-pro" data-conversa=""><span class="ic-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-3"/></svg></span><span data-i18n="cv.menu">Guía de conversación</span></button>
         <button type="button" role="menuitem" id="btn-sencillo" aria-pressed="false"><span class="ic-menu" aria-hidden="true"><span>1</span></span><span data-i18n="sen.toggle">Modo sencillo</span></button>
         <button type="button" role="menuitem" id="btn-tema" aria-label="Tema"><span class="ic-menu" aria-hidden="true"><span>A</span></span><span id="tema-txt" data-i18n="cab.tema">Tema</span></button>
         <button type="button" role="menuitem" id="btn-glosario" data-i18n="cab.glosario">Glosario de términos</button>
@@ -119,15 +121,18 @@
     </details>
   </div>
   <div class="estado-linea"><small id="kb-version"></small></div>
+</header>
+<div class="avisos" id="avisos">
   <p class="banner" id="aviso-idioma" hidden></p>
   <p class="banner banner-reeval" id="aviso-reeval" hidden></p>
   <p class="banner banner-kb" id="aviso-kb" hidden aria-live="polite"></p>
   <p class="banner banner-ver" id="aviso-ver" hidden></p>
   <p class="banner banner-datos" id="aviso-datos" hidden></p>
   <p class="conexion" id="conexion" hidden role="status"><span aria-hidden="true">●</span> <span data-i18n="conexion.off">Sin conexión · la app funciona igual</span></p>
-</header>
+</div>
 
 <main class="contenedor">
+  <div class="silueta" aria-hidden="true"><i></i><i></i><i></i></div>
   <aside>
     <nav class="recorrido" id="recorrido" aria-label="Pasos">
       <ol id="recorrido-pasos"></ol>
@@ -344,11 +349,11 @@
     <div class="descargas" id="descargas">
       <h3 data-i18n="desc.titulo">Llévese este informe</h3>
       <div class="docs">
-        <button type="button" class="btn-doc" id="btn-pdf-medico"><b>Resumen para su médico (PDF)</b><small data-i18n="desc.medico.x">Breve y clínico, para llevar a la consulta</small></button>
-        <button type="button" class="btn-doc" id="btn-pdf-paciente"><b>Su plan (PDF)</b><small data-i18n="desc.paciente.x">Su plan explicado en lenguaje sencillo</small></button>
-        <button type="button" class="btn-doc" id="btn-pdf-entrenador"><b data-i18n="desc.entrenador">Ficha para el entrenador o fisioterapeuta (PDF)</b><small data-i18n="desc.entrenador.x">Lo que debe saber quien dirige las sesiones</small></button>
-        <button type="button" class="btn-doc" id="btn-pdf-tarjeta"><b data-i18n="desc.tarjeta">Tarjeta para la nevera (A5)</b><small data-i18n="desc.tarjeta.x">Lo esencial en una hoja, a la vista</small></button>
-        <button type="button" class="btn-doc" data-abre="preguntas"><b data-i18n="preg.btn">Mis preguntas para la consulta</b><small data-i18n="preg.btn.x">Elija qué preguntar e imprímalo o compártalo</small></button>
+        <button type="button" class="btn-doc" id="btn-pdf-medico"><img class="doc-mini" src="assets/img/doc-medico.webp" alt="" width="60" height="84" loading="lazy" decoding="async"><b>Resumen para su médico (PDF)</b><small data-i18n="desc.medico.x">Breve y clínico, para llevar a la consulta</small></button>
+        <button type="button" class="btn-doc" id="btn-pdf-paciente"><img class="doc-mini" src="assets/img/doc-paciente.webp" alt="" width="60" height="84" loading="lazy" decoding="async"><b>Su plan (PDF)</b><small data-i18n="desc.paciente.x">Su plan explicado en lenguaje sencillo</small></button>
+        <button type="button" class="btn-doc" id="btn-pdf-entrenador"><img class="doc-mini" src="assets/img/doc-entrenador.webp" alt="" width="60" height="84" loading="lazy" decoding="async"><b data-i18n="desc.entrenador">Ficha para el entrenador o fisioterapeuta (PDF)</b><small data-i18n="desc.entrenador.x">Lo que debe saber quien dirige las sesiones</small></button>
+        <button type="button" class="btn-doc" id="btn-pdf-tarjeta"><img class="doc-mini" src="assets/img/doc-tarjeta.webp" alt="" width="60" height="84" loading="lazy" decoding="async"><b data-i18n="desc.tarjeta">Tarjeta para la nevera (A5)</b><small data-i18n="desc.tarjeta.x">Lo esencial en una hoja, a la vista</small></button>
+        <button type="button" class="btn-doc" data-abre="preguntas"><img class="doc-mini" src="assets/img/doc-preguntas.webp" alt="" width="60" height="84" loading="lazy" decoding="async"><b data-i18n="preg.btn">Mis preguntas para la consulta</b><small data-i18n="preg.btn.x">Elija qué preguntar e imprímalo o compártalo</small></button>
       </div>
       <small data-i18n="desc.nota">El resumen para el médico es breve y clínico; el suyo explica cada punto en lenguaje sencillo. Se generan en su dispositivo.</small>
       <small id="pdf-aviso" aria-live="polite"></small>
@@ -445,6 +450,6 @@
   <button type="button" data-centro="" data-ic="rejilla" aria-haspopup="dialog"><span data-i18n="nav.mas">Más</span></button>
 </nav>
 
-<script type="module" src="js/app.js?v=202612221228"></script>
+<script type="module" src="js/app.js?v=202612221305"></script>
 </body>
 </html>

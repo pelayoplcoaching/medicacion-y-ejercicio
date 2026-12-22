@@ -9,7 +9,7 @@
    Estado en localStorage («medex.dolor»): { zona, hist: [{ f, z, n }], aplicado: { zona, cambios, variantes } | null }.
    CONTENIDO NUEVO, PENDIENTE DE REVISIÓN CLÍNICA. Textos de la interfaz en cinco idiomas; el contenido clínico (CONT), en
    español como el resto de reglas de la aplicación. Fuentes comprobadas en PubMed (22/11/2026). */
-import { idioma } from "./i18n.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Me duele…", borrador: "Borrador pendiente de revisión clínica", intro: "Con dolor casi siempre se puede seguir moviéndose, de otra manera. Diga dónde le duele y cuánto, y le digo qué hacer con su plan.", donde: "¿Dónde le duele?",
@@ -202,9 +202,9 @@ const ponerJson = (k, o) => { try { if (Object.keys(o).length) localStorage.setI
 
 const CSS = `
 .dl-dlg { width: min(760px, calc(100vw - 16px)); }
-.dl-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px dashed var(--precaucion); border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .76rem; font-weight: 700; }
+.dl-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px dashed var(--precaucion); border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t1); font-weight: 700; }
 .dl-intro { margin: 0 0 12px; color: var(--muted); }
-.dl-dlg h3 { margin: 18px 0 8px; font-size: 1rem; }
+.dl-dlg h3 { margin: 18px 0 8px; font-size: var(--t4); }
 .dl-donde { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: center; }
 .dl-fig { width: 110px; height: auto; color: var(--line-strong); }
 .dl-fig .cuerpo { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
@@ -221,17 +221,17 @@ const CSS = `
 .dl-escala { display: grid; gap: 4px; margin: 0 0 10px; }
 .dl-escala input { width: 100%; accent-color: var(--accent); }
 .dl-escala .dl-n { display: flex; justify-content: space-between; align-items: baseline; }
-.dl-escala output { font-family: var(--mono); font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.dl-escala output { font-family: var(--mono); font-size: var(--t7); font-weight: 700; line-height: 1; }
 .dl-zonas3 { display: grid; grid-template-columns: 3fr 3fr 5fr; height: 8px; border-radius: 999px; overflow: hidden; }
 .dl-zonas3 i:nth-child(1) { background: var(--info); } .dl-zonas3 i:nth-child(2) { background: var(--precaucion); } .dl-zonas3 i:nth-child(3) { background: var(--alerta); }
 .dl-preg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 8px 0 0; }
 .dl-preg span { font-weight: 600; }
 .dl-seg { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
-.dl-seg button { padding: 6px 14px; min-height: 38px; border: 0; background: var(--surface); color: var(--fg); font: inherit; font-size: .9rem; cursor: pointer; }
+.dl-seg button { padding: 6px 14px; min-height: 38px; border: 0; background: var(--surface); color: var(--fg); font: inherit; font-size: var(--t3); cursor: pointer; }
 .dl-seg button + button { border-left: 1px solid var(--line-strong); }
 .dl-seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); font-weight: 700; }
 .dl-ver { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--r-md); border: 1.5px solid var(--info); background: var(--info-soft); color: var(--info-ink); }
-.dl-ver b { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin-bottom: 4px; }
+.dl-ver b { display: flex; align-items: center; gap: 8px; font-size: var(--t4); margin-bottom: 4px; }
 .dl-ver b::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: currentColor; flex: none; }
 .dl-ver p { margin: 0; }
 .dl-ver.amarillo { border-color: var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); }
@@ -239,24 +239,24 @@ const CSS = `
 .dl-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .dl-plan li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .dl-plan .picto { grid-row: span 2; }
-.dl-plan b { font-size: .95rem; line-height: 1.25; }
-.dl-plan small { font-size: .86rem; line-height: 1.35; color: var(--fg); }
-.dl-plan small em { font-style: normal; font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); margin-right: 6px; }
+.dl-plan b { font-size: var(--t3); line-height: 1.25; }
+.dl-plan small { font-size: var(--t2); line-height: 1.35; color: var(--fg); }
+.dl-plan small em { font-style: normal; font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); margin-right: 6px; }
 .dl-plan .dl-ok { color: var(--info-ink); font-weight: 800; }
 .dl-plan li.cambia { border-left: 4px solid var(--precaucion); } .dl-plan li.adapta { border-left: 4px solid var(--info); }
-.dl-plan .dl-por { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); color: var(--fg); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; vertical-align: middle; }
+.dl-plan .dl-por { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); color: var(--fg); font: inherit; font-size: var(--t2); font-weight: 700; cursor: pointer; vertical-align: middle; }
 .dl-plan .dl-por .picto { width: 30px; height: 30px; flex-basis: 30px; border-radius: 50%; padding: 2px; }
-.dl-nota { margin: 8px 0 0; font-size: .86rem; color: var(--muted); }
-.dl-caja { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); font-size: .92rem; }
+.dl-nota { margin: 8px 0 0; font-size: var(--t2); color: var(--muted); }
+.dl-caja { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--t3); }
 .dl-caja ul { margin: 4px 0 0; padding-left: 1.1em; }
 .dl-activo { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--r-md); border: 1.5px solid var(--accent); background: var(--accent-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
 .dl-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 .dl-meds { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.dl-meds li { padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .92rem; }
+.dl-meds li { padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t3); }
 .dl-graf { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin: 8px 0 4px; padding: 0 2px; border-bottom: 1px solid var(--line-strong); }
 .dl-graf i { flex: 1 1 0; max-width: 22px; min-height: 3px; border-radius: 4px 4px 0 0; background: var(--info); }
 .dl-graf i.m { background: var(--precaucion); } .dl-graf i.a { background: var(--alerta); }
-.dl-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .82rem; color: var(--muted); }
+.dl-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--t2); color: var(--muted); }
 .dl-fuentes a { color: var(--accent-deep, var(--accent)); }
 :root[data-theme="contrast"] .dl-activo { background: var(--surface); }
 @media (max-width: 520px) { .dl-donde { grid-template-columns: 80px minmax(0, 1fr); } .dl-fig { width: 80px; } }

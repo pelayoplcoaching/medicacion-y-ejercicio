@@ -1,10 +1,10 @@
 /* Visor de los ejercicios en 3D (tercera tanda, 33 y 34): pone la figura de js/figura.js a hacer el ejercicio, con sus músculos encendidos.
    Se gira con el dedo o con las flechas, se ve despacio o paso a paso y se para sola al minuto. Lo usan la ficha de cada ejercicio
    (js/movimiento.js) y la pantalla grande de la sesión (js/mandos.js). montar() devuelve null si el dispositivo no tiene WebGL. */
-import { idioma } from "./i18n.js?v=202612221228";
-import { textos, estilo } from "./ventana.js?v=202612221228";
-import { escena, mezcla, esqueleto } from "./figura.js?v=202612221228";
-import { POSES, secuencia } from "./poses.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { textos, estilo } from "./ventana.js?v=202612221305";
+import { escena, mezcla, esqueleto } from "./figura.js?v=202612221305";
+import { POSES, secuencia } from "./poses.js?v=202612221305";
 
 const TXT = {
   es: { pausa: "Pausar", sigue: "Mover", lento: "Despacio", normal: "Normal", frente: "De frente", lado: "De lado", atras: "De espaldas", gira: "Gire la figura con el dedo", paso: "Paso a paso", trabaja: "Trabaja: {m}", y: " y ", img: "Figura en 3D haciendo el ejercicio. Use las flechas para girarla.",
@@ -22,9 +22,9 @@ export const tx = textos(TXT);
 const CSS = `
 .v3 { width: 100%; } .v3-esc { position: relative; border-radius: var(--r-md); overflow: hidden; background: radial-gradient(70% 38% at 50% 88%, #45208a 0%, transparent 100%), #1a0648; }
 .v3 canvas { display: block; width: 100%; height: min(330px, 46dvh); touch-action: pan-y; cursor: grab; } .v3 canvas:active { cursor: grabbing; } .v3 canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-.v3-gira { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: .8rem; color: #e4dcff; pointer-events: none; }
+.v3-gira { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: var(--t2); color: #e4dcff; pointer-events: none; }
 .v3-m { margin: 8px 0 0; font-weight: 600; } .v3-m::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .45em; border-radius: 50%; background: #ff6b29; vertical-align: -.08em; }
-.v3-b { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; } .v3-p { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: .9rem; } .v3-p input { flex: 1; accent-color: var(--accent); } :root:not(#_) .v3-p input[type="range"] { background: var(--line-strong); }
+.v3-b { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; } .v3-p { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: var(--t3); } .v3-p input { flex: 1; accent-color: var(--accent); } :root:not(#_) .v3-p input[type="range"] { background: var(--line-strong); }
 `;
 const suave = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 /** Tramos de cada ritmo: segundos subiendo, arriba, bajando y abajo. */

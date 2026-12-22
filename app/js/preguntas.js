@@ -3,8 +3,8 @@
    llevar al médico, la enfermera o el farmacéutico. La persona elige, añade las suyas y las imprime, las comparte o las copia.
    Son preguntas, no consejos: no dicen qué hacer, sino qué preguntar. Estado en localStorage («medex.preguntas»):
    { sel: [ids], propias: [{ t, s }], lista: bool }. Textos en cinco idiomas. */
-import { idioma } from "./i18n.js?v=202612221228";
-import { APP_VERSION } from "./version.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { APP_VERSION } from "./version.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Mis preguntas para la consulta", intro: "Elija las que quiera llevar a su médico, enfermera o farmacéutico. Con dos o tres basta: la consulta es corta.", sin_meds: "Añada su medicación y las preguntas se ajustarán a ella. Mientras tanto, estas sirven para cualquier consulta.",
@@ -179,24 +179,24 @@ const CSS = `
 .pg-dlg .ficha-cuerpo { padding-bottom: 0; }
 .pg-intro { margin: 0 0 10px; color: var(--muted); }
 .pg-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
-.pg-barra b { margin-right: auto; font-family: var(--mono); font-size: .86rem; }
-.pg-dlg h3 { margin: 16px 0 6px; font-size: 1rem; }
+.pg-barra b { margin-right: auto; font-family: var(--mono); font-size: var(--t2); }
+.pg-dlg h3 { margin: 16px 0 6px; font-size: var(--t4); }
 .pg-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pg-q { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: pointer; }
 .pg-q input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); }
 .pg-q span { line-height: 1.35; }
 .pg-q:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .pg-q:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pg-sug { align-self: center; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); font-family: var(--mono); font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); background: var(--surface); }
+.pg-sug { align-self: center; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); background: var(--surface); }
 .pg-propia { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .pg-pie button[aria-disabled="true"] { opacity: .55; }
 .pg-nueva { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 8px 0 0; }
-.pg-nueva label { grid-column: 1 / -1; font-size: .88rem; font-weight: 700; }
+.pg-nueva label { grid-column: 1 / -1; font-size: var(--t2); font-weight: 700; }
 .pg-nueva input { min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--fg); font: inherit; }
 .pg-dlg button:focus-visible, .pg-nueva input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pg-opc { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: .92rem; }
+.pg-opc { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: var(--t3); }
 .pg-opc input { width: 20px; height: 20px; accent-color: var(--accent); }
-.pg-consejo { margin: 10px 0 0; font-size: .86rem; color: var(--muted); }
+.pg-consejo { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
 .pg-pie { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px -16px 0; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
 .pg-pie small { flex: 1 1 100%; color: var(--muted); }
 #pg-hoja { display: none; }

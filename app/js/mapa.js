@@ -5,7 +5,7 @@
    gravedad que hacen de leyenda, «Dónde se concentran» (los medicamentos que más participan) y una ficha con el efecto,
    qué hacer y la fuente al tocar un cruce, un arco o un medicamento. El texto completo sigue en la lista de debajo.
    Textos de la interfaz en cinco idiomas dentro del módulo. Se carga al abrir la pestaña de interacciones. */
-import { idioma } from "./i18n.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
 
 export const NIVELES = ["mayor", "moderada", "menor"];
 const PESO = { mayor: 3, moderada: 2, menor: 1 };
@@ -79,8 +79,8 @@ const CSS = `
 @media print { .im-banda { display: none !important; } }
 .im-mapa { margin: 0 0 18px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: linear-gradient(170deg, var(--surface), var(--surface-2)); }
 .im-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
-.im-cab h3 { margin: 0; font-size: 1.05rem; }
-.im-cab p { margin: 0; color: var(--muted); font-size: .86rem; }
+.im-cab h3 { margin: 0; font-size: var(--t4); }
+.im-cab p { margin: 0; color: var(--muted); font-size: var(--t2); }
 .im-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 .im-filtros, .im-vista { display: flex; flex-wrap: wrap; gap: 6px; }
 .im-f { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px 4px 8px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--fg); font: 600 .84rem var(--font); cursor: pointer; }
@@ -94,19 +94,19 @@ const CSS = `
 .n-moderada > .im-g, .im-f.n-moderada .im-g, .im-chip.n-moderada .im-g { fill: var(--precaucion); }
 .n-menor > .im-g, .im-f.n-menor .im-g, .im-chip.n-menor .im-g { fill: var(--info); }
 .im-top { margin: 0 0 12px; }
-.im-top h4 { margin: 0 0 6px; font-size: .9rem; }
+.im-top h4 { margin: 0 0 6px; font-size: var(--t3); }
 .im-top ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .im-top button { width: 100%; display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 .im-top button:hover, .im-top button[aria-pressed="true"] { background: var(--accent-soft); }
 .im-top .im-bar { position: relative; height: 10px; border-radius: 0 4px 4px 0; background: var(--surface-2); overflow: hidden; }
 .im-top .im-bar i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 0 4px 4px 0; background: var(--accent); }
 .im-top .im-bar i.n-mayor { background: var(--alerta); }
-.im-top small { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.im-top small { color: var(--muted); font-size: var(--t2); white-space: nowrap; }
 .im-top small b { color: var(--fg); font-family: var(--mono); }
 .im-cuerpo { display: grid; gap: 12px; }
 .im-mapa.im-ancho .im-cuerpo { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items: start; }
 .im-mapa.im-ancho .im-ficha { position: sticky; top: 12px; }
-.im-ayuda { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
+.im-ayuda { margin: 0 0 8px; font-size: var(--t2); color: var(--muted); }
 .im-tabla { overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: thin; }
 .im-rejilla { display: grid; gap: 3px; width: max-content; min-width: 100%; }
 .im-c { width: var(--c); height: var(--c); border-radius: 6px; display: grid; place-items: center; padding: 0; border: 1px solid transparent; }
@@ -153,19 +153,19 @@ button.im-c.on { outline: 3px solid var(--accent); outline-offset: 2px; position
 .im-ficha.n-mayor { border-color: var(--alerta); box-shadow: inset 4px 0 0 var(--alerta); }
 .im-ficha.n-moderada { border-color: var(--precaucion); box-shadow: inset 4px 0 0 var(--precaucion); }
 .im-ficha.n-menor { border-color: var(--info); box-shadow: inset 4px 0 0 var(--info); }
-.im-ficha h4 { margin: 4px 0 6px; font-size: 1rem; }
-.im-ficha p { margin: 0 0 8px; font-size: .9rem; line-height: 1.45; }
-.im-ficha .im-fuente { font-size: .78rem; color: var(--muted); }
+.im-ficha h4 { margin: 4px 0 6px; font-size: var(--t4); }
+.im-ficha p { margin: 0 0 8px; font-size: var(--t3); line-height: 1.45; }
+.im-ficha .im-fuente { font-size: var(--t2); color: var(--muted); }
 .im-ficha .im-vacio { color: var(--muted); }
 .im-chip { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 2px 10px 2px 7px; border-radius: 999px; font: 700 .76rem var(--font); }
 .im-chip.n-mayor { background: var(--alerta-soft); color: var(--alerta-ink); }
 .im-chip.n-moderada { background: var(--precaucion-soft); color: var(--precaucion-ink); }
 .im-chip.n-menor { background: var(--info-soft); color: var(--info-ink); }
 .im-mini { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
-.im-mini button { width: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); color: var(--fg); font: inherit; font-size: .86rem; text-align: left; cursor: pointer; }
+.im-mini button { width: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); color: var(--fg); font: inherit; font-size: var(--t2); text-align: left; cursor: pointer; }
 .im-mini button:hover { border-color: var(--accent); }
 .im-ficha .im-sim { margin-top: 10px; }
-.im-sin { margin: 10px 0 0; font-size: .82rem; color: var(--muted); }
+.im-sin { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
 :root[data-theme="contrast"] .im-mapa { background: var(--surface); }
 :root[data-theme="contrast"] .im-c.im-vac { opacity: 1; }
 @media (forced-colors: active) { button.im-c { border: 2px solid CanvasText; } button.im-c .im-g, .im-g { fill: CanvasText; } .im-a .im-l { stroke: CanvasText; } button.im-c.on { outline-color: Highlight; } }

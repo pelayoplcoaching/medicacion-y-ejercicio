@@ -2,6 +2,18 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.13.0 · 2026-12-22 · mejoras visuales 881-925: cabecera, «Hoy», barra flotante, gestos e informe
+- Tanda de 150 mejoras visuales (881-1030, docs/ESTILOS-MEJORAS.md), primera entrega: 881-925. No cambia ningún texto clínico, ninguna cifra ni ningún cálculo.
+- Desde la segunda visita, en el móvil la cabecera es una tira que encoge y se aparta al bajar; «Hoy» es lo primero de la página, con la ilustración del día, los minutos, la mejor franja, un botón grande y el veredicto en una línea que lleva al informe.
+- Veredicto sereno (tarjeta clara con filo y forma del nivel), «Su plan está al N %» en un anillo, barra de iconos Ver / Descargar / Compartir, «Hoy, con cuidado» en fila, pasos como línea fina y «Siguiente» en la zona del pulgar.
+- Bienvenida de tres pantallas la primera vez, con las ilustraciones y los textos que ya había; siluetas mientras llega la base.
+- Barra inferior en cápsula de cristal que se encoge al bajar, con iconos de contorno y puntos en vez de números.
+- Hojas que se cierran arrastrando (con resistencia, y nunca con una sesión en marcha), dos alturas en las explicaciones, pantalla de detrás que se aleja, pestañas del informe con el dedo, riel de secciones y tres vibraciones con sentido. Todo gesto tiene su botón.
+- Informe con menos marcos, tres tonos de texto, evidencia y fuente en una línea al pie de cada aviso, «De un vistazo» en tres tarjetas, «Lo esencial» de una en una, forma además de color en los niveles, rótulos que se quedan arriba, iconos de los grupos a dos tonos.
+- «¿Cuándo?» también como reloj de 24 horas con las tomas y la hora actual. Descargas con la miniatura real de cada documento. Hoja de compartir que enseña antes lo que se envía.
+- Sistema: siete tamaños de letra (antes 52), cuatro radios (antes 15) y un solo grosor de icono.
+- Rendimiento: la hoja de estilos se reparte en cuatro (principal, papel, reserva para navegadores antiguos y capa que se carga después de pintar); los gestos van en js/capa.js, fuera del arranque.
+
 ## 1.12.0 · 2026-12-22 · las 45 herramientas, con su ilustración
 - 22 ilustraciones de cabecera nuevas (generadas por Pelayo, bloque PA4): facil, pregunta, aprende, camara, pulso, sensores, pruebas, anio, patrones, constantes, cuaderno, nevera, cuidador, traducir, panel, visitas, derivacion, docente, movil, aspecto, pasar y salud. Con ellas, las 45 herramientas que se abren en ventana tienen su banda. 960 × 360, 237 KB en total; se guardan para verse sin conexión y no se descargan al abrir.
 - Retoques sobre los originales: en «sensores» se voltean tres de las seis huellas (venían todas del mismo pie) y en «cuidador» el recorte es más ceñido.

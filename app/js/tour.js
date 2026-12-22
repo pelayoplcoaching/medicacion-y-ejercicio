@@ -1,6 +1,6 @@
 /* Recorrido guiado sobre los elementos reales (primera visita o desde «¿Cómo funciona?»).
    Sale de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1): se carga al iniciarlo. */
-import { t } from "./i18n.js?v=202612221228";
+import { t } from "./i18n.js?v=202612221305";
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -14,19 +14,35 @@ const TOUR = [
 ];
 /** Ilustración de cada paso del recorrido (assets/img); los pasos sin imagen la ocultan. */
 const TOUR_IMG = { datos: "tour-datos", buscar: "tour-medicacion", anadir: "inicio-vacio", informe: "tour-informe", barra: "tour-plan" };
-let tourI = -1, tourTimer = null, A = null;
+/** Mejora 889: bienvenida de tres pantallas la primera vez, con las ilustraciones y los textos que ya hay. Se pasa con el dedo o con el botón y se puede saltar. */
+const BIENVENIDA = [["inicio-vacio", "meta.titulo", "cab.intro"], ["tour-datos", "tour.datos.t", "tour.datos.x"], ["tour-informe", "tour.informe.t", "tour.informe.x"]];
+let tourI = -1, tourTimer = null, A = null, bien = false;
 
 /** a: { MOV, conTransicion } de la aplicación. */
 export function iniciar(a) {
   if (!A) {
-    $("#tour-sig").addEventListener("click", () => tourPaso(1));
+    $("#tour-sig").addEventListener("click", () => (bien ? pantalla(1) : tourPaso(1)));
+    let x0 = null;
+    $(".tour-caja").addEventListener("pointerdown", (e) => { x0 = bien ? e.clientX : null; });
+    $(".tour-caja").addEventListener("pointerup", (e) => { if (x0 == null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 48 && (d < 0 ? tourI < BIENVENIDA.length - 1 : tourI > 0)) pantalla(d < 0 ? 1 : -1); });
     $("#guia-cerrar").addEventListener("click", cerrar);
     document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !$("#tour").hidden) cerrar(); });
     $("#tour-fondo").addEventListener("click", cerrar);
-    window.addEventListener("resize", () => { if (!$("#tour").hidden && TOUR[tourI]) colocar($(TOUR[tourI].sel)); });
+    window.addEventListener("resize", () => { if (!bien && !$("#tour").hidden && TOUR[tourI]) colocar($(TOUR[tourI].sel)); });
   }
-  A = a;
+  A = a; bien = !!a.bienvenida; $("#tour").classList.toggle("bienvenida", bien);
+  if (bien) { tourI = -1; $("#tour-flecha").hidden = true; colocar(null); $("#tour").hidden = false; return pantalla(1); }
   tourI = -1; $("#tour").hidden = false; document.documentElement.classList.remove("retorno"); tourPaso(1);
+}
+function pantalla(dir) {
+  tourI += dir;
+  const p = BIENVENIDA[tourI]; if (!p) return cerrar();
+  const img = $("#tour-img"), caja = $(".tour-caja"); img.hidden = false; img.src = `assets/img/${p[0]}.webp`;
+  $("#tour-paso").innerHTML = `<span class="sr-only">${t("tour.paso", { n: tourI + 1, t: BIENVENIDA.length })}</span>${BIENVENIDA.map((_, i) => `<i class="${i === tourI ? "si" : ""}"></i>`).join("")}`;
+  $("#tour-titulo").textContent = t(p[1]); $("#tour-texto").textContent = t(p[2]);
+  $("#tour-sig").textContent = t(tourI === BIENVENIDA.length - 1 ? "tour.fin" : "tour.sig");
+  caja.classList.remove("va", "vuelve"); void caja.offsetWidth; caja.classList.add(dir > 0 ? "va" : "vuelve");
+  setTimeout(() => $("#tour-sig").focus({ preventScroll: true }), 50);
 }
 function tourPaso(dir) {
   const habia = tourI >= 0 && !$("#tour").hidden; // mejora 695: si ya había caja, se desliza al sitio nuevo
@@ -55,7 +71,7 @@ function colocar(el) {
   const caja = $(".tour-caja"), fl = $("#tour-flecha"); if (!caja || !fl) return;
   for (const p of ["left", "top", "right", "bottom", "transform"]) caja.style[p] = "";
   fl.hidden = true;
-  if (!el || $("#tour").hidden) return;
+  if (!el || bien || $("#tour").hidden) return;
   const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = innerHeight, m = 18;
   const entre = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
   const w = caja.offsetWidth, h = caja.offsetHeight;

@@ -1,6 +1,6 @@
 /* Lo que comparten las ventanas nuevas (tercera tanda, v1.4): crear el diálogo con su cabecera, los textos en cinco idiomas,
    escapar texto y dibujar iconos de trazo. Las herramientas anteriores llevan esto dentro; las nuevas lo toman de aquí. */
-import { idioma } from "./i18n.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
 
 /** tx("clave", { n }) a partir de una tabla { es: {…}, en: {…}, ca, gl, eu }; lo que falte en un idioma sale en español. */
 export function textos(TXT) {
@@ -17,16 +17,16 @@ const BORR = { es: "Borrador pendiente de revisión clínica", en: "Draft pendin
 export const borrador = () => `<p class="vn-borr"><span>${BORR[idioma()] || BORR.es}</span></p>`;
 
 const CSS = `
-.vn-borr { margin: 0 0 10px; } .vn-borr span { display: inline-block; padding: 3px 10px; border: 1.5px dashed var(--precaucion); border-radius: 99px; color: var(--precaucion-ink); font-size: .8rem; font-weight: 600; }
+.vn-borr { margin: 0 0 10px; } .vn-borr span { display: inline-block; padding: 3px 10px; border: 1.5px dashed var(--precaucion); border-radius: 99px; color: var(--precaucion-ink); font-size: var(--t2); font-weight: 600; }
 .vn-dlg { width: min(760px, calc(100vw - 16px)); }
 .vn-intro { margin: 0 0 12px; color: var(--muted); }
 .vn-i { width: 20px; height: 20px; flex: none; }
 .vn-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-.vn-nota { margin: 12px 0 0; font-size: .84rem; color: var(--muted); }
+.vn-nota { margin: 12px 0 0; font-size: var(--t2); color: var(--muted); }
 .vn-caja { padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .vn-aviso { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); }
 .vn-aviso.rojo { border-color: var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); }
-.vn-dlg h3 { margin: 18px 0 8px; font-size: 1.02rem; }
+.vn-dlg h3 { margin: 18px 0 8px; font-size: var(--t4); }
 .vn-dlg button:focus-visible, .vn-dlg a:focus-visible, .vn-dlg input:focus-visible, .vn-dlg select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .vn-campo { min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--fg); font: inherit; }
 .vn-segm { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
@@ -34,7 +34,7 @@ const CSS = `
 .vn-segm button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
 .vn-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 12px 0; }
 .vn-cifras > div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); }
-.vn-cifras b { display: block; font-family: var(--mono); font-size: 1.5rem; line-height: 1.1; }
+.vn-cifras b { display: block; font-family: var(--mono); font-size: var(--t6); line-height: 1.1; }
 .vn-cifras small { color: var(--muted); }
 @media (forced-colors: active) { .vn-segm button[aria-pressed="true"] { outline: 2px solid Highlight; } }
 `;

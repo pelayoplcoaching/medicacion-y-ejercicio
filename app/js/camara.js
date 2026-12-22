@@ -3,10 +3,10 @@
    aplicación, assets/pose/): no se graba, no se guarda y no se envía. Se descarga una vez (unos 12 MB) y solo si se usa.
    El recuento va por ángulos en 3D (rodilla o codo), así que vale de frente, de lado o en diagonal. Los movimientos a medias no
    cuentan, igual que en las pruebas con cronómetro. Historial en localStorage («medex.camara»). */
-import { idioma } from "./i18n.js?v=202612221228";
-import { textos, num, ventana } from "./ventana.js?v=202612221228";
-import { cargarScript } from "./libs.js?v=202612221228";
-import { prepara, suena } from "./sonido.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { textos, num, ventana } from "./ventana.js?v=202612221305";
+import { cargarScript } from "./libs.js?v=202612221305";
+import { prepara, suena } from "./sonido.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Contar con la cámara", intro: "Apoye el móvil a unos dos metros, a la altura de la cintura, y colóquese de modo que se le vea entero. La cámara cuenta por usted.", priv: "La imagen se analiza en su teléfono. No se graba, no se guarda y no se envía a nadie.", peso: "La primera vez descarga unos 12 MB: mejor con wifi.",
@@ -78,7 +78,7 @@ const CSS = `
 .cm-visor video { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .cm-n { position: absolute; left: 14px; top: 8px; font: 800 clamp(4rem, 22vw, 7rem)/1 var(--mono); color: #fff; text-shadow: 0 2px 14px #000; }
 .cm-t { position: absolute; right: 14px; top: 14px; padding: 4px 12px; border-radius: 99px; background: #000a; color: #fff; font: 700 1.3rem var(--mono); }
-.cm-msg { position: absolute; left: 10px; right: 10px; bottom: 10px; margin: 0; padding: 10px 12px; border-radius: 12px; background: #000b; color: #fff; text-align: center; font-weight: 600; }
+.cm-msg { position: absolute; left: 10px; right: 10px; bottom: 10px; margin: 0; padding: 10px 12px; border-radius: var(--r-sm); background: #000b; color: #fff; text-align: center; font-weight: 600; }
 .cm-msg.bien { background: #0c5a3ae6; }
 @media (min-width: 700px) { .cm-visor { aspect-ratio: 4 / 3; } }
 `;

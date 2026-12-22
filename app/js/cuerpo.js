@@ -3,7 +3,7 @@
    a su «¿Por qué?». No añade contenido clínico: los efectos son las señales de la base revisada (kb.senales) tal como están,
    los cuidados son los del panel de hoy («cuid.*») y las explicaciones, las de js/porque.js. Aquí solo se reparten por zonas.
    Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Su medicación en el cuerpo", intro: "Toque una zona para ver qué hacen ahí sus medicamentos y qué conviene cuidar al moverse.", resumen: "Su medicación actúa en <b>{a}</b> de {b} zonas.", resumen0: "Con su lista de hoy, ninguna zona pide un cuidado especial al moverse.",
@@ -73,32 +73,32 @@ const CSS = `
 .cp-fig { position: relative; width: 170px; aspect-ratio: 200 / 440; }
 .cp-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cp-fig .cp-sil { fill: var(--accent-soft); stroke: var(--accent-soft); stroke-linecap: round; stroke-linejoin: round; }
-.cp-p { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--muted); font-family: var(--mono); font-size: .78rem; font-weight: 700; line-height: 1; cursor: pointer; }
+.cp-p { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--muted); font-family: var(--mono); font-size: var(--t2); font-weight: 700; line-height: 1; cursor: pointer; }
 .cp-p.con { border-color: var(--accent); background: var(--accent); color: var(--surface); }
 .cp-p.activa { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--accent); }
 .cp-p:not(.con)::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
 .cp-zonas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.cp-zonas button { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; min-height: 30px; padding: 3px 8px 3px 4px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--fg); font: inherit; font-size: .88rem; line-height: 1.2; text-align: left; cursor: pointer; }
-.cp-zonas button i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-family: var(--mono); font-style: normal; font-size: .74rem; font-weight: 700; color: var(--muted); }
+.cp-zonas button { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; min-height: 30px; padding: 3px 8px 3px 4px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--fg); font: inherit; font-size: var(--t2); line-height: 1.2; text-align: left; cursor: pointer; }
+.cp-zonas button i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-family: var(--mono); font-style: normal; font-size: var(--t1); font-weight: 700; color: var(--muted); }
 .cp-zonas button.con { font-weight: 700; } .cp-zonas button.con i { border-color: var(--accent); background: var(--accent); color: var(--surface); }
 .cp-zonas button:not(.con) { color: var(--muted); }
 .cp-zonas button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); }
 .cp-dlg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .cp-det { grid-column: 1 / -1; padding: 14px; border: 1.5px solid var(--accent); border-radius: var(--r-md); background: var(--surface); }
-.cp-det h3 { margin: 0; font-size: 1.15rem; }
-.cp-det .cp-n { margin: 2px 0 10px; color: var(--muted); font-size: .9rem; }
+.cp-det h3 { margin: 0; font-size: var(--t5); }
+.cp-det .cp-n { margin: 2px 0 10px; color: var(--muted); font-size: var(--t3); }
 .cp-ef { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cp-ef li { padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); }
 .cp-ef li > b { display: block; line-height: 1.3; }
 .cp-meds { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
-.cp-meds button { padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--fg); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
-.cp-cuida-t { margin: 14px 0 6px; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cp-meds button { padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--fg); font: inherit; font-size: var(--t2); font-weight: 600; cursor: pointer; }
+.cp-cuida-t { margin: 14px 0 6px; font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .cp-cuida { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.cp-cuida li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 10px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .92rem; }
+.cp-cuida li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 10px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t3); }
 .cp-cuida span { flex: 1 1 180px; }
 .cp-vacio { margin: 0; color: var(--muted); }
 .cp-acc { margin: 10px 0 0; }
-.cp-nota { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
+.cp-nota { margin: 12px 0 0; font-size: var(--t2); color: var(--muted); }
 :root[data-theme="contrast"] .cp-fig .cp-sil { fill: var(--surface-2); stroke: var(--surface-2); }
 @media (min-width: 760px) { .cp-cuerpo { grid-template-columns: 200px 220px minmax(0, 1fr); gap: 18px; } .cp-fig { width: 200px; } .cp-det { grid-column: auto; } .cp-p { width: 30px; height: 30px; } .cp-zonas button { min-height: 36px; } }
 @media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .cp-p { transition: box-shadow .18s, scale .18s; } html:not(.pa-quieto) .cp-p.activa { scale: 1.12; } }
@@ -120,7 +120,7 @@ let dlg = null, A = null, zona = null, M = [], F3 = null;
 /** La figura de cristal en 3D (js/cuerpo3d.js) ocupa el sitio de la silueta cuando ha cargado; sin WebGL, se queda la silueta. */
 async function en3d() {
   if (navigator.webdriver && !window.__pa3d) return;
-  try { if (!F3) { const C = await import("./cuerpo3d.js?v=202612221228"); if (!dlg.open) return; F3 = C.montar(); } poner3d(); } catch { F3 = null; }
+  try { if (!F3) { const C = await import("./cuerpo3d.js?v=202612221305"); if (!dlg.open) return; F3 = C.montar(); } poner3d(); } catch { F3 = null; }
 }
 function poner3d() { const f = dlg.querySelector(".cp-fig"); if (!F3 || !f) return; f.classList.add("tresd"); f.querySelector(":scope > svg")?.remove(); f.prepend(F3.nodo); F3.actualiza(M.filter((z) => z.meds.length).map((z) => z.id), zona); }
 const cu = () => dlg.querySelector("#cp-cuerpo");

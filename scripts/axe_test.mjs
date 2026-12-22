@@ -29,6 +29,9 @@ const esc0 = [
   { n: "claro-ejemplo", w: 1280 }, { n: "oscuro-ejemplo", w: 1280, tema: "dark" }, { n: "contraste", w: 1280, tema: "contrast" },
   { n: "pro", w: 1280, pro: true }, { n: "pro-oscuro", w: 1280, pro: true, tema: "dark" }, { n: "movil", w: 390 }, { n: "movil-oscuro", w: 390, tema: "dark" },
   { n: "plan", w: 1280, tab: "plan" }, { n: "vacio", w: 1280, vacio: true },
+  // 1.13.0: segunda visita en el móvil (cabecera en tira, «Hoy» lo primero), bienvenida, modo historia, compartir, quién rellena y reloj de 24 horas
+  { n: "vuelve-claro", w: 390, ls: { "medex.visto": "1" } }, { n: "vuelve-oscuro", w: 390, ls: { "medex.visto": "1" }, tema: "dark" }, { n: "vuelve-contraste", w: 390, ls: { "medex.visto": "1" }, tema: "contrast" }, { n: "vacio-movil", w: 390, vacio: true, ls: { "medex.visto": "1" } }, { n: "bienvenida", w: 390, vacio: true, ls: { "medex.guia": "0" } },
+  { n: "historia", w: 390, toca: "[data-historia]" }, { n: "compartir-claro", w: 390, toca: "#btn-compartir" }, { n: "compartir-oscuro", w: 1280, toca: "#btn-compartir", tema: "dark" }, { n: "modo-hoja", w: 390, ls: { "medex.visto": "1" }, toca: "#chip-modo" }, { n: "cuando-claro", w: 390, tab: "cuando" }, { n: "cuando-oscuro", w: 1280, tab: "cuando", tema: "dark" }, { n: "cuando-contraste", w: 390, tab: "cuando", tema: "contrast" },
   { n: "acerca", w: 1280, pg: "acerca.html" }, { n: "legal", w: 1280, pg: "legal.html" }, { n: "novedades", w: 1280, pg: "novedades.html" }, { n: "guia", w: 1280, pg: "guia.html" }, { n: "presentacion", w: 1280, pg: "presentacion.html" }, { n: "guia-oscuro", w: 1280, pg: "guia.html", tema: "dark" },
   { n: "sup-claro", w: 390, sup: true }, { n: "sup-oscuro", w: 390, sup: true, tema: "dark" }, { n: "sup-contraste", w: 1280, sup: true, tema: "contrast" }, { n: "sup-ddi", w: 1280, sup: true, tab: "interacciones" },
   { n: "sesion-voz", w: 390, tab: "plan", ses: true }, { n: "sesion-oscuro", w: 1280, tab: "plan", ses: true, tema: "dark" }, { n: "sesion-contraste", w: 390, tab: "plan", ses: true, tema: "contrast" },
@@ -98,6 +101,7 @@ async function correr(e) {
       for (const q of ["hierba de san", "creatina", "ginkgo"]) { await p.fill("#buscar", q); await p.waitForSelector("#sugerencias li"); await p.click("#sugerencias li"); await p.click("#form-med button[type=submit]"); await p.waitForTimeout(200); }
       await p.click("#sup-rapido > summary"); await p.fill("#buscar", "cola de"); await p.waitForSelector("#sugerencias li"); await p.waitForTimeout(200);
     }
+    if (e.toca) { await p.waitForTimeout(600); await p.evaluate((s) => document.querySelector(s).click(), e.toca); await p.waitForTimeout(700); }
     if (e.tab) { await p.click(`.tabs [data-tab="${e.tab}"]`); await p.waitForTimeout(e.diario ? 900 : 300); }
     if (e.aprende) { await p.click(".aprende-tile [data-aprende]"); await p.waitForSelector("#aprende[open]"); await p.click("#aprende .apr-lista button >> nth=0"); for (let i = 0; i < 4; i++) await p.click("#aprende [data-sig]"); await p.click("#aprende [data-o] >> nth=1"); await p.waitForTimeout(400); }
     if (e.pruebas != null) {

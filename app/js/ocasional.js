@@ -1,12 +1,12 @@
 /* Herramientas de uso ocasional que salen de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1):
    SPPB guiado, escáner de códigos de barras, copia cifrada y paso a otro dispositivo. Se cargan al pulsar su botón;
    app.js les pasa en «a» lo que necesitan de la aplicación. Nada sale del dispositivo. */
-import { t, idioma } from "./i18n.js?v=202612221228";
-import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612221228";
-import { picto, trazo } from "./pictos.js?v=202612221228";
-import { papel, traerPapel } from "./laminas.js?v=202612221228";
-import { cargarScript } from "./libs.js?v=202612221228";
-import { APP_VERSION } from "./version.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
+import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612221305";
+import { picto, trazo } from "./pictos.js?v=202612221305";
+import { papel, traerPapel } from "./laminas.js?v=202612221305";
+import { cargarScript } from "./libs.js?v=202612221305";
+import { APP_VERSION } from "./version.js?v=202612221305";
 
 const $ = (s) => document.querySelector(s);
 const hechos = new Set();
@@ -74,7 +74,7 @@ export async function abrirBarras(a) {
     video.srcObject = barrasStream; dlg.showModal(); estadoEl.textContent = t("barras.buscando");
     // si el navegador no trae lector de códigos (iPhone, Firefox), el nuestro
     const nativo = "BarcodeDetector" in window && (await window.BarcodeDetector.getSupportedFormats?.().catch(() => []) || []).includes("ean_13");
-    const det = nativo ? new window.BarcodeDetector({ formats: ["ean_13"] }) : (await import("./ean.js?v=202612221228")).detector();
+    const det = nativo ? new window.BarcodeDetector({ formats: ["ean_13"] }) : (await import("./ean.js?v=202612221305")).detector();
     barrasTimer = setInterval(async () => {
       try {
         const codes = await det.detect(video);
@@ -245,7 +245,7 @@ export function calendario(a) {
 export async function hojaSesion(a) {
   // en papel, la ilustración sobre blanco; si alguna no ha llegado (sin conexión), la figura en 3D o el dibujo
   const lam = await traerPapel(a.ses.bloques.map((b) => b.pict)), d = a.dibujo; let V = null;
-  if (a.ses.bloques.some((b) => !lam.has(b.pict)) && (!navigator.webdriver || window.__pa3d)) try { V = await import("./visor.js?v=202612221228"); } catch { /* se quedan los dibujos */ }
+  if (a.ses.bloques.some((b) => !lam.has(b.pict)) && (!navigator.webdriver || window.__pa3d)) try { V = await import("./visor.js?v=202612221305"); } catch { /* se quedan los dibujos */ }
   a = { ...a, dibujo: (id) => (lam.has(id) ? papel(id, null, "picto picto-hoja") : V?.imagen(id, trazo(id) || d(id), "picto picto-hoja") || trazo(id) || d(id)) };
   const hoja = $("#hoja-sesion"), ses = a.ses;
   hoja.innerHTML = `
@@ -339,4 +339,28 @@ export function abrirFeedback(a, { tipo = "", texto = "" } = {}) {
 export function datosFeedback(a) {
   const tipo = $("#feedback input[name=fb-tipo]:checked")?.value || "";
   return { tipo, nombre: fbNombre(tipo), texto: $("#fb-texto").value.trim(), c: $("#fb-adjuntar").checked ? contextoTecnico(a) : { pantalla: pantallaActual(a) } };
+}
+
+let fbListo = false;
+/** Botones de la hoja de sugerencias (enviar, copiar y correo): se preparan la primera vez que se abre. apiFb: función que devuelve lo que necesita de app.js. */
+export function prepararFeedback(apiFb) {
+  if (fbListo) return; fbListo = true;
+  $("#feedback-cerrar").addEventListener("click", () => $("#feedback").close());
+  $("#feedback").addEventListener("click", (ev) => { if (ev.target === $("#feedback")) $("#feedback").close(); });
+  $("#feedback-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const { tipo, nombre, texto, c } = datosFeedback(apiFb());
+    if (!tipo) { apiFb().toast(t("fb.falta_tipo"), { ms: 3000 }); return; }
+    window.open(apiFb().urlSugerencia({ tipo: nombre, texto, pantalla: c.pantalla, errores: c.errores, pasos: c.pasos, navegador: c.navegador, lista: $("#fb-adjuntar").checked ? undefined : "" }), "_blank", "noopener");
+    $("#feedback").close(); $("#pdf-aviso").textContent = t("sug.abierto");
+  });
+  $("#fb-copiar").addEventListener("click", async () => {
+    const { tipo, texto, c } = datosFeedback(apiFb());
+    try { await navigator.clipboard.writeText(textoInforme(tipo, texto, c)); apiFb().toast(t("fb.copiado"), { ms: 3000 }); } catch { apiFb().toast(t("fb.copiar_error"), { ms: 4000 }); }
+  });
+  $("#fb-correo").addEventListener("click", () => {
+    const { tipo, nombre, texto, c } = datosFeedback(apiFb());
+    const cuerpo = textoInforme(tipo, texto, c).slice(0, 1800);
+    location.href = `mailto:pelayofbe@fuerzabasadaenevidencia.com?subject=${encodeURIComponent("Pauta Activa · " + nombre)}&body=${encodeURIComponent(cuerpo)}`;
+  });
 }

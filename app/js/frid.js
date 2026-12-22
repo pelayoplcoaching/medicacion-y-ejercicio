@@ -13,7 +13,7 @@
    - Sedantes, hipotensores y efecto anticolinérgico «según la base»: las señales ya revisadas; anticoagulantes: su familia en la base
      (que ya dice que con ellos una caída puede tener consecuencias graves). No son una escala.
    Contenido en español, como la base; la interfaz, en cinco idiomas. */
-import { idioma, t } from "./i18n.js?v=202612221228";
+import { idioma, t } from "./i18n.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Caídas y carga anticolinérgica", borrador: "Borrador pendiente de revisión clínica", intro: "Para revisar la medicación de una persona con riesgo de caídas. No decide por usted: ordena lo que hay en la lista.", sin_meds: "Añada la medicación para ver el panel.", c_frid: "en clases de STOPPFall", c_cals: "carga anticolinérgica (CALS)", c_sed: "con efecto sedante", c_hipo: "que bajan la tensión", relevante: "clínicamente relevante (3 o más)", no_relevante: "por debajo de 3",
@@ -117,41 +117,41 @@ export function textoHistoria(P) {
 
 const CSS = `
 .fr-dlg { width: min(860px, calc(100vw - 16px)); }
-.fr-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .78rem; font-weight: 700; }
+.fr-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t2); font-weight: 700; }
 .fr-intro { margin: 0 0 12px; color: var(--muted); }
 .fr-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .fr-cifras li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .fr-cifras li.aviso { border-color: var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); }
-.fr-cifras b { display: block; font-family: var(--mono); font-size: 1.7rem; line-height: 1; }
-.fr-cifras span { display: block; margin-top: 4px; font-size: .8rem; line-height: 1.25; }
-.fr-cifras small { display: block; font-size: .74rem; font-weight: 700; }
-.fr-dlg h3 { margin: 18px 0 8px; font-size: 1rem; }
+.fr-cifras b { display: block; font-family: var(--mono); font-size: var(--t6); line-height: 1; }
+.fr-cifras span { display: block; margin-top: 4px; font-size: var(--t2); line-height: 1.25; }
+.fr-cifras small { display: block; font-size: var(--t1); font-weight: 700; }
+.fr-dlg h3 { margin: 18px 0 8px; font-size: var(--t4); }
 .fr-clases { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .fr-clases > li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .fr-clases > li > b { display: block; line-height: 1.3; }
 .fr-meds { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
-.fr-chip { min-height: 34px; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--fg); font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.fr-chip { min-height: 34px; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--fg); font: inherit; font-size: var(--t2); font-weight: 700; cursor: pointer; }
 .fr-chip:hover { border-color: var(--accent); }
-.fr-det { margin: 0; display: grid; gap: 3px; font-size: .88rem; }
+.fr-det { margin: 0; display: grid; gap: 3px; font-size: var(--t2); }
 .fr-det div { display: block; }
 .fr-det dt { display: inline; font-weight: 700; }
 .fr-det dt::after { content: ": "; }
 .fr-det dd { display: inline; margin: 0; color: var(--muted); }
 .fr-como { margin-top: 6px; }
-.fr-como summary { cursor: pointer; font-size: .86rem; font-weight: 700; color: var(--accent-deep, var(--accent)); padding: 4px 0; }
+.fr-como summary { cursor: pointer; font-size: var(--t2); font-weight: 700; color: var(--accent-deep, var(--accent)); padding: 4px 0; }
 .fr-como .fr-det { margin-top: 4px; }
-.fr-nota { margin: 8px 0 0; font-size: .86rem; color: var(--muted); }
+.fr-nota { margin: 8px 0 0; font-size: var(--t2); color: var(--muted); }
 .fr-tabla { width: 100%; border-collapse: collapse; }
 .fr-tabla th, .fr-tabla td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: left; }
-.fr-tabla thead th { border-top: 0; font-size: .78rem; color: var(--muted); }
+.fr-tabla thead th { border-top: 0; font-size: var(--t2); color: var(--muted); }
 .fr-tabla td:nth-child(2), .fr-tabla th:nth-child(2) { width: 5.5em; font-family: var(--mono); font-weight: 700; text-align: right; }
 .fr-tabla tfoot td, .fr-tabla tfoot th { border-top: 2px solid var(--line-strong); font-weight: 700; }
-.fr-tabla small { display: block; color: var(--muted); font-size: .76rem; font-weight: 400; }
+.fr-tabla small { display: block; color: var(--muted); font-size: var(--t1); font-weight: 400; }
 .fr-senales { margin: 0; display: grid; gap: 6px; }
-.fr-senales div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 10px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: .92rem; }
+.fr-senales div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 10px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--t3); }
 .fr-senales dt { font-weight: 700; } .fr-senales dd { margin: 0; }
 .fr-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
-.fr-lista { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; font-size: .84rem; color: var(--muted); }
+.fr-lista { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; font-size: var(--t2); color: var(--muted); }
 .fr-lista a { color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
 .fr-vacio { margin: 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); }
 .fr-dlg button:focus-visible, .fr-dlg a:focus-visible, .fr-dlg summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

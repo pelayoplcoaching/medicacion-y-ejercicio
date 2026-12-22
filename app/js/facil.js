@@ -1,10 +1,10 @@
 /* «En pocas palabras» (tercera tanda, 3 y 4): cada medicamento de la lista en tres frases de lectura fácil. Para qué sirve, qué notará al
    moverse y qué hacer. Se puede escuchar, imprimir en grande y consultar cualquier otro medicamento. Los textos salen de js/faciltxt.js
    (generado por scripts/facil.py); los que Pelayo aún no ha revisado llevan la marca de borrador. */
-import { idioma } from "./i18n.js?v=202612221228";
-import { buscar } from "./engine.js?v=202612221228";
-import { textos, esc, ventana, borrador } from "./ventana.js?v=202612221228";
-import { FACIL, REVISADAS } from "./faciltxt.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { buscar } from "./engine.js?v=202612221305";
+import { textos, esc, ventana, borrador } from "./ventana.js?v=202612221305";
+import { FACIL, REVISADAS } from "./faciltxt.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "En pocas palabras", intro: "Cada medicamento, en tres frases.", para: "Para qué sirve", nota: "Qué notará al moverse", haga: "Qué hacer", oir: "Escuchar", parar: "Parar", oir_todo: "Escuchar todo", imprimir: "Imprimir en grande", otro: "¿Otro medicamento?", otro_ph: "Escriba su nombre", nada: "No lo encuentro. Pruebe con el nombre de la caja.", vacio: "Todavía no hay medicamentos en su lista. Escriba uno aquí debajo.", mas: "Ver la información completa", pie: "No deje ni cambie ningún medicamento por su cuenta. Pregunte a su médico o a su farmacéutico.", libre: "Este no está en la base. Pregunte a su farmacéutico." },
@@ -20,15 +20,15 @@ export function fichas(meds, indice) { const m = new Map(); for (const x of meds
 const CSS = `
 .fc-l { display: grid; gap: 14px; margin: 0 0 16px; }
 .fc-t { padding: 16px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
-.vn-dlg .fc-t h3 { margin: 0 0 6px; font-family: inherit; font-size: 1.45rem; font-weight: 800; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--fg); } .vn-dlg .fc-t h3::after { display: none; } .fc-t dl { margin: 10px 0 0; display: grid; gap: 14px; }
+.vn-dlg .fc-t h3 { margin: 0 0 6px; font-family: inherit; font-size: var(--t6); font-weight: 800; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--fg); } .vn-dlg .fc-t h3::after { display: none; } .fc-t dl { margin: 10px 0 0; display: grid; gap: 14px; }
 .fc-t dt { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-deep, var(--accent)); } .fc-t dt svg { width: 26px; height: 26px; }
-.fc-t dd { margin: 4px 0 0 34px; font-size: 1.18rem; line-height: 1.5; } .fc-t.leyendo { outline: 3px solid var(--accent); outline-offset: 2px; }
-.fc-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .fc-pie { font-size: 1.05rem; font-weight: 600; } .fc-otro { display: grid; gap: 6px; margin: 0 0 10px; } .fc-otro input { width: 100%; font-size: 1.1rem; }
+.fc-t dd { margin: 4px 0 0 34px; font-size: var(--t5); line-height: 1.5; } .fc-t.leyendo { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fc-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .fc-pie { font-size: var(--t4); font-weight: 600; } .fc-otro { display: grid; gap: 6px; margin: 0 0 10px; } .fc-otro input { width: 100%; font-size: var(--t5); }
 #fc-hoja { display: none; }
 @media print { body.fc-imprime > *:not(#fc-hoja) { display: none !important; } body.fc-imprime #fc-hoja { display: block !important; color: #000; background: #fff; } #fc-hoja h1 { font-size: 24pt; margin: 0 0 6pt; } #fc-hoja section { break-inside: avoid; border: 1.5pt solid #000; border-radius: 8pt; padding: 10pt 12pt; margin: 0 0 12pt; } #fc-hoja h2 { font-size: 21pt; margin: 0 0 4pt; } #fc-hoja p { font-size: 16pt; line-height: 1.4; margin: 5pt 0; } }
 `;
 let V = null, A = null, extra = null, leyendo = 0;
-const icono = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
+const icono = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
 const puedeOir = () => "speechSynthesis" in window;
 const lista = () => [...(extra ? fichas([{ pid: extra }], A.indice) : []), ...fichas(A.medsActivos(), A.indice)].filter((f, i, l) => l.findIndex((x) => x.clase === f.clase) === i);
 const tarjeta = (f) => { const [p, n, h] = FACIL[f.clase]; return `<article class="fc-t" data-clase="${f.clase}"><h3>${esc(f.nombres.join(", "))}</h3>${REVISADAS.has(f.clase) ? "" : borrador()}<dl><div><dt>${icono("para")}${tx("para")}</dt><dd>${p}</dd></div><div><dt>${icono("nota")}${tx("nota")}</dt><dd>${n}</dd></div><div><dt>${icono("haga")}${tx("haga")}</dt><dd>${h}</dd></div></dl><div class="vn-acc">${puedeOir() ? `<button type="button" class="btn-sec" data-a="oir" data-c="${f.clase}">${tx("oir")}</button>` : ""}<button type="button" class="btn-sec" data-a="mas" data-pid="${f.pid}">${tx("mas")}</button></div></article>`; };

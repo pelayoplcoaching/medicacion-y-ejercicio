@@ -142,7 +142,7 @@ export default {
   "lista.pausado": "pausatuta (ez da kontatzen txostenean)", "lista.pausar": "Pausatu: ikusi txostena farmako hau gabe", "lista.reanudar": "Kontatu berriro farmako hau", "lista.editar_dosis": "Aldatu dosia", "lista.deshacer": "Desegin", "lista.quitado": "{f} zerrendatik kenduta.", "lista.pausado_msg": "{f} pausatuta: txostena bera gabe kalkulatzen da.", "lista.reanudado_msg": "{f} berriro kontatzen da txostenean.",
   "lista.actualizado": "{f} sendagaiaren dosia eguneratuta.",
   "pasos.1": "Zure datuak", "pasos.2": "Zure medikazioa", "pasos.3": "Zure plana",
-  "escuchar": "Entzun", "escuchar.parar": "Gelditu",
+  "escuchar": "Entzun", "historia.btn": "Banan-banan", "escuchar.parar": "Gelditu",
   "plan.calendario": "Gehitu nire plana egutegira", "plan.aerobico": "Ariketa aerobikoa (oinez, bizikletaz…)", "plan.fuerza": "Indar-ariketa", "plan.fuerza_eq": "Indarra eta oreka", "plan.mas_eq": "Eta oreka", "plan.pie": "Medikazioa eta Ariketa aplikazioarekin sortutako plan orientagarria; egokitu zure medikuarekin edo entrenatzailearekin.",
   "plan.descargado": "Plana deskargatuta: asteko {n} saio 8 astez, {h}(e)tan, 30 minutu lehenago abisuarekin. Ireki zure egutegira gehitzeko.",
   "instalar": "Instalatu mugikorrean", "instalar.ios": "iPhone/iPad gailuetan: sakatu Safariko Partekatu botoia eta ondoren «Gehitu hasierako pantailara».", "instalar.otro": "Nabigatzailearen menuan (⋮) aukeratu «Instalatu aplikazioa» edo «Gehitu hasierako pantailara».", "instalar.ok": "Aplikazioa instalatuta.",

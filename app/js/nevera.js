@@ -1,11 +1,11 @@
 /* La semana en una hoja, para la nevera (tercera tanda, 49): siete columnas con lo que toca cada día, el dibujo de los ejercicios, casillas para
    marcar y lo que hay que recordar. Una sola cara, apaisada. La medicación solo sale si se pide: la hoja va a estar a la vista. */
-import { APP_VERSION } from "./version.js?v=202612221228";
-import { idioma } from "./i18n.js?v=202612221228";
-import { loEsencial, ALARMA } from "./engine.js?v=202612221228";
-import { textos, esc, ventana } from "./ventana.js?v=202612221228";
-import { trazo } from "./pictos.js?v=202612221228";
-import { papel, traerPapel } from "./laminas.js?v=202612221228";
+import { APP_VERSION } from "./version.js?v=202612221305";
+import { idioma } from "./i18n.js?v=202612221305";
+import { loEsencial, ALARMA } from "./engine.js?v=202612221305";
+import { textos, esc, ventana } from "./ventana.js?v=202612221305";
+import { trazo } from "./pictos.js?v=202612221305";
+import { papel, traerPapel } from "./laminas.js?v=202612221305";
 const TXT = {
   es: { titulo: "La semana, para la nevera", intro: "Una hoja apaisada con su semana y casillas para marcar. Se imprime o se guarda como PDF.", meds: "Incluir mi medicación (la hoja estará a la vista)", recuerda: "Incluir lo que debo recordar", imprimir: "Imprimir o guardar en PDF", sin: "Todavía no hay plan: añada su medicación primero.", mi: "Mi semana de ejercicio", descansa: "Descanso", descansa_x: "Un paseo corto también vale", hecho: "Hecho", nombre: "Nombre", semana: "Semana del", rec: "Recuerde", para: "Pare y llame al 112 si nota", med: "Mi medicación", hora: "Mejor hora: {h}", pie: "Información orientativa: no sustituye a su médico." },
   en: { titulo: "The week, for the fridge", intro: "A landscape sheet with your week and boxes to tick. Print it or save it as a PDF.", meds: "Include my medicines (the sheet will be in view)", recuerda: "Include what I should remember", imprimir: "Print or save as PDF", sin: "There is no plan yet: add your medicines first.", mi: "My exercise week", descansa: "Rest", descansa_x: "A short walk counts too", hecho: "Done", nombre: "Name", semana: "Week of", rec: "Remember", para: "Stop and call 112 if you notice", med: "My medicines", hora: "Best time: {h}", pie: "For guidance only: it does not replace your doctor." },
@@ -19,10 +19,10 @@ const CSS = `
 .nv-marco { overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: #fff; aspect-ratio: 297 / 210; } .nv-marco .nv-h { transform-origin: 0 0; }
 .nv-h { overflow: hidden; width: 1040px; height: 735px; padding: 18px 20px; display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; background: #fff; color: #17132e; font: 13px/1.3 var(--font); box-sizing: border-box; }
 .nv-h header { display: flex; align-items: center; gap: 14px; } .nv-h h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.02em; flex: 1; } .nv-h header img { width: 42px; height: 42px; } .nv-h header p { margin: 0; font-size: 13px; }
-.nv-d { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; min-height: 0; } .nv-d > div { display: flex; flex-direction: column; border: 1.5px solid #c9c3ea; border-radius: 12px; overflow: hidden; min-height: 0; } .nv-d h2 { margin: 0; padding: 6px 8px; background: #593ede; color: #fff; font-size: 14px; text-transform: capitalize; } .nv-d .off h2 { background: #68638c; }
+.nv-d { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; min-height: 0; } .nv-d > div { display: flex; flex-direction: column; border: 1.5px solid #c9c3ea; border-radius: var(--r-sm); overflow: hidden; min-height: 0; } .nv-d h2 { margin: 0; padding: 6px 8px; background: #593ede; color: #fff; font-size: 14px; text-transform: capitalize; } .nv-d .off h2 { background: #68638c; }
 .nv-d .t { padding: 7px 8px 2px; font-size: 15px; font-weight: 800; line-height: 1.12; } .nv-d .m { padding: 0 8px 4px; color: #55546a; font-weight: 600; } .nv-d ul { flex: 1; margin: 0; padding: 0 6px; list-style: none; display: grid; align-content: start; gap: 2px; min-height: 0; } .nv-d li { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 5px; font-size: 11px; line-height: 1.12; } .nv-d li img, .nv-d li svg { width: 34px; height: 34px; object-fit: contain; color: #17132e; }
 .nv-d .c { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-top: 1.5px dashed #c9c3ea; font-weight: 700; } .nv-d .c i { width: 24px; height: 24px; border: 2.5px solid #593ede; border-radius: 6px; }
-.nv-p { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; } .nv-p section { padding: 8px 10px; border-radius: 10px; background: #eeecff; font-size: .9em; } .nv-p section.r { background: #fbeaed; color: #7c1426; } .nv-p h3 { margin: 0 0 3px !important; font: 800 1.08em/1.2 var(--font) !important; letter-spacing: 0; text-transform: none; color: inherit; } .nv-p h3::after { display: none !important; } .nv-p ul { margin: 0; padding-left: 16px; } .nv-h footer { color: #6d6a86; font-size: 10px; }
+.nv-p { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; } .nv-p section { padding: 8px 10px; border-radius: var(--r-xs); background: #eeecff; font-size: .9em; } .nv-p section.r { background: #fbeaed; color: #7c1426; } .nv-p h3 { margin: 0 0 3px !important; font: 800 1.08em/1.2 var(--font) !important; letter-spacing: 0; text-transform: none; color: inherit; } .nv-p h3::after { display: none !important; } .nv-p ul { margin: 0; padding-left: 16px; } .nv-h footer { color: #6d6a86; font-size: 10px; }
 #nv-hoja { display: none; }
 @media print { body.nv-imprime > *:not(#nv-hoja) { display: none !important; } body.nv-imprime { padding: 0 !important; background: #fff !important; } html:has(> body.nv-imprime) { background: #fff !important; } body.nv-imprime #nv-hoja { display: block !important; } #nv-hoja .nv-h { zoom: .97; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 `;

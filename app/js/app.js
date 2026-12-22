@@ -1,10 +1,10 @@
-import { construirIndice, buscar, evaluar, informeTexto, ORDEN_NIVEL, MOMENTOS, MOMENTO_TXT, HORA_MOMENTO, momentosPorDefecto, ventanaEntrenamiento, loEsencial, ALARMA, sintomasPosibles, SINTOMAS, sesionTipo, objetivoSemanal, rachaSemanas, progresion, planSemana, minutosPorSemana, compararListas, constantesRelevantes, chequeoPrevio, veredictoChequeo, SINTOMAS_ACSM, enfermedadSugerida, cribadoACSM, CRIBADO_TXT, nivelEvidencia, EVIDENCIA, seccionFT, comprobarCaso, zonaIntensidad, impactoPorFarmaco, puntuarSPPB, vivifrailDeSppb, evolucion, textoEvolucion, tipoProducto, unidadPorDia, unidadPorToma, normalizar } from "./engine.js?v=202612221228";
-import { APP_VERSION } from "./version.js?v=202612221228";
-import { picto } from "./pictos.js?v=202612221228";
-import { textoHistoria, prescripcion, listasVistazo, ritmoTexto, filasPlanPaciente } from "./informes.js?v=202612221228";
-import { cargarScript } from "./libs.js?v=202612221228";
-import { t, tEs, aplicarIdioma, detectarIdioma, idioma } from "./i18n.js?v=202612221228";
-import { tC, tL } from "./tr.js?v=202612221228";
+import { construirIndice, buscar, evaluar, informeTexto, ORDEN_NIVEL, MOMENTOS, MOMENTO_TXT, HORA_MOMENTO, momentosPorDefecto, ventanaEntrenamiento, loEsencial, ALARMA, sintomasPosibles, SINTOMAS, sesionTipo, objetivoSemanal, rachaSemanas, progresion, planSemana, minutosPorSemana, compararListas, constantesRelevantes, chequeoPrevio, veredictoChequeo, SINTOMAS_ACSM, enfermedadSugerida, cribadoACSM, CRIBADO_TXT, nivelEvidencia, EVIDENCIA, seccionFT, comprobarCaso, zonaIntensidad, impactoPorFarmaco, puntuarSPPB, vivifrailDeSppb, evolucion, textoEvolucion, tipoProducto, unidadPorDia, unidadPorToma, normalizar } from "./engine.js?v=202612221305";
+import { APP_VERSION } from "./version.js?v=202612221305";
+import { picto } from "./pictos.js?v=202612221305";
+import { textoHistoria, prescripcion, listasVistazo, ritmoTexto, filasPlanPaciente } from "./informes.js?v=202612221305";
+import { cargarScript } from "./libs.js?v=202612221305";
+import { t, tEs, aplicarIdioma, detectarIdioma, idioma } from "./i18n.js?v=202612221305";
+import { tC, tL } from "./tr.js?v=202612221305";
 
 // Si la hoja de estilos aún no ha llegado (los módulos se precargan en paralelo), esperar: así la primera maquetación ya es la definitiva y no hay saltos.
 await new Promise((ok) => { const l = document.querySelector('link[rel="stylesheet"]'); if (!l || l.sheet) ok(); else { l.addEventListener("load", ok, { once: true }); l.addEventListener("error", ok, { once: true }); setTimeout(ok, 4000); } });
@@ -31,13 +31,13 @@ if (navigator.webdriver) document.documentElement.classList.add("pa-quieto"); //
 const medsActivos = () => estado.meds.filter((m) => !m.pausado && !m.libre);
 const medsLibres = () => estado.meds.filter((m) => m.libre);
 /** Módulos que no hacen falta al abrir (se piden la primera vez que se usan y se precargan cuando el navegador está libre). */
-const cargarParser = () => (cargarParser.p ||= import("./parser.js?v=202612221228")); // lector de listas pegadas y PDF: solo al leer una lista
-const cargarOcr = () => (cargarOcr.p ||= import("./ocr.js?v=202612221228")); // lectura de fotos y escaneos
-const cargarSemana = () => (cargarSemana.p ||= import("./semana.js?v=202612221228"));
-const cargarPorque = () => (cargarPorque.p ||= import("./porque.js?v=202612221228"));
-const cargarMov = () => (cargarMov.p ||= import("./movimiento.js?v=202612221228"));
-const cargarAprende = () => (cargarAprende.p ||= import("./aprende.js?v=202612221228"));
-const cargarPruebas = () => (cargarPruebas.p ||= import("./pruebas.js?v=202612221228"));
+const cargarParser = () => (cargarParser.p ||= import("./parser.js?v=202612221305")); // lector de listas pegadas y PDF: solo al leer una lista
+const cargarOcr = () => (cargarOcr.p ||= import("./ocr.js?v=202612221305")); // lectura de fotos y escaneos
+const cargarSemana = () => (cargarSemana.p ||= import("./semana.js?v=202612221305"));
+const cargarPorque = () => (cargarPorque.p ||= import("./porque.js?v=202612221305"));
+const cargarMov = () => (cargarMov.p ||= import("./movimiento.js?v=202612221305"));
+const cargarAprende = () => (cargarAprende.p ||= import("./aprende.js?v=202612221305"));
+const cargarPruebas = () => (cargarPruebas.p ||= import("./pruebas.js?v=202612221305"));
 /** Pruebas de forma física (mejora grande 8): Senior Fitness Test con baremos por edad y sexo. El historial va en el estado (y con cada paciente guardado). */
 function abrirPruebas() {
   const res = datos ? evaluar(datos, medsActivos(), ctxActual()) : null, c = ctxActual(), crib = cribadoACSM(estado.cribado).clave;
@@ -45,7 +45,7 @@ function abrirPruebas() {
   cargarPruebas().then((m) => m.abrir(ctxP)).catch(() => { cargarPruebas.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-pruebas]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirPruebas(); } });
-const cargarMetas = () => (cargarMetas.p ||= import("./metas.js?v=202612221228"));
+const cargarMetas = () => (cargarMetas.p ||= import("./metas.js?v=202612221305"));
 /** Metas de la vida diaria (mejora grande 9): hasta 3, con 4 hitos cada una; el plan las señala en los ejercicios que las trabajan. */
 const METAS_IDS = ["escaleras", "suelo", "compra", "caminar", "nietos", "seguro", "vestirse", "viajar"];
 let metaRecien = null; // la meta que acaba de avanzar (su icono «salta» una vez)
@@ -66,7 +66,7 @@ document.addEventListener("click", (ev) => {
     toast(M.tx("hito_ok", { x: M.POR_ID[id].hitos[k] }), { accion: M.tx("deshacer"), onAccion: () => { estado.metas = antes; guardar(); render(); }, ms: 6000 });
   }).catch(() => { cargarMetas.p = null; });
 });
-const cargarMes = () => (cargarMes.p ||= import("./mes.js?v=202612221228"));
+const cargarMes = () => (cargarMes.p ||= import("./mes.js?v=202612221305"));
 /** Resumen del mes (mejora grande 12): comparado con el mes anterior y con imagen para la familia o el médico. */
 function abrirMes() {
   Promise.all([cargarMes(), cargarMetas(), cargarPruebas(), cargarSemana()]).then(([Mm, M, S, Se]) => {
@@ -78,7 +78,7 @@ function abrirMes() {
   }).catch(() => { cargarMes.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-mes]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirMes(); } });
-const cargarCalor = () => (cargarCalor.p ||= import("./calor.js?v=202612221228"));
+const cargarCalor = () => (cargarCalor.p ||= import("./calor.js?v=202612221305"));
 /** «Hoy hace calor» (mejora grande 10): la persona dice qué tiempo hace (nada de ubicación); se recuerda solo ese día, en este dispositivo. */
 function nivelCalorHoy() { try { const c = JSON.parse(localStorage.getItem("medex.calor") || "null"); return c?.fecha === hoyISO() && Number.isInteger(c.nivel) && c.nivel >= 0 && c.nivel <= 3 ? c.nivel : null; } catch { return null; } }
 function escribirCalor(nivel) { try { localStorage.setItem("medex.calor", JSON.stringify({ fecha: hoyISO(), nivel })); } catch {} }
@@ -102,7 +102,7 @@ document.addEventListener("click", (ev) => {
   escribirCalor(Number(b.dataset.calor)); renderHoy(); vibrar(10);
   $(`.hoy-calor [data-calor="${b.dataset.calor}"]`)?.focus({ preventScroll: true });
 });
-const cargarConstantes = () => (cargarConstantes.p ||= import("./constantes.js?v=202612221228"));
+const cargarConstantes = () => (cargarConstantes.p ||= import("./constantes.js?v=202612221305"));
 /** Mis constantes (mejora grande 13): gráficas de lo anotado en el diario con las franjas de su situación y valores para comentar. */
 function abrirConstantes() {
   const res = datos ? evaluar(datos, medsActivos(), ctxActual()) : null, sen = new Set(res ? res.items.flatMap((it) => [...it.senales]) : []);
@@ -111,7 +111,7 @@ function abrirConstantes() {
     .catch(() => { cargarConstantes.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-constantes]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirConstantes(); } });
-const cargarPastillero = () => (cargarPastillero.p ||= import("./pastillero.js?v=202612221228"));
+const cargarPastillero = () => (cargarPastillero.p ||= import("./pastillero.js?v=202612221305"));
 const ICONO_TIPO = { aerobico: "aerobico", fuerza: "fuerza", fuerza_eq: "fuerza", equilibrio: "equilibrio", descanso: "paseo", paseo: "paseo" };
 /** Mi pastillero (mejora grande 14): las tomas por momentos del día con la ventana de entrenamiento y la hoja de la semana para imprimir. */
 function abrirPastillero() {
@@ -125,11 +125,11 @@ function abrirPastillero() {
     .catch(() => { cargarPastillero.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-pastillero]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirPastillero(); } });
-const cargarDosis = () => (cargarDosis.p ||= import("./dosis.js?v=202612221228"));
+const cargarDosis = () => (cargarDosis.p ||= import("./dosis.js?v=202612221305"));
 /** «¿Cuánto movimiento hace falta?» (mejora grande 4): curvas de dosis y respuesta con su punto del diario. */
 function abrirDosis() { cargarDosis().then((D) => D.abrir({ diario: leerDiario(), edad: estado.edad })).catch(() => { cargarDosis.p = null; toast(t("pq.error"), { ms: 4000 }); }); }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-dosis]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirDosis(); } });
-const cargarSimula = () => (cargarSimula.p ||= import("./simula.js?v=202612221228"));
+const cargarSimula = () => (cargarSimula.p ||= import("./simula.js?v=202612221305"));
 /** «¿Qué cambia si…?» (mejora grande 16): el escenario se calcula en simula.js con el motor que se le pasa; la lista real no se toca. */
 function abrirSimula(quitar = []) {
   const meds = datos ? medsActivos().map((m) => { const ref = indice.porId.get(m.pid); return ref ? { pid: m.pid, nombre: ref.principio.nombre, clase: ref.clase.id, ic: iconoGrupo(ref.clase) } : null; }).filter(Boolean) : [];
@@ -146,7 +146,7 @@ function tileSft() {
   const ult = estado.sft?.hist?.at(-1);
   if (!ult && estado.edad != null && estado.edad < 60) return "";
   const toca = !!ult && Date.now() - ult.f >= SFT_REPETIR * 864e5, d = ult ? new Date(ult.f).toLocaleDateString(idioma(), { day: "numeric", month: "short" }) : "";
-  return `<div class="pruebas-tile${toca ? " toca" : ""}"><span class="sft-ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span><b>${t("sft.tile")}</b><small>${ult ? t(toca ? "sft.tile_toca" : "sft.tile_ult", { d }) : t("sft.tile_nunca")}</small></span><button type="button" class="btn-sec sm" data-pruebas="">${t("sft.abrir")}</button></div>`;
+  return `<div class="pruebas-tile${toca ? " toca" : ""}"><span class="sft-ic-t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span><b>${t("sft.tile")}</b><small>${ult ? t(toca ? "sft.tile_toca" : "sft.tile_ult", { d }) : t("sft.tile_nunca")}</small></span><button type="button" class="btn-sec sm" data-pruebas="">${t("sft.abrir")}</button></div>`;
 }
 /** «Aprende» (mejora grande 2): lecciones de 2 minutos; se recomiendan según los mecanismos de su lista, su edad y si es hipertenso. */
 function abrirAprende(id = null) {
@@ -160,12 +160,12 @@ document.addEventListener("aprende", () => { const n = $(".aprende-tile .apr-n")
 /** Biblioteca de ejercicios (segunda tanda, 4): 45 ejercicios con dibujo y «Cambiar» uno del plan por otro del mismo tipo (js/biblioteca.js).
     Lo cambiado va en localStorage («medex.cambios»); se aplica en cuanto la biblioteca ha cargado (al arrancar, solo si hay cambios). */
 let BIB = null, MOVM = null;
-const cargarBiblio = () => (cargarBiblio.p ||= Promise.all([import("./biblioteca.js?v=202612221228"), cargarMov()]).then(([B, M]) => { BIB = B; MOVM = M; return B; }));
+const cargarBiblio = () => (cargarBiblio.p ||= Promise.all([import("./biblioteca.js?v=202612221305"), cargarMov()]).then(([B, M]) => { BIB = B; MOVM = M; return B; }));
 const hayCambios = () => { try { return (localStorage.getItem("medex.cambios") || "").length > 2; } catch { return false; } };
 /** Programa de 12 semanas (segunda tanda, 3; js/programa.js): fija los minutos de paseo y las series de la semana, y avanza solo con el diario.
     El estado va en localStorage («medex.programa»); el módulo se carga al arrancar solo si hay un programa en marcha. */
 let PRG = null;
-const cargarPrograma = () => (cargarPrograma.p ||= import("./programa.js?v=202612221228").then((m) => { PRG = m; return m; }));
+const cargarPrograma = () => (cargarPrograma.p ||= import("./programa.js?v=202612221305").then((m) => { PRG = m; return m; }));
 const hayPrograma = () => { try { return !!localStorage.getItem("medex.programa"); } catch { return false; } };
 const diasConSesion = () => Object.values(planActual()).filter((x) => x && x !== "descanso");
 /** Semana del programa en vigor (o null). Una vez al día pone el programa al día con el diario y avisa de lo decidido. */
@@ -191,41 +191,41 @@ document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-
 /** Módulos bajo demanda de la segunda tanda (desde la mejora 5): se abren con data-abre="nombre" (y data-arg opcional) y reciben todos
     la misma interfaz de la aplicación, api(). Así cada módulo nuevo solo añade aquí su línea de import y app.js no crece. */
 const MODULOS = {
-  rato: () => import("./rato.js?v=202612221228"), // 5 · «Hoy tengo…»: sesión de 5 a 30 minutos y píldoras de movimiento
-  paseo: () => import("./paseo.js?v=202612221228"), // 6 · paseo guiado con metrónomo, voz, prueba del habla y programa de 8 semanas
-  dolor: () => import("./dolor.js?v=202612221228"), // 7 · «Me duele…»: semáforo del dolor y plan adaptado por zona
-  vuelta: () => import("./vuelta.js?v=202612221228"), // 8 · volver tras un parón, una enfermedad o un ingreso
-  primeros: () => import("./primeros.js?v=202612221228"), // 13 · los primeros 14 días: un paso pequeño cada día
-  cuerpo: () => import("./cuerpo.js?v=202612221228"), // 9 · su medicación en el cuerpo: figura con once zonas
-  preguntas: () => import("./preguntas.js?v=202612221228"), // 11 · mis preguntas para la consulta
-  mitos: () => import("./mitos.js?v=202612221228"), // 12 · mitos sobre medicación y ejercicio
-  cien: () => import("./cien.js?v=202612221228"), // 10 · «De cada 100 personas…»: cajas de datos en números absolutos
-  numeros: () => import("./numeros.js?v=202612221228"), // 17 · números antes de entrenar: adelante, suave u hoy no
-  enfermedad: () => import("./enfermedad.js?v=202612221228"), // 18 · plan para los días de enfermedad (se pacta con el médico)
-  frid: () => import("./frid.js?v=202612221228"), // 14 · panel de caídas y carga anticolinérgica (modo profesional)
-  escalas: () => import("./escalas.js?v=202612221228"), // 15 · escalas rápidas: FRAIL, SARC-F, tres preguntas de caídas y constante vital de actividad
-  receta: () => import("./receta.js?v=202612221228"), // 16 · receta de ejercicio por enfermedad: tabla FITT y lo específico de cada situación
+  rato: () => import("./rato.js?v=202612221305"), // 5 · «Hoy tengo…»: sesión de 5 a 30 minutos y píldoras de movimiento
+  paseo: () => import("./paseo.js?v=202612221305"), // 6 · paseo guiado con metrónomo, voz, prueba del habla y programa de 8 semanas
+  dolor: () => import("./dolor.js?v=202612221305"), // 7 · «Me duele…»: semáforo del dolor y plan adaptado por zona
+  vuelta: () => import("./vuelta.js?v=202612221305"), // 8 · volver tras un parón, una enfermedad o un ingreso
+  primeros: () => import("./primeros.js?v=202612221305"), // 13 · los primeros 14 días: un paso pequeño cada día
+  cuerpo: () => import("./cuerpo.js?v=202612221305"), // 9 · su medicación en el cuerpo: figura con once zonas
+  preguntas: () => import("./preguntas.js?v=202612221305"), // 11 · mis preguntas para la consulta
+  mitos: () => import("./mitos.js?v=202612221305"), // 12 · mitos sobre medicación y ejercicio
+  cien: () => import("./cien.js?v=202612221305"), // 10 · «De cada 100 personas…»: cajas de datos en números absolutos
+  numeros: () => import("./numeros.js?v=202612221305"), // 17 · números antes de entrenar: adelante, suave u hoy no
+  enfermedad: () => import("./enfermedad.js?v=202612221305"), // 18 · plan para los días de enfermedad (se pacta con el médico)
+  frid: () => import("./frid.js?v=202612221305"), // 14 · panel de caídas y carga anticolinérgica (modo profesional)
+  escalas: () => import("./escalas.js?v=202612221305"), // 15 · escalas rápidas: FRAIL, SARC-F, tres preguntas de caídas y constante vital de actividad
+  receta: () => import("./receta.js?v=202612221305"), // 16 · receta de ejercicio por enfermedad: tabla FITT y lo específico de cada situación
   // tercera tanda (v1.4)
-  pregunta: () => import("./pregunta.js?v=202612221228"), // pregunte a su plan: busca en los textos revisados, no redacta
-  sensores: () => import("./sensores.js?v=202612221228"), // equilibrio y velocidad al andar con el acelerómetro
-  camara: () => import("./camara.js?v=202612221228"), // contar levantadas de la silla y flexiones de codo con la cámara, en el dispositivo
-  pulso: () => import("./pulso.js?v=202612221228"), // banda de pulso, tensiómetro y glucómetro por Bluetooth
-  movil: () => import("./movil.js?v=202612221228"), // en su móvil: instalar, recordatorios, copia automática, sonidos y espacio
-  pasar: () => import("./pasar.js?v=202612221228"), // pasar todo a otro móvil con códigos QR que van cambiando
-  recibir: () => import("./recibir.js?v=202612221228"), // lo que llega con «Compartir» desde otra app (lo deja sw.js)
-  cuidador: () => import("./cuidador.js?v=202612221228"), // ayudo a otra persona: qué toca hoy, qué vigilar y resumen para la familia
-  facil: () => import("./facil.js?v=202612221228"), // en pocas palabras: tres frases de lectura fácil por medicamento
-  anio: () => import("./anio.js?v=202612221228"), // su año en movimiento: el diario de doce meses en seis pantallas
-  aspecto: () => import("./aspecto.js?v=202612221228"), // color principal y modo noche según la hora
-  nevera: () => import("./nevera.js?v=202612221228"), // la semana en una hoja para la nevera
-  panel: () => import("./panel.js?v=202612221228"), // panel de la consulta: a quién revisar primero
-  visitas: () => import("./visitas.js?v=202612221228"), // comparar dos visitas del mismo paciente
-  derivacion: () => import("./derivacion.js?v=202612221228"), // hoja de derivación al fisioterapeuta o al entrenador, con QR
-  docente: () => import("./docente.js?v=202612221228"), // casos para enseñar, con los de validación
-  patrones: () => import("./patrones.js?v=202612221228"), // lo que dice su diario: coincidencias en lo anotado
-  salud: () => import("./salud.js?v=202612221228"), // traer sesiones de Salud (iPhone), TCX y GPX
-  traducir: () => import("./traducir.js?v=202612221228"), // lo esencial en otro idioma, con el traductor del navegador
-  cuaderno: () => import("./cuaderno.js?v=202612221228"), // cuaderno para imprimir: portada, semana, ejercicios con fotos en 3D y registro
+  pregunta: () => import("./pregunta.js?v=202612221305"), // pregunte a su plan: busca en los textos revisados, no redacta
+  sensores: () => import("./sensores.js?v=202612221305"), // equilibrio y velocidad al andar con el acelerómetro
+  camara: () => import("./camara.js?v=202612221305"), // contar levantadas de la silla y flexiones de codo con la cámara, en el dispositivo
+  pulso: () => import("./pulso.js?v=202612221305"), // banda de pulso, tensiómetro y glucómetro por Bluetooth
+  movil: () => import("./movil.js?v=202612221305"), // en su móvil: instalar, recordatorios, copia automática, sonidos y espacio
+  pasar: () => import("./pasar.js?v=202612221305"), // pasar todo a otro móvil con códigos QR que van cambiando
+  recibir: () => import("./recibir.js?v=202612221305"), // lo que llega con «Compartir» desde otra app (lo deja sw.js)
+  cuidador: () => import("./cuidador.js?v=202612221305"), // ayudo a otra persona: qué toca hoy, qué vigilar y resumen para la familia
+  facil: () => import("./facil.js?v=202612221305"), // en pocas palabras: tres frases de lectura fácil por medicamento
+  anio: () => import("./anio.js?v=202612221305"), // su año en movimiento: el diario de doce meses en seis pantallas
+  aspecto: () => import("./aspecto.js?v=202612221305"), // color principal y modo noche según la hora
+  nevera: () => import("./nevera.js?v=202612221305"), // la semana en una hoja para la nevera
+  panel: () => import("./panel.js?v=202612221305"), // panel de la consulta: a quién revisar primero
+  visitas: () => import("./visitas.js?v=202612221305"), // comparar dos visitas del mismo paciente
+  derivacion: () => import("./derivacion.js?v=202612221305"), // hoja de derivación al fisioterapeuta o al entrenador, con QR
+  docente: () => import("./docente.js?v=202612221305"), // casos para enseñar, con los de validación
+  patrones: () => import("./patrones.js?v=202612221305"), // lo que dice su diario: coincidencias en lo anotado
+  salud: () => import("./salud.js?v=202612221305"), // traer sesiones de Salud (iPhone), TCX y GPX
+  traducir: () => import("./traducir.js?v=202612221305"), // lo esencial en otro idioma, con el traductor del navegador
+  cuaderno: () => import("./cuaderno.js?v=202612221305"), // cuaderno para imprimir: portada, semana, ejercicios con fotos en 3D y registro
 };
 /** Aviso de instalación de Chrome y Edge: se guarda para «En su móvil». */
 let avisoInst = null; addEventListener("beforeinstallprompt", (e) => { avisoInst = e; });
@@ -305,7 +305,7 @@ function abrirPorque(id) {
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-porque]"); if (b) { ev.preventDefault(); abrirPorque(b.dataset.porque); } });
 /** Centro de herramientas (segunda tanda, 2): todo en una pantalla, con buscador, favoritas y «Para usted hoy» (js/centro.js). */
-const cargarCentro = () => (cargarCentro.p ||= import("./centro.js?v=202612221228"));
+const cargarCentro = () => (cargarCentro.p ||= import("./centro.js?v=202612221305"));
 // Marco común de las ventanas de las herramientas (icono y color de su grupo en la cabecera): lo pone centro.js al abrirse cada una.
 new MutationObserver((ms) => { for (const m of ms) { const d = m.target; if (d.nodeName === "DIALOG" && d.open && d.id && d.dataset.marco !== "0" && d.classList.contains("ficha")) cargarCentro().then((C) => C.decorar?.(d)).catch(() => {}); } }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
 function abrirCentro(foco = false) {
@@ -397,20 +397,29 @@ const icono = (n, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-h
 // ilustraciones de los ejercicios: app/js/pictos.js
 
 /* ---------- iconos por grupo terapéutico (según el código ATC de la clase) ---------- */
-const GRUPO_ICONS = {
-  corazon: "M12 21s-7.5-4.6-9.5-9.3C1.2 8.5 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4C12.3 6.1 13.8 5 15.8 5c3.5 0 5.6 3.5 4.3 6.7C18 16.4 12 21 12 21z",
-  sangre: "M12 2.5s6.5 7 6.5 12a6.5 6.5 0 0 1-13 0c0-5 6.5-12 6.5-12zm0 3.3C10.3 8 7.5 11.8 7.5 14.5a4.5 4.5 0 0 0 9 0c0-2.7-2.8-6.5-4.5-8.7z",
-  azucar: "M4 8l8-4 8 4v9l-8 4-8-4V8zm2 1.3v6.5l5 2.5v-6.5L6 9.3zm12 0-5 2.5v6.5l5-2.5V9.3zM12 6.2 7.6 8.4 12 10.6l4.4-2.2L12 6.2z",
-  cerebro: "M9 3a4 4 0 0 0-4 4 3.5 3.5 0 0 0-1 6.3A3.5 3.5 0 0 0 7 19h1a3 3 0 0 0 4-2.8V5.5A3 3 0 0 0 9 3zm6 0a3 3 0 0 0-3 2.5v10.7A3 3 0 0 0 16 19h1a3.5 3.5 0 0 0 3-5.7A3.5 3.5 0 0 0 19 7a4 4 0 0 0-4-4z",
-  pulmon: "M11 3h2v8.5l2.6-2.6A4.5 4.5 0 0 1 22 12v6a3 3 0 0 1-3 3h-2a4 4 0 0 1-4-4v-6l-1-1-1 1v6a4 4 0 0 1-4 4H5a3 3 0 0 1-3-3v-6a4.5 4.5 0 0 1 6.4-3.1L11 11.5V3z",
-  hueso: "M6.5 3a2.5 2.5 0 0 1 2.4 1.8l6.3 6.3A2.5 2.5 0 1 1 21 14.5a2.5 2.5 0 0 1-3.5 2.3 2.5 2.5 0 0 1-2.3 3.5A2.5 2.5 0 0 1 12.7 18l-6.3-6.3A2.5 2.5 0 1 1 3 7.5a2.5 2.5 0 0 1 3.5-2.3V3z",
-  hormona: "M9 2h6v2h-1v5.2l5.4 9.3A2 2 0 0 1 17.7 22H6.3a2 2 0 0 1-1.7-3.5L10 9.2V4H9V2zm3 9-3.6 6h7.2L12 11z",
-  escudo: "M12 2l8 3v6c0 5-3.4 8.8-8 11-4.6-2.2-8-6-8-11V5l8-3zm0 2.2L6 6.5V11c0 3.9 2.5 7 6 8.9 3.5-1.9 6-5 6-8.9V6.5l-6-2.3z",
-  ojo: "M12 5c5 0 9 3.5 11 7-2 3.5-6 7-11 7S3 15.5 1 12c2-3.5 6-7 11-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z",
-  pastilla: "M8.5 2.5a6 6 0 0 1 4.2 1.8l7 7a6 6 0 1 1-8.5 8.5l-7-7A6 6 0 0 1 8.5 2.5zm0 2a4 4 0 0 0-2.8 6.8l3.2 3.2 5.7-5.7-3.2-3.2A4 4 0 0 0 8.5 4.5z",
-  rinon: "M8 3c3 0 5 2.5 5 6v6c0 3.5-2 6-5 6s-5-2.5-5-6V9c0-3.5 2-6 5-6zm8 0c3 0 5 2.5 5 6v6c0 3.5-2 6-5 6a4.6 4.6 0 0 1-3-1.1V4.1A4.6 4.6 0 0 1 16 3z",
-  hoja: "M20.5 3.5c-8.3 0-14.1 3.4-15.6 9.2-.5 2-.4 3.8.3 5.3L3 20.2 4.4 21.6l2.2-2.2c1.5.7 3.3.8 5.3.3 5.8-1.5 9.2-7.3 8.6-16.2zm-2.1 2.2c-.1 6.5-2.8 10.6-7 11.8-1.1.3-2.1.3-3 .1l5.4-5.4-1.4-1.4-5.4 5.4c-.2-.9-.2-1.9.1-3 1.2-4.3 5.1-7.1 11.3-7.5z",
-  frasco: "M8 2h8v3.5h-1v1c2.3.6 4 2.7 4 5.1V19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7.4c0-2.4 1.7-4.5 4-5.1v-1H8V2zm3 3.5v2.6l-.8.2C8.4 8.7 7 10 7 11.6V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-7.4c0-1.6-1.4-2.9-3.2-3.3l-.8-.2V5.5h-2zM9 12.5h6v4.5H9v-4.5z",
+const GRUPO_ICONS = { // [silueta, detalle]: la silueta va rellena en tono suave y todo lleva el mismo trazo (mejora 917)
+  corazon: ["M12 20.5C7 17 3 13.6 3 9.3A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9 2.3c0 4.3-4 7.7-9 11.2z", "M7 12h2.5l1.5-2.5 2 4.5 1.5-2H17"],
+  sangre: ["M12 3c3.6 4.2 6.2 7.6 6.2 11.2A6.2 6.2 0 0 1 12 20.5a6.2 6.2 0 0 1-6.2-6.3C5.8 10.6 8.4 7.2 12 3z", "M9 14.5a3 3 0 0 0 2.6 2.9"],
+  azucar: ["M12 3.5l7.5 4.1v8.8L12 20.5l-7.5-4.1V7.6z", "M4.5 7.6L12 11.7l7.5-4.1M12 11.7v8.8"],
+  cerebro: ["M12 5.2A3.2 3.2 0 0 0 6.3 7a3.4 3.4 0 0 0-1.8 5.6A3.5 3.5 0 0 0 7.2 18a3 3 0 0 0 4.8.4 3 3 0 0 0 4.8-.4 3.5 3.5 0 0 0 2.7-5.4A3.4 3.4 0 0 0 17.7 7 3.2 3.2 0 0 0 12 5.2z", "M12 5.2v13.2M8.3 10.8c1.3 0 2.2.8 2.2 2.1M15.7 10.8c-1.3 0-2.2.8-2.2 2.1"],
+  pulmon: ["M9.8 9.2v8.3A2.8 2.8 0 0 1 7 20.3H5.8A2.3 2.3 0 0 1 3.5 18C3.5 14 5 10 7.3 8.2c1.3-1 2.5-.3 2.5 1zM14.2 9.2v8.3a2.8 2.8 0 0 0 2.8 2.8h1.2a2.3 2.3 0 0 0 2.3-2.3c0-4-1.5-8-3.8-9.8-1.3-1-2.5-.3-2.5 1z", "M12 3.5V11M12 11l-2.2 1.8M12 11l2.2 1.8"],
+  hueso: ["M8.9 7.5l7.6 7.6a2.3 2.3 0 1 1 2.5 3.4 2.3 2.3 0 1 1-3.9-2l-7.6-7.6a2.3 2.3 0 1 1-2.5-3.4 2.3 2.3 0 1 1 3.9 2z", ""],
+  hormona: ["M12 3.8l5.2 3v6L12 15.8l-5.2-3v-6z", "M12 15.8v4.4M17.2 12.8l3 1.7M6.8 12.8l-3 1.7"],
+  escudo: ["M12 3l7.5 2.8v5.4c0 4.5-3 7.9-7.5 9.8-4.5-1.9-7.5-5.3-7.5-9.8V5.8z", "M9 11.8l2.2 2.2 4-4.2"],
+  ojo: ["M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z", "M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"],
+  pastilla: ["M13.2 4.9a4.2 4.2 0 0 1 5.9 5.9l-8.3 8.3a4.2 4.2 0 0 1-5.9-5.9z", "M9 9.1l5.9 5.9"],
+  rinon: ["M14.5 4C9 3.5 5.5 7.3 5.5 12s3.5 8.5 9 8c2.7-.2 4-2.2 4-4 0-2.3-2.3-2.6-2.3-4s2.3-1.7 2.3-4c0-1.8-1.3-3.8-4-4z", "M16.2 12h-3.7"],
+  hoja: ["M20 4c0 9-3.5 14.5-10 14.5A5.5 5.5 0 0 1 4.8 13C4.8 6.5 12 4.5 20 4z", "M4 20.5c2-4.5 5.5-8 10-10"],
+  frasco: ["M6.5 9.5A2.5 2.5 0 0 1 9 7h6a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 15 21H9a2.5 2.5 0 0 1-2.5-2.5z", "M8.5 3h7v4h-7zM6.5 12.5h11M6.5 17h11"],
+};
+const dosTonos = ([a, b], clase) => `<svg class="${clase}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="a" d="${a}"/>${b ? `<path class="b" d="${b}"/>` : ""}</svg>`;
+/** Iconos de la barra inferior: de contorno, y rellenos en la pestaña activa (mejora 900). */
+const NAV_ICONS = {
+  persona: ["M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6z", ""],
+  pastilla: GRUPO_ICONS.pastilla,
+  informe: ["M6.5 3H14l5 5v11a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M8.5 12.5h7M8.5 16.5H13M14 3v5h5"],
+  plan: ["M5.5 5h13a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M8 3v4M16 3v4M3.5 10.5h17M9 15.2l2.2 2.2 4-4"],
+  rejilla: ["M5.5 4h3A1.5 1.5 0 0 1 10 5.5v3A1.5 1.5 0 0 1 8.5 10h-3A1.5 1.5 0 0 1 4 8.5v-3A1.5 1.5 0 0 1 5.5 4zM15.5 4h3A1.5 1.5 0 0 1 20 5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 14 8.5v-3A1.5 1.5 0 0 1 15.5 4zM5.5 14h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3A1.5 1.5 0 0 1 5.5 14zM15.5 14h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5z", ""],
 };
 /** Grupo (icono) de una clase por su código ATC o su identificador. */
 function grupoClase(clase) {
@@ -430,7 +439,7 @@ function grupoClase(clase) {
   if (/^G04|^G0?2/.test(atc) || /urinari|urolog|pde5|desmopres/.test(id)) return "rinon";
   return "pastilla";
 }
-const iconoGrupo = (clase) => `<svg class="ic-grupo g-${grupoClase(clase)}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${GRUPO_ICONS[grupoClase(clase)]}"/></svg>`;
+const iconoGrupo = (clase) => dosTonos(GRUPO_ICONS[grupoClase(clase)], `ic-grupo g-${grupoClase(clase)}`);
 /** Mejora 237: el nombre del grupo no se repite cuando es el mismo que el del producto (Metformina · Metformina, Hipérico · Hipérico). */
 const grupoVisible = (p, c) => (normalizar(c.nombre) === normalizar(p.nombre) ? "" : c.nombre);
 /** Etiqueta «Suplemento» / «Planta» delante del grupo, para distinguirlos de los medicamentos. */
@@ -440,7 +449,7 @@ function ponerIconos() {
   for (const [id, n] of Object.entries(mapa)) { const b = document.getElementById(id); if (b && !b.querySelector("svg")) b.insertAdjacentHTML("afterbegin", icono(n)); }
   for (const b of $$(".tabs [role=tab]")) if (!b.querySelector("svg") && ICONS[b.dataset.tab]) b.insertAdjacentHTML("afterbegin", icono(b.dataset.tab));
   for (const [id, n] of Object.entries({ "btn-qr": "qr", "btn-exportar": "guardar", "btn-importar-listas": "abrir", "btn-anadir": "pegar", "btn-primero": "buscar", "btn-buscar-nombre": "buscar", "btn-barras": "barras", "btn-ver-mi-plan": "plan", "btn-ir-descargas": "pdf", "btn-compartir": "compartir", "btn-glosario": "ayuda" })) { const b = document.getElementById(id); if (b && !b.querySelector("svg")) b.insertAdjacentHTML("afterbegin", icono(n)); }
-  for (const b of $$("#barra-inferior button")) if (!b.querySelector("svg")) b.insertAdjacentHTML("afterbegin", icono(b.dataset.ic === "plan" ? "plan" : b.dataset.ic));
+  for (const b of $$("#barra-inferior button")) if (!b.querySelector("svg")) b.insertAdjacentHTML("afterbegin", dosTonos(NAV_ICONS[b.dataset.ic], "ic-nav"));
   // mejoras visuales 181-230: todo el menú «Más», los documentos, compartir y los dos modos con su icono
   const mas = { "#btn-glosario": "libro", '.menu-lista a[href="guia.html"]': "guia", '.menu-lista a[href="presentacion.html"]': "pastilla", '.menu-lista a[href="novedades.html"]': "estrella", ".menu-lista .btn-sugerencia": "bocadillo", '.menu-lista a[href="acerca.html"]': "info", '.menu-lista a[href="legal.html"]': "legal",
     "#btn-pdf-medico": "estetoscopio", "#btn-pdf-paciente": "persona", "#btn-pdf-entrenador": "fuerza", "#btn-pdf-tarjeta": "informe",
@@ -547,12 +556,13 @@ async function cargar() {
   const [kb, ddiCurado] = await Promise.all([cargarJson("kb.json"), cargarJson("ddi_curated.json")]);
   if (!kb) { $("#kb-version").textContent = t("kb.error"); $("#kb-version").classList.add("error"); return; }
   // con la interfaz en inglés, el contenido clínico también (traducción sin revisar; si falla, se queda en español)
-  let en = null; if (idioma() === "en") try { en = await (await import("./contenido.js?v=202612221228")).aplicar(kb, ddiCurado); repintarSintomasCribado(); } catch {}
+  let en = null; if (idioma() === "en") try { en = await (await import("./contenido.js?v=202612221305")).aplicar(kb, ddiCurado); repintarSintomasCribado(); } catch {}
   datos = { kb, ddiCurado: ddiCurado || { interacciones: [] }, ddi: { pares: [] }, fichas: {}, en };
   indice = construirIndice(kb, []);
   datos.indice = indice;
   // Fase 2, en segundo plano y cuando el hilo principal esté libre: nomenclátor (1 MB), DDInter y fichas; se reconstruye el índice sin interrumpir
   const enIdle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 800));
+  enIdle(() => import("./capa.js?v=202612221305").then((C) => C.iniciar({ MOV, toast, t, irTab: (x) => { estado.tab = x; render(); }, tab: () => estado.tab, textoCompartir, icono, compartir: () => $("#btn-whatsapp") }), () => {})); // mejoras 881-1030: gestos y todo lo que no hace falta para pintar
   new Promise((ok) => enIdle(ok)).then(() => Promise.all([cargarJson("marcas.json"), cargarJson("ddi.json"), cargarJson("fichas.json")])).then(([marcas, ddi, fichas]) => {
     if (ddi) datos.ddi = ddi;
     if (fichas) datos.fichas = fichas;
@@ -582,7 +592,7 @@ async function cargar() {
   const he = location.hash.match(/^#(farmaco|abre)=([a-z0-9_]+)(?::([a-z0-9_]+))?$/);
   if (he) { history.replaceState(null, "", location.pathname); setTimeout(() => { if (he[1] === "farmaco") { if (indice.porId.has(he[2])) api().verFicha(he[2]); } else if (MODULOS[he[2]]) abrirModulo(he[2], he[3] || null); }, 300); }
   // primera visita sin lista: recorrido guiado sobre los elementos reales
-  try { if (localStorage.getItem("medex.guia") !== "1" && !estado.meds.length && !h && !he) setTimeout(iniciarTour, 400); } catch {}
+  try { if (localStorage.getItem("medex.guia") !== "1" && !estado.meds.length && !h && !he) setTimeout(() => iniciarTour(true), 400); } catch {}
 }
 
 /* ---------- persistencia local (solo en este navegador) ---------- */
@@ -624,6 +634,7 @@ function aplicarModo() {
   document.body.dataset.modo = estado.modo;
   aplicarConsulta();
   $$(".modo button").forEach((b) => b.setAttribute("aria-checked", b.dataset.modo === estado.modo));
+  $("#chip-modo span").textContent = t(estado.modo === "paciente" ? "modo.paciente" : "modo.badge"); // 892
   const conIcono = (el, txt) => { const b = el.querySelector(":scope > b"); if (b) { b.textContent = txt; return; } const svg = el.querySelector(":scope > svg"); el.textContent = txt; if (svg) el.prepend(svg); };
   conIcono($("#btn-pdf-medico"), estado.modo === "paciente" ? t("desc.medico") : t("desc.medico.pro"));
   conIcono($("#btn-pdf-paciente"), estado.modo === "paciente" ? t("desc.paciente.pac") : t("desc.paciente.pro"));
@@ -641,8 +652,7 @@ function aplicarLetra(n) {
 $("#btn-letra").addEventListener("click", () => { const n = aplicarLetra((Number(localStorage.getItem("medex.letra")) || 0) + 1 > 2 ? 0 : (Number(localStorage.getItem("medex.letra")) || 0) + 1); toast(t("letra." + n), { ms: 1800 }); });
 // cabecera compacta y guía de 3 pasos: solo la primera visita se muestra todo
 try {
-  if (localStorage.getItem("medex.visto") === "1") document.documentElement.classList.add("retorno");
-  else localStorage.setItem("medex.visto", "1");
+  localStorage.setItem("medex.visto", "1"); // la clase «retorno» (segunda visita) la pone el guion en línea de index.html
 } catch {}
 try { aplicarLetra(localStorage.getItem("medex.letra") || 0); } catch { aplicarLetra(0); }
 // menú «Más»: se cierra al elegir una opción o al pulsar fuera
@@ -1102,7 +1112,7 @@ const normalizarTxt = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]
 /* ---------- Resúmenes en PDF ---------- */
 // El maquetador de PDF (60 KB) se descarga solo la primera vez que se pide un documento.
 let modPdf = null;
-const cargarPdf = () => (modPdf ??= import("./pdf.js?v=202612221228").catch((e) => { modPdf = null; throw e; }));
+const cargarPdf = () => (modPdf ??= import("./pdf.js?v=202612221305").catch((e) => { modPdf = null; throw e; }));
 async function descargarPdf(tipo) {
   const btn = { medico: $("#btn-pdf-medico"), paciente: $("#btn-pdf-paciente"), entrenador: $("#btn-pdf-entrenador"), tarjeta: $("#btn-pdf-tarjeta") }[tipo];
   btn.disabled = true; btn.setAttribute("aria-busy", "true"); toast(t("pdf.generando"), { ms: 20000 });
@@ -1207,8 +1217,8 @@ function pintarConexion() {
 window.addEventListener("offline", pintarConexion);
 window.addEventListener("online", () => { pintarConexion(); toast(t("conexion.on"), { ms: 3000 }); });
 pintarConexion();
-$("#esencial").addEventListener("click", (ev) => { if (ev.target.closest("#btn-escuchar")) escuchar(); });
-$("#btn-como").addEventListener("click", () => iniciarTour());
+$("#esencial").addEventListener("click", (ev) => { if (ev.target.closest("#btn-escuchar")) escuchar(); if (ev.target.closest("[data-historia]")) import("./historia.js?v=202612221305").then((H) => H.abrir({ cerrar: t("ficha.cerrar") }), () => toast(t("pq.error"), { ms: 4000 })); }); // 915
+for (const b of $$("#btn-como, [data-como]")) b.addEventListener("click", () => { document.documentElement.classList.remove("retorno"); colocarHoy(); iniciarTour(); });
 // barra inferior (móvil): lleva al informe o, estando en él, de vuelta a la medicación
 let enInforme = false;
 const desplazar = (el) => el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -1297,7 +1307,7 @@ $("#btn-tema").addEventListener("click", (ev) => {
   vt.finished.finally(() => raiz.classList.remove("vt-tema"));
 });
 try { aplicarTema(localStorage.getItem("medex.tema") || "auto"); } catch { aplicarTema("auto"); }
-try { if (localStorage.getItem("medex.acento") || localStorage.getItem("medex.temahora")) import("./aspecto.js?v=202612221228").then((m) => m.aplica(), () => {}); } catch {}
+try { if (localStorage.getItem("medex.acento") || localStorage.getItem("medex.temahora")) import("./aspecto.js?v=202612221305").then((m) => m.aplica(), () => {}); } catch {}
 
 $("#btn-historia").addEventListener("click", async () => {
   const ctx = { ...ctxActual(), ventana: ventanaEntrenamiento(indice, medsActivos(), estado.horas), diario: leerDiario(), prescriptor: prescriptorActual(), prescrito: estado.prescrito, appVersion: APP_VERSION, libres: medsLibres().map((m) => m.nombre + (m.dosis != null ? ` ${m.dosis} mg` : "")) };
@@ -1438,6 +1448,7 @@ function datosHoy() {
   return { plan, franja, ses, cuidados, hecho };
 }
 const listaCuidados = (ids, clase) => ids.length ? `<ul class="${clase}">${ids.map((id) => `<li><span>${t("cuid." + id)}</span><button type="button" class="pq-mini" data-porque="${id}" aria-label="${t("pq.titulo")} ${t("pq.b." + id)}">${t("pq.titulo")}</button></li>`).join("")}</ul>` : "";
+const imgHoy = (tipo) => `assets/img/${{ aerobico: "plan-aerobico", fuerza: "plan-fuerza", fuerza_eq: "plan-equilibrio" }[tipo] || "plan-paseo"}.webp`;
 /** Lo de hoy para leerlo en voz alta. */
 function lecturaHoy(d) {
   if (!d.ses) return t("sen.lectura_descanso");
@@ -1466,9 +1477,8 @@ function renderSencillo() {
     box.innerHTML = `${cab}<h2 id="sen-tit">${t("sen.sin_meds")}</h2><button type="button" class="btn sen-empezar" data-sen-salir>${t("sen.ir")}</button>`;
   } else {
     const d = datosHoy();
-    const img = { aerobico: "plan-aerobico", fuerza: "plan-fuerza", fuerza_eq: "plan-equilibrio" }[d.plan.tipo] || "plan-paseo";
     box.innerHTML = `${cab}
-      <img class="sen-img" src="assets/img/${img}.webp" alt="" width="960" height="480" decoding="async">
+      <img class="sen-img" src="${imgHoy(d.plan.tipo)}" alt="" width="960" height="480" decoding="async">
       <h2 id="sen-tit">${d.ses ? `${t("sen.toca")}: <b>${d.plan.etiqueta}</b>` : t("sen.descanso")}</h2>
       <p class="sen-dur">${d.ses ? `${t("sen.dur", { m: d.ses.min })}${d.franja ? ` · ${t("sen.mejor", { f: d.franja })}` : ""}` : t("plan.descanso_txt")}</p>
       ${d.hecho ? `<p class="sen-hecho-ok"><span aria-hidden="true">✓</span> ${t("sen.hecho_ok", { m: d.hecho })}</p>` : ""}
@@ -1496,6 +1506,16 @@ $("#btn-sencillo")?.addEventListener("click", () => { $("#menu-mas").open = fals
 let diarioAbierto = false;
 /** Palabras bajo la barra de esfuerzo (mejora 209): el número solo no dice nada a quien no conoce la escala. */
 const escalaRpe = () => `<span class="rpe-escala" aria-hidden="true"><span>${t("rpe.suave")}</span><span>${t("rpe.moderado")}</span><span>${t("rpe.duro")}</span></span>`;
+/** Mejora 883: en el móvil y a partir de la segunda visita, lo primero de la página es «Hoy» (con el veredicto en una línea que lleva al informe). */
+let veredictoHoy = null;
+const estrecha = matchMedia("(max-width: 959px)");
+function colocarHoy() {
+  const h = $("#hoy"), arriba = estrecha.matches && estado.modo === "paciente" && document.documentElement.classList.contains("retorno");
+  if (arriba === h.classList.contains("arriba")) return;
+  h.classList.toggle("arriba", arriba);
+  if (arriba) $("main.contenedor").prepend(h); else $("#completitud").after(h);
+}
+estrecha.addEventListener("change", colocarHoy);
 function renderHoy() {
   const box = $("#hoy"); if (!box) return;
   const diario = leerDiario();
@@ -1503,12 +1523,15 @@ function renderHoy() {
   const semana = diario.filter((x) => (Date.now() - new Date(x.fecha + "T12:00")) / 864e5 <= 6);
   const nSem = semana.length, minSem = semana.reduce((n, x) => n + (x.min || 0), 0);
   const ultimas = [...diario].reverse().slice(0, 4);
+  const dh = datosHoy();
   box.innerHTML = `
-    <div class="hoy-cab">
-      <div><small>${t("hoy.titulo")}</small><h3>${plan.etiqueta}${franja ? ` <span class="hoy-franja">${t("hoy.mejor", { f: franja })}</span>` : ""}</h3></div>
-      <div class="hoy-botones"><button type="button" class="btn sm" id="btn-empezar-hoy"${plan.tipo === "descanso" ? " hidden" : ""}>${t("plan.empezar")}</button><button type="button" class="btn-sec sm" id="btn-registrar">${diarioAbierto ? t("ficha.cerrar") : t("hoy.registrar")}</button><button type="button" class="btn-sec sm" id="btn-ver-plan">${t("plan.ver")}</button></div>
+    <div class="hoy-cab t-${plan.tipo}">
+      <img class="hoy-img" src="${imgHoy(plan.tipo)}" alt="" width="960" height="480" decoding="async">
+      <div><small>${t("hoy.titulo")}</small><h3>${plan.etiqueta}</h3>${dh.ses || franja ? `<p class="hoy-datos">${dh.ses ? `<span class="hoy-min">${dh.ses.min} min</span>` : ""}${franja ? `<span class="hoy-franja">${t("hoy.mejor", { f: franja })}</span>` : ""}</p>` : ""}</div>
+      <div class="hoy-botones"><button type="button" class="btn" id="btn-empezar-hoy"${plan.tipo === "descanso" ? " hidden" : ""}>${icono("fuerza")} ${t("plan.empezar")}</button><button type="button" class="btn-sec sm" id="btn-registrar">${diarioAbierto ? t("ficha.cerrar") : t("hoy.registrar")}</button><button type="button" class="btn-sec sm" id="btn-ver-plan">${t("plan.ver")}</button></div>
     </div>
-    ${(() => { const c = datosHoy().cuidados; return c.length ? `<div class="hoy-cuid"><small>${t("hoy.cuidado")}</small>${listaCuidados(c, "hoy-cuidados")}</div>` : ""; })()}
+    ${veredictoHoy ? `<a class="hoy-ver ${veredictoHoy[0]}" href="#veredicto"><span>${veredictoHoy[1]}</span></a>` : ""}
+    ${dh.cuidados.length ? `<div class="hoy-cuid"><small>${t("hoy.cuidado")}</small>${listaCuidados(dh.cuidados, "hoy-cuidados")}</div>` : ""}
     ${filaCalor()}${bandaPrimeros(diario)}
     <div class="hoy-semana">${barrasSemana(diario)}<div class="hoy-resumen"><b>${nSem}</b> ${t("hoy.sesiones")} · <b>${minSem}</b> min ${t("hoy.esta_semana")}</div></div>
     <p class="hoy-sencillo"><button type="button" class="btn-sec sm" id="btn-sencillo-hoy">${icono("ojo")} ${t("hoy.sencillo")}</button></p>
@@ -1576,7 +1599,7 @@ function editarEnSitio(li, m, it) {
 function datosRellenos() { return !!(estado.edad || estado.condiciones.length || estado.caidas || estado.fcReposo || Object.values(estado.pac).some(Boolean) || Object.values(estado.pro).some((v) => v != null && v !== "")); }
 let pasoActual = 1;
 function pintarPasos() {
-  const p1 = datosRellenos(), p2 = estado.meds.filter((m) => !m.libre).length > 0, p3 = p2 && (enInforme || estado.informeVisto);
+  const p1 = datosRellenos(), p2 = estado.meds.filter((m) => !m.libre).length > 0, p3 = p2 && (enInforme || estado.informeVisto || $("#hoy").classList.contains("arriba"));
   pasoActual = !p1 ? 1 : !p2 ? 2 : !p3 ? 3 : 0;
   const pasos = [[p1, t("pasos.1")], [p2, t("pasos.2")], [p3, t("pasos.3")]];
   $("#recorrido-pasos").innerHTML = pasos.map(([ok, txt], i) => `<li class="paso${ok ? " hecho" : ""}${pasoActual === i + 1 ? " actual" : ""}"${pasoActual === i + 1 ? ' aria-current="step"' : ""}><b>${ok ? "✓" : i + 1}</b><span>${txt}</span></li>`).join("");
@@ -1610,7 +1633,7 @@ $("#btn-ver-enlace")?.addEventListener("click", async () => {
 });
 
 /* ---------- v1.0: estadísticas y exportación de la consulta (pacientes guardados en este dispositivo); el cálculo va en consulta.js, bajo demanda ---------- */
-const cargarConsulta = () => (cargarConsulta.p ||= import("./consulta.js?v=202612221228"));
+const cargarConsulta = () => (cargarConsulta.p ||= import("./consulta.js?v=202612221305"));
 function abrirEstadisticas() {
   const evaluarE = (e) => ({ ctx: ctxDe({ ...estado, ...e, condiciones: e.condiciones || [], pac: e.pac || {}, pro: e.pro || {} }), res: evaluarEstado(e), crib: cribadoACSM(sanearCribado(e.cribado)) });
   cargarConsulta().then((C) => C.abrir({ perfiles: leerPerfiles(), evaluar: evaluarE, sit: (c) => ETIQUETAS_CTX[c] || t("sit." + c), senales: datos.kb.senales, crib: (k) => t("crib.chip." + k), version: APP_VERSION, kbVersion: datos.kb.version, descargar: descargarTexto, toast, hoy: hoyISO() }))
@@ -1669,7 +1692,7 @@ function pintarAvisoKb() {
 }
 $("#kbcambios-cerrar")?.addEventListener("click", () => $("#kbcambios").close());
 
-const cargarBeneficios = () => (cargarBeneficios.p ||= import("./beneficios.js?v=202612221228"));
+const cargarBeneficios = () => (cargarBeneficios.p ||= import("./beneficios.js?v=202612221305"));
 /** «Lo que el ejercicio hace por usted» (mejora grande 3): cifras de revisiones para lo marcado; el contenido va en beneficios.js. */
 function seccionBeneficios() {
   const ctx = ctxActual(), sec = seccion(t("ben.titulo"), { clave: "beneficios", resumen: "…" }), cuerpo = sec.querySelector(".cuerpo-sec");
@@ -1677,7 +1700,7 @@ function seccionBeneficios() {
     .catch(() => { cargarBeneficios.p = null; sec.remove(); });
   return sec;
 }
-const cargarHabitos = () => (cargarHabitos.p ||= import("./habitos.js?v=202612221228"));
+const cargarHabitos = () => (cargarHabitos.p ||= import("./habitos.js?v=202612221305"));
 function irHabitos() { const d = $("#bloque-habitos"); if (!d) return; d.open = true; desplazar(d); setTimeout(() => d.querySelector("input:checked, input")?.focus({ preventScroll: true }), 400); }
 /** «Alcohol, tabaco y café con su medicación» (mejora grande 5): abierta si alguna respuesta tiene algo que cruzar. */
 function seccionHabitos(res) {
@@ -1689,7 +1712,7 @@ function seccionHabitos(res) {
   }).catch(() => { cargarHabitos.p = null; sec.remove(); });
   return sec;
 }
-const cargarConversa = () => (cargarConversa.p ||= import("./conversa.js?v=202612221228"));
+const cargarConversa = () => (cargarConversa.p ||= import("./conversa.js?v=202612221305"));
 /** «Guía de conversación» (mejora grande 15, modo profesional): reúne lo que la guía adapta y la abre. */
 async function abrirConversa() {
   const ctx = ctxActual(), res = evaluar(datos, medsActivos(), ctx), M = estado.metas?.ids?.length ? await cargarMetas() : null;
@@ -1741,7 +1764,7 @@ function renderVistazo(res, ctx) {
   cont.innerHTML = `
     <section class="vistazo" aria-labelledby="vistazo-t">
       <h3 id="vistazo-t">${t("vistazo.titulo")}</h3>
-      <div class="semaforo">${col("info", t("vistazo.puede"), puede)}${col("precaucion", t("vistazo.cuidado"), cuidado)}${col("alerta", t("vistazo.evite"), evite)}</div>
+      <div class="semaforo" tabindex="0" role="group" aria-labelledby="vistazo-t">${col("info", t("vistazo.puede"), puede)}${col("precaucion", t("vistazo.cuidado"), cuidado)}${col("alerta", t("vistazo.evite"), evite)}</div>
       <h4 class="vistazo-plan-t">${t("vistazo.plan")}</h4>
       <table class="tabla-plan"><thead><tr><th scope="col"><span class="sr-only">Tipo</span></th><th scope="col">${t("vistazo.veces")}</th><th scope="col">${t("vistazo.cuanto")}</th><th scope="col">${t("vistazo.como")}</th></tr></thead>
       <tbody>${filas.map(([k, a, b, c]) => `<tr><th scope="row">${t("vistazo." + k)}</th><td data-l="${t("vistazo.veces")}">${a}</td><td data-l="${t("vistazo.cuanto")}">${b}</td><td data-l="${t("vistazo.como")}">${glosar(c)}</td></tr>`).join("")}</tbody></table>
@@ -1794,39 +1817,6 @@ function latirSiCambia(el, valor) {
   el.textContent = nuevo;
   if (antes !== nuevo && nuevo && antes !== "" && MOV.ok()) { el.classList.remove("late"); void el.offsetWidth; el.classList.add("late"); }
 }
-/** Mejora 418: luz que sigue al ratón sobre las tarjetas (solo con ratón; no se mueve sola). */
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const SEL = "details.farmaco, .btn-doc, #lista-meds li:not(.libre):not(.pausado):not(.combo-cab), .completitud, .vistazo, .tile, .veredicto, .hoy, .hoja-opciones button";
-  let ev = null, raf = 0, previo = null;
-  document.addEventListener("pointermove", (e) => {
-    ev = e; if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      const el = MOV.ok() ? ev.target.closest?.(SEL) : null;
-      if (previo && previo !== el) previo.classList.remove("con-luz"); // la luz se apaga despacio donde estaba el ratón
-      previo = el; if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${Math.round(ev.clientX - r.left)}px`); el.style.setProperty("--my", `${Math.round(ev.clientY - r.top)}px`); el.classList.add("con-luz");
-      // mejora 543: posición relativa (0 a 1) para inclinar documentos y opciones hacia el puntero
-      el.style.setProperty("--px", ((ev.clientX - r.left) / r.width).toFixed(2)); el.style.setProperty("--py", ((ev.clientY - r.top) / r.height).toFixed(2));
-    });
-  }, { passive: true });
-}
-/** Mejora 542: onda que sale del punto donde se pulsa (botones secundarios, chips, pestañas y menú). */
-document.addEventListener("pointerdown", (e) => {
-  if (!MOV.ok()) return;
-  const el = e.target.closest?.(".btn-sec, .chip-btn, .tabs button, .menu-lista [role=menuitem]");
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty("--ox", `${Math.round(e.clientX - r.left)}px`); el.style.setProperty("--oy", `${Math.round(e.clientY - r.top)}px`);
-  // con la API de animaciones (no toca la propiedad animation, así no se reinician las entradas del botón)
-  ondas.get(el)?.cancel(); el.classList.add("onda");
-  const a = el.animate?.([{ "--onda": "0px", "--onda-a": 1 }, { "--onda": "180px", "--onda-a": 0 }], { duration: 600, easing: "ease-out" });
-  if (!a) { el.classList.remove("onda"); return; }
-  ondas.set(el, a); a.onfinish = () => { el.classList.remove("onda"); ondas.delete(el); };
-}, { passive: true });
-const ondas = new WeakMap();
-
 /** Difuminado en los bordes de una fila que se desplaza en horizontal (pestañas, tira de días): indica que hay más. */
 function bordesDesplazables(el) {
   if (!el) return;
@@ -1862,7 +1852,7 @@ function render() {
     if (m.libre) {
       li.classList.add("libre");
       li.innerHTML = `
-        <div class="med-nombre"><svg class="ic-grupo g-libre" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${GRUPO_ICONS.pastilla}"/></svg><div><strong>${m.nombre}</strong><small>${t("libre.sin_info")}</small></div></div>
+        <div class="med-nombre">${dosTonos(GRUPO_ICONS.pastilla, "ic-grupo g-libre")}<div><strong>${m.nombre}</strong><small>${t("libre.sin_info")}</small></div></div>
         <div class="med-dosis">${m.dosis != null ? `${m.dosis.toLocaleString("es-ES")} mg${m.tomas > 1 ? tL` × ${m.tomas}/día` : ""}` : t("lista.sin_dosis")}</div>
         <div class="med-acciones"><button type="button" class="pausar" title="${t("pegar.avisar")}" aria-label="${t("pegar.avisar")} ${m.nombre}">${icono("correo")}</button><button type="button" class="quitar" aria-label="${t("lista.quitar")} ${m.nombre}">×</button></div>`;
       li.querySelector(".pausar").addEventListener("click", () => window.open(urlSugerencia({ lista: "No reconocido: " + m.nombre }), "_blank", "noopener"));
@@ -1916,6 +1906,7 @@ function render() {
   }
   $("#informe").hidden = res.items.length === 0;
   $("#solo-libres").hidden = !(res.items.length === 0 && medsLibres().length);
+  $("#hoy").hidden = !res.items.length; colocarHoy();
   if (!res.items.length) { $("#barra-inferior").hidden = $("#completitud").hidden = true; $("#esencial").innerHTML = ""; $("#indice-informe").hidden = true; renderCribado(res); pintarReeval(); pintarSppbEstado(); $("#btn-barras").hidden = !barrasDisponible(); return; }
 
   // chips de contexto derivado
@@ -1936,7 +1927,8 @@ function render() {
   const crib = cribadoActual(res);
   renderCribado(res); pintarReeval(); pintarSppbEstado();
   $("#btn-barras").hidden = !barrasDisponible();
-  $("#veredicto").className = "veredicto " + (nA || mayores ? "v-alerta" : nP ? "v-precaucion" : "v-ok");
+  veredictoHoy = [nA || mayores ? "v-alerta" : nP ? "v-precaucion" : "v-ok", veredicto];
+  $("#veredicto").className = "veredicto " + veredictoHoy[0];
   $("#veredicto").innerHTML = `<p>${veredicto}</p>${crib.clave !== "sin_datos" ? `<p class="veredicto-crib crib-${crib.nivel}"><b>${t("crib.chip." + crib.clave)}:</b> ${crib.texto} <small>(${t("crib.fuente")})</small></p>` : `<p class="veredicto-crib crib-pendiente"><button type="button" class="btn-sec sm" id="btn-ir-cribado">${t("crib.pendiente")}</button></p>`}`;
   $("#btn-ir-cribado")?.addEventListener("click", () => { const d = $("#bloque-cribado"); d.open = true; d.scrollIntoView({ block: "center" }); });
   $("#indice-informe").hidden = false;
@@ -1946,7 +1938,7 @@ function render() {
   if (crib.nivel !== "info" && crib.clave !== "sin_datos") esencial.unshift({ nivel: crib.nivel, titulo: t("crib.chip." + crib.clave), texto: crib.texto });
   $("#esencial").innerHTML = (esencial.length ? `
     <section class="esencial">
-      <div class="esencial-cab"><h3>${t("esencial.titulo")}</h3>${"speechSynthesis" in window ? `<button type="button" class="btn-sec sm" id="btn-escuchar">${icono(hablando ? "parar" : "escuchar")} ${hablando ? t("escuchar.parar") : t("escuchar")}</button>` : ""}</div>
+      <div class="esencial-cab"><h3>${t("esencial.titulo")}</h3><span>${esencial.length > 1 ? `<button type="button" class="btn-sec sm" data-historia>${t("historia.btn")}</button>` : ""}${"speechSynthesis" in window ? `<button type="button" class="btn-sec sm" id="btn-escuchar">${icono(hablando ? "parar" : "escuchar")} ${hablando ? t("escuchar.parar") : t("escuchar")}</button>` : ""}</span></div>
       <ol>${esencial.map((p) => `<li class="nivel-${p.nivel}"><span class="punto"></span><span><b>${p.titulo}.</b> ${glosar(p.texto)}</span></li>`).join("")}</ol>
       <p class="esencial-nota">${t("esencial.nota")}</p>
       <p style="margin:8px 0 0"><button type="button" class="btn-sec sm" data-abre="facil">${t("facil.btn")}</button></p>
@@ -2004,13 +1996,13 @@ function render() {
 }
 
 /** Sección plegable del informe. `clave` recuerda si el usuario la abrió o cerró. */
-function seccion(titulo, { abierta = true, clave, resumen = "" } = {}) {
+function seccion(titulo, { abierta = true, clave, resumen = "", iconos } = {}) {
   const sec = document.createElement("details");
-  sec.className = "seccion";
+  sec.className = "seccion" + (iconos ? " con-ic" : "");
   if (clave && estado.secciones?.[clave] != null) abierta = estado.secciones[clave];
   if (abierta) sec.open = true;
   if (clave) sec.dataset.sec = clave.replace(/^.*:/, ""); // icono de la cabecera según el tipo (avisos, info, combinadas, perfil, impacto)
-  sec.innerHTML = `<summary><h3>${titulo}</h3>${resumen ? `<span class="resumen-sec">${resumen}</span>` : ""}<span class="flecha" aria-hidden="true">⌄</span></summary><div class="cuerpo-sec"></div>`;
+  sec.innerHTML = `<summary><h3>${titulo}</h3>${resumen ? `<span class="resumen-sec">${resumen}</span>` : ""}${iconos ? `<span class="fila-ic" aria-hidden="true">${iconos.slice(0, 7).join("")}</span>` : ""}<span class="flecha" aria-hidden="true">⌄</span></summary><div class="cuerpo-sec"></div>`;
   if (clave) sec.addEventListener("toggle", () => { (estado.secciones ||= {})[clave] = sec.open; });
   return sec;
 }
@@ -2039,7 +2031,7 @@ function renderAmbito(cont, grupos, titulo, amb) {
     pintar(seccion(titulo ? `${titulo}: ${t("inf.con_avisos")}` : t("inf.con_avisos"), { clave: (amb || "general") + ":avisos", resumen: `${t("inf.n_farmacos", { n: conAvisos.length })} · ${resumenNiveles(a, p, 0)}` }), conAvisos, true);
   }
   if (soloInfo.length) {
-    pintar(seccion(titulo ? `${titulo}: ${t("inf.solo_info")}` : t("inf.sin_precauciones"), { abierta: !conAvisos.length, clave: (amb || "general") + ":info", resumen: `${t("inf.n_farmacos", { n: soloInfo.length })} · ${resumenNiveles(0, 0, soloInfo.reduce((n, g) => n + g.reglas.length, 0))}` }), soloInfo, false);
+    pintar(seccion(titulo ? `${titulo}: ${t("inf.solo_info")}` : t("inf.sin_precauciones"), { abierta: !conAvisos.length, clave: (amb || "general") + ":info", resumen: `${t("inf.n_farmacos", { n: soloInfo.length })} · ${resumenNiveles(0, 0, soloInfo.reduce((n, g) => n + g.reglas.length, 0))}`, iconos: soloInfo.map((g) => iconoGrupo(g.item.clase)) }), soloInfo, false);
   }
 }
 
@@ -2076,7 +2068,7 @@ function tarjetaFarmaco(g, amb, abierta) {
         <div class="cuerpo">
           ${amb ? "" : `<p class="resumen-clase">${it.clase.resumen}</p>`}
           ${it.principio.sintetico && !amb ? `<p class="resumen-clase"><em>${it.principio.nota}</em></p>` : ""}
-          <ul>${g.reglas.sort((a, b) => ORDEN_NIVEL[b.nivel] - ORDEN_NIVEL[a.nivel]).map((r) => `<li class="nivel-${r.nivel}"><span class="punto"></span><span>${glosar(r.texto)}${r.si?.dosis === "alta" ? ` <em>${tL("(por la dosis)")}</em>` : ""}${r.si?.edad_min ? ` <em>${tL("(por la edad)")}</em>` : ""} <span class="estado-regla ${r.revisado ? "ok" : ""}" title="${r.revisado ? t("regla.revisada.t") : t("regla.borrador.t")}">${r.revisado ? t("regla.revisada") : t("regla.borrador")}</span> <span class="evidencia ev-${nivelEvidencia(r)}" title="${t("ev.titulo")}">${t("ev." + nivelEvidencia(r))}</span>${r.fuente ? ` <small class="fuente-regla">${seccionFT(r) && tieneFicha(it.principio) ? `<a href="${urlFicha(it.principio)}" target="_blank" rel="noopener">${r.fuente}</a>` : r.fuente}</small>` : ""}</span></li>`).join("")}</ul>
+          <ul>${g.reglas.sort((a, b) => ORDEN_NIVEL[b.nivel] - ORDEN_NIVEL[a.nivel]).map((r) => `<li class="nivel-${r.nivel}"><span class="punto"></span><span>${glosar(r.texto)}${r.si?.dosis === "alta" ? ` <em>${tL("(por la dosis)")}</em>` : ""}${r.si?.edad_min ? ` <em>${tL("(por la edad)")}</em>` : ""} <span class="pie-regla"><span class="estado-regla ${r.revisado ? "ok" : ""}" title="${r.revisado ? t("regla.revisada.t") : t("regla.borrador.t")}">${r.revisado ? t("regla.revisada") : t("regla.borrador")}</span> <span class="evidencia ev-${nivelEvidencia(r)}" title="${t("ev.titulo")}">${t("ev." + nivelEvidencia(r))}</span>${r.fuente ? ` <small class="fuente-regla">${seccionFT(r) && tieneFicha(it.principio) ? `<a href="${urlFicha(it.principio)}" target="_blank" rel="noopener">${r.fuente}</a>` : r.fuente}</small>` : ""}</span></span></li>`).join("")}</ul>
           ${chipsPorque(it.senales)}
           <p class="fuentes">${it.clase.fuentes?.length ? `${t("inf.fuentes")}: ${it.clase.fuentes.join(" · ")} · ` : ""}${enlaceFicha(it.principio)}</p>
         </div>
@@ -2242,8 +2234,8 @@ function celebrar() {
 }
 
 /* ---------- entrenador por voz (js/voz.js) y sesión guiada (js/sesion.js): se cargan al abrir la sesión ---------- */
-const cargarVoz = () => (cargarVoz.p ||= import("./voz.js?v=202612221228").then((m) => m.VOZ));
-const cargarSesion = () => (cargarSesion.p ||= import("./sesion.js?v=202612221228"));
+const cargarVoz = () => (cargarVoz.p ||= import("./voz.js?v=202612221305").then((m) => m.VOZ));
+const cargarSesion = () => (cargarSesion.p ||= import("./sesion.js?v=202612221305"));
 /** Sesión guiada: chequeo previo, bloques con cronómetro y voz. «extra» permite pasar una sesión ya armada (extra.sesion). */
 function abrirSesion(tipo, fecha = hoyISO(), extra = {}) {
   const ctx = ctxActual(), fragil = esFragil();
@@ -2262,7 +2254,8 @@ function renderCuando(cont) {
   const conInfo = v.motivos.length || v.avisos.length;
   sec.innerHTML = `
     <p class="intro-cuando">${conInfo ? t("cuando.intro") : t("cuando.sin_info")}</p>
-    <div class="timeline" role="img" aria-label="${t("cuando.titulo")}">${v.horas.map((x) => `<div class="hora nivel-${x.nivel}" title="${hh(x.h)}${x.motivos.length ? ": " + x.motivos.map((m) => m.farmaco + " (" + m.motivo + ")").join("; ") : ""}"><span>${x.h % 3 === 0 ? x.h : ""}</span></div>`).join("")}</div>
+    <div class="reloj24"></div>
+    <div class="timeline" role="img" aria-label="${t("cuando.titulo")}">${v.horas.map((x) => `<div class="hora nivel-${x.nivel}${x.h === new Date().getHours() ? " ahora" : ""}" title="${hh(x.h)}${x.motivos.length ? ": " + x.motivos.map((m) => m.farmaco + " (" + m.motivo + ")").join("; ") : ""}"><span>${x.h % 3 === 0 ? x.h : ""}</span></div>`).join("")}</div>
     ${v.mejores.length ? `<p class="mejores">${t("cuando.mejores", { m: v.mejores.map((f) => `<b>${hh(f.desde)}–${hh(f.hasta)}</b>`).join(t("cuando.y")) })}</p>` : ""}
     <div class="acciones pt-entrada"><button type="button" class="btn-sec sm" data-pastillero="">${icono("pastillero")} ${t("pt.btn")}</button></div>
     <details class="bloque" open><summary><span class="sub-label">${t("cuando.horas_tomas")}</span><span class="flecha" aria-hidden="true">⌄</span></summary>
@@ -2274,6 +2267,9 @@ function renderCuando(cont) {
     <p class="nota-fuentes">${t("cuando.nota")}</p>`;
   sec.querySelectorAll("[data-hora]").forEach((inp) => inp.addEventListener("change", () => { const v = parseInt(inp.value, 10); if (v >= 0 && v <= 23) { estado.horas[inp.dataset.hora] = v; guardar(); render(); } }));
   cont.append(sec);
+  // 919: el mismo día, como reloj de 24 horas con las tomas en su hora
+  const porHora = {}; for (const m of medsActivos()) for (const k of m.momentos?.length ? m.momentos : momentosPorDefecto(m.tomas || 1)) porHora[estado.horas[k]] = (porHora[estado.horas[k]] || 0) + 1;
+  import("./reloj.js?v=202612221305").then((R) => { const d = new Date(); sec.querySelector(".reloj24").innerHTML = R.reloj({ horas: v.horas, tomas: Object.entries(porHora).map(([h, n]) => ({ h: Number(h), n })), ahora: d.getHours() + d.getMinutes() / 60 }); }, () => {});
 }
 
 function renderInteracciones(cont, res) {
@@ -2300,7 +2296,7 @@ function renderInteracciones(cont, res) {
   cont.append(sec);
   if (res.interacciones.length) pintarMapaInter(sec.querySelector(".im-caja"), res);
 }
-const cargarMapa = () => (cargarMapa.p ||= import("./mapa.js?v=202612221228"));
+const cargarMapa = () => (cargarMapa.p ||= import("./mapa.js?v=202612221305"));
 /** Mapa de interacciones (mejora grande 17): tabla de cruces o red, con la ficha de cada cruce; el texto completo sigue en la lista. */
 function pintarMapaInter(caja, res) {
   const fuente = (x) => (x.fuente === "curada" ? x.fuenteTxt || t("ddi.fuente_propia") : x.fuente === "ddinter" ? "DDInter 2.0" : t("ddi.duplicidad"));
@@ -2455,7 +2451,7 @@ function evolucionActual() {
 }
 function nombresPids() { const o = {}; for (const c of datos.kb.clases) for (const pr of c.principios) o[pr.id] = pr.nombre; return o; }
 // La ventana de evolución y los casos (exportar, importar, CSV, caso de prueba) viven en js/pro.js (se cargan al pulsar su botón)
-const cargarPro = () => (cargarPro.p ||= import("./pro.js?v=202612221228"));
+const cargarPro = () => (cargarPro.p ||= import("./pro.js?v=202612221305"));
 const pro = (f) => cargarPro().then(f, () => { cargarPro.p = null; toast(t("pq.error"), { ms: 4000 }); });
 function abrirEvolucion() {
   const evo = evolucionActual(); if (!evo) return;
@@ -2517,7 +2513,7 @@ $("#btn-imprimir").addEventListener("click", () => { estado.tab = "general"; ren
 
 /* ---------- SPPB guiado (Guralnik 1994): equilibrio, marcha 4 m y 5 levantadas de la silla ---------- */
 // El SPPB guiado, el escáner de cajas, la copia cifrada y el paso a otro dispositivo viven en js/ocasional.js (se cargan al pulsar su botón)
-const cargarOcasional = () => (cargarOcasional.p ||= import("./ocasional.js?v=202612221228"));
+const cargarOcasional = () => (cargarOcasional.p ||= import("./ocasional.js?v=202612221305"));
 const ocasional = (f) => cargarOcasional().then(f, () => { cargarOcasional.p = null; toast(t("pq.error"), { ms: 4000 }); });
 const apiOc = () => ({ estado, indice, toast, vibrar, anilloCrono, elegir, leerPerfiles, leerDiario,
   guardarSppb: (s) => { estado.sppb = s; estado.pro.sppb = s.total; $("#pro-sppb").value = s.total; aplicarVivifrailAuto(); guardar(); render(); },
@@ -2581,10 +2577,11 @@ $("#btn-glosario").addEventListener("click", () => {
 });
 
 // recorrido guiado sobre los elementos reales (primera visita o desde «¿Cómo funciona?»)
-const cargarTour = () => (cargarTour.p ||= import("./tour.js?v=202612221228")); // vive en js/tour.js y se carga al iniciarlo
-function iniciarTour() { cargarTour().then((T) => T.iniciar({ MOV, conTransicion }), () => { cargarTour.p = null; }); }
+const cargarTour = () => (cargarTour.p ||= import("./tour.js?v=202612221305")); // vive en js/tour.js y se carga al iniciarlo
+function iniciarTour(bienvenida = false) { cargarTour().then((T) => T.iniciar({ MOV, conTransicion, bienvenida }), () => { cargarTour.p = null; }); }
 
 // «Su plan está al N %»: qué falta por rellenar para afinar el plan, con un botón directo
+const FLECHA = `<svg class="ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 function pintarCompletitud(res) {
   const q = estado.modo === "paciente" ? estado.pac : {};
   const items = [
@@ -2601,13 +2598,13 @@ function pintarCompletitud(res) {
   box.hidden = !falta.length;
   if (!falta.length) return;
   const sig = falta[0];
-  box.innerHTML = `<div class="comp-cab"><b>${t("comp.titulo", { p: `<span class="comp-num">${pct}</span>` })}</b><span class="comp-barra" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${t("comp.titulo", { p: pct })}"><span style="width:${pct}%"></span></span></div>
-    <p>${t("comp.sig")} <b>${t("comp." + sig.id)}</b> <small>· ${t("comp." + sig.id + ".por")}</small></p>
-    <div class="acciones"><button type="button" class="btn sm" id="comp-ir">${t("comp.ir")}</button>${falta.length > 1 ? `<button type="button" class="btn-sec sm" id="comp-todo" aria-expanded="false">${t("comp.todo", { n: falta.length })}</button>` : ""}</div>
+  const antes = MOV.cifras.get("completitud") ?? 0;
+  box.innerHTML = `<div class="comp-cab"><span class="comp-anillo" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${t("comp.titulo", { p: pct })}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="val${antes !== pct && MOV.ok() ? " corre" : ""}" cx="22" cy="22" r="19" pathLength="100" style="--de:${antes};--a:${pct}"/></svg></span>
+      <p><small>${t("comp.titulo", { p: `<span class="comp-num">${pct}</span>` })}</small><b>${t("comp." + sig.id)}</b><small>${t("comp." + sig.id + ".por")}</small></p>
+      <button type="button" class="btn comp-ir" id="comp-ir" aria-label="${t("comp.ir")}: ${t("comp." + sig.id)}">${FLECHA}</button></div>
+    ${falta.length > 1 ? `<button type="button" class="comp-todo" id="comp-todo" aria-expanded="false">${t("comp.todo", { n: falta.length })}</button>` : ""}
     <ul class="comp-lista" id="comp-lista" hidden>${falta.map((x) => `<li><button type="button" data-comp="${x.id}">${t("comp." + x.id)}</button></li>`).join("")}</ul>`;
   contarCifra(box.querySelector(".comp-num"), "completitud"); // mejora 392
-  if (MOV.cifras.has("completitud-barra") && MOV.cifras.get("completitud-barra") !== pct && MOV.ok()) box.querySelector(".comp-barra")?.classList.add("rellena"); // mejora 391
-  MOV.cifras.set("completitud-barra", pct);
   $("#comp-ir").addEventListener("click", sig.ir);
   $("#comp-todo")?.addEventListener("click", () => { const l = $("#comp-lista"); l.hidden = !l.hidden; $("#comp-todo").setAttribute("aria-expanded", String(!l.hidden)); });
   box.querySelectorAll("[data-comp]").forEach((b) => b.addEventListener("click", () => items.find((x) => x.id === b.dataset.comp).ir()));
@@ -2616,7 +2613,7 @@ function pintarCompletitud(res) {
 // acciones del veredicto: ver mi plan · descargar · compartir
 $("#btn-ver-mi-plan").addEventListener("click", () => { estado.tab = "plan"; render(); desplazar($(".tabs")); });
 $("#btn-ir-descargas").addEventListener("click", () => desplazar($("#descargas")));
-$("#btn-compartir").addEventListener("click", () => $("#btn-whatsapp").click());
+$("#btn-compartir").addEventListener("click", () => import("./compartir.js?v=202612221305").then((C) => C.abrir({ t, toast, texto: textoCompartir() }), () => $("#btn-whatsapp").click())); // 922
 
 // pestañas: flechas del teclado (patrón WAI-ARIA tabs)
 $(".tabs").addEventListener("keydown", (ev) => {
@@ -2637,27 +2634,8 @@ document.addEventListener("click", (ev) => {
   pasosRecientes.push(`${new Date().toISOString().slice(11, 19)} ${nombre}`); if (pasosRecientes.length > 12) pasosRecientes.shift();
 }, true);
 // La hoja de sugerencias (tipos, contexto técnico y texto del informe) vive en js/ocasional.js desde la v1.3.9: la trae abrirFeedback
-let OC = null; // js/ocasional.js ya cargado: lo usan los botones de la hoja, que solo se ven con ella abierta
-const apiFb = () => ({ estado, datos, errores: erroresRecientes, pasos: pasosRecientes, cribado: () => cribadoActual(evaluar(datos, medsActivos(), ctxActual())).clave });
-function abrirFeedback(o) { ocasional((O) => { OC = O; O.abrirFeedback(apiFb(), o); }); }
-$("#feedback-cerrar").addEventListener("click", () => $("#feedback").close());
-$("#feedback").addEventListener("click", (ev) => { if (ev.target === $("#feedback")) $("#feedback").close(); });
-$("#feedback-form").addEventListener("submit", (ev) => {
-  ev.preventDefault();
-  const { tipo, nombre, texto, c } = OC.datosFeedback(apiFb());
-  if (!tipo) { toast(t("fb.falta_tipo"), { ms: 3000 }); return; }
-  window.open(urlSugerencia({ tipo: nombre, texto, pantalla: c.pantalla, errores: c.errores, pasos: c.pasos, navegador: c.navegador, lista: $("#fb-adjuntar").checked ? undefined : "" }), "_blank", "noopener");
-  $("#feedback").close(); $("#pdf-aviso").textContent = t("sug.abierto");
-});
-$("#fb-copiar").addEventListener("click", async () => {
-  const { tipo, texto, c } = OC.datosFeedback(apiFb());
-  try { await navigator.clipboard.writeText(OC.textoInforme(tipo, texto, c)); toast(t("fb.copiado"), { ms: 3000 }); } catch { toast(t("fb.copiar_error"), { ms: 4000 }); }
-});
-$("#fb-correo").addEventListener("click", () => {
-  const { tipo, nombre, texto, c } = OC.datosFeedback(apiFb());
-  const cuerpo = OC.textoInforme(tipo, texto, c).slice(0, 1800);
-  location.href = `mailto:pelayofbe@fuerzabasadaenevidencia.com?subject=${encodeURIComponent("Pauta Activa · " + nombre)}&body=${encodeURIComponent(cuerpo)}`;
-});
+const apiFb = () => ({ estado, datos, errores: erroresRecientes, pasos: pasosRecientes, cribado: () => cribadoActual(evaluar(datos, medsActivos(), ctxActual())).clave, toast, urlSugerencia });
+function abrirFeedback(o) { ocasional((O) => { O.prepararFeedback(apiFb); O.abrirFeedback(apiFb(), o); }); }
 
 // --- copia cifrada (AES-GCM 256; clave derivada de la contraseña con PBKDF2-SHA-256, 250 000 iteraciones) ---
 $("#btn-copia-crear").addEventListener("click", () => ocasional((O) => O.crearCopia(apiOc())));
@@ -2716,7 +2694,7 @@ $("#btn-sync").addEventListener("click", () => ocasional((O) => O.abrirSync(apiO
 
 
 /* ---------- beta 3: exportación FHIR R4 (Bundle de colección; el constructor va en fhir.js, bajo demanda) y versión en texto accesible ---------- */
-const cargarFhir = () => (cargarFhir.p ||= import("./fhir.js?v=202612221228"));
+const cargarFhir = () => (cargarFhir.p ||= import("./fhir.js?v=202612221305"));
 $("#btn-fhir").addEventListener("click", () => {
   if (!estado.meds.length) return;
   const res = evaluar(datos, medsActivos(), ctxActual()), ctx = ctxActual();
@@ -2840,7 +2818,7 @@ function programarAviso() {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") programarAviso(); });
 setTimeout(programarAviso, 3000);
 // espejo de los datos, copia de la semana y recordatorio con la app cerrada: a los pocos segundos, para no estorbar al abrir (js/segundo.js)
-if (!location.hostname.endsWith("claude.ai")) setTimeout(() => { if (!soloLectura) import("./segundo.js?v=202612221228").then((S) => S.arranca(api())).catch(() => {}); }, 4000);
+if (!location.hostname.endsWith("claude.ai")) setTimeout(() => { if (!soloLectura) import("./segundo.js?v=202612221305").then((S) => S.arranca(api())).catch(() => {}); }, 4000);
 
 cargar();
 

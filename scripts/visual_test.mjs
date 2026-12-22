@@ -51,6 +51,7 @@ const PANTALLAS = [
   { n: "inicio-vacio-movil", w: 390, vacio: true },
   { n: "inicio-vacio-escritorio", w: 1280, vacio: true },
   { n: "informe-movil", w: 390, pasos: [verEl("#veredicto")] },
+  { n: "vuelve-movil", w: 390, vuelve: true }, { n: "vuelve-oscuro", w: 390, vuelve: true, tema: "dark" }, { n: "vuelve-contraste", w: 390, vuelve: true, tema: "contrast" }, // 1.13.0: segunda visita en el móvil
   { n: "informe-escritorio", w: 1280 },
   { n: "informe-oscuro", w: 1280, tema: "dark" },
   { n: "informe-contraste", w: 390, tema: "contrast", pasos: [verEl("#veredicto")] },
@@ -122,12 +123,12 @@ const OCULTAR = "#app-version, #kb-version, #toast, .toast { visibility: hidden 
 
 async function captura(navegador, puerto, e) {
   const c = await navegador.newContext({ viewport: { width: e.w, height: e.w < 600 ? 844 : 900 }, deviceScaleFactor: 1, locale: "es-ES", serviceWorkers: "block", reducedMotion: "reduce", colorScheme: "light" });
-  await c.addInitScript(([fijo, tema, im]) => {
+  await c.addInitScript(([fijo, tema, im, vuelve]) => {
     const D = Date, inicio = D.now();
     globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [fijo + (D.now() - inicio)])); } static now() { return fijo + (D.now() - inicio); } };
     let s = 42; Math.random = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    try { localStorage.setItem("medex.guia", "1"); localStorage.setItem("medex.visto", "99"); if (tema) localStorage.setItem("medex.tema", tema); if (im) localStorage.setItem("medex.im-vista", im); } catch {}
-  }, [FECHA, e.tema || null, e.im || null]);
+    try { localStorage.setItem("medex.guia", "1"); localStorage.setItem("medex.visto", vuelve ? "1" : "99"); if (tema) localStorage.setItem("medex.tema", tema); if (im) localStorage.setItem("medex.im-vista", im); } catch {}
+  }, [FECHA, e.tema || null, e.im || null, !!e.vuelve]);
   const p = await c.newPage(); p.setDefaultTimeout(8000); // si una pantalla no existe en la otra versión, se sabe pronto
   const errores = []; p.on("pageerror", (x) => errores.push(x.message));
   try {

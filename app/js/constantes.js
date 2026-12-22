@@ -3,8 +3,8 @@
    base: ADA 2024 para la glucosa alrededor del ejercicio, ESC 2024 y ACSM para la tensión; Tanaka 2001 y ACSM 2011 para
    el pulso) y una lista de valores para comentar con su médico, sin diagnosticar. Cada gráfica tiene lectura al pasar el
    dedo o el ratón y su tabla. Textos de la interfaz en los cinco idiomas dentro del módulo. Se carga al abrirlo. */
-import { t, idioma } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 /* ---------- datos ---------- */
 const DIA = 864e5;
@@ -137,21 +137,21 @@ const CSS = `
 .ct-dlg { --ct-1: #593ede; --ct-2: #0b7ea8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="contrast"]) .ct-dlg { --ct-1: #8b7cf6; --ct-2: #2e9bc2; } }
 :root[data-theme="dark"] .ct-dlg { --ct-1: #8b7cf6; --ct-2: #2e9bc2; }
-.ct-dlg .ct-intro { margin: 0 0 10px; font-size: .92rem; color: var(--muted); }
+.ct-dlg .ct-intro { margin: 0 0 10px; font-size: var(--t3); color: var(--muted); }
 .ct-avisos { margin: 0 0 14px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
 .ct-avisos.hay { border-color: var(--precaucion); background: linear-gradient(135deg, var(--precaucion-soft), var(--surface) 70%); }
 .ct-avisos b { display: block; }
 .ct-avisos small { display: block; color: var(--muted); }
-.ct-avisos ul { margin: 6px 0 4px; padding-left: 1.2em; display: grid; gap: 4px; font-size: .93rem; }
+.ct-avisos ul { margin: 6px 0 4px; padding-left: 1.2em; display: grid; gap: 4px; font-size: var(--t3); }
 .ct-avisos li.alerta { color: var(--alerta-ink); font-weight: 700; }
 .ct-avisos li small { display: inline; font-weight: 400; }
 .ct-n { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.4em; margin: 0 2px; padding: 0 5px; border-radius: 999px; background: var(--surface-2); color: var(--fg); font: 700 .8rem var(--mono); }
 .ct-tarjeta { margin: 0 0 14px; padding: 12px 12px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .ct-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
-.ct-dlg .ct-cab h3 { margin: 0; color: var(--fg); font-size: 1rem; font-family: var(--font); text-transform: none; letter-spacing: 0; }
+.ct-dlg .ct-cab h3 { margin: 0; color: var(--fg); font-size: var(--t4); font-family: var(--font); text-transform: none; letter-spacing: 0; }
 .ct-dlg .ct-cab h3::after { display: none; }
-.ct-cab small { color: var(--muted); font-size: .8rem; }
-.ct-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; padding: 0; list-style: none; font-size: .82rem; color: var(--muted); }
+.ct-cab small { color: var(--muted); font-size: var(--t2); }
+.ct-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--t2); color: var(--muted); }
 .ct-ley i { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--ct-1); }
 .ct-ley li.s2 i { background: var(--ct-2); }
 .ct-graf { position: relative; margin-top: 4px; touch-action: pan-y; }
@@ -174,17 +174,17 @@ const CSS = `
 .ct-foco { fill: none; stroke-width: 2; }
 .ct-foco.ct-s1 { stroke: var(--ct-1); }
 .ct-foco.ct-s2 { stroke: var(--ct-2); }
-.ct-tip { position: absolute; z-index: 2; display: grid; padding: 6px 10px; border-radius: var(--r-sm); background: var(--fg); color: var(--surface); font-size: .8rem; line-height: 1.3; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }
+.ct-tip { position: absolute; z-index: 2; display: grid; padding: 6px 10px; border-radius: var(--r-sm); background: var(--fg); color: var(--surface); font-size: var(--t2); line-height: 1.3; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }
 .ct-tip b { font-family: var(--mono); } .ct-dif { opacity: .85; font-weight: 600; } .ct-graf { cursor: crosshair; user-select: none; -webkit-user-select: none; } .ct-graf:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--r-sm); }
-.ct-nota { margin: 6px 0 0; font-size: .82rem; color: var(--muted); }
-.ct-tabla summary { margin-top: 4px; font-size: .84rem; cursor: pointer; color: var(--accent-deep); }
-.ct-tabla table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: .85rem; }
+.ct-nota { margin: 6px 0 0; font-size: var(--t2); color: var(--muted); }
+.ct-tabla summary { margin-top: 4px; font-size: var(--t2); cursor: pointer; color: var(--accent-deep); }
+.ct-tabla table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: var(--t2); }
 .ct-tabla th, .ct-tabla td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
 .ct-tabla td:last-child, .ct-tabla th:last-child { text-align: right; font-family: var(--mono); }
 .ct-vacio { padding: 14px; border: 1.5px dashed var(--accent); border-radius: var(--r-md); }
 .ct-vacio b { display: block; }
 .ct-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0; }
-.ct-fuentes { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .78rem; color: var(--muted); }
+.ct-fuentes { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: var(--t2); color: var(--muted); }
 .ct-fuentes a { color: inherit; }
 :root[data-theme="contrast"] .ct-avisos.hay { background: var(--surface); }
 @media (forced-colors: active) { .ct-l, .ct-foco { stroke: Highlight; } .ct-p { fill: Highlight; } .ct-b { fill: Canvas; stroke: CanvasText; stroke-width: .5; } }

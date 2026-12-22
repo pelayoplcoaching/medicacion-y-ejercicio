@@ -2,9 +2,9 @@
    y la de llegada, con cómo se hace, versión más fácil y más difícil, errores frecuentes y, según su medicación, con qué
    tener cuidado. El movimiento empieza al abrir o al pulsar «Ver otra vez» (animación SVG, también en Safari) y, con
    «reducir movimiento», se ven las dos posturas quietas, una junto a otra. Se carga al abrir un ejercicio. */
-import { t } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
-import { lamina, altoLamina } from "./laminas.js?v=202612221228";
+import { t } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
+import { lamina, altoLamina } from "./laminas.js?v=202612221305";
 
 /* ---------- piezas (mismo trazo que pictos.js: figura gruesa, apoyos finos, movimiento en el color de acento) ---------- */
 const prop = (d) => `<path class="prop" d="${d}"/>`;
@@ -178,8 +178,8 @@ export const errores = (id) => ERRORES[id] || [];
 export const cuidados = (id, presentes) => (CUIDA[id] || []).filter((m) => presentes.includes(m)).slice(0, 2);
 
 const CSS = `
-.ej-dlg h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: 1.25rem; }
-.ej-dlg h2 small { color: var(--accent-deep); font-family: var(--mono); font-size: .9rem; }
+.ej-dlg h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: var(--t5); }
+.ej-dlg h2 small { color: var(--accent-deep); font-family: var(--mono); font-size: var(--t3); }
 .ej-escena { display: grid; place-items: center; margin: 4px 0 8px; padding: 10px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
 .ej-svg { display: block; width: 100%; max-width: 260px; height: auto; color: var(--fg); }
 .ej-svg .fig { stroke: currentColor; stroke-width: 3.6; }
@@ -187,14 +187,14 @@ const CSS = `
 .ej-svg .mov { stroke: var(--accent); stroke-width: 2.6; }
 .ej-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
 .ej-dos figure { margin: 0; text-align: center; }
-.ej-dos figcaption { margin-top: 2px; font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.ej-dos figcaption { margin-top: 2px; font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .ej-dos .ej-svg { max-width: 170px; margin: 0 auto; }
 .ej-ctrl { display: flex; justify-content: center; margin: 0 0 6px; }
 .ej-dlg .clave { color: var(--muted); font-style: italic; }
 .ej-var { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 8px 0; }
-.ej-var > div { padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); font-size: .92rem; }
+.ej-var > div { padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--t3); }
 .ej-var > div.elegida { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.ej-var b { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.ej-var b { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: var(--t1); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .ej-errores { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .ej-errores li::marker { color: var(--alerta); }
 .ej-dlg .hoy-cuidados { margin-top: 6px; }
@@ -206,13 +206,13 @@ const CSS = `
 .ej-lam .ej-ctrl { flex-wrap: wrap; gap: 8px; justify-content: flex-start; margin: 10px 0 0; }
 /* tableta y escritorio: la figura a la izquierda, siempre a la vista, y la técnica a la derecha */
 @media (min-width: 900px) { .ej-dlg { width: min(1080px, calc(100vw - 48px)); max-width: none; } .ej-dlg .ficha-cuerpo { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: repeat(13, min-content) 1fr; column-gap: 28px; } .ej-dlg .ficha-cuerpo > * { grid-column: 2; min-width: 0; } .ej-dlg .ficha-cuerpo > :is(.ej-lam, .ej-escena) { grid-column: 1; grid-row: 1 / span 14; align-self: start; position: sticky; top: 0; margin: 0; } .ej-dlg .ej-3d .v3 canvas { height: min(520px, 62dvh); } .ej-dlg .ej-svg { max-width: 380px; } }
-.ej-nota { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
+.ej-nota { margin: 12px 0 0; font-size: var(--t2); color: var(--muted); }
 :root[data-theme="contrast"] .ej-escena { background: var(--surface); }
 @media (forced-colors: active) { .ej-svg .fig, .ej-svg .prop { stroke: CanvasText; } .ej-svg .mov { stroke: Highlight; } }
 `;
 let dlg = null, visor = null, turno = 0;
 /** El visor de la figura en 3D; en las pruebas automáticas, solo si lo piden. */
-const traerVisor = () => (navigator.webdriver && !window.__pa3d ? Promise.reject(new Error("sin visor")) : import("./visor.js?v=202612221228"));
+const traerVisor = () => (navigator.webdriver && !window.__pa3d ? Promise.reject(new Error("sin visor")) : import("./visor.js?v=202612221305"));
 const dosPosturas = (id) => (EJ[id].huellas ? postura(id, 0) : `<div class="ej-dos"><figure>${postura(id, 0)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado1" : "ej.inicio")}</figcaption></figure><figure>${postura(id, 1)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado2" : "ej.final")}</figcaption></figure></div>`);
 /** Bloque de la ilustración: la imagen y, con el botón, la figura en 3D (o el dibujo animado si el dispositivo no puede con ella). */
 function montarLamina(caja, id) {
@@ -226,7 +226,7 @@ function montarLamina(caja, id) {
     if (visor) mus.hidden = true; else dibujar(); // el visor ya dice qué músculos trabajan
   };
   foto(); bot.hidden = !src; bot.addEventListener("click", cambiar); otra.addEventListener("click", () => mover(marco.querySelector("svg.grande")));
-  import("./visor.js?v=202612221228").then((V) => { if (mio !== turno || !V.hay(id)) return; mus.textContent = V.musculos(id); mus.hidden = !mus.textContent || (en && !!visor); }).catch(() => {});
+  import("./visor.js?v=202612221305").then((V) => { if (mio !== turno || !V.hay(id)) return; mus.textContent = V.musculos(id); mus.hidden = !mus.textContent || (en && !!visor); }).catch(() => {});
 }
 function crear() {
   if (!document.getElementById("ej-css")) { const st = document.createElement("style"); st.id = "ej-css"; st.textContent = CSS; document.head.append(st); }

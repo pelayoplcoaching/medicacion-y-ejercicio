@@ -3,9 +3,9 @@
    - Pantalla de bloqueo: el teléfono solo enseña mandos si algo suena, así que de fondo suena un silencio (assets/silencio.wav).
    - Manos libres: solo con reconocimiento de voz EN el dispositivo (SpeechRecognition con processLocally). Si el navegador tiene que
      mandar el audio fuera, no se ofrece: se dice por qué. */
-import { idioma, t } from "./i18n.js?v=202612221228";
-import { lamina } from "./laminas.js?v=202612221228";
-import { textos, estilo } from "./ventana.js?v=202612221228";
+import { idioma, t } from "./i18n.js?v=202612221305";
+import { lamina } from "./laminas.js?v=202612221305";
+import { textos, estilo } from "./ventana.js?v=202612221305";
 
 const TXT = {
   es: { grande: "Ver en grande", salir: "Salir de pantalla grande", manos: "Manos libres", oye: "Le escucho: diga «siguiente», «pausa», «sigue», «repite» o «cuánto queda».", no_oye: "He dejado de escuchar.", sin: "Este navegador mandaría su voz fuera del teléfono para entenderla, y la aplicación no lo permite. Funciona en los navegadores que la entienden en el propio dispositivo.", bajando: "Descargando el reconocimiento de voz de su idioma. Pruebe en un minuto.", ahora: "Ahora", luego: "Después", fin: "Sesión completa", micro: "Hace falta permiso para usar el micrófono." },
@@ -28,9 +28,9 @@ const CSS = `
 #sesion.tele .md-tele { position: fixed; inset: 0; z-index: 5; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2vh; padding: 3vh 4vw; background: radial-gradient(120% 90% at 20% 0%, #2d2070, #0f0a2c 70%); color: #fff; }
 .md-t-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(1rem, 2.4vmin, 1.8rem); }
 .md-t-centro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4vw; align-items: center; min-height: 0; }
-.md-t-dib { height: 100%; min-height: 0; display: grid; place-items: center; border-radius: 28px; background: #ffffff10; color: #fff; }
+.md-t-dib { height: 100%; min-height: 0; display: grid; place-items: center; border-radius: var(--r-lg); background: #ffffff10; color: #fff; }
 .md-t-3d, .md-t-3d .v3, .md-t-3d .v3-esc { width: 100%; height: 100%; min-height: 0; } .md-t-3d .v3-esc { background: none; } .md-tele .md-t-3d .v3 canvas { height: 100%; }
-.md-t-dib { overflow: hidden; } .md-t-dib:has(> img) { background: linear-gradient(#18074a, #1a084e); } .md-t-dib > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 28px; } .md-t-dib.en3d > :is(img, svg) { display: none; }
+.md-t-dib { overflow: hidden; } .md-t-dib:has(> img) { background: linear-gradient(#18074a, #1a084e); } .md-t-dib > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: var(--r-lg); } .md-t-dib.en3d > :is(img, svg) { display: none; }
 .md-t-dib svg { width: 80%; height: 80%; max-height: 56vh; }
 .md-t-n { font: 700 clamp(1rem, 3vmin, 2rem)/1 var(--mono); color: #c9c1ff; }
 .md-t-nom { margin: 1vh 0; font-size: clamp(1.8rem, 7.5vmin, 5.4rem); font-weight: 800; line-height: 1.04; text-wrap: balance; }
@@ -86,7 +86,7 @@ export function montar(dlg, cuerpo, ctl) {
   let mueve = false;
   const en3d = async (pict) => {
     visor?.quitar(); visor = null; const caja = tele.querySelector(".md-t-dib"), i = ultimo; if (!caja || !pict || (navigator.webdriver && !window.__pa3d)) return; caja.querySelector(".md-t-3d")?.remove(); caja.classList.toggle("en3d", false); if (!mueve) return;
-    try { const V = await import("./visor.js?v=202612221228"); if (i !== ultimo || !mueve || !caja.isConnected || !V.hay(pict)) return; const n = document.createElement("div"); n.className = "md-t-3d"; caja.append(n); const v = V.montar(n, pict, { mandos: false, noche: true, quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }); if (v) { visor = v; caja.classList.add("en3d"); } else { n.remove(); mueve = false; tele.querySelector('[data-md="mover"]')?.remove(); } } catch { /* se queda la ilustración */ }
+    try { const V = await import("./visor.js?v=202612221305"); if (i !== ultimo || !mueve || !caja.isConnected || !V.hay(pict)) return; const n = document.createElement("div"); n.className = "md-t-3d"; caja.append(n); const v = V.montar(n, pict, { mandos: false, noche: true, quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }); if (v) { visor = v; caja.classList.add("en3d"); } else { n.remove(); mueve = false; tele.querySelector('[data-md="mover"]')?.remove(); } } catch { /* se queda la ilustración */ }
   };
   const pintaTele = (e) => {
     if (tele.hidden) return;

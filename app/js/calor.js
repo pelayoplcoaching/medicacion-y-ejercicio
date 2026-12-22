@@ -5,8 +5,8 @@
    de temperatura son orientativas: sirven para que cada uno sitúe su día, no son umbrales oficiales (esos dependen de la
    provincia). Textos de la interfaz en los cinco idiomas dentro del módulo; el consejo, en español como el resto de
    explicadores. Se carga al abrirlo. */
-import { t, idioma } from "./i18n.js?v=202612221228";
-import { tC, tL } from "./tr.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
+import { tC, tL } from "./tr.js?v=202612221305";
 
 export const NIVELES = 4; // 0 fresco o templado · 1 calor · 2 mucho calor · 3 calor extremo
 /** Mecanismos de su lista que importan con calor: el calor en sí, el agua y las sales, y el sol. */
@@ -59,11 +59,11 @@ export function tx(k, vars) {
 const TERM = "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v7";
 const ic = (d) => `<svg class="cal-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const CSS = `
-.cal-dlg .cal-priv { margin: 0 0 10px; font-size: .86rem; color: var(--muted); }
+.cal-dlg .cal-priv { margin: 0 0 10px; font-size: var(--t2); color: var(--muted); }
 .cal-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0 0 12px; }
 .cal-chips button { display: grid; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
-.cal-chips button b { font-size: .95rem; }
-.cal-chips button small { font-size: .76rem; color: var(--muted); }
+.cal-chips button b { font-size: var(--t3); }
+.cal-chips button small { font-size: var(--t1); color: var(--muted); }
 .cal-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .cal-chips button.n2[aria-pressed="true"] { border-color: var(--precaucion); background: var(--precaucion-soft); box-shadow: inset 0 0 0 1px var(--precaucion); }
 .cal-chips button.n3[aria-pressed="true"] { border-color: var(--alerta); background: var(--alerta-soft); box-shadow: inset 0 0 0 1px var(--alerta); }
@@ -71,20 +71,20 @@ const CSS = `
 .cal-cab.n1 { background: linear-gradient(135deg, var(--precaucion-soft), var(--surface) 70%); }
 .cal-cab.n2 { border-color: var(--precaucion); background: linear-gradient(135deg, var(--precaucion-soft), var(--surface) 60%); }
 .cal-cab.n3 { border-color: var(--alerta); background: linear-gradient(135deg, var(--alerta-soft), var(--surface) 60%); }
-.cal-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--info); color: var(--surface); }
+.cal-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--r-md); background: var(--info); color: var(--surface); }
 .cal-cab.n1 .cal-ic, .cal-cab.n2 .cal-ic { background: var(--precaucion); }
 .cal-cab.n3 .cal-ic { background: var(--alerta); }
 .cal-i { width: 28px; height: 28px; }
-.cal-dlg .cal-cab h2 { margin: 0; font-size: 1.15rem; }
-.cal-cab p { margin: 2px 0 0; font-size: .95rem; }
+.cal-dlg .cal-cab h2 { margin: 0; font-size: var(--t5); }
+.cal-cab p { margin: 2px 0 0; font-size: var(--t3); }
 .cal-lista { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .cal-lista li.fuerte { font-weight: 700; color: var(--precaucion-ink); }
 .cal-meds { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
 .cal-meds li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
 .cal-meds b { margin-right: auto; }
 .cal-parar { margin: 4px 0 0; padding: 10px 14px 10px 30px; border-radius: var(--r-md); background: var(--alerta-soft); color: var(--alerta-ink); display: grid; gap: 6px; }
-.cal-nota { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
-.cal-fuentes { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .78rem; color: var(--muted); }
+.cal-nota { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
+.cal-fuentes { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: var(--t2); color: var(--muted); }
 .cal-fuentes a { color: inherit; }
 :root[data-theme="contrast"] .cal-cab { background: var(--surface); }
 @media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .cal-cab { animation: cal-entra .35s var(--ease-salida, ease-out) both; } }

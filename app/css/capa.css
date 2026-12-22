@@ -1,0 +1,68 @@
+/* Capa de estilo de las mejoras 881-1030. La trae js/capa.js cuando la pantalla ya esta pintada: aqui no va nada de la primera
+   pantalla (eso esta al final de style.css). Solo ASCII, colores por tokens, movimiento de una vez y apagable. */
+
+/* ---------- 901-904, 908: hojas ---------- */
+@media (max-width: 639px) {
+  dialog.ficha, dialog.hoja { touch-action: none; border-radius: 30px 30px 0 0; transition: translate .34s var(--ease-salida), max-height .45s var(--ease-salida); overscroll-behavior: contain; }
+  dialog.ficha { max-height: 92dvh; }
+  dialog[data-marco="1"] { border-top: 0; }
+  dialog.ficha::before, dialog.hoja::before { width: 40px; height: 5px; margin: 9px auto 1px; background: color-mix(in srgb, var(--fg) 24%, transparent) !important; }
+  :is(dialog.ficha, dialog.hoja).media { max-height: 58dvh; }
+  :is(dialog.ficha, dialog.hoja).media > :is(.ficha-cuerpo, .hoja-cuerpo) { max-height: calc(58dvh - 76px); }
+  html:not(.pa-quieto) main.contenedor, html:not(.pa-quieto) .cabecera { transition: scale .42s var(--ease-salida), translate .32s var(--ease-salida), border-radius .42s; }
+  main.contenedor { transform-origin: 50% var(--oy, 50vh); }
+  html.con-hoja main.contenedor { scale: calc(1 - .055 * var(--lejos, 1)); } html.con-hoja .cabecera { scale: calc(1 - .055 * var(--lejos, 1)); border-radius: 30px; }
+  html.con-hoja #btn-siguiente { visibility: hidden; }
+}
+:is(.ficha-cab, .hoja-cab) { background: var(--surface) !important; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+dialog.pasa > :is(.ficha-cab, .hoja-cab) { border-bottom-color: var(--line); box-shadow: 0 10px 18px -18px rgba(20, 11, 58, .6); }
+:is(.ficha-cab, .hoja-cab) > p { font-size: var(--t4); font-weight: 780; font-stretch: 106%; }
+:is(.ficha-cab, .hoja-cab) > .btn-sec.sm { min-height: 44px; padding-inline: 16px; border-color: transparent; background: var(--surface-2); color: var(--accent-deep); }
+.mh-ico { box-shadow: none; border-radius: 13px; }
+/* 905. Esquinas de superelipse donde el navegador sabe */
+@supports (corner-shape: superellipse(1.5)) { :is(.panel, .hoy-cab, .veredicto, .completitud, .esencial, details.farmaco, .semaforo-col, .btn-doc, .plan-dia, .tile, .hoy-cuidados li, .hoy-semana, .ce-b, .mh-banda, dialog.ficha, dialog.hoja, .cabecera, .hoja-opciones button) { corner-shape: superellipse(1.45); } @media (max-width: 639px) { dialog.ficha, dialog.hoja { border-radius: 38px 38px 0 0; } } }
+
+/* ---------- 906: pestanas con pastilla que viaja ---------- */
+.tabs .pastilla { position: absolute; left: 0; top: 6px; bottom: 6px; z-index: 0; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 2px rgba(36, 22, 101, .1), 0 6px 16px -10px rgba(66, 42, 180, .6), inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent); transition: translate .42s var(--ease-salida), width .42s var(--ease-salida); }
+.tabs.con-pastilla [role=tab] { position: relative; z-index: 1; } .tabs.con-pastilla [role=tab][aria-selected="true"] { background: none; box-shadow: none; } .tabs.con-pastilla [role=tab]::before, .tabs.con-pastilla [role=tab]::after { display: none; }
+html.pa-quieto .tabs .pastilla { transition: none; } :root[data-theme="contrast"] .tabs .pastilla { box-shadow: none; border: 2px solid var(--accent); }
+#contenido-tab.llega { animation: pa-viene2 .36s var(--ease-salida); } @keyframes pa-viene2 { from { opacity: .2; translate: var(--dx, 40px) 0; } }
+
+/* ---------- 907: riel ---------- */
+.riel { position: fixed; right: 5px; top: 50%; z-index: 24; display: grid; gap: 7px; padding: 8px 4px; border-radius: 99px; background: color-mix(in srgb, var(--surface) 80%, transparent); opacity: 0; translate: 12px -50%; pointer-events: none; transition: opacity .25s, translate .3s var(--ease-salida); }
+.riel.ve { opacity: 1; translate: 0 -50%; } .riel i { width: 5px; height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--accent) 34%, transparent); transition: height .3s var(--ease-salida), background-color .2s; } .riel i.si { height: 18px; background: var(--accent); }
+@media (min-width: 960px), print { .riel { display: none; } }
+
+/* ---------- 915: historia ---------- */
+dialog.historia { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; color: #fff; background: radial-gradient(90% 60% at 50% 0%, color-mix(in oklab, var(--hn, #593ede) 62%, transparent), transparent 74%), #140b3a; }
+dialog.historia[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } @media (min-width: 700px) { dialog.historia { width: 480px; height: min(820px, 94dvh); margin: auto; border-radius: var(--r-lg); } }
+dialog.historia[data-nivel="alerta"] { --hn: #b4233c; --hf: polygon(50% 4%, 98% 94%, 2% 94%); --hc: #ff9e93; } dialog.historia[data-nivel="precaucion"] { --hn: #a56a12; --hf: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); --hc: #ffd08a; } dialog.historia[data-nivel="info"] { --hn: #1f8a5b; --hf: circle(50%); --hc: #8fe0b6; }
+.hi-cab { display: flex; align-items: center; gap: 14px; padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 0; } .hi-barras { display: flex; flex: 1; gap: 5px; } .hi-barras i { flex: 1; height: 4px; border-radius: 9px; background: rgba(255, 255, 255, .26); overflow: hidden; } .hi-barras i::before { content: ""; display: block; height: 100%; border-radius: inherit; background: #fff; scale: 0 1; transform-origin: left; transition: scale .4s var(--ease-salida); } .hi-barras :is(.ya, .si)::before { scale: 1 1; }
+.historia .btn-sec { border-color: transparent; background: rgba(255, 255, 255, .14); color: #fff; }
+.hi-cu { display: grid; align-content: center; gap: 14px; padding: 20px 28px; overflow: auto; touch-action: pan-y; } .hi-forma { width: 58px; height: 58px; margin-bottom: 10px; background: var(--hc); clip-path: var(--hf); } .hi-n { color: rgba(255, 255, 255, .74); font-size: var(--t2); font-weight: 600; }
+.hi-cu h2 { color: #fff; font-size: 1.9rem; font-weight: 800; font-stretch: 106%; line-height: 1.12; } .hi-x { max-width: 38ch; color: #ece9fb; font-size: 1.2rem; line-height: 1.5; } .hi-x abbr { text-decoration-color: var(--hc); }
+.hi-pie { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 14px 22px calc(22px + env(safe-area-inset-bottom, 0px)); } .hi-pie button { min-height: 56px; font-size: var(--t4); } .hi-pie .btn { background: #fff; color: #2f1c93; } .hi-pie button:disabled { opacity: .35; }
+.hi-cu.va > * { animation: pa-viene .42s var(--ease-salida) both; } .hi-cu.va > h2 { animation-delay: .05s; } .hi-cu.va > .hi-x { animation-delay: .1s; } html.pa-quieto .hi-cu.va > * { animation: none; }
+.es-uno { padding-inline: 14px; } .esencial-cab { flex-wrap: wrap; } .esencial-cab > span { display: flex; gap: 6px; } .esencial-cab .btn-sec { border-color: transparent; background: var(--accent-soft); }
+
+/* ---------- 919, 920: reloj de 24 horas y marca de ahora ---------- */
+.reloj24 { display: grid; justify-items: center; gap: 10px; margin: 8px 0 22px; padding: 18px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sombra); } .reloj24:empty { display: none; }
+.r24 { width: min(270px, 78vw); height: auto; } .r24 .via { fill: none; stroke: var(--surface-2); stroke-width: 18; } .r24 path { fill: none; stroke-width: 18; stroke-linecap: butt; } .r24 .t-verde { stroke: var(--info); } .r24 .t-ambar { stroke: var(--precaucion); stroke-dasharray: 5 2; } .r24 .t-rojo { stroke: var(--alerta); stroke-dasharray: 2 2; } .r24 .t-neutro { stroke: var(--line); }
+.r24 text { fill: var(--muted); font-size: 10px; font-weight: 600; text-anchor: middle; } .r24 text.g { fill: var(--fg); font-size: 12px; font-weight: 750; } .r24 .toma circle { fill: var(--accent); stroke: var(--surface); stroke-width: 3; } .r24 .toma text { fill: var(--accent-fg); font-size: 11px; font-weight: 800; } .r24 .aguja { stroke: var(--fg); stroke-width: 3; stroke-linecap: round; } .r24 .hora { fill: var(--fg); font-size: 25px; font-weight: 800; font-variant-numeric: tabular-nums; } .r24 .sub { font-size: 11px; }
+.r24-ley { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: var(--t2); } .r24-ley li { display: flex; align-items: center; gap: 6px; } .r24-ley i { width: 12px; height: 12px; border-radius: 4px; background: var(--info); font-style: normal; } .r24-ley .t-ambar i { background: var(--precaucion); } .r24-ley .t-rojo i { background: var(--alerta); } .r24-ley .t-toma i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-size: .66rem; font-weight: 800; }
+@media (min-width: 700px) { .reloj24 { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 34px; } .r24-ley { flex-direction: column; } }
+.timeline .hora.ahora::after { content: ""; position: absolute; inset: -5px -2px; border: 2.5px solid var(--fg); border-radius: 9px; pointer-events: none; }
+
+/* ---------- 921: documentos con miniatura; 922: compartir ---------- */
+.btn-doc:has(> .doc-mini) { grid-template-columns: 64px minmax(0, 1fr); min-height: 104px; border: 0; background: var(--surface-2); } .btn-doc > svg:has(+ .doc-mini), .btn-doc:has(> .doc-mini) > svg { display: none; }
+.doc-mini { grid-area: ic; width: 60px; height: 84px; object-fit: cover; object-position: top; border-radius: 5px; background: #fff; box-shadow: 0 1px 2px rgba(20, 11, 58, .25), 0 10px 18px -10px rgba(20, 11, 58, .6); rotate: -2.5deg; transition: rotate .3s var(--ease-muelle), scale .3s var(--ease-muelle); } @media (hover: hover) { .btn-doc:hover .doc-mini { rotate: 0deg; scale: 1.05; } }
+.co-t { margin: 0 0 8px !important; font-weight: 700; } .co-previa { max-height: 34dvh; overflow: auto; padding: 14px 16px; border-radius: 6px 18px 18px 18px; background: var(--accent-soft); color: var(--fg); font-size: var(--t3); line-height: 1.5; } .co-nota { margin: 8px 0 14px !important; color: var(--muted); font-size: var(--t2); }
+.co-vias { display: grid; gap: 8px; } .co-vias button { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 16px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--fg); font-size: var(--t3); font-weight: 650; text-align: left; } .co-vias button:hover { background: var(--accent-soft); } .co-vias svg { flex: none; width: 24px; height: 24px; fill: var(--accent); }
+.hoja-opciones button[aria-pressed="true"][data-m] { border-color: var(--accent); background: var(--accent-soft); } #hoja-modo .hoja-opciones button { grid-template-areas: "ic t"; }
+
+/* ---------- 910: buscador de herramientas a pantalla completa ---------- */
+@media (max-width: 639px) { #centro.buscando { height: 100dvh; max-height: 100dvh; border-radius: 0; } #centro.buscando::before, #centro.buscando .ficha-cab { display: none; } #centro.buscando .ce-caja { padding-top: calc(14px + env(safe-area-inset-top, 0px)); } #centro.buscando .ficha-cuerpo { max-height: none; } }
+#centro .ce-atras { display: none; } #centro.buscando .ce-atras { display: grid; place-items: center; width: 44px; height: 44px; margin: -4px 0 -4px -10px; color: var(--accent-deep); } #centro.buscando .ce-busca > .ce-i { display: none; }
+.ce-res button, .ce-res a.ce-b { min-height: 62px; border: 0; background: var(--surface-2); } .ce-res b { font-size: var(--t4); }
+
+@media (prefers-reduced-motion: reduce) { .tabs .pastilla, .riel, .riel i { transition: none; } }

@@ -4,7 +4,7 @@
    medicación, con o sin los nombres de los fármacos. La imagen se dibuja en el propio dispositivo (canvas) y se comparte
    con el menú del sistema o se descarga: nada sale de la aplicación sin que la persona lo decida. Textos de la interfaz
    en los cinco idiomas dentro del módulo. Se carga al abrirlo. */
-import { t, idioma } from "./i18n.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
 
 /* ---------- cálculo ---------- */
 const DIA = 864e5;
@@ -210,21 +210,21 @@ export async function dibujar(canvas, D) {
 /* ---------- ventana ---------- */
 const CSS = `
 .mes-dlg .mes-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
-.mes-dlg .mes-nav h2 { margin: 0; font-size: 1.15rem; text-align: center; flex: 1; }
+.mes-dlg .mes-nav h2 { margin: 0; font-size: var(--t5); text-align: center; flex: 1; }
 .mes-dlg .mes-nav button { min-width: 44px; }
 .mes-img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto 12px; border-radius: var(--r-md); border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface-2); aspect-ratio: 1080 / 1350; }
 .mes-opc { display: grid; gap: 10px; justify-items: center; margin: 0 0 12px; }
 .mes-seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; border: 0; margin: 0; padding: 0; }
-.mes-seg legend { width: 100%; margin-bottom: 4px; font-weight: 700; font-size: .88rem; text-align: center; }
+.mes-seg legend { width: 100%; margin-bottom: 4px; font-weight: 700; font-size: var(--t2); text-align: center; }
 .mes-seg label { position: relative; display: inline-flex; }
 .mes-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.mes-seg span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: .9rem; }
+.mes-seg span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: var(--t3); }
 .mes-seg input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; }
 .mes-seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .mes-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .mes-texto { margin: 12px 0 0; }
 .mes-texto pre { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); white-space: pre-wrap; font: .86rem/1.5 var(--font); }
-.mes-nota { margin: 10px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
+.mes-nota { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); text-align: center; }
 `;
 let dlg = null, ctx = {}, vista = { i: 0, para: "familia", sinNombres: true };
 const cu = () => dlg.querySelector("#mes-cuerpo");

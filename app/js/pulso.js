@@ -3,9 +3,9 @@
    marca que los siga; los que solo hablan con su propia aplicación no aparecen. Conexión directa del aparato al teléfono: no hay
    servidor ni cuenta. Solo Chrome y Edge (Android y ordenador): Safari y el iPhone no dejan que una página use el Bluetooth.
    Las zonas salen de zonaIntensidad(), el mismo cálculo del informe; si la medicación invalida el pulso, se enseña sin zonas. */
-import { textos, num, esc, ventana } from "./ventana.js?v=202612221228";
-import { zonaIntensidad } from "./engine.js?v=202612221228";
-import { prepara, suena } from "./sonido.js?v=202612221228";
+import { textos, num, esc, ventana } from "./ventana.js?v=202612221305";
+import { zonaIntensidad } from "./engine.js?v=202612221305";
+import { prepara, suena } from "./sonido.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Pulso en directo y aparatos", intro: "Conecte una banda de pecho o un reloj que emita el pulso, un tensiómetro o un medidor de glucosa. Se conectan directamente a este dispositivo.", c_pulso: "Conectar el pulso", c_ta: "Leer el tensiómetro", c_glu: "Leer el glucómetro",
@@ -69,7 +69,7 @@ const CSS = `
 .pu-vivo { display: grid; justify-items: center; gap: 4px; margin: 6px 0 14px; padding: 18px 14px; border-radius: var(--r-md); border: 2px solid var(--line-strong); background: var(--surface-2); text-align: center; }
 .pu-vivo[data-z="moderada"], .pu-vivo[data-z="vigorosa"] { border-color: var(--ok, var(--accent)); } .pu-vivo[data-z="ligera"] { border-color: var(--accent); } .pu-vivo[data-z="max"] { border-color: var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); }
 .pu-n { font: 800 clamp(4.5rem, 24vw, 7.5rem)/1 var(--mono); font-variant-numeric: tabular-nums; }
-.pu-z { font-weight: 800; font-size: 1.2rem; }
+.pu-z { font-weight: 800; font-size: var(--t5); }
 .pu-esc { position: relative; width: min(420px, 100%); height: 14px; margin-top: 10px; display: flex; border-radius: 999px; overflow: hidden; }
 .pu-esc i { flex: 1; } .pu-esc i:nth-child(1) { background: var(--line-strong); } .pu-esc i:nth-child(2) { background: color-mix(in srgb, var(--accent) 45%, var(--surface)); } .pu-esc i:nth-child(3) { background: var(--ok, var(--accent)); } .pu-esc i:nth-child(4) { background: var(--precaucion); } .pu-esc i:nth-child(5) { background: var(--alerta); }
 .pu-ag { width: min(420px, 100%); height: 12px; position: relative; } .pu-ag::before { content: ""; position: absolute; left: var(--p, 0%); translate: -50% 0; border: 7px solid transparent; border-bottom: 10px solid var(--fg); border-top: 0; transition: left .6s; }

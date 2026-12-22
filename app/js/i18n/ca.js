@@ -122,7 +122,7 @@ export default {
   "lista.pausado": "en pausa (no compta a l'informe)", "lista.pausar": "Pausar: veure l'informe sense aquest fàrmac", "lista.reanudar": "Tornar a comptar aquest fàrmac", "lista.editar_dosis": "Canviar la dosi", "lista.deshacer": "Desfer",
   "lista.quitado": "{f} tret de la llista.", "lista.pausado_msg": "{f} en pausa: l'informe es calcula sense ell.", "lista.reanudado_msg": "{f} torna a comptar a l'informe.", "lista.actualizado": "Dosi de {f} actualitzada.",
   "pasos.1": "Les vostres dades", "pasos.2": "La vostra medicació", "pasos.3": "El vostre pla",
-  "escuchar": "Escoltar", "escuchar.parar": "Aturar",
+  "escuchar": "Escoltar", "historia.btn": "Una a una", "escuchar.parar": "Aturar",
   "plan.calendario": "Afegir el meu pla al calendari", "plan.aerobico": "Exercici aeròbic (caminar, bici…)", "plan.fuerza": "Exercici de força", "plan.fuerza_eq": "Força i equilibri", "plan.mas_eq": "I equilibri", "plan.pie": "Pla orientatiu generat amb Medicació i Exercici; adapteu-lo amb el vostre metge o entrenador.",
   "plan.descargado": "Pla descarregat: {n} sessions setmanals durant 8 setmanes, a les {h}, amb avís 30 minuts abans. Obriu-lo per afegir-lo al calendari.",
   "instalar": "Instal·lar al mòbil", "instalar.ios": "A iPhone/iPad: premeu el botó Compartir de Safari i després «Afegir a la pantalla d'inici».", "instalar.otro": "Al menú del navegador (⋮) trieu «Instal·lar aplicació» o «Afegir a la pantalla d'inici».", "instalar.ok": "Aplicació instal·lada.",

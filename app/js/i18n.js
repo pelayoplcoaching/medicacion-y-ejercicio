@@ -126,7 +126,7 @@ const ES = {
   "lista.pausado": "en pausa (no cuenta en el informe)", "lista.pausar": "Pausar: ver el informe sin este fármaco", "lista.reanudar": "Volver a contar este fármaco", "lista.editar_dosis": "Cambiar la dosis", "lista.deshacer": "Deshacer",
   "lista.quitado": "{f} quitado de la lista.", "lista.pausado_msg": "{f} en pausa: el informe se calcula sin él.", "lista.reanudado_msg": "{f} vuelve a contar en el informe.", "lista.actualizado": "Dosis de {f} actualizada.",
   "pasos.1": "Sus datos", "pasos.2": "Su medicación", "pasos.3": "Su plan",
-  "escuchar": "Escuchar", "escuchar.parar": "Parar",
+  "escuchar": "Escuchar", "historia.btn": "Una a una", "escuchar.parar": "Parar",
   "plan.calendario": "Añadir mi plan al calendario", "plan.aerobico": "Ejercicio aeróbico (caminar, bici…)", "plan.fuerza": "Ejercicio de fuerza", "plan.fuerza_eq": "Fuerza y equilibrio", "plan.mas_eq": "Y equilibrio", "plan.pie": "Plan orientativo generado con Medicación y Ejercicio; adáptelo con su médico o entrenador.",
   "plan.descargado": "Plan descargado: {n} sesiones semanales durante 8 semanas, a las {h}, con aviso 30 minutos antes. Ábralo para añadirlo a su calendario.",
   "instalar": "Instalar en el móvil", "instalar.ios": "En iPhone/iPad: pulse el botón Compartir de Safari y después «Añadir a pantalla de inicio».", "instalar.otro": "En el menú del navegador (⋮) elija «Instalar aplicación» o «Añadir a pantalla de inicio».", "instalar.ok": "Aplicación instalada.",
@@ -228,10 +228,10 @@ const ES = {
 // Las claves que falten en un idioma se muestran en español.
 const DICC = { es: ES };
 const CARGAR = {
-  en: () => import("./i18n/en.js?v=202612221228"),
-  ca: () => import("./i18n/ca.js?v=202612221228"),
-  gl: () => import("./i18n/gl.js?v=202612221228"),
-  eu: () => import("./i18n/eu.js?v=202612221228"),
+  en: () => import("./i18n/en.js?v=202612221305"),
+  ca: () => import("./i18n/ca.js?v=202612221305"),
+  gl: () => import("./i18n/gl.js?v=202612221305"),
+  eu: () => import("./i18n/eu.js?v=202612221305"),
 };
 let actual = "es";
 

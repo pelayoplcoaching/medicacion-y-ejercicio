@@ -6,7 +6,7 @@
    el 22/11/2026) y se guardan exactas en «x»; lo que se enseña es su redondeo a personas enteras. La revisión de cardiopatía
    isquémica no da las cifras de cada grupo, solo la diferencia (NNT): se enseña así. Contenido en español, como la base;
    la interfaz, en cinco idiomas. */
-import { idioma } from "./i18n.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "De cada 100 personas…", borrador: "Borrador pendiente de revisión clínica", intro: "Los porcentajes engañan; las personas se cuentan mejor. Aquí verá qué les pasa a 100 personas sin ejercicio y con ejercicio, según los mejores estudios.", para_usted: "Para su situación", otras: "Otras situaciones", todas: "Las seis cajas",
@@ -85,42 +85,42 @@ export const propias = (d) => CAJAS.filter((c) => c.aplica(d)).map((c) => c.id);
 
 const CSS = `
 .cn-dlg { width: min(820px, calc(100vw - 16px)); }
-.cn-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .78rem; font-weight: 700; }
+.cn-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t2); font-weight: 700; }
 .cn-intro { margin: 0 0 6px; color: var(--muted); }
-.cn-dlg h3 { margin: 18px 0 8px; font-size: 1rem; }
+.cn-dlg h3 { margin: 18px 0 8px; font-size: var(--t4); }
 .cn-caja { margin: 0 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .cn-caja.mia { border-color: var(--accent); }
-.cn-caja h4 { margin: 0 0 2px; font-size: 1.12rem; line-height: 1.25; }
-.cn-quien { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+.cn-caja h4 { margin: 0 0 2px; font-size: var(--t5); line-height: 1.25; }
+.cn-quien { margin: 0 0 10px; color: var(--muted); font-size: var(--t3); }
 .cn-tabla { width: 100%; border-collapse: collapse; }
 .cn-tabla th, .cn-tabla td { padding: 8px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-.cn-tabla thead th { border-top: 0; font-size: .78rem; font-weight: 700; color: var(--muted); line-height: 1.25; }
+.cn-tabla thead th { border-top: 0; font-size: var(--t2); font-weight: 700; color: var(--muted); line-height: 1.25; }
 .cn-tabla tbody th { font-weight: 600; line-height: 1.3; }
 .cn-tabla td { width: 22%; } .cn-tabla thead td { border-top: 0; }
-.cn-tabla td b { display: block; font-family: var(--mono); font-size: 1.5rem; line-height: 1; }
-.cn-tabla tbody th small { display: block; margin-top: 2px; color: var(--muted); font-size: .76rem; font-weight: 400; }
+.cn-tabla td b { display: block; font-family: var(--mono); font-size: var(--t6); line-height: 1; }
+.cn-tabla tbody th small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--t1); font-weight: 400; }
 .cn-tabla td.con b { color: var(--accent-deep, var(--accent)); }
 .cn-dibujo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: end; margin: 12px 0 0; }
 .cn-dibujo.uno { grid-template-columns: minmax(0, 220px); }
 .cn-dibujo figure { margin: 0; }
-.cn-dibujo figcaption { margin: 0 0 4px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.cn-dibujo figcaption { margin: 0 0 4px; font-size: var(--t2); font-weight: 700; color: var(--muted); }
 .cn-dibujo svg { display: block; width: 100%; max-width: 220px; height: auto; }
 .cn-p-no { fill: var(--line-strong); } .cn-p-si { fill: var(--alerta); } .cn-p-si.mas { fill: var(--info); }
 .cn-p-dif { fill: none; stroke: var(--accent); stroke-width: 2; }
-.cn-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .78rem; color: var(--muted); }
+.cn-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--t2); color: var(--muted); }
 .cn-ley li { display: inline-flex; align-items: center; gap: 5px; } .cn-ley svg { width: 12px; height: 12px; }
 .cn-lee { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid var(--accent); border-radius: var(--r-sm); background: var(--accent-soft); font-weight: 700; }
-.cn-notas { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: .9rem; }
-.cn-meta { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+.cn-notas { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: var(--t3); }
+.cn-meta { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
 .cn-meta a { color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
 .cn-dlg a:focus-visible, .cn-dlg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cn-nota { margin: 14px 0 0; font-size: .84rem; color: var(--muted); }
-@media (max-width: 520px) { .cn-tabla td { width: 27%; } .cn-tabla td b { font-size: 1.3rem; } }
+.cn-nota { margin: 14px 0 0; font-size: var(--t2); color: var(--muted); }
+@media (max-width: 520px) { .cn-tabla td { width: 27%; } .cn-tabla td b { font-size: var(--t6); } }
 @media (forced-colors: active) { .cn-p-si { fill: CanvasText; } .cn-p-no { fill: GrayText; } .cn-p-dif { stroke: Highlight; } }
 /* 861-863: figuras de persona en lugar de puntos, la columna «con ejercicio» resaltada y las figuras que entran contando */
 .cn-p-dif { stroke-width: .9; fill: color-mix(in srgb, var(--accent) 16%, transparent); }
 .cn-p-no { opacity: .55; }
-.cn-tabla td.con { background: linear-gradient(180deg, var(--accent-soft), transparent 3.2em); box-shadow: inset 0 3px 0 var(--accent); border-radius: 8px 8px 0 0; }
+.cn-tabla td.con { background: linear-gradient(180deg, var(--accent-soft), transparent 3.2em); box-shadow: inset 0 3px 0 var(--accent); border-radius: var(--r-xs) var(--r-xs) 0 0; }
 @media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .cn-caja svg g[style] { animation: cn-cuenta .28s ease-out both; animation-delay: calc(var(--i) * 7ms); } }
 @keyframes cn-cuenta { from { opacity: 0; } }
 :root[data-theme="contrast"] .cn-tabla td.con { background: none; }

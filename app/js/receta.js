@@ -10,9 +10,9 @@
      (Kanaley 2022, Brooke-Wavell 2022, Campbell 2019, Mottola 2018).
    CONTENIDO CLÍNICO NUEVO (el resumen en celdas y las frases de las guías): BORRADOR PENDIENTE DE REVISIÓN CLÍNICA.
    Contenido en español, como la base; la interfaz, en cinco idiomas. */
-import { idioma, t } from "./i18n.js?v=202612221228";
-import { ALARMA } from "./engine.js?v=202612221228";
-import { APP_VERSION } from "./version.js?v=202612221228";
+import { idioma, t } from "./i18n.js?v=202612221305";
+import { ALARMA } from "./engine.js?v=202612221305";
+import { APP_VERSION } from "./version.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Receta de ejercicio por enfermedad", borrador: "Borrador pendiente de revisión clínica", intro: "La dosis de ejercicio de referencia para cada situación y lo que cambia con ella. Es orientativa: no sustituye la valoración de su médico.", sus: "Sus situaciones", otras: "Otras situaciones", todas: "Elija una situación", dosis: "Dosis de referencia", th_f: "Frecuencia", th_i: "Intensidad", th_t: "Tiempo", th_tipo: "Tipo", aer: "Aeróbico", fue: "Fuerza", eq: "Equilibrio", leyenda: "En negrita, lo que cambia con esta situación; el resto es la recomendación general de la OMS.", manda: "Lo específico de abajo manda sobre la tabla.",
@@ -101,28 +101,28 @@ export function reglasDe(id, kb, combinadas = []) {
 
 const CSS = `
 .rx-dlg { width: min(900px, calc(100vw - 16px)); }
-.rx-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .78rem; font-weight: 700; }
+.rx-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t2); font-weight: 700; }
 .rx-intro { margin: 0 0 12px; color: var(--muted); }
-.rx-grupo { margin: 0 0 4px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.rx-grupo { margin: 0 0 4px; font-size: var(--t2); font-weight: 700; color: var(--muted); }
 .rx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
-.rx-chips button { min-height: 38px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font: inherit; font-size: .9rem; cursor: pointer; }
+.rx-chips button { min-height: 38px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font: inherit; font-size: var(--t3); cursor: pointer; }
 .rx-chips button.mia { border-color: var(--accent); font-weight: 700; }
 .rx-chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
-.rx-dlg h3 { margin: 4px 0 8px; font-size: 1.2rem; }
-.rx-dlg h4 { margin: 16px 0 6px; font-size: .95rem; }
-.rx-tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.rx-dlg h3 { margin: 4px 0 8px; font-size: var(--t5); }
+.rx-dlg h4 { margin: 16px 0 6px; font-size: var(--t3); }
+.rx-tabla { width: 100%; border-collapse: collapse; font-size: var(--t3); }
 .rx-tabla th, .rx-tabla td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-.rx-tabla thead th { border-top: 0; font-size: .74rem; color: var(--muted); }
+.rx-tabla thead th { border-top: 0; font-size: var(--t1); color: var(--muted); }
 .rx-tabla tbody th { white-space: nowrap; color: var(--accent-deep, var(--accent)); }
 .rx-tabla td.propio { font-weight: 700; }
 .rx-tabla td:not(.propio) { color: var(--muted); }
-.rx-nota { margin: 6px 0 0; font-size: .82rem; color: var(--muted); }
+.rx-nota { margin: 6px 0 0; font-size: var(--t2); color: var(--muted); }
 .rx-regla { margin: 0 0 8px; padding: 10px 12px; border-left: 4px solid var(--accent); border-radius: var(--r-sm); background: var(--surface-2); }
 .rx-regla b { display: block; margin-bottom: 2px; }
 .rx-regla p { margin: 0; line-height: 1.45; }
-.rx-regla small { display: block; margin-top: 4px; color: var(--muted); font-size: .78rem; }
+.rx-regla small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--t2); }
 .rx-lista { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
-.rx-lista.sm { font-size: .84rem; color: var(--muted); }
+.rx-lista.sm { font-size: var(--t2); color: var(--muted); }
 .rx-lista a { color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
 .rx-acc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
 .rx-acc small { color: var(--muted); }
@@ -145,15 +145,15 @@ const CSS = `
 }
 /* 868-869: cada modalidad de la receta con su icono y las letras F, I, T, T en cada celda */
 .rx-tabla tbody th { position: relative; padding-left: 38px; }
-.rx-tabla tbody th::before, .rx-tabla tbody th::after { content: ""; position: absolute; left: 4px; top: 5px; width: 26px; height: 26px; border-radius: 8px; }
+.rx-tabla tbody th::before, .rx-tabla tbody th::after { content: ""; position: absolute; left: 4px; top: 5px; width: 26px; height: 26px; border-radius: var(--r-xs); }
 .rx-tabla tbody th::before { background: var(--accent-soft); }
 .rx-tabla tbody th::after { background: var(--accent-deep, var(--accent)); -webkit-mask: var(--rx-ic) center / 16px no-repeat; mask: var(--rx-ic) center / 16px no-repeat; }
 .rx-tabla tr[data-f="aer"] { --rx-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4.5' r='1.6'/%3E%3Cpath d='M9 21l2-6-2-3 1-4 4 2 3 1M11 15l3 2 1 4M8 11l2-3'/%3E%3C/svg%3E"); }
 .rx-tabla tr[data-f="fue"] { --rx-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12'/%3E%3C/svg%3E"); }
 .rx-tabla tr[data-f="eq"] { --rx-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='1.6'/%3E%3Cpath d='M5 9h14M12 9v6M12 15l-3 6M12 15l3 6'/%3E%3C/svg%3E"); }
-.rx-tabla td::before { content: attr(data-th); display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 5px; background: var(--surface-2); color: var(--muted); font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+.rx-tabla td::before { content: attr(data-th); display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 5px; background: var(--surface-2); color: var(--muted); font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
 .rx-tabla td.propio::before { background: var(--accent); color: var(--surface); }
-@media (max-width: 640px) { .rx-tabla tr { padding: 10px 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .rx-tabla tbody th { font-size: 1rem; } }
+@media (max-width: 640px) { .rx-tabla tr { padding: 10px 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .rx-tabla tbody th { font-size: var(--t4); } }
 @media (min-width: 641px) { .rx-tabla td::before { display: none; } }
 @media print { .rx-tabla tbody th::before, .rx-tabla tbody th::after, .rx-tabla td::before { display: none; } .rx-tabla tbody th { padding-left: 8px; } }
 @media (forced-colors: active) { .rx-tabla tbody th::after { background: CanvasText; } }

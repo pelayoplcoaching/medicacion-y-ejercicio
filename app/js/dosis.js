@@ -10,8 +10,8 @@
    Su punto: la media de minutos a la semana de su diario (últimas 4 semanas); con el deslizador, «¿y si…?». Son estudios
    de observación: asociación, no prueba de causa (se dice). Gráficas según la guía de visualización (una serie sin
    leyenda, líneas de 2 px, puntos con anillo, rejilla fina, cruz y globo al pasar, tabla). Interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 export const MINUTOS = [
   { desde: 0, hasta: 0, x: 0, hr: 1, k: "g0" },
@@ -119,11 +119,11 @@ const CSS = `
 .ds-vistas { display: flex; gap: 6px; margin: 0 0 12px; }
 .ds-vistas button { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--fg); font: 600 .9rem var(--font); cursor: pointer; }
 .ds-vistas button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.ds-frase { margin: 0 0 4px; font-size: 1.02rem; line-height: 1.45; font-weight: 600; }
-.ds-sig { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
-.ds-su { margin: 0 0 10px; font-size: .84rem; color: var(--muted); }
+.ds-frase { margin: 0 0 4px; font-size: var(--t4); line-height: 1.45; font-weight: 600; }
+.ds-sig { margin: 0 0 10px; color: var(--muted); font-size: var(--t3); }
+.ds-su { margin: 0 0 10px; font-size: var(--t2); color: var(--muted); }
 .ds-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
-.ds-control label { grid-column: 1 / -1; font-weight: 700; font-size: .9rem; }
+.ds-control label { grid-column: 1 / -1; font-weight: 700; font-size: var(--t3); }
 .ds-control input[type=range] { width: 100%; accent-color: var(--ds-1); }
 :root:not([data-theme="contrast"]) .ds-control input[type="range"] { background: linear-gradient(90deg, var(--ds-1) var(--p, 0%), var(--surface-2) var(--p, 0%)); box-shadow: inset 0 0 0 1px var(--line); }
 .ds-control output { font: 800 1.05rem var(--mono); color: var(--fg); white-space: nowrap; }
@@ -144,18 +144,18 @@ const CSS = `
 .ds-usted { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 3 4; }
 .ds-usted-t { fill: var(--fg); font: 800 12px var(--font); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .ds-foco { stroke: var(--muted); stroke-width: 1; }
-.ds-tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); display: grid; gap: 1px; padding: 6px 10px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .4); font-size: .8rem; pointer-events: none; white-space: nowrap; }
+.ds-tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); display: grid; gap: 1px; padding: 6px 10px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .4); font-size: var(--t2); pointer-events: none; white-space: nowrap; }
 .ds-tip b { font: 800 .95rem var(--mono); }
 .ds-ideas { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--ds-1); border-radius: var(--r-sm); background: var(--surface-2); }
-.ds-ideas h4 { margin: 0 0 4px; font-size: .9rem; }
-.ds-ideas ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: .88rem; }
-.ds-tabla table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.ds-ideas h4 { margin: 0 0 4px; font-size: var(--t3); }
+.ds-ideas ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: var(--t2); }
+.ds-tabla table { width: 100%; border-collapse: collapse; font-size: var(--t2); }
 .ds-tabla th, .ds-tabla td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .ds-tabla td:last-child, .ds-tabla th:last-child { text-align: right; font-family: var(--mono); }
 .ds-tabla tr.ds-su-fila td { font-weight: 800; }
-.ds-fuente { margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
+.ds-fuente { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
 .ds-fuente a { color: inherit; }
-.ds-observ { margin: 8px 0 0; font-size: .8rem; color: var(--muted); }
+.ds-observ { margin: 8px 0 0; font-size: var(--t2); color: var(--muted); }
 @media (forced-colors: active) { .ds-l { stroke: Highlight; } .ds-p { fill: Highlight; } .ds-usted { stroke: CanvasText; } }
 @media screen and (prefers-reduced-motion: no-preference) {
   html:not(.pa-quieto) .ds-dlg[open] .ds-l { animation: ds-traza .6s var(--ease-salida) both; }

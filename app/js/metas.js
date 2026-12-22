@@ -4,8 +4,8 @@
    prueba de forma física que las mide (con su último resultado) y una insignia en los ejercicios de la sesión que las
    trabajan. Los hitos son pasos funcionales, no cifras clínicas. Los textos de la interfaz van en los cinco idiomas
    dentro del módulo; el contenido de las metas, en español como el resto de explicadores. Se guarda en el estado. */
-import { t, idioma } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 /* ---------- las metas ---------- */
 export const MAX_METAS = 3;
@@ -107,56 +107,56 @@ const CSS = `
 .mt-card { position: relative; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 62%); }
 .mt-card.completa { border-color: var(--info); background: linear-gradient(135deg, var(--info-soft), var(--surface) 62%); }
 .mt-card-cab { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-.mt-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-fg); box-shadow: 0 6px 16px -8px var(--accent); }
+.mt-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-fg); box-shadow: 0 6px 16px -8px var(--accent); }
 .mt-card.completa .mt-ic { background: var(--info); color: var(--surface); }
 .mt-i { width: 22px; height: 22px; }
-.mt-tit { display: block; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; font-weight: 700; font-size: .98rem; line-height: 1.25; text-align: left; cursor: pointer; }
+.mt-tit { display: block; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; font-weight: 700; font-size: var(--t3); line-height: 1.25; text-align: left; cursor: pointer; }
 .mt-tit:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
-.mt-por { display: block; font-size: .78rem; color: var(--muted); }
+.mt-por { display: block; font-size: var(--t2); color: var(--muted); }
 .mt-n { font: 800 .95rem var(--mono); color: var(--accent-deep); white-space: nowrap; }
 .mt-barra { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0 8px; }
 .mt-barra i { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong); }
 .mt-barra i.on { border-color: transparent; background: linear-gradient(90deg, var(--accent), var(--marca-clara)); }
 .mt-card.completa .mt-barra i.on { background: var(--info); }
 .mt-barra i.sig { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.mt-prox { margin: 0; font-size: .93rem; }
-.mt-prox small { display: block; font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.mt-prox { margin: 0; font-size: var(--t3); }
+.mt-prox small { display: block; font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .mt-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }
-.mt-mide { font-size: .8rem; color: var(--muted); }
+.mt-mide { font-size: var(--t2); color: var(--muted); }
 .mt-mide .d-mejor { color: var(--info-ink); font-weight: 700; }
 .mt-mide .d-peor { color: var(--precaucion-ink); font-weight: 700; }
 .mt-vacio { padding: 14px; border: 1.5px dashed var(--accent); border-radius: var(--r-md); background: var(--surface); }
-.mt-vacio b { display: block; font-size: 1rem; }
-.mt-vacio p { margin: 2px 0 0; font-size: .9rem; color: var(--muted); }
+.mt-vacio b { display: block; font-size: var(--t4); }
+.mt-vacio p { margin: 2px 0 0; font-size: var(--t3); color: var(--muted); }
 .mt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .mt-chips .chip-btn { display: inline-flex; align-items: center; gap: 6px; }
 .mt-chips .mt-i { width: 16px; height: 16px; }
-.meta-badge { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: .72rem; font-weight: 700; line-height: 1.6; vertical-align: middle; white-space: nowrap; }
+.meta-badge { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: var(--t1); font-weight: 700; line-height: 1.6; vertical-align: middle; white-space: nowrap; }
 .meta-badge .mt-i { width: 12px; height: 12px; }
-.mt-dlg .mt-intro { margin: 0 0 10px; font-size: .95rem; color: var(--muted); }
+.mt-dlg .mt-intro { margin: 0 0 10px; font-size: var(--t3); color: var(--muted); }
 .mt-opciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .mt-op { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 64px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 .mt-op:hover:not(:disabled) { border-color: var(--accent); }
 .mt-op[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .mt-op:disabled { opacity: .55; cursor: default; }
 .mt-op .mt-ic { width: 40px; height: 40px; }
-.mt-op b { display: block; font-size: .93rem; line-height: 1.25; }
-.mt-op small { display: block; font-size: .76rem; color: var(--muted); }
-.mt-op .mt-marca { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; font-size: .8rem; font-weight: 800; color: transparent; }
+.mt-op b { display: block; font-size: var(--t3); line-height: 1.25; }
+.mt-op small { display: block; font-size: var(--t1); color: var(--muted); }
+.mt-op .mt-marca { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; font-size: var(--t2); font-weight: 800; color: transparent; }
 .mt-op[aria-pressed="true"] .mt-marca { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
-.mt-estado { margin: 10px 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
+.mt-estado { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); text-align: center; }
 .mt-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .mt-hitos { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; counter-reset: hito; }
 .mt-hitos li { position: relative; }
 .mt-hitos label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; }
 .mt-hitos input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); }
 .mt-hitos li.on label { border-color: var(--accent); background: var(--accent-soft); }
-.mt-hitos small { display: block; color: var(--muted); font-size: .76rem; }
+.mt-hitos small { display: block; color: var(--muted); font-size: var(--t1); }
 .mt-det-cab { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; margin: 0 0 6px; }
-.mt-det-cab .mt-ic { width: 52px; height: 52px; border-radius: 16px; }
+.mt-det-cab .mt-ic { width: 52px; height: 52px; border-radius: var(--r-md); }
 .mt-det-cab .mt-i { width: 28px; height: 28px; }
 .mt-dlg .mt-det-cab h2 { margin: 0; }
-.mt-medidas { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: .92rem; }
+.mt-medidas { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: var(--t3); }
 .mt-ejs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 :root[data-theme="contrast"] .mt-card, :root[data-theme="contrast"] .mt-card.completa { background: var(--surface); }
 @media (forced-colors: active) { .mt-barra i.on { background: Highlight; } .mt-op[aria-pressed="true"] { outline: 2px solid Highlight; } }

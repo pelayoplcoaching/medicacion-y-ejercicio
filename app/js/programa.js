@@ -6,8 +6,8 @@
    hist: [{ lunes, paso, ses, obj, min, rpe, clave }], fin, mant, ciclo, creado }.
    CONTENIDO NUEVO, PENDIENTE DE REVISIÓN CLÍNICA: las tablas de dosis y las reglas de decisión son una propuesta elaborada a
    partir de las recomendaciones citadas en FUENTES (comprobadas en PubMed); no salen de un estudio concreto. */
-import { idioma } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Programa de 12 semanas", borrador: "Borrador pendiente de revisión clínica", intro: "De menos a más y a su ritmo: cada semana, un poco más de paseo y de fuerza. El programa mira su diario y decide solo si toca subir, repetir o aflojar.",
@@ -240,54 +240,54 @@ export function veredicto(h) {
 }
 
 const CSS = `
-.prg-fin-img { display: block; width: 160px; height: 160px; margin: 0 auto 12px; border-radius: 26px; }
+.prg-fin-img { display: block; width: 160px; height: 160px; margin: 0 auto 12px; border-radius: var(--r-lg); }
 @media print { .prg-fin-img { display: none !important; } }
 .prg-card { margin: 10px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
 .prg-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; }
-.prg-cab b { font-size: 1rem; }
-.prg-fase { padding: 1px 9px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: .72rem; font-weight: 700; }
-.prg-chip { padding: 1px 9px; border-radius: 999px; background: var(--info-soft); color: var(--info-ink); font-size: .72rem; font-weight: 700; }
+.prg-cab b { font-size: var(--t4); }
+.prg-fase { padding: 1px 9px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: var(--t1); font-weight: 700; }
+.prg-chip { padding: 1px 9px; border-radius: 999px; background: var(--info-soft); color: var(--info-ink); font-size: var(--t1); font-weight: 700; }
 .prg-pasos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 0 0 10px; padding: 0; list-style: none; }
 .prg-pasos li { height: 8px; border-radius: 999px; background: var(--line-strong); }
 .prg-pasos li.hecha { background: var(--accent); }
 .prg-pasos li.actual { background: var(--accent); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
 .prg-pasos li.ligera:not(.hecha):not(.actual) { background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 7px); }
 .prg-pasos li:nth-child(4), .prg-pasos li:nth-child(8) { margin-right: 6px; }
-.prg-obj { margin: 0 0 4px; font-size: .95rem; }
-.prg-obj b { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); margin-right: 6px; }
-.prg-sub { margin: 0 0 4px; font-size: .84rem; color: var(--muted); }
+.prg-obj { margin: 0 0 4px; font-size: var(--t3); }
+.prg-obj b { font-family: var(--mono); font-size: var(--t1); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); margin-right: 6px; }
+.prg-sub { margin: 0 0 4px; font-size: var(--t2); color: var(--muted); }
 .prg-card .acciones { margin-top: 8px; }
 .prg-dlg { width: min(820px, calc(100vw - 16px)); }
-.prg-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px dashed var(--precaucion); border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .76rem; font-weight: 700; }
+.prg-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px dashed var(--precaucion); border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t1); font-weight: 700; }
 .prg-intro { margin: 0 0 12px; color: var(--muted); }
-.prg-dlg h3 { margin: 18px 0 8px; font-size: 1rem; }
+.prg-dlg h3 { margin: 18px 0 8px; font-size: var(--t4); }
 .prg-niveles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
 .prg-niveles legend { padding: 0; margin: 0 0 8px; font-weight: 700; }
 .prg-niv { position: relative; display: grid; gap: 4px; align-content: start; padding: 12px 12px 12px 40px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); cursor: pointer; }
 .prg-niv input { position: absolute; left: 12px; top: 14px; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .prg-niv:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .prg-niv:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
-.prg-niv b { font-size: 1rem; }
-.prg-niv small { color: var(--muted); font-size: .84rem; line-height: 1.35; }
+.prg-niv b { font-size: var(--t4); }
+.prg-niv small { color: var(--muted); font-size: var(--t2); line-height: 1.35; }
 .prg-niv .prg-chip { justify-self: start; }
-.prg-niv em { font-style: normal; font-size: .78rem; color: var(--info-ink); }
-.prg-cuando { margin: 12px 0 0; font-size: .9rem; }
+.prg-niv em { font-style: normal; font-size: var(--t2); color: var(--info-ink); }
+.prg-cuando { margin: 12px 0 0; font-size: var(--t3); }
 .prg-fase-b { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-md); background: var(--surface); }
 .prg-fase-b.f2 { border-left-color: var(--info); } .prg-fase-b.f3 { border-left-color: var(--oro, var(--precaucion)); }
-.prg-fase-b h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 2px; font-size: .95rem; }
-.prg-fase-b h4 small { font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.prg-fase-b > p { margin: 0 0 8px; font-size: .86rem; color: var(--muted); }
+.prg-fase-b h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 2px; font-size: var(--t3); }
+.prg-fase-b h4 small { font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.prg-fase-b > p { margin: 0 0 8px; font-size: var(--t2); color: var(--muted); }
 .prg-tabla { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.prg-tabla li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--r-sm); font-size: .88rem; }
-.prg-tabla li .prg-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line-strong); font-family: var(--mono); font-size: .78rem; font-weight: 700; }
+.prg-tabla li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--r-sm); font-size: var(--t2); }
+.prg-tabla li .prg-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line-strong); font-family: var(--mono); font-size: var(--t2); font-weight: 700; }
 .prg-tabla li.hecha .prg-n { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .prg-tabla li.actual { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .prg-tabla li.actual .prg-n { border-color: var(--accent); color: var(--accent-deep, var(--accent)); }
-.prg-tabla li .prg-e { font-size: .74rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.prg-tabla li .prg-e { font-size: var(--t1); font-weight: 700; color: var(--muted); white-space: nowrap; }
 .prg-tabla li.actual .prg-e { color: var(--accent-deep, var(--accent)); }
-.prg-reglas { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: .9rem; }
+.prg-reglas { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: var(--t3); }
 .prg-hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.prg-hist li { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); font-size: .88rem; }
+.prg-hist li { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); font-size: var(--t2); }
 .prg-hist li b { margin-right: 6px; }
 .prg-hist li small { display: block; color: var(--muted); }
 .prg-hist li.v-avanza, .prg-hist li.v-fin { border-left: 4px solid var(--accent); }
@@ -295,23 +295,23 @@ const CSS = `
 .prg-hist li.v-poco, .prg-hist li.v-duro, .prg-hist li.v-pausa, .prg-hist li.v-atras, .prg-hist li.v-vuelta { border-left: 4px solid var(--precaucion); }
 .prg-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .prg-acc.pegada { margin-top: 0; }
-.prg-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .82rem; color: var(--muted); }
+.prg-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--t2); color: var(--muted); }
 .prg-fuentes a { color: var(--accent-deep, var(--accent)); }
-.prg-nota { margin: 0 0 8px; font-size: .84rem; color: var(--muted); }
+.prg-nota { margin: 0 0 8px; font-size: var(--t2); color: var(--muted); }
 .prg-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
 .prg-cifras div { padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-align: center; }
-.prg-cifras b { display: block; font-family: var(--mono); font-size: 1.5rem; line-height: 1.1; color: var(--accent-deep, var(--accent)); }
-.prg-cifras small { color: var(--muted); font-size: .78rem; }
+.prg-cifras b { display: block; font-family: var(--mono); font-size: var(--t6); line-height: 1.1; color: var(--accent-deep, var(--accent)); }
+.prg-cifras small { color: var(--muted); font-size: var(--t2); }
 .prg-comp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
 .prg-comp div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); }
-.prg-comp div b { display: block; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.prg-comp div b { display: block; font-family: var(--mono); font-size: var(--t1); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .prg-sig { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 .prg-sig button { display: grid; gap: 3px; padding: 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 .prg-sig button:hover { border-color: var(--accent); background: var(--accent-soft); }
 .prg-sig button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.prg-sig button small { color: var(--muted); font-size: .84rem; }
+.prg-sig button small { color: var(--muted); font-size: var(--t2); }
 :root[data-theme="contrast"] .prg-card { background: var(--surface); }
-@media (max-width: 520px) { .prg-tabla li { grid-template-columns: 30px minmax(0, 1fr); } .prg-tabla li .prg-e { grid-column: 2; } .prg-cifras b { font-size: 1.25rem; } }
+@media (max-width: 520px) { .prg-tabla li { grid-template-columns: 30px minmax(0, 1fr); } .prg-tabla li .prg-e { grid-column: 2; } .prg-cifras b { font-size: var(--t5); } }
 @media (forced-colors: active) { .prg-pasos li.hecha, .prg-pasos li.actual { background: Highlight; } .prg-pasos li { border: 1px solid CanvasText; } }
 @media print { .prg-card .acciones { display: none; } }
 /* 847-849: la tira de 12 semanas con el color de cada fase, la dosis de la semana en fichas con icono y etiquetas de estado */
@@ -322,10 +322,10 @@ const CSS = `
 .prg-pasos li.ligera:not(.hecha):not(.actual) { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--f, var(--accent)) 45%, var(--line)) 0 4px, transparent 4px 7px); }
 .prg-dosis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 2px 0 8px; }
 @media (min-width: 560px) { .prg-dosis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.prg-dosis > div { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); font-size: .86rem; font-weight: 700; line-height: 1.25; }
-.prg-dosis svg { width: 30px; height: 30px; padding: 6px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-deep, var(--accent)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.prg-dosis small { display: block; font-weight: 500; color: var(--muted); font-size: .76rem; }
-.prg-tabla li .prg-e { padding: 1px 8px; border-radius: 999px; background: var(--surface-2); font-family: var(--mono); font-size: .64rem; letter-spacing: .04em; text-transform: uppercase; justify-self: start; }
+.prg-dosis > div { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); font-size: var(--t2); font-weight: 700; line-height: 1.25; }
+.prg-dosis svg { width: 30px; height: 30px; padding: 6px; border-radius: var(--r-xs); background: var(--accent-soft); color: var(--accent-deep, var(--accent)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.prg-dosis small { display: block; font-weight: 500; color: var(--muted); font-size: var(--t1); }
+.prg-tabla li .prg-e { padding: 1px 8px; border-radius: 999px; background: var(--surface-2); font-family: var(--mono); font-size: var(--t1); letter-spacing: .04em; text-transform: uppercase; justify-self: start; }
 .prg-tabla li .prg-e:empty { display: none; }
 .prg-tabla li.actual .prg-e { background: var(--accent); color: var(--surface); }
 .prg-tabla li.hecha .prg-e { background: var(--info-soft); color: var(--info-ink); }

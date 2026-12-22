@@ -922,6 +922,58 @@ No tocan `style.css` (esta al limite de su presupuesto): el marco comun y el cen
 | 879 | Enciclopedia: las letras se quedan fijas al bajar (en fila deslizable en el movil) y cada letra dice cuantos tiene | `.letras`, `h2.letra small` |
 | 880 | Enciclopedia: tarjetas del indice con flecha y elevacion, etiqueta de suplemento o planta y filo en las situaciones | `ul.indice a`, `.tp` |
 
+## 150 MEJORAS VISUALES (881-1030) - 22122026
+
+Primera pantalla e informe, al final de `css/style.css` (bloque N); lo demás, en `css/capa.css`, que trae `js/capa.js` cuando la pantalla ya está pintada. Tokens nuevos: `--t1` a `--t7` (tamaños de letra), `--r-xs`, `--r-sm`, `--r-md` y `--r-lg` (radios), `--sombra`, `--cuerpo`, `--n` y `--forma` (color y forma del nivel).
+
+| N.º | Mejora | Dónde |
+|---|---|---|
+| 881 | Cabecera en tira desde la segunda visita (móvil) | `html.retorno .cabecera`; la clase la pone el guion en línea de index.html |
+| 882 | El título encoge al bajar y la tira se aparta | `pa-encoge`, `html.baja`; js/capa.js `barraQueEncoge` |
+| 883 | «Hoy», lo primero de la página, con ilustración, minutos y un botón | `.hoy.arriba`, `.hoy-cab`; app.js `colocarHoy` |
+| 884 | Veredicto sereno: tarjeta clara, filo y forma | `.veredicto` con `--n` y `--forma` |
+| 885 | «Su plan está al N %» en un anillo | `.comp-anillo`, `.comp-ir` |
+| 886 | Ver, Descargar y Compartir como barra de iconos | `.veredicto-acciones` |
+| 887 | «Hoy, con cuidado» en fila deslizable | `.hoy-cuidados` |
+| 888 | Los tres pasos como línea fina | `.recorrido li::after` |
+| 889 | Bienvenida de tres pantallas | `.tour.bienvenida`; js/tour.js `pantalla` |
+| 890 | Siluetas mientras llega la base | `.silueta`, `html.con-lista` |
+| 891 | Inicio vacío con un protagonista | `#sin-meds` |
+| 892 | Quién rellena los datos, etiqueta en la cabecera | `.chip-modo`; capa.js `modo` |
+| 893 | «Siguiente» en la zona del pulgar | `#btn-siguiente` fijo; capa.js `siguiente` |
+| 894 | Idioma y «Más» como iconos | `.ic-tira` |
+| 895 | Malla de color en la cabecera | `--noche-malla` |
+| 896 | Barra inferior flotante | `.barra-inferior` |
+| 897 | Cristal con canto claro y borde oscurecido | `.barra-inferior` (sombras interiores) |
+| 898 | La barra se encoge al bajar | `html.baja .barra-inferior` |
+| 899 | Puntos en vez de números | `.barra-inferior .nav-badge` (el número sigue para lectores de pantalla) |
+| 900 | Iconos de contorno, rellenos en la activa | `.ic-nav`; app.js `NAV_ICONS` |
+| 901 | Hojas que se cierran arrastrando | capa.js `hojas`; no en `#sesion, #sppb, #pruebas` ni con un cronómetro en marcha |
+| 902 | Dos alturas en las explicaciones | `dialog.media` |
+| 903 | La pantalla de detrás se aleja | `html.con-hoja` |
+| 904 | Esquinas concéntricas | radios de hojas, tarjetas y botones |
+| 905 | Superelipse | `corner-shape` con `@supports` |
+| 906 | Pestañas con el dedo y pastilla que viaja | capa.js `pestanas`, `.pastilla` |
+| 907 | Riel de secciones | `.riel` |
+| 908 | Línea bajo el título al pasar el texto | `dialog.pasa` |
+| 909 | Tres vibraciones con sentido | capa.js `tacto` (tocar, completar, avisar) |
+| 910 | Buscador de herramientas a pantalla completa, con las últimas usadas | `#centro.buscando`; centro.js `leerRecientes` |
+| 911 | Menos marcos | sombra `--sombra` en vez de bordes |
+| 912 | Tres tonos de texto | `--fg`, `--cuerpo`, `--muted` |
+| 913 | Estado, evidencia y fuente en una línea al pie | `.pie-regla` |
+| 914 | «De un vistazo» en tres tarjetas | `.semaforo` |
+| 915 | «Lo esencial» de una en una | js/historia.js |
+| 916 | «Sin precauciones especiales» como fila de iconos | `.fila-ic` |
+| 917 | Iconos de los grupos a dos tonos | app.js `GRUPO_ICONS`, `dosTonos` |
+| 918 | Rótulos de sección pegados arriba | `#contenido-tab details.seccion > summary` |
+| 919 | Reloj de 24 horas | js/reloj.js |
+| 920 | Marca de ahora en la tira | `.hora.ahora` |
+| 921 | Descargas con miniatura real | `.doc-mini`, `assets/img/doc-*.webp` |
+| 922 | Hoja de compartir con vista previa | js/compartir.js |
+| 923 | Forma además de color en los niveles | `--forma` (triángulo, rombo, círculo) |
+| 924 | La ficha crece desde su fila | `details.farmaco[open]` (altura interpolada y sombra) |
+| 925 | Contadores de pestañas: punto y número | `.tabs .cnt` |
+
 ## 20 mejoras grandes (v1.2)
 
 Bloque «20 MEJORAS GRANDES (v1.2)» al final de la hoja; cada mejora lleva un comentario `/* G<n> ... */` con su número de la propuesta.

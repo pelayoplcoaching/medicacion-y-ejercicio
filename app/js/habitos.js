@@ -4,8 +4,8 @@
    para la cafeína y, para el tabaco y el café con levotiroxina, artículos con su DOI comprobados en PubMed. Contenido en
    español (como el resto del contenido clínico) revisado por un clínico el 22/11/2026; la interfaz, en cinco idiomas.
    Se carga al pintar «Antes de empezar». */
-import { idioma } from "./i18n.js?v=202612221228";
-import { tC, tL } from "./tr.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { tC, tL } from "./tr.js?v=202612221305";
 
 /** Respuestas posibles de cada hábito, en el orden del formulario. */
 export const VALORES = { alcohol: ["no", "aveces", "diario"], tabaco: ["no", "si", "dejado"], cafe: ["poco", "medio", "mucho"] };
@@ -245,7 +245,7 @@ const CSS = `
 .hab-banda { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; max-height: 190px; object-fit: cover; margin: 0 0 12px; border-radius: var(--r-md, 12px); background: var(--surface-2); }
 @media (max-width: 520px) { .hab-banda { max-height: 132px; } }
 @media print { .hab-banda { display: none !important; } }
-.hab-intro { margin: 0 0 6px; color: var(--muted); font-size: .9rem; }
+.hab-intro { margin: 0 0 6px; color: var(--muted); font-size: var(--t3); }
 .hab-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
 .hab-tira { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 420px; margin: 0; padding: 0; list-style: none; }
 .hab-p { display: flex; align-items: center; gap: 10px; flex: 1 1 150px; min-width: 0; margin: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: linear-gradient(165deg, var(--surface), var(--surface-2)); }
@@ -253,7 +253,7 @@ const CSS = `
 .hab-p svg { box-sizing: content-box; width: 22px; height: 22px; padding: 7px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep); }
 .hab-p > span { display: grid; gap: 1px; min-width: 0; }
 .hab-p small { font: 600 .66rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.hab-p b { font-size: .9rem; line-height: 1.25; overflow-wrap: anywhere; }
+.hab-p b { font-size: var(--t3); line-height: 1.25; overflow-wrap: anywhere; }
 .hab-p[data-v=""] { border-style: dashed; background: var(--surface); }
 .hab-p[data-v=""] svg { background: var(--surface-2); color: var(--muted); }
 .hab-p[data-v=""] b { color: var(--muted); font-weight: 600; }
@@ -261,10 +261,10 @@ const CSS = `
 .hab-g svg { width: 18px; height: 18px; color: var(--accent-deep); }
 .hab-g::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .hab-r footer { align-items: center; }
-.hab-fuente { flex-basis: 100%; margin-top: 4px; font-size: .76rem; line-height: 1.4; color: var(--muted); }
+.hab-fuente { flex-basis: 100%; margin-top: 4px; font-size: var(--t1); line-height: 1.4; color: var(--muted); }
 .hab-fuente a, .hab-r .enlace-ft { color: var(--accent-deep); text-underline-offset: 2px; }
-.hab-r .enlace-ft { font-size: .76rem; margin-right: 8px; }
-.hab-vacio, .hab-bien { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 10px 0 0; padding: 12px 14px; border-radius: var(--r-md); font-size: .9rem; }
+.hab-r .enlace-ft { font-size: var(--t1); margin-right: 8px; }
+.hab-vacio, .hab-bien { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 10px 0 0; padding: 12px 14px; border-radius: var(--r-md); font-size: var(--t3); }
 .hab-vacio { background: var(--surface-2); border: 1px dashed var(--line-strong); }
 .hab-vacio p, .hab-bien p { flex: 1 1 260px; margin: 0; }
 .hab-bien { background: var(--info-soft); color: var(--info-ink); }

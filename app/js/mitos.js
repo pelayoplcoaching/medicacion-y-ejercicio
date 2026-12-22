@@ -4,7 +4,7 @@
    CONTENIDO CLÍNICO NUEVO: BORRADOR PENDIENTE DE REVISIÓN CLÍNICA. Las cifras son las de los resúmenes de PubMed, comprobadas
    el 22/11/2026 (el posicionamiento de la ADA de 2016 no tiene resumen en PubMed: se cita sin cifras). El contenido va en
    español, como la base; la interfaz, en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Mitos sobre medicación y ejercicio", borrador: "Borrador pendiente de revisión clínica", intro: "Doce ideas muy extendidas y lo que encontraron los estudios. Toque una para ver la explicación y la fuente.", v_falso: "Falso", v_medias: "A medias",
@@ -99,12 +99,12 @@ const guardar = (o) => { try { localStorage.setItem(CLAVE, JSON.stringify(o)); }
 
 const CSS = `
 .mit-dlg { width: min(760px, calc(100vw - 16px)); }
-.mit-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .78rem; font-weight: 700; }
+.mit-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t2); font-weight: 700; }
 .mit-intro { margin: 0 0 10px; color: var(--muted); }
-.mit-cifras { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 4px; font-family: var(--mono); font-size: .84rem; font-weight: 700; }
+.mit-cifras { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 4px; font-family: var(--mono); font-size: var(--t2); font-weight: 700; }
 .mit-barra { flex: 1 1 120px; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .mit-barra i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
-.mit-dlg h3 { margin: 16px 0 8px; font-size: 1rem; }
+.mit-dlg h3 { margin: 16px 0 8px; font-size: var(--t4); }
 .mit-lista { display: grid; gap: 8px; }
 .mit-m { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .mit-m[open] { border-color: var(--accent); }
@@ -113,24 +113,24 @@ const CSS = `
 .mit-m summary:focus-visible, .mit-dlg button:focus-visible, .mit-dlg a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
 .mit-m summary q { quotes: "\\00ab" "\\00bb"; font-style: normal; }
 .mit-m.leido:not([open]) summary q { color: var(--muted); font-weight: 600; }
-.mit-v { padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; border: 1.5px solid; }
+.mit-v { padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; border: 1.5px solid; }
 .mit-v.falso { border-color: var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); }
 .mit-v.medias { border-color: var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); }
 .mit-c { padding: 0 14px 14px; }
 .mit-c p { margin: 0 0 10px; }
 .mit-hacer { padding: 8px 12px; border-left: 4px solid var(--info); border-radius: var(--r-sm); background: var(--info-soft); color: var(--info-ink); }
-.mit-hacer b { display: block; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
-.mit-meta { display: grid; gap: 4px; margin: 0; font-size: .84rem; color: var(--muted); }
+.mit-hacer b { display: block; font-size: var(--t2); letter-spacing: .04em; text-transform: uppercase; }
+.mit-meta { display: grid; gap: 4px; margin: 0; font-size: var(--t2); color: var(--muted); }
 .mit-meta dt { float: left; margin-right: 6px; font-weight: 700; color: var(--fg); } .mit-meta dd { margin: 0; }
 .mit-meta a { color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
 .mit-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
-.mit-nota { margin: 14px 0 0; font-size: .84rem; color: var(--muted); }
+.mit-nota { margin: 14px 0 0; font-size: var(--t2); color: var(--muted); }
 @media (max-width: 520px) { .mit-m summary { grid-template-columns: minmax(0, 1fr); } .mit-v { justify-self: start; } }
 @media (forced-colors: active) { .mit-barra i { background: Highlight; } .mit-m[open] { outline: 2px solid Highlight; } }
 /* 864-866: el veredicto como sello, la frase del mito con comillas grandes y la barra de leidos con degradado */
-.mit-v { rotate: -3deg; border-width: 2px; border-radius: 6px; padding: 3px 9px; box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3px currentColor; font-size: .72rem; letter-spacing: .1em; }
+.mit-v { rotate: -3deg; border-width: 2px; border-radius: 6px; padding: 3px 9px; box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3px currentColor; font-size: var(--t1); letter-spacing: .1em; }
 .mit-m summary q { position: relative; display: block; padding-left: 26px; quotes: none; }
-.mit-m summary q::before { content: "\\201c"; position: absolute; left: 0; top: -6px; font-family: Georgia, "Times New Roman", serif; font-size: 2.4rem; line-height: 1; color: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
+.mit-m summary q::before { content: "\\201c"; position: absolute; left: 0; top: -6px; font-family: Georgia, "Times New Roman", serif; font-size: var(--t7); line-height: 1; color: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
 .mit-m summary q::after { content: none; }
 .mit-barra { height: 10px; }
 .mit-barra i { background: linear-gradient(90deg, var(--accent), var(--info)); transition: width .5s var(--ease-salida, ease-out); }

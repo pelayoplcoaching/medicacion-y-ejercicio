@@ -7,9 +7,9 @@
    sin fiebre). Son NUEVOS y están por revisar: la tensión diastólica (100 y 110), el pulso en reposo (40, 50, 100 y 120),
    las décimas (37,5 °C), la saturación sin enfermedad respiratoria (92 %) y la redacción de todos los consejos.
    Los umbrales están en UMBRALES; los textos, en CONT (en español, como la base); la interfaz, en cinco idiomas. */
-import { idioma } from "./i18n.js?v=202612221228";
-import { ALARMA } from "./engine.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { idioma } from "./i18n.js?v=202612221305";
+import { ALARMA } from "./engine.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Números antes de entrenar", borrador: "Borrador pendiente de revisión clínica", intro: "Escriba los números que tenga hoy. No hace falta ninguno para entrenar: sirven si ya se los mide.", para_usted: "Le conviene", ver: "Ver qué toca hoy", borrar: "Borrar", falta: "Escriba al menos un número.", rango: "Revise este número: no parece posible.",
@@ -127,29 +127,29 @@ const guardar = (hoy, v) => { try { if (Object.keys(v).length) localStorage.setI
 
 const CSS = `
 .nm-dlg { width: min(720px, calc(100vw - 16px)); }
-.nm-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .78rem; font-weight: 700; }
+.nm-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t2); font-weight: 700; }
 .nm-intro { margin: 0 0 12px; color: var(--muted); }
 .nm-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .nm-campo { display: grid; gap: 4px; align-content: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .nm-campo.rec { border-color: var(--accent); }
 .nm-campo.doble { grid-column: span 2; }
-.nm-campo > b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .92rem; }
-.nm-campo em { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent); font-family: var(--mono); font-size: .62rem; font-style: normal; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); }
+.nm-campo > b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--t3); }
+.nm-campo em { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent); font-family: var(--mono); font-size: var(--t1); font-style: normal; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep, var(--accent)); }
 .nm-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.nm-campo label { display: grid; gap: 3px; font-size: .78rem; color: var(--muted); }
+.nm-campo label { display: grid; gap: 3px; font-size: var(--t2); color: var(--muted); }
 .nm-in { display: flex; align-items: center; gap: 6px; }
-.nm-in input { width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--fg); font: inherit; font-family: var(--mono); font-size: 1.15rem; font-weight: 700; }
+.nm-in input { width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--fg); font: inherit; font-family: var(--mono); font-size: var(--t5); font-weight: 700; }
 .nm-in input[aria-invalid="true"] { border-color: var(--alerta); }
-.nm-in span { font-size: .8rem; color: var(--muted); white-space: nowrap; }
-.nm-err { margin: 0; font-size: .78rem; color: var(--alerta-ink); }
+.nm-in span { font-size: var(--t2); color: var(--muted); white-space: nowrap; }
+.nm-err { margin: 0; font-size: var(--t2); color: var(--alerta-ink); }
 .nm-dlg input:focus-visible, .nm-dlg button:focus-visible, .nm-dlg summary:focus-visible, .nm-dlg a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .nm-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 .nm-ver { margin: 16px 0 0; padding: 14px; border-radius: var(--r-md); border: 1.5px solid; }
 .nm-ver[data-n="verde"] { border-color: var(--info); background: var(--info-soft); color: var(--info-ink); }
 .nm-ver[data-n="ambar"] { border-color: var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); }
 .nm-ver[data-n="rojo"] { border-color: var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); }
-.nm-ver > b { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; }
-.nm-ver > b i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; font-style: normal; font-size: .9rem; }
+.nm-ver > b { display: flex; align-items: center; gap: 8px; font-size: var(--t5); }
+.nm-ver > b i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; font-style: normal; font-size: var(--t3); }
 .nm-ver > p { margin: 4px 0 0; }
 .nm-lineas { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
 .nm-lineas li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); }
@@ -157,16 +157,16 @@ const CSS = `
 .nm-lineas li[data-n="ambar"]::before { background: var(--precaucion); border-radius: 2px; }
 .nm-lineas li[data-n="rojo"]::before { background: var(--alerta); border-radius: 0; rotate: 45deg; }
 .nm-lineas b { display: block; } .nm-lineas span span { font-family: var(--mono); font-weight: 700; }
-.nm-nota { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+.nm-nota { margin: 12px 0 0; font-size: var(--t2); color: var(--muted); }
 .nm-det { margin: 12px 0 0; border: 1px solid var(--line); border-radius: var(--r-md); }
 .nm-det summary { padding: 10px 12px; cursor: pointer; font-weight: 700; }
-.nm-det ul { margin: 0; padding: 0 12px 12px 30px; display: grid; gap: 4px; font-size: .88rem; }
+.nm-det ul { margin: 0; padding: 0 12px 12px 30px; display: grid; gap: 4px; font-size: var(--t2); }
 .nm-det a { color: var(--accent-deep, var(--accent)); }
 @media (max-width: 520px) { .nm-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (forced-colors: active) { .nm-ver { border-width: 3px; } }
 /* 870-871: el veredicto con un semaforo dibujado y las casillas que toman el color de su resultado */
 .nm-ver { position: relative; padding-left: 58px; }
-.nm-ver::before { content: ""; position: absolute; left: 14px; top: 14px; width: 28px; height: 68px; border-radius: 14px; background:
+.nm-ver::before { content: ""; position: absolute; left: 14px; top: 14px; width: 28px; height: 68px; border-radius: var(--r-sm); background:
   radial-gradient(circle at 50% 14px, var(--nm-r, color-mix(in srgb, currentColor 22%, transparent)) 8px, transparent 9px),
   radial-gradient(circle at 50% 34px, var(--nm-a, color-mix(in srgb, currentColor 22%, transparent)) 8px, transparent 9px),
   radial-gradient(circle at 50% 54px, var(--nm-v, color-mix(in srgb, currentColor 22%, transparent)) 8px, transparent 9px),

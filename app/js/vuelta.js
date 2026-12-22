@@ -5,7 +5,7 @@
    Estado en localStorage («medex.vuelta»): { motivo, tiempo, inicio (ISO) }.
    CONTENIDO NUEVO, PENDIENTE DE REVISIÓN CLÍNICA: los escalones y las reglas de espera son una propuesta de esta aplicación.
    Textos de la interfaz en cinco idiomas; el contenido clínico (CONT), en español. Fuentes comprobadas en PubMed (22/11/2026). */
-import { t, idioma } from "./i18n.js?v=202612221228";
+import { t, idioma } from "./i18n.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Volver tras un parón", borrador: "Borrador pendiente de revisión clínica", intro: "Parar pasa. Lo importante es cómo se vuelve: sin prisa y sin empezar donde lo dejó.", p_motivo: "¿Por qué paró?", p_tiempo: "¿Cuánto tiempo lleva sin entrenar?", p_hoy: "¿Cómo está hoy? Marque lo que le pase",
@@ -156,12 +156,12 @@ const guardar = (o) => { try { localStorage.setItem(CLAVE, JSON.stringify(o)); }
 
 const CSS = `
 .vt-dlg { width: min(720px, calc(100vw - 16px)); }
-.vt-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px dashed var(--precaucion); border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .76rem; font-weight: 700; }
+.vt-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px dashed var(--precaucion); border-radius: 999px; background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t1); font-weight: 700; }
 .vt-intro { margin: 0 0 12px; color: var(--muted); }
-.vt-dlg h3 { margin: 18px 0 8px; font-size: 1rem; }
+.vt-dlg h3 { margin: 18px 0 8px; font-size: var(--t4); }
 .vt-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 .vt-ops button { display: grid; gap: 2px; padding: 10px 14px; min-height: 48px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
-.vt-ops button small { font-weight: 400; color: var(--muted); font-size: .82rem; }
+.vt-ops button small { font-weight: 400; color: var(--muted); font-size: var(--t2); }
 .vt-ops button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .vt-ops.cortas { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .vt-dlg button:focus-visible, .vt-dlg input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -170,34 +170,34 @@ const CSS = `
 .vt-hoy input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--alerta); }
 .vt-hoy label:has(input:checked) { border-color: var(--precaucion); background: var(--precaucion-soft); }
 .vt-ver { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--r-md); border: 1.5px solid var(--info); background: var(--info-soft); color: var(--info-ink); }
-.vt-ver b { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin-bottom: 4px; }
+.vt-ver b { display: flex; align-items: center; gap: 8px; font-size: var(--t4); margin-bottom: 4px; }
 .vt-ver b::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: currentColor; flex: none; }
 .vt-ver p { margin: 0; } .vt-ver p + p { margin-top: 6px; }
 .vt-ver.espera, .vt-ver.medico, .vt-ver.indicacion { border-color: var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); }
 .vt-ver.consulta { border-color: var(--alerta); background: var(--alerta-soft); color: var(--alerta-ink); }
-.vt-caja { margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); font-size: .94rem; }
+.vt-caja { margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--t3); }
 .vt-caja p { margin: 0; } .vt-caja p + p { margin-top: 6px; }
 .vt-esc { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .vt-esc li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .vt-esc li.actual { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
 .vt-esc li.hecha { opacity: .6; }
-.vt-esc b { font-size: .95rem; }
+.vt-esc b { font-size: var(--t3); }
 .vt-esc .vt-pct { grid-row: span 2; display: grid; gap: 4px; }
-.vt-esc .vt-pct strong { font-family: var(--mono); font-size: 1.5rem; line-height: 1; color: var(--accent-deep, var(--accent)); }
+.vt-esc .vt-pct strong { font-family: var(--mono); font-size: var(--t6); line-height: 1; color: var(--accent-deep, var(--accent)); }
 .vt-esc .vt-barra { height: 6px; border-radius: 999px; background: var(--line-strong); overflow: hidden; }
 .vt-esc .vt-barra i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-.vt-esc small { color: var(--fg); font-size: .88rem; }
-.vt-esc .vt-chip { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: .7rem; font-weight: 700; }
+.vt-esc small { color: var(--fg); font-size: var(--t2); }
+.vt-esc .vt-chip { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: var(--t1); font-weight: 700; }
 .vt-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 .vt-accs { display: grid; gap: 8px; }
 .vt-accs button { display: grid; gap: 2px; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--fg); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .vt-accs button:hover { border-color: var(--accent); background: var(--accent-soft); }
-.vt-accs button small { font-weight: 400; color: var(--muted); font-size: .84rem; }
-.vt-nota { margin: 8px 0 0; font-size: .86rem; color: var(--muted); }
-.vt-cuida { margin: 0; padding: 8px 12px 8px 28px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .9rem; }
-.vt-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .82rem; color: var(--muted); }
+.vt-accs button small { font-weight: 400; color: var(--muted); font-size: var(--t2); }
+.vt-nota { margin: 8px 0 0; font-size: var(--t2); color: var(--muted); }
+.vt-cuida { margin: 0; padding: 8px 12px 8px 28px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t3); }
+.vt-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--t2); color: var(--muted); }
 .vt-fuentes a { color: var(--accent-deep, var(--accent)); }
-@media (max-width: 520px) { .vt-esc li { grid-template-columns: 78px minmax(0, 1fr); } .vt-esc .vt-pct strong { font-size: 1.25rem; } }
+@media (max-width: 520px) { .vt-esc li { grid-template-columns: 78px minmax(0, 1fr); } .vt-esc .vt-pct strong { font-size: var(--t5); } }
 @media (forced-colors: active) { .vt-esc .vt-barra i { background: Highlight; } .vt-ops button[aria-pressed="true"] { border: 3px solid Highlight; } }
 /* 856: la vuelta como una escalera: cada semana, un peldaño mas alto */
 .vt-esc { counter-reset: vt-e; }

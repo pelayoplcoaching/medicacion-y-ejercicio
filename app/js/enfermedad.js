@@ -9,8 +9,8 @@
    bebiendo con normalidad, sin dosis de más, consultar si dura más de 72 horas y la cautela en la insuficiencia cardiaca.
    Lo que se sabe de su eficacia: Watson 2022 (PubMed). El descanso con fiebre es la regla ya revisada de la aplicación.
    Contenido en español, como la base; la interfaz, en cinco idiomas. Estado: «medex.enfermedad» = { acordado: [ids] }. */
-import { idioma, t } from "./i18n.js?v=202612221228";
-import { APP_VERSION } from "./version.js?v=202612221228";
+import { idioma, t } from "./i18n.js?v=202612221305";
+import { APP_VERSION } from "./version.js?v=202612221305";
 
 const TXT = {
   es: { titulo: "Plan para los días de enfermedad", borrador: "Borrador pendiente de revisión clínica", de_su_lista: "De su lista", ninguno: "Ninguno de sus medicamentos está en esta pauta.", sin_meds: "Añada su medicación y verá cuáles entran en esta pauta.", todos: "Los grupos de la pauta", otros: "Los demás grupos de la pauta", segun: "Según la glucosa", acordado: "Acordado con mi médico: pausarlo esos días", por_acordar: "Por acordar", ya: "Acordado", retomar: "Cuándo retomarlos", consultar: "Cuándo consultar", ejercicio: "¿Y el ejercicio?", sabe: "Qué se sabe", fuentes: "Fuentes",
@@ -72,26 +72,26 @@ const guardar = (o) => { try { if (o.acordado.length) localStorage.setItem(CLAVE
 
 const CSS = `
 .sd-dlg { width: min(760px, calc(100vw - 16px)); }
-.sd-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .78rem; font-weight: 700; }
+.sd-borrador { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--precaucion); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t2); font-weight: 700; }
 .sd-que { margin: 0 0 8px; }
 .sd-pacto { margin: 0 0 4px; padding: 10px 12px; border-left: 4px solid var(--alerta); border-radius: var(--r-sm); background: var(--alerta-soft); color: var(--alerta-ink); font-weight: 700; }
-.sd-dlg h3 { margin: 18px 0 8px; font-size: 1rem; }
-.sd-n { font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--muted); }
+.sd-dlg h3 { margin: 18px 0 8px; font-size: var(--t4); }
+.sd-n { font-family: var(--mono); font-size: var(--t2); font-weight: 700; color: var(--muted); }
 .sd-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .sd-g { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .sd-g.acordado { border-color: var(--info); }
 .sd-g > b { display: block; line-height: 1.3; }
 .sd-meds { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
-.sd-meds li { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: .86rem; font-weight: 700; }
-.sd-g p { margin: 0; font-size: .92rem; color: var(--muted); }
-.sd-g label { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2); font-size: .92rem; font-weight: 600; cursor: pointer; }
+.sd-meds li { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--t2); font-weight: 700; }
+.sd-g p { margin: 0; font-size: var(--t3); color: var(--muted); }
+.sd-g label { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--t3); font-weight: 600; cursor: pointer; }
 .sd-g label input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
 .sd-g label:has(input:focus-visible), .sd-dlg button:focus-visible, .sd-dlg a:focus-visible, .sd-dlg summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.sd-otros { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: .9rem; color: var(--muted); }
-.sd-nota { margin: 8px 0 0; padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: .92rem; }
+.sd-otros { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: var(--t3); color: var(--muted); }
+.sd-nota { margin: 8px 0 0; padding: 8px 12px; border-left: 4px solid var(--precaucion); border-radius: var(--r-sm); background: var(--precaucion-soft); color: var(--precaucion-ink); font-size: var(--t3); }
 .sd-caja { margin: 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); }
 .sd-acc { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
-.sd-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .82rem; color: var(--muted); }
+.sd-fuentes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: var(--t2); color: var(--muted); }
 .sd-fuentes a { color: var(--accent-deep, var(--accent)); overflow-wrap: anywhere; }
 #sd-hoja { display: none; }
 @media print {

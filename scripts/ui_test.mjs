@@ -381,10 +381,10 @@ try {
   await p.click("#lista-meds li.combo-cab .quitar"); await p.waitForTimeout(300);
   check("la × de la cabecera quita la combinación entera", (await p.$$("#lista-meds li.en-combo")).length === 0);
   await p.click("#lista-meds li:last-child .quitar"); await p.waitForTimeout(300); // quitar sacubitrilo/valsartán
-  await p.click('[data-modo="profesional"]'); await p.waitForTimeout(150);
+  await p.$eval('.modo [data-modo=\"profesional\"]', (b) => b.click()); await p.waitForTimeout(150);
   await p.fill("#pro-sppb", "8"); await p.$eval("#pro-sppb", (e) => e.dispatchEvent(new Event("change"))); await p.waitForTimeout(200);
   check("SPPB 8 → Vivifrail C calculado automáticamente (editable)", (await p.$eval("#pro-vivifrail", (e) => e.value)) === "C" && await p.isVisible("#vivifrail-auto"));
-  await p.fill("#pro-sppb", ""); await p.$eval("#pro-sppb", (e) => e.dispatchEvent(new Event("change"))); await p.selectOption("#pro-vivifrail", ""); await p.$eval("#pro-vivifrail", (e) => e.dispatchEvent(new Event("change"))); await p.click('[data-modo="paciente"]'); await p.waitForTimeout(150);
+  await p.fill("#pro-sppb", ""); await p.$eval("#pro-sppb", (e) => e.dispatchEvent(new Event("change"))); await p.selectOption("#pro-vivifrail", ""); await p.$eval("#pro-vivifrail", (e) => e.dispatchEvent(new Event("change"))); await p.$eval('.modo [data-modo=\"paciente\"]', (b) => b.click()); await p.waitForTimeout(150);
 
   console.log("Suplementos y plantas (v1.1)");
   const nSup0 = (await p.$$("#lista-meds li")).length;
@@ -953,7 +953,7 @@ try {
   await sincCtx.close();
 
   console.log("Modo profesional y textos");
-  await p.click('[data-modo="profesional"]'); await p.waitForTimeout(150);
+  await p.$eval('.modo [data-modo=\"profesional\"]', (b) => b.click()); await p.waitForTimeout(150);
   check("acento del modo profesional", (await p.$eval("body", (e) => getComputedStyle(e).getPropertyValue("--accent").trim())) !== "#6b35c4");
   await p.selectOption("#pro-nyha", "3");
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -1058,9 +1058,9 @@ try {
   await p.selectOption("#idioma", "eu"); await p.waitForTimeout(200);
   check("interfaz en euskera (plantillas y consulta traducidas)", (await p.textContent('[data-tab="cuando"]')).includes("Noiz") && (await p.textContent("#plantilla option:nth-child(2)")).length > 3 && !(await p.textContent("#plantilla option:nth-child(2)")).includes("Insuficiencia"));
   await p.selectOption("#idioma", "es"); await p.waitForTimeout(200);
-  await p.click('[data-modo="paciente"]'); await p.waitForTimeout(150);
+  await p.$eval('.modo [data-modo=\"paciente\"]', (b) => b.click()); await p.waitForTimeout(150);
   check("barra de consulta oculta en modo paciente", !(await p.isVisible("#consulta")));
-  await p.click('[data-modo="profesional"]'); await p.waitForTimeout(150);
+  await p.$eval('.modo [data-modo=\"profesional\"]', (b) => b.click()); await p.waitForTimeout(150);
 
   console.log("Enlace de solo lectura y reevaluación al calendario (v1.0)");
   await p.click("#btn-ver-enlace"); await p.waitForTimeout(200);

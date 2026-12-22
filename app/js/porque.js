@@ -2,8 +2,8 @@
    Contenido de la base de conocimiento (en español, como las reglas), coherente con los textos de las reglas de esas señales
    y con sus mismas fuentes. Cada explicador: escena SVG en cuatro pasos (se avanza a mano; el movimiento es de una vez y se
    apaga con «reducir movimiento»), qué hacer y fuentes. Se carga al pulsar un «¿Por qué?», no al abrir la aplicación. */
-import { t } from "./i18n.js?v=202612221228";
-import { tC } from "./tr.js?v=202612221228";
+import { t } from "./i18n.js?v=202612221305";
+import { tC } from "./tr.js?v=202612221305";
 
 /* ---------- piezas de dibujo (trazo lineal como los pictogramas de los ejercicios) ---------- */
 const P = (d, c = "q-l", extra = "") => `<path class="${c}" d="${d}"${extra}/>`;
@@ -241,16 +241,16 @@ const CSS = `
   html:not(.pa-quieto) .pq-escena svg[data-e="sangrado"] .tapon2 { transition-delay: .6s; }
 }
 @keyframes pq-late { 0%, 100% { scale: 1; } 30% { scale: 1.08; } 50% { scale: .98; } }
-.pq-dlg .pq-titulo { margin: 0 0 4px; font-size: 1.22rem; line-height: 1.25; text-wrap: balance; }
-.pq-dlg .pq-por { margin: 0 0 6px; color: var(--muted); font-size: .88rem; }
-.pq-dlg .pq-paso { min-height: 4.6em; margin: 0; font-size: 1.02rem; line-height: 1.5; }
-.pq-dlg .pq-paso b { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.pq-dlg .pq-titulo { margin: 0 0 4px; font-size: var(--t5); line-height: 1.25; text-wrap: balance; }
+.pq-dlg .pq-por { margin: 0 0 6px; color: var(--muted); font-size: var(--t2); }
+.pq-dlg .pq-paso { min-height: 4.6em; margin: 0; font-size: var(--t4); line-height: 1.5; }
+.pq-dlg .pq-paso b { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: var(--t1); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .pq-dlg .pq-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 4px; }
 .pq-dlg .pq-puntos { display: flex; gap: 6px; }
 .pq-dlg .pq-puntos button { width: 12px; height: 12px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid var(--accent); background: transparent; cursor: pointer; }
 .pq-dlg .pq-puntos button[aria-current="step"] { background: var(--accent); }
 .pq-dlg .pq-hacer { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
-.pq-dlg .pq-fuentes, .pq-dlg .pq-nota { margin: 8px 0 0; font-size: .8rem; color: var(--muted); }
+.pq-dlg .pq-fuentes, .pq-dlg .pq-nota { margin: 8px 0 0; font-size: var(--t2); color: var(--muted); }
 .pq-dlg .pq-otros { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 :root[data-theme="contrast"] .pq-escena { background: var(--surface); }
 @media (forced-colors: active) { .pq-escena .q-fa, .pq-escena .q-fb, .pq-escena .q-fo, .pq-escena .q-fr { fill: CanvasText; } .pq-escena .q-m, .pq-escena .q-o, .pq-escena .q-r { stroke: Highlight; } }
