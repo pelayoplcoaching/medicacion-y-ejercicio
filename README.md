@@ -88,13 +88,14 @@ El script detecta solas las etiquetas del XML; con `--inspeccionar` muestra la e
 ```bash
 node scripts/test.mjs            # motor, parser, base de conocimiento, idiomas, casos de validación, zona de intensidad, SPPB, fuentes de interacciones, evolución, legibilidad (316 comprobaciones)
 npm i -D playwright && npx playwright install chromium
-node scripts/ui_test.mjs         # flujo completo en Chromium contra un servidor local (226 comprobaciones)
+node scripts/ui_test.mjs         # flujo completo en Chromium (366 comprobaciones)
+node scripts/nuevas_test.mjs     # sensores, 3D, diseño y primera visita (261 comprobaciones)
 node scripts/artifact_test.mjs   # el artefacto de claude.ai (dist/artifact.html) arranca y sus módulos responden
-node scripts/axe_test.mjs        # accesibilidad WCAG 2.1 AA con axe-core en 85 escenarios
-node scripts/visual_test.mjs     # 32 pantallas comparadas con la última versión guardada (informe en .visual/index.html)
-node scripts/pruebas.mjs         # todas a la vez, con resumen (unos 2 min y medio)
+node scripts/axe_test.mjs        # accesibilidad WCAG 2.1 AA con axe-core en 207 escenarios
+node scripts/visual_test.mjs     # 70 pantallas comparadas con la última versión guardada (informe en .visual/index.html)
+node scripts/pruebas.mjs         # todas, de tantas en tantas como núcleos tenga la máquina, con resumen (unos 13 min con 2 núcleos)
 ```
-Las cuatro primeras se ejecutan en GitHub Actions en cada cambio (`.github/workflows/tests.yml`).
+Las cinco primeras se ejecutan en GitHub Actions en cada cambio (`.github/workflows/tests.yml`).
 
 ## Ampliar la base de conocimiento
 
