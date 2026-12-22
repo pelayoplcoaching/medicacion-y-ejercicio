@@ -1,7 +1,7 @@
 /* Las 45 posturas en 3D de la biblioteca (tercera tanda, 34), para js/figura.js. De cada ejercicio: las posturas por las que pasa (k), cómo se
    recorren (r: ida y vuelta, aguanta, ciclo…), los músculos que más trabajan (m), los objetos (o) y desde dónde se mira (v: giro, distancia, altura).
    n = lado cercano (derecho) y f = lado lejano (izquierdo); p = cadera; t = tronco hacia delante; pies y manos, en metros. */
-import { V, postura } from "./figura.js?v=202612221141";
+import { V, postura } from "./figura.js?v=202612221203";
 const { sin, cos, PI } = Math, G = PI / 180;
 const MADERA = [0.66, 0.54, 0.96], METAL = [0.72, 0.64, 0.95], BANDA = [1, 0.72, 0.26], PARED = [0.66, 0.57, 0.92], PESA = [0.62, 0.50, 0.93], SUELO = [0.52, 0.38, 0.86];
 /* ---------- objetos ---------- */

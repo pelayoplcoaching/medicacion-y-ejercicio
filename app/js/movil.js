@@ -1,9 +1,9 @@
 /* «En su móvil» (tercera tanda, 24, 25, 27, 29, 30 y 38): instalar, recordatorios, copia automática, pasar a otro móvil, sonidos y espacio.
    Todo lo que hace por detrás está en js/segundo.js. */
-import { idioma } from "./i18n.js?v=202612221141";
-import { textos, esc, ventana, entregar } from "./ventana.js?v=202612221141";
-import { fechaEspejo, espejar, estadoCopia, ponContrasena, olvidaCopia, elegirCarpeta, copiaEnCarpeta, archivoCopia, anotaCopia, sincroniza, periodica } from "./segundo.js?v=202612221141";
-import { activo, ponActivo, prepara, suena } from "./sonido.js?v=202612221141";
+import { idioma } from "./i18n.js?v=202612221203";
+import { textos, esc, ventana, entregar } from "./ventana.js?v=202612221203";
+import { fechaEspejo, espejar, estadoCopia, ponContrasena, olvidaCopia, elegirCarpeta, copiaEnCarpeta, archivoCopia, anotaCopia, sincroniza, periodica } from "./segundo.js?v=202612221203";
+import { activo, ponActivo, prepara, suena } from "./sonido.js?v=202612221203";
 
 const TXT = {
   es: { titulo: "En su móvil", inst: "Instalar la aplicación", inst_si: "Ya la tiene instalada.", inst_por: "Se abre a pantalla completa, funciona sin internet y el móvil no borra sus datos.", inst_btn: "Instalar", ios: "Pulse Compartir en Safari (el cuadrado con la flecha hacia arriba).|Baje y elija «Añadir a pantalla de inicio».|Pulse «Añadir». Ábrala siempre desde ese icono.", andr: "Pulse los tres puntos del navegador (⋮).|Elija «Instalar aplicación» o «Añadir a pantalla de inicio».|Mantenga pulsado el icono para ir directo a la sesión, al paseo o a sus preguntas.", orde: "Pulse el icono de instalar en la barra de direcciones.|O el menú del navegador y «Instalar Pauta Activa».",
@@ -50,7 +50,7 @@ async function pintar(foco = null) {
   if (foco) V.cu.querySelector(foco)?.focus();
 }
 async function guarda() {
-  const c = await estadoCopia(), O = await import("./ocasional.js?v=202612221141"); if (c.carpeta && (await copiaEnCarpeta(O.empaquetarTodo, true).catch(() => false))) { A.toast(tx("hecha"), { ms: 3000 }); } else { const r = await entregar(await archivoCopia(c, O.empaquetarTodo), `pauta-activa-copia-${new Date().toISOString().slice(0, 10)}.pauta`, { titulo: "Pauta Activa" }); if (r === "cancelado") return; await anotaCopia(); A.toast(tx("hecha"), { ms: 3000 }); }
+  const c = await estadoCopia(), O = await import("./ocasional.js?v=202612221203"); if (c.carpeta && (await copiaEnCarpeta(O.empaquetarTodo, true).catch(() => false))) { A.toast(tx("hecha"), { ms: 3000 }); } else { const r = await entregar(await archivoCopia(c, O.empaquetarTodo), `pauta-activa-copia-${new Date().toISOString().slice(0, 10)}.pauta`, { titulo: "Pauta Activa" }); if (r === "cancelado") return; await anotaCopia(); A.toast(tx("hecha"), { ms: 3000 }); }
   A.ponerNum("medex.ultima_copia", Date.now()); pintar();
 }
 async function clic(ev, b) {

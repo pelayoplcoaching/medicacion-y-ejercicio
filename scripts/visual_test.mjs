@@ -1,7 +1,7 @@
 /* Pruebas visuales automáticas (mejora grande 20).
    Compara píxel a píxel unas 30 pantallas de la versión de trabajo con las de una versión anterior del repositorio
    (por defecto, el último commit) y deja un informe HTML con la imagen de antes, la de ahora y las diferencias en rojo.
-   No guarda imágenes de referencia en el repositorio: la versión anterior se extrae con «git archive» y se sirve a la vez.
+   No guarda imágenes de referencia en el repositorio: la versión anterior se extrae de git y se sirve a la vez.
 
    Uso:  node scripts/visual_test.mjs [--base <commit>] [--solo <texto>] [--salida <carpeta>] [--hilos <n>] [--estricto]
    - --base:     versión con la que comparar (HEAD por defecto; p. ej. HEAD~1 o una etiqueta).
@@ -29,7 +29,8 @@ const { chromium } = playwright;
 
 /* ---------- la versión anterior, extraída a una carpeta temporal ---------- */
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pa-visual-"));
-execSync(`git -C "${ROOT}" archive --format=tar "${BASE}" app | tar -x -C "${tmp}"`, { stdio: ["ignore", "ignore", "inherit"], shell: "/bin/bash" });
+// con un índice aparte y no con «git archive»: así salen también los archivos que .gitattributes deja fuera de las copias (la página legal)
+execSync(`git -C "${ROOT}" read-tree "${BASE}" && git -C "${ROOT}" ls-files -z app | git -C "${ROOT}" checkout-index -z --stdin --prefix="${tmp}/"`, { stdio: ["ignore", "ignore", "inherit"], shell: "/bin/bash", env: { ...process.env, GIT_INDEX_FILE: path.join(tmp, ".indice") } });
 const hashBase = execSync(`git -C "${ROOT}" rev-parse --short "${BASE}"`).toString().trim();
 const servidores = [spawn("python3", ["-m", "http.server", String(P_BASE), "--directory", path.join(tmp, "app")], { stdio: "ignore" }), spawn("python3", ["-m", "http.server", String(P_ACT), "--directory", path.join(ROOT, "app")], { stdio: "ignore" })];
 await new Promise((r) => setTimeout(r, 900));
@@ -141,6 +142,7 @@ async function captura(navegador, puerto, e) {
     await p.addStyleTag({ content: OCULTAR });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(700);
+    await p.waitForFunction(() => [...document.images].every((i) => { const r = i.getBoundingClientRect(); return !r.width || r.bottom < 0 || r.top > innerHeight || i.complete; }), null, { timeout: 6000 }).catch(() => {}); // las imágenes a la vista, ya cargadas
     return { png: await p.screenshot(), errores };
   } catch (x) {
     return { png: null, errores: [...errores, "no se pudo preparar la pantalla: " + x.message.split("\n")[0]] };
