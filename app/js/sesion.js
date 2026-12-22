@@ -2,9 +2,9 @@
    Sale de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1): se carga al pulsar «Empezar sesión».
    app.js le pasa en «a» lo que necesita de la aplicación (estado evaluado, utilidades de pantalla y el registro
    de la sesión); el motor y los textos de la interfaz se importan aquí. Nada se guarda fuera del dispositivo. */
-import { t } from "./i18n.js?v=202612221534";
-import { textos } from "./ventana.js?v=202612221534";
-import { sesionTipo, chequeoPrevio, veredictoChequeo, constantesRelevantes } from "./engine.js?v=202612221534";
+import { t } from "./i18n.js?v=202612221705";
+import { textos } from "./ventana.js?v=202612221705";
+import { sesionTipo, chequeoPrevio, veredictoChequeo, constantesRelevantes } from "./engine.js?v=202612221705";
 
 const TXT = {
   es: { manten: "Mantenga pulsado para terminar", otra: "Pulse otra vez para terminar", despues: "Después", prepara: "Prepárese", salta: "Empezar ya" },
@@ -212,7 +212,7 @@ export function abrir(tipo, fecha, a) {
       } else VOZ.decir([VOZ.frase("voz.sigue"), tl.fin ? null : VOZ.contenido(B[tl.i].nombre)], { corta: true });
       tick();
     });
-    import("./mandos.js?v=202612221534").then((M) => { if (!dlg.open || !cuerpo.querySelector("#crono-btn")) return; mandos = M.montar(dlg, cuerpo, { alternar: () => $("#crono-btn")?.click(), siguiente, repetir: () => anunciar(true), toast: a.toast, icono: a.icono,
+    import("./mandos.js?v=202612221705").then((M) => { if (!dlg.open || !cuerpo.querySelector("#crono-btn")) return; mandos = M.montar(dlg, cuerpo, { alternar: () => $("#crono-btn")?.click(), siguiente, repetir: () => anunciar(true), toast: a.toast, icono: a.icono,
       queda: () => VOZ.decir([VOZ.frase("voz.queda", { t: mmss(Math.max(0, Math.ceil(tl.ini + dur(tl.i) - (Date.now() - cronoInicio) / 1000))) })], { corta: true }),
       estado: () => ({ titulo: ses.titulo, corriendo: !!cronometro, empezada: !!cronoInicio, fin: tl.fin, i: tl.i, n: N, nombre: B[tl.i].nombre, pict: B[tl.i].pict, sig: B[tl.i + 1]?.nombre || "", total: ses.min * 60, seg: cronoInicio ? (Date.now() - cronoInicio) / 1000 : 0 }) }); }).catch(() => {});
     // 945: con el tiempo en marcha, terminar pide mantener pulsado (o pulsar dos veces); parado, acabada o con el teclado, basta una
@@ -230,7 +230,7 @@ export function abrir(tipo, fecha, a) {
       a.registrarSesion({ fecha, tipo, min, rpe, sintomas: sint, const: konst, chequeo: chequeoClave });
       cerrar(); a.vibrar([20, 60, 20]);
       if (sint.length) { a.trasSintomas(sint); return; } // con molestias no hay medalla: se va a lo que puede explicarlas
-      a.celebrar(); import("./fin.js?v=202612221534").then((F) => F.abrir({ titulo: ses.titulo, min, rpe, hechos, total: N, cerrar: t("ficha.cerrar") }), () => {});
+      a.celebrar(); import("./fin.js?v=202612221705").then((F) => F.abrir({ titulo: ses.titulo, min, rpe, hechos, total: N, cerrar: t("ficha.cerrar") }), () => {});
     });
   };
   const evaluarChequeo = () => {

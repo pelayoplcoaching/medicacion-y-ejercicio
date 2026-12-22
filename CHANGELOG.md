@@ -2,6 +2,13 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.15.4 · 2026-12-22 · medir la glucosa, solo con fármacos que bajan el azúcar
+- El cuidado «Mida la glucosa antes y lleve azúcar rápido» (Hoy, modo sencillo, hoja del ejercicio, paseo, «Tengo un rato», vuelta y primeros días) y la explicación «El azúcar» de «Entender por qué» salen solo cuando en la lista hay un fármaco que baja el azúcar (señal `hipoglucemia`: insulinas, sulfonilureas y afines). Un betabloqueante solo, o con metformina, ya no los saca: puede ocultar los síntomas de una bajada, pero no la provoca. Con uno de esos fármacos en la lista, la tarjeta del betabloqueante sigue ofreciendo la explicación. `porquesDe(senales, lista)` en `js/app.js`.
+- Lo mismo en el PDF: la ficha «El azúcar puede bajar» sale solo con un fármaco que lo baja, y entonces nombra también al betabloqueante (`mecanismosDe` en `js/pdf.js`).
+- El simulador «¿Qué cambia si…?» y los casos para enseñar miran cada lista supuesta por sí sola: al quitar la sulfonilurea de bisoprolol + gliclazida, el azúcar pasa a «lo que deja de tener que vigilar».
+- No cambia ningún texto clínico: el aviso del betabloqueante («Puede ocultar los síntomas de una bajada de azúcar», y su consejo para quien además usa insulina o sulfonilureas), la casilla opcional de glucosa del diario y el mapa del cuerpo siguen igual.
+- Pruebas: 9 nuevas en la tercera tanda (pantalla) y 2 unitarias del PDF.
+
 ## 1.15.3 · 2026-12-22 · la bienvenida, desde el primer momento, y pruebas más firmes
 - La primera vez que se abre la aplicación, la bienvenida va ya en la primera pintura (index.html y css/style.css) y `js/tour.js` la recoge al llegar, sin repetir su entrada. En un móvil lento con 4G lento, lo principal de la pantalla pasa de verse a los 3,8 s a verse a los 2,4 s (`node scripts/velocidad.mjs`, que queda en el repositorio para medirlo cuando se toque el arranque), y ya no asoma la página de detrás antes de la bienvenida.
 - Un toque en «Siguiente» o «Saltar el recorrido» antes de que llegue el guion se guarda y se cumple al llegar. Si el guion no llegara, la bienvenida se aparta sola a los 12 segundos.

@@ -1323,6 +1323,11 @@ console.log("\nPDF con infografías (mejora grande 18)");
   const res = evaluar(datos, ["bisoprolol", "acenocumarol", "insulina_basal", "furosemida", "lorazepam", "atorvastatina", "ciprofloxacino"].map((pid) => ({ pid, dosis: 1, tomas: 1 })), { condiciones: new Set() });
   const M = PDF.mecanismosDe(res), M3 = PDF.mecanismosDe(res, { max: 3, nombres: false });
   check("mecanismos de la lista: por orden de importancia (pulso, azúcar, golpes…), con quién los causa y un máximo", M.length === 6 && M.map((x) => x.id).slice(0, 3).join() === "pulso,azucar,sangrado" && /^Por: .*Bisoprolol/.test(M[0].nombres) && M3.length === 3 && M3.every((x) => x.nombres === "") && PDF.mecanismosDe({ perfil: {} }).length === 0);
+  { // 1.15.4: el azúcar, solo si en la lista hay algo que lo baja (un betabloqueante solo puede ocultar los síntomas de una bajada, pero no la provoca)
+    const mecs = (pids) => PDF.mecanismosDe(evaluar(datos, pids.map((pid) => ({ pid, dosis: 1, tomas: 1 })), { condiciones: new Set() }), { max: 9 }), ids = (pids) => mecs(pids).map((x) => x.id), az = mecs(["bisoprolol", "gliclazida"]).find((x) => x.id === "azucar");
+    check("PDF: un betabloqueante solo (o con metformina) no saca la ficha «El azúcar puede bajar»", !ids(["bisoprolol"]).includes("azucar") && !ids(["bisoprolol", "metformina"]).includes("azucar") && ids(["bisoprolol"]).includes("pulso"), ids(["bisoprolol"]).join());
+    check("PDF: con un fármaco que baja el azúcar sale, y nombra también al betabloqueante", ids(["gliclazida"]).includes("azucar") && ids(["insulina_basal"]).includes("azucar") && !!az && /Bisoprolol/.test(az.nombres) && /Gliclazida/.test(az.nombres), az?.nombres);
+  }
   check("iconos: trazos en rejilla de 24 con órdenes de trazado válidas", Object.values(PDF.ICONOS).every((d) => /^[MmLlHhVvCcSsQqTtAaZz0-9 .,\-]+$/.test(d) && /^M/.test(d)) && ["caminar", "pesa", "equilibrio", "descanso", "habla"].every((k) => PDF.ICONOS[k]));
   check("ningún documento pasa de 4 caras: paciente, informe clínico y ficha del entrenador se rehacen con menos detalle si se pasan", PDF.MAX_CARAS === 4 && (pdfSrc.match(/getNumberOfPages\(\) <= MAX_CARAS(?:_PACIENTE)?\) break/g) || []).length === 3);
 }

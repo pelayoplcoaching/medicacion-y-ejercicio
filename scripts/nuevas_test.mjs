@@ -368,6 +368,19 @@ bloque("Primera visita: la bienvenida, desde la primera pintura (pantalla)", asy
   check("quien llega con un enlace a una herramienta no ve la bienvenida", await e.evaluate(() => !document.documentElement.classList.contains("primera")) && await e.evaluate(oculta));
   await e.context().close();
 });
+bloque("El cuidado de la glucosa, solo con fármacos que bajan el azúcar (pantalla)", async () => {
+  const cuid = (p) => p.evaluate(() => [...document.querySelectorAll("#hoy .hoy-cuidados li span")].map((e) => e.textContent)), chip = (p, nombre) => p.evaluate((n) => [...document.querySelectorAll("details.farmaco")].filter((d) => d.querySelector("summary").textContent.includes(n)).map((d) => !!d.querySelector('.pq-chips [data-porque="azucar"]')), nombre);
+  const a = await pagina({ meds: ["bisoprolol"], conds: [] }), ca = await cuid(a);
+  check("con un betabloqueante solo no se pide medir la glucosa, y los demás cuidados siguen", ca.length > 0 && !ca.some((x) => /glucosa/i.test(x)) && ca.some((x) => /pulso/.test(x)), ca);
+  check("ni su tarjeta ofrece la explicación del azúcar", (await chip(a, "Bisoprolol")).join() === "false" && await a.evaluate(() => !document.querySelector('#hoy [data-porque="azucar"]')), await chip(a, "Bisoprolol")); check("sin errores", !a.errores.length, a.errores); await a.context().close();
+  const m = await pagina({ meds: ["bisoprolol", "metformina"], conds: ["diabetes"] }), cm = await cuid(m); check("con metformina tampoco, aunque esté marcada la diabetes", cm.length > 0 && !cm.some((x) => /glucosa/i.test(x)), cm); await m.context().close();
+  const b = await pagina({ meds: ["bisoprolol", "gliclazida"], conds: [] }), cb = await cuid(b);
+  check("con una sulfonilurea, medir la glucosa es el primer cuidado", /glucosa/i.test(cb[0] || ""), cb);
+  check("y las dos tarjetas ofrecen la explicación del azúcar: la del betabloqueante también", (await chip(b, "Bisoprolol")).join() === "true" && (await chip(b, "Gliclazida")).join() === "true", [await chip(b, "Bisoprolol"), await chip(b, "Gliclazida")]);
+  await b.evaluate(() => { const x = document.createElement("button"); x.setAttribute("data-simula", ""); document.body.append(x); x.click(); x.remove(); }); await b.waitForSelector("#simula[open] .sim-meds"); await b.evaluate(() => document.querySelector('#simula [data-sim="gliclazida"]').click()); await b.waitForSelector("#simula .sim-tiles", { timeout: 8000 }).catch(() => {}); await b.waitForTimeout(400);
+  check("simulador: al quitar la sulfonilurea, el azúcar deja de estar entre lo que vigilar", /azúcar/i.test(await b.evaluate(() => [...document.querySelectorAll("#simula .sim-chips")].map((e) => e.textContent).join(" | "))), await b.evaluate(() => document.querySelector("#simula .ficha-cuerpo").innerText.slice(0, 600))); check("sin errores", !b.errores.length, b.errores); await b.context().close();
+  const c = await pagina({ meds: ["gliclazida"], conds: [] }); check("una sulfonilurea sola lo sigue pidiendo", (await cuid(c)).some((x) => /glucosa/i.test(x))); await c.context().close();
+});
 /* NUEVOS BLOQUES */
 for (const [t, fn] of bloques) { if (SOLO && !t.toLowerCase().includes(SOLO)) continue; console.log(t); try { await fn(); } catch (e) { fallos++; total++; console.log(`  ✘ excepción: ${e.message.split("\n").slice(0, 3).join(" ")}`); } }
 await nav?.close(); await serv?.cierra();

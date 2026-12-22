@@ -2,10 +2,10 @@
    Dos documentos: "Informe clínico" para el médico y "Su plan" para el paciente.
    Sistema de maquetación propio: cabecera, bandas, tablas con zebra, tarjetas con acento, pastillas de nivel.
    Se carga bajo demanda (import dinámico) la primera vez que se pide un PDF. */
-import { jspdf, cargarScript } from "./libs.js?v=202612221534";
-import { ORDEN_NIVEL, ORDEN_DDI, MOMENTO_TXT, loEsencial, ALARMA, PLAN_SEMANA, sesionTipo, planSemana, SINTOMAS } from "./engine.js?v=202612221534";
-import { AMBITOS, CRIBADO_PDF, WEB, cuenta, dosisTxt, filasPlanPaciente, listasVistazo, prescripcion, ritmoTexto, sppbTxt, tiene, zonaTxt } from "./informes.js?v=202612221534";
-import { tC, tL } from "./tr.js?v=202612221534";
+import { jspdf, cargarScript } from "./libs.js?v=202612221705";
+import { ORDEN_NIVEL, ORDEN_DDI, MOMENTO_TXT, loEsencial, ALARMA, PLAN_SEMANA, sesionTipo, planSemana, SINTOMAS } from "./engine.js?v=202612221705";
+import { AMBITOS, CRIBADO_PDF, WEB, cuenta, dosisTxt, filasPlanPaciente, listasVistazo, prescripcion, ritmoTexto, sppbTxt, tiene, zonaTxt } from "./informes.js?v=202612221705";
+import { tC, tL } from "./tr.js?v=202612221705";
 
 const AUTOR = "Dr. Pelayo Fdez. Cidón · Medicina Interna · prescriptor de ejercicio físico";
 const MARCA = "Fuerza Basada en Evidencia";
@@ -84,7 +84,7 @@ export function mecanismosDe(res, { max = 6, nombres = true } = {}) {
   const out = [];
   for (const id of PQ_ORDEN) {
     const sen = Object.keys(PQ_SENAL).filter((s) => PQ_SENAL[s] === id && res.perfil?.[s]?.length);
-    if (!sen.length) continue;
+    if (!sen.length || (id === "azucar" && !res.perfil?.hipoglucemia?.length)) continue; // el azúcar, solo si hay algo que lo baja: un betabloqueante solo no (igual que porquesDe en app.js)
     const ns = [...new Set(sen.flatMap((s) => res.perfil[s]).map((it) => it.principio.nombre.replace(/\s*\(.*\)\s*$/, "")))];
     out.push({ id, ...MEC[id], nombres: nombres ? tL("Por: ") + (ns.length > 3 ? tL`${ns.slice(0, 3).join(", ")} y ${ns.length - 3} más` : ns.join(", ")) : "" });
   }
