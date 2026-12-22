@@ -1535,8 +1535,15 @@ console.log("\nPeso y funcionamiento sin conexión (service worker)");
   { // bandas ilustradas de las herramientas (bloque de imágenes PA2): cada una con su archivo y en su sitio
     const cjs = fs.readFileSync(path.join(APP, "js/centro.js"), "utf8"), ids = JSON.parse(cjs.match(/const BANDAS = new Set\((\[[^\]]+\])\)/)[1]);
     check(`las ${ids.length} herramientas con banda tienen su ilustración`, ids.length >= 15 && ids.every((id) => imgs.includes(`herr-${id}.webp`)), ids.filter((id) => !imgs.includes(`herr-${id}.webp`)).join());
+    { // las cifras de la presentación son las de la base (se quedaron atrás entre la 1.1 y la 1.11)
+      const J = (x) => JSON.parse(fs.readFileSync(path.join(APP, "data", x), "utf8")), K = J("kb.json"), pr = fs.readFileSync(path.join(APP, "presentacion.html"), "utf8");
+      const cif = (t) => Number((pr.match(new RegExp(`<b>(\\d+)</b><span>${t}`)) || [])[1]), suma = (l, g) => l.reduce((x, c) => x + g(c), 0);
+      const real = { "principios activos": suma(K.clases.filter((c) => !c.tipo), (c) => c.principios.length), "suplementos y plantas": suma(K.clases.filter((c) => c.tipo), (c) => c.principios.length), "reglas con fuente": suma(K.clases, (c) => suma(["general", "aerobico", "fuerza", "equilibrio"], (a) => (c[a] || []).length)) + K.reglas_combinadas.length, "interacciones revisadas": J("ddi_curated.json").interacciones.length, "casos clínicos": J("casos.json").casos.length };
+      const mal = Object.entries(real).filter(([t, v]) => cif(t) !== v).map(([t, v]) => `${t}: dice ${cif(t)}, son ${v}`);
+      check("las cifras de la presentación son las de la base", mal.length === 0, mal.join("; "));
+    }
     check("beneficios, mapa de interacciones y enciclopedia llevan su banda", fs.readFileSync(path.join(APP, "js/beneficios.js"), "utf8").includes("herr-beneficios.webp") && fs.readFileSync(path.join(APP, "js/mapa.js"), "utf8").includes("herr-mapa.webp") && fs.readFileSync(path.join(APP, "enciclopedia/index.html"), "utf8").includes("../assets/img/enc-portada.webp"));
-    check("las tres cuadradas del bloque PA2 están en su sitio y dolor en el pecho sale también en «Si nota algo al entrenar»", cjs.includes("assets/img/centro-nada.webp") && fs.readFileSync(path.join(APP, "js/programa.js"), "utf8").includes("assets/img/programa-fin.webp") && fs.readFileSync(path.join(APP, "js/habitos.js"), "utf8").includes("herr-habitos.webp") && imgs.includes("sintoma-dolor_pecho.webp") && ids.length === 23);
+    check("las tres cuadradas del bloque PA2 están en su sitio y dolor en el pecho sale también en «Si nota algo al entrenar»", cjs.includes("assets/img/centro-nada.webp") && fs.readFileSync(path.join(APP, "js/programa.js"), "utf8").includes("assets/img/programa-fin.webp") && fs.readFileSync(path.join(APP, "js/habitos.js"), "utf8").includes("herr-habitos.webp") && imgs.includes("sintoma-dolor_pecho.webp") && ids.length === 45);
     check("la banda se quita con un paseo en marcha y no se imprime", cjs.includes(".ps-marcha") && /@media print \{ \.mh-banda \{ display: none/.test(cjs));
   }
   check("cada ilustración ≤ 40 KB", pesadas.length === 0, pesadas.join());

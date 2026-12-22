@@ -2,6 +2,12 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.12.0 · 2026-12-22 · las 45 herramientas, con su ilustración
+- 22 ilustraciones de cabecera nuevas (generadas por Pelayo, bloque PA4): facil, pregunta, aprende, camara, pulso, sensores, pruebas, anio, patrones, constantes, cuaderno, nevera, cuidador, traducir, panel, visitas, derivacion, docente, movil, aspecto, pasar y salud. Con ellas, las 45 herramientas que se abren en ventana tienen su banda. 960 × 360, 237 KB en total; se guardan para verse sin conexión y no se descargan al abrir.
+- Retoques sobre los originales: en «sensores» se voltean tres de las seis huellas (venían todas del mismo pie) y en «cuidador» el recorte es más ceñido.
+- La banda se quita mientras la herramienta trabaja: midiendo, con un código QR o la cámara en pantalla, con el cronómetro de una prueba o con un caso proyectado.
+- La presentación decía 782 reglas y 324 interacciones: son 790 y 326. Una prueba nueva compara sus cifras con la base.
+
 ## 1.11.2 · 2026-12-22 · versión preparada para archivar con DOI
 - Preparada para archivarse en Zenodo con un DOI nuevo: `CITATION.cff`, `.zenodo.json` y el README llevan las cifras de la base 2026.12.22 (126 grupos, 390 fármacos, 53 suplementos y plantas, 727 reglas por ámbito, 63 combinadas, 326 interacciones y 32 casos).
 - La base ya no se describe a sí misma como «borrador v0»: textos redactados con ayuda de un modelo de lenguaje y revisados por el autor.

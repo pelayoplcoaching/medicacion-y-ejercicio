@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612221110";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612221110";
+import { t, idioma } from "./i18n.js?v=202612221141";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612221141";
 
 const TXT = {
   es: { titulo: "Herramientas", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -258,7 +258,7 @@ export function leerUltima() { try { return JSON.parse(localStorage.getItem("med
 function apuntarUso(id) { if (!POR_ID[id]) return; try { const v = leerVistas(); localStorage.setItem("medex.herr", JSON.stringify({ vistas: v.includes(id) ? v : [...v, id], ultima: id })); } catch { /* sin almacenamiento: no pasa nada */ } }
 /* Banda ilustrada de cada herramienta (bloque de imagenes PA2): assets/img/herr-<id>.webp, 960 x 360.
    Va la primera dentro del cuerpo de la ventana; como cada herramienta repinta su cuerpo, se repone sola. */
-const BANDAS = new Set(["primeros", "programa", "receta", "rato", "pildoras", "numeros", "paseo", "dolor", "vuelta", "biblioteca", "cuerpo", "mitos", "cien", "dosis", "calor", "escalas", "preguntas", "enfermedad", "frid", "simula", "conversa", "pastillero", "metas"]);
+const BANDAS = new Set(["primeros", "programa", "receta", "rato", "pildoras", "numeros", "paseo", "dolor", "vuelta", "biblioteca", "cuerpo", "mitos", "cien", "dosis", "calor", "escalas", "preguntas", "enfermedad", "frid", "simula", "conversa", "pastillero", "metas", "anio", "aprende", "aspecto", "camara", "constantes", "cuaderno", "cuidador", "derivacion", "docente", "facil", "movil", "nevera", "panel", "pasar", "patrones", "pregunta", "pruebas", "pulso", "salud", "sensores", "traducir", "visitas"]);
 export const tieneBanda = (id) => BANDAS.has(id);
 function ponBanda(d, h) {
   const cu = d.querySelector(":scope > .ficha-cuerpo"); if (!cu) return;
@@ -266,7 +266,7 @@ function ponBanda(d, h) {
     const id = d.id === "rato" && cu.querySelector('[data-v="pildoras"][aria-selected="true"]') ? "pildoras" : h.id;
     if (!BANDAS.has(id)) return;
     const v = cu.querySelector(":scope > .mh-banda");
-    if (cu.querySelector('[role="timer"], .ps-marcha')) { v?.remove(); return; } // con un paseo en marcha, la pantalla es para el reloj
+    if (d.classList.contains("dc-gr") || cu.querySelector('[role="timer"], .ps-marcha, .sn-vivo, .pz-qr, .pz-cam, .sft-reloj')) { v?.remove(); return; } // midiendo, con un QR o proyectando, la pantalla es para eso
     if (v && v.dataset.b === id && v === cu.firstElementChild) return;
     if (v && v.dataset.b === id) { cu.prepend(v); return; }
     v?.remove();
