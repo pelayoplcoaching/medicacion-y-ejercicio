@@ -3,7 +3,7 @@
    a su «¿Por qué?». No añade contenido clínico: los efectos son las señales de la base revisada (kb.senales) tal como están,
    los cuidados son los del panel de hoy («cuid.*») y las explicaciones, las de js/porque.js. Aquí solo se reparten por zonas.
    Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612220656";
+import { t, idioma } from "./i18n.js?v=202612220705";
 
 const TXT = {
   es: { titulo: "Su medicación en el cuerpo", intro: "Toque una zona para ver qué hacen ahí sus medicamentos y qué conviene cuidar al moverse.", resumen: "Su medicación actúa en <b>{a}</b> de {b} zonas.", resumen0: "Con su lista de hoy, ninguna zona pide un cuidado especial al moverse.",
@@ -50,7 +50,7 @@ export const ZONAS = [
   { id: "tendon", s: ["tendon"], x: 58, y: 91 },
 ];
 /** Señales de la base que no son un efecto en una zona: las que solo marcan la familia del medicamento y el aviso de dopaje. */
-export const MARCAS = ["ieca_ara", "diuretico", "aine", "estatina", "fibrato", "corticoide", "dopaje"];
+export const MARCAS = ["quinolona", "ieca_ara", "diuretico", "aine", "estatina", "fibrato", "corticoide", "dopaje"];
 
 /** Reparte el perfil del informe (señal → medicamentos) por zonas. perfil = res.perfil; senales = kb.senales (textos revisados).
     Devuelve, por zona: efectos [{ s, texto, meds: [{ pid, nombre }] }] y meds (sin repetir). */
@@ -120,7 +120,7 @@ let dlg = null, A = null, zona = null, M = [], F3 = null;
 /** La figura de cristal en 3D (js/cuerpo3d.js) ocupa el sitio de la silueta cuando ha cargado; sin WebGL, se queda la silueta. */
 async function en3d() {
   if (navigator.webdriver && !window.__pa3d) return;
-  try { if (!F3) { const C = await import("./cuerpo3d.js?v=202612220656"); if (!dlg.open) return; F3 = C.montar(); } poner3d(); } catch { F3 = null; }
+  try { if (!F3) { const C = await import("./cuerpo3d.js?v=202612220705"); if (!dlg.open) return; F3 = C.montar(); } poner3d(); } catch { F3 = null; }
 }
 function poner3d() { const f = dlg.querySelector(".cp-fig"); if (!F3 || !f) return; f.classList.add("tresd"); f.querySelector(":scope > svg")?.remove(); f.prepend(F3.nodo); F3.actualiza(M.filter((z) => z.meds.length).map((z) => z.id), zona); }
 const cu = () => dlg.querySelector("#cp-cuerpo");

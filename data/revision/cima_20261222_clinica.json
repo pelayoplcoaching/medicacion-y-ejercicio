@@ -1,0 +1,1829 @@
+[
+ {
+  "id": "A0",
+  "tipo": "Fallo de la regla",
+  "familia": "Corticoides + fluoroquinolonas",
+  "cambio": "La alerta «Corticoide + fluoroquinolona» solo saltará si hay un antibiótico de ese grupo. Hoy salta también con ácido bempedoico y prednisona, y habla de un antibiótico que la persona no toma.",
+  "dice": "El aviso de rotura de tendón de la ficha es para la unión con quinolonas.",
+  "ficha": "prednisona",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "fluoroquinolonas"
+  ],
+  "senal": [
+   "quinolona"
+  ],
+  "ficha_nombre": "PREDNISONA KERN PHARMA 5 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/70106/FT_70106.pdf"
+ },
+ {
+  "id": "A1",
+  "tipo": "Falta un aviso",
+  "familia": "Diuréticos del asa y tiazidas",
+  "cambio": "Marcarlos como «puede bajar el potasio». Con eso empiezan a saltar dos avisos que hoy casi nunca saltan: varios fármacos que bajan el potasio, y potasio bajo + QT largo (alerta).",
+  "dice": "Hipopotasemia frecuente con furosemida y torasemida; es el mayor riesgo de las tiazidas y similares.",
+  "ficha": "hidroclorotiazida",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "diureticos_asa",
+   "tiazidas"
+  ],
+  "senal": [
+   "hipopotasemia"
+  ],
+  "ficha_nombre": "ESIDREX 25 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/31556/FT_31556.pdf"
+ },
+ {
+  "id": "A2",
+  "tipo": "Falta un aviso",
+  "familia": "Corticoides por boca y fludrocortisona",
+  "cambio": "Marcarlos también como «puede bajar el potasio».",
+  "dice": "Aumentan la eliminación de potasio; pueden dar hipopotasemia.",
+  "ficha": "prednisolona",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "corticoides",
+   "fludrocortisona"
+  ],
+  "senal": [
+   "hipopotasemia"
+  ],
+  "ficha_nombre": "ESTILSONA 7 mg/ml GOTAS ORALES EN SUSPENSIÓN",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/47546/FT_47546.pdf"
+ },
+ {
+  "id": "A3",
+  "tipo": "Falta un aviso",
+  "familia": "Escitalopram",
+  "cambio": "Marcarlo como «puede alargar el QT». El citalopram ya lo está; el escitalopram, no.",
+  "dice": "Contraindicado con otros medicamentos que alargan el QT.",
+  "ficha": "escitalopram",
+  "seccion": "4.3 y 4.4",
+  "rec": "sí",
+  "en": [
+   "escitalopram"
+  ],
+  "senal": [
+   "qt"
+  ],
+  "ficha_nombre": "CIPRALEX 20 mg/ml GOTAS ORALES EN SOLUCION",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/68811/FT_68811.pdf"
+ },
+ {
+  "id": "A4",
+  "tipo": "Falta un aviso",
+  "familia": "Donepezilo y galantamina",
+  "cambio": "Marcarlos como «puede alargar el QT».",
+  "dice": "Casos de QT largo, y de torsade de pointes, tras la comercialización.",
+  "ficha": "donepezilo",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "donepezilo",
+   "galantamina"
+  ],
+  "senal": [
+   "qt"
+  ],
+  "ficha_nombre": "ARICEPT FLAS 5 MG COMPRIMIDOS BUCODISPERSABLES",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/68213/FT_68213.pdf"
+ },
+ {
+  "id": "A5",
+  "tipo": "Falta un aviso",
+  "familia": "Tamoxifeno, hormonoterapia de próstata, osimertinib y apomorfina",
+  "cambio": "Marcarlos como «puede alargar el QT».",
+  "dice": "La ficha de cada uno avisa de que puede prolongar el QT.",
+  "ficha": "tamoxifeno",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "tamoxifeno",
+   "analogo_lhrh",
+   "antiandrogeno",
+   "enzalutamida",
+   "osimertinib",
+   "apomorfina"
+  ],
+  "senal": [
+   "qt"
+  ],
+  "ficha_nombre": "TAMOXIFENO CINFA 10 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/63754/FT_63754.pdf"
+ },
+ {
+  "id": "A6",
+  "tipo": "Falta un aviso",
+  "familia": "Fluoxetina, mirtazapina y trazodona",
+  "cambio": "Marcarlos como «puede alargar el QT».",
+  "dice": "Casos notificados, casi siempre con sobredosis u otros factores de riesgo.",
+  "ficha": "fluoxetina",
+  "seccion": "4.4",
+  "rec": "a su criterio",
+  "en": [
+   "fluoxetina",
+   "mirtazapina",
+   "trazodona"
+  ],
+  "senal": [
+   "qt"
+  ],
+  "ficha_nombre": "FLUOXETINA VIATRIS 20 MG COMPRIMIDOS DISPERSABLES EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/68093/FT_68093.pdf"
+ },
+ {
+  "id": "A7",
+  "tipo": "Falta un aviso",
+  "familia": "Fluoroquinolonas, tiazidas, amiodarona, metotrexato y bosutinib",
+  "cambio": "Marcarlos como «la piel se quema antes con el sol». El texto ya lo dice en casi todos; falta la marca, y sin ella no suma con otros ni sale en «¿Qué me pasa?».",
+  "dice": "Fotosensibilidad en la ficha de todos ellos.",
+  "ficha": "levofloxacino",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "fluoroquinolonas",
+   "tiazidas",
+   "amiodarona",
+   "metotrexato",
+   "bosutinib"
+  ],
+  "senal": [
+   "fotosensibilidad"
+  ],
+  "ficha_nombre": "TAVANIC 500 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/62065/FT_62065.pdf"
+ },
+ {
+  "id": "A8",
+  "tipo": "Falta un aviso",
+  "familia": "Fluoroquinolonas (levofloxacino, ciprofloxacino…)",
+  "cambio": "Alerta nueva sobre la aorta.",
+  "dice": "Más riesgo de aneurisma y disección de la aorta y de fallo de las válvulas, sobre todo en mayores.",
+  "ficha": "levofloxacino",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "fluoroquinolonas"
+  ],
+  "reglas": [
+   {
+    "clase": "fluoroquinolonas",
+    "ambito": "general",
+    "nivel": "alerta",
+    "texto": "Si tiene un aneurisma, o una enfermedad de la aorta o de las válvulas del corazón, consulte antes de hacer ejercicio: estos antibióticos pueden dañar la aorta. Si nota un dolor brusco y muy fuerte en el pecho, la espalda o el vientre, llame al 112.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "TAVANIC 500 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/62065/FT_62065.pdf"
+ },
+ {
+  "id": "A9",
+  "tipo": "Falta un aviso",
+  "familia": "Fluoroquinolonas en personas con diabetes",
+  "cambio": "Aviso nuevo de azúcar.",
+  "dice": "Subidas y bajadas de glucosa, sobre todo en mayores con insulina o antidiabéticos orales; algún coma hipoglucémico.",
+  "ficha": "levofloxacino",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "fluoroquinolonas"
+  ],
+  "reglas": [
+   {
+    "clase": "fluoroquinolonas",
+    "ambito": "general",
+    "nivel": "precaucion",
+    "texto": "Si toma insulina o pastillas para la diabetes, el azúcar puede bajar o subir más de lo normal: mídaselo antes y después de entrenar.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "TAVANIC 500 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/62065/FT_62065.pdf"
+ },
+ {
+  "id": "A10",
+  "tipo": "Falta un aviso",
+  "familia": "Inhibidores de la aromatasa (letrozol, anastrozol, exemestano)",
+  "cambio": "Aviso nuevo de tendones.",
+  "dice": "Tendinitis y, rara vez, rotura de tendón (letrozol; anastrozol lo recoge en el 4.8; en exemestano no aparece).",
+  "ficha": "inhibidor_aromatasa",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "inhibidor_aromatasa"
+  ],
+  "reglas": [
+   {
+    "clase": "hormonoterapia_cancer_mama",
+    "ambito": "general",
+    "nivel": "precaucion",
+    "si": {
+     "principio": "inhibidor_aromatasa"
+    },
+    "texto": "En casos raros se inflama o se rompe un tendón. Si le duele o se le hincha uno, deje de cargarlo y consulte antes de seguir.",
+    "fuente": "FT AEMPS 4.4/4.8",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "LETROZOL SANDOZ 2,5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/70933/FT_70933.pdf"
+ },
+ {
+  "id": "A11",
+  "tipo": "Falta un aviso",
+  "familia": "Hidroxicloroquina y cloroquina",
+  "cambio": "Aviso nuevo de azúcar bajo.",
+  "dice": "Hipoglucemia grave, también en personas sin diabetes.",
+  "ficha": "hidroxicloroquina",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "hidroxicloroquina"
+  ],
+  "reglas": [
+   {
+    "clase": "hidroxicloroquina",
+    "ambito": "general",
+    "nivel": "precaucion",
+    "texto": "En casos raros baja mucho el azúcar, también sin tener diabetes. Si al entrenar nota sudor frío, temblor o confusión, pare, tome algo con azúcar y consulte.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "DOLQUINE 200 mg COMPRIMIDOS RECUBIERTOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/74904/FT_74904.pdf"
+ },
+ {
+  "id": "A12",
+  "tipo": "Falta un aviso",
+  "familia": "Agonistas GLP-1 (semaglutida, tirzepatida…)",
+  "cambio": "Marcarlos como «favorece la deshidratación» y texto nuevo.",
+  "dice": "Vómitos y diarrea pueden deshidratar y dañar el riñón.",
+  "ficha": "tirzepatida",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "aglp1"
+  ],
+  "senal": [
+   "deshidratacion"
+  ],
+  "reglas": [
+   {
+    "clase": "aglp1",
+    "ambito": "general",
+    "nivel": "precaucion",
+    "texto": "Con vómitos o diarrea se deshidrata con facilidad: ese día no entrene fuerte y beba a sorbos. Si dura más de un día, consulte.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "MOUNJARO 10 MG/DOSIS KWIKPEN SOLUCION INYECTABLE EN PLUMA PRECARGADA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1221685055/FT_1221685055.pdf"
+ },
+ {
+  "id": "A13",
+  "tipo": "Falta un aviso",
+  "familia": "Trimetazidina",
+  "cambio": "Marcarla como «baja la tensión» y «aumenta el riesgo de caídas».",
+  "dice": "Caídas por inestabilidad o hipotensión, sobre todo con antihipertensivos.",
+  "ficha": "trimetazidina",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "trimetazidina"
+  ],
+  "senal": [
+   "hipotension",
+   "caidas"
+  ],
+  "ficha_nombre": "TRIMETAZIDINA CINFA 20 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/68228/FT_68228.pdf"
+ },
+ {
+  "id": "A14",
+  "tipo": "Falta un aviso",
+  "familia": "Ezetimiba",
+  "cambio": "Aviso nuevo de dolor muscular. Hoy dice «Sin precauciones específicas».",
+  "dice": "Casos de miopatía y rabdomiólisis, casi siempre junto a una estatina.",
+  "ficha": "ezetimiba",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "ezetimiba"
+  ],
+  "reglas": [
+   {
+    "clase": "ezetimiba_otros_lipidos",
+    "ambito": "general",
+    "nivel": "info",
+    "texto": "No obliga a cambiar el ejercicio.",
+    "fuente": "Criterio clínico (la ficha técnica no describe límites para el ejercicio)",
+    "evidencia": "revision",
+    "sustituye": "Sin precauciones específicas"
+   },
+   {
+    "clase": "ezetimiba_otros_lipidos",
+    "ambito": "general",
+    "nivel": "info",
+    "si": {
+     "principio": "ezetimiba"
+    },
+    "texto": "Si nota dolor muscular fuerte, debilidad u orina oscura, pare y consulte, sobre todo si también toma una estatina.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "EZETIMIBA SANDOZ 10 MG COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/77541/FT_77541.pdf"
+ },
+ {
+  "id": "A15",
+  "tipo": "Falta un aviso",
+  "familia": "iSGLT2 (canagliflozina, empagliflozina, dapagliflozina)",
+  "cambio": "Consejo nuevo de cuidado de los pies.",
+  "dice": "Más amputaciones con canagliflozina; se aconseja cuidar los pies y beber suficiente.",
+  "ficha": "canagliflozina",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "isglt2"
+  ],
+  "reglas": [
+   {
+    "clase": "isglt2",
+    "ambito": "general",
+    "nivel": "info",
+    "texto": "Mírese los pies después de entrenar y use calzado que no roce, sobre todo si toma canagliflozina, tiene mala circulación o ha perdido sensibilidad.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "INVOKANA 100 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/113884002/FT_113884002.pdf"
+ },
+ {
+  "id": "A16",
+  "tipo": "Falta un aviso",
+  "familia": "Triptanes",
+  "cambio": "En equilibrio, cambiar «Sin limitación» por un aviso de sueño.",
+  "dice": "Pueden dar somnolencia o mareo (sumatriptán, rizatriptán, eletriptán).",
+  "ficha": "rizatriptan",
+  "seccion": "4.7",
+  "rec": "sí",
+  "en": [
+   "triptanes"
+  ],
+  "reglas": [
+   {
+    "clase": "triptanes",
+    "ambito": "equilibrio",
+    "nivel": "info",
+    "texto": "Después de tomarlo puede tener sueño o mareo: deje los ejercicios de equilibrio para cuando se le pase.",
+    "fuente": "FT AEMPS 4.7",
+    "evidencia": "ft",
+    "sustituye": "Sin limitación"
+   }
+  ],
+  "ficha_nombre": "RIZATRIPTAN SANDOZ 10 mg COMPRIMIDOS BUCODISPERSABLES EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/74722/FT_74722.pdf"
+ },
+ {
+  "id": "A17",
+  "tipo": "Falta un aviso",
+  "familia": "Romosozumab",
+  "cambio": "Aviso nuevo de infarto e ictus.",
+  "dice": "Más infartos e ictus en los estudios; contraindicado si ya se ha tenido uno.",
+  "ficha": "romosozumab",
+  "seccion": "4.3 y 4.4",
+  "rec": "sí",
+  "en": [
+   "romosozumab"
+  ],
+  "reglas": [
+   {
+    "clase": "osteoporosis_anabolicos",
+    "ambito": "general",
+    "nivel": "precaucion",
+    "si": {
+     "principio": "romosozumab"
+    },
+    "texto": "Puede aumentar el riesgo de infarto e ictus. Si ya ha tenido uno, coméntelo con su médico antes de seguir. Si nota dolor en el pecho, falta de aire o pérdida de fuerza en un lado del cuerpo, llame al 112.",
+    "fuente": "FT AEMPS 4.3/4.4",
+    "evidencia": "ft"
+   }
+  ],
+  "ficha_nombre": "EVENITY 105 MG SOLUCION INYECTABLE EN PLUMA PRECARGADA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1191411/FT_1191411.pdf"
+ },
+ {
+  "id": "B1",
+  "tipo": "Sobra un aviso",
+  "familia": "Vitamina B12 y ácido fólico",
+  "cambio": "Quitar «sube la tensión», «aumenta el riesgo de trombosis» y «produce cansancio»: los heredan de la eritropoyetina. Hoy quien toma los dos ve un aviso de «2 fármacos que aumentan el riesgo de trombosis».",
+  "dice": "No figura ninguno de los tres.",
+  "ficha": "acido_folico",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "vitamina_b12",
+   "acido_folico"
+  ],
+  "senal_no": [
+   "hipertension",
+   "trombosis",
+   "fatiga"
+  ],
+  "ficha_nombre": "ACIDO FÓLICO ASPOL 10MG CÁPSULAS DURAS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/52788/FT_52788.pdf"
+ },
+ {
+  "id": "B2",
+  "tipo": "Sobra un aviso",
+  "familia": "Memantina",
+  "cambio": "Quitar «frena el pulso» y «baja la tensión»: los hereda del donepezilo. Hoy, con un betabloqueante, da una alerta falsa.",
+  "dice": "No figuran.",
+  "ficha": "memantina",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "memantina"
+  ],
+  "senal_no": [
+   "bradicardia",
+   "hipotension"
+  ],
+  "ficha_nombre": "AXURA 20 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/02218020/FT_02218020.pdf"
+ },
+ {
+  "id": "B3",
+  "tipo": "Sobra un aviso",
+  "familia": "Magnesio y vericiguat",
+  "cambio": "Quitar «sube el potasio».",
+  "dice": "No figura.",
+  "ficha": "vericiguat",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "magnesio_oral",
+   "vericiguat"
+  ],
+  "senal_no": [
+   "hiperpotasemia"
+  ],
+  "ficha_nombre": "VERQUVO 10 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1211561023/FT_1211561023.pdf"
+ },
+ {
+  "id": "B4",
+  "tipo": "Sobra un aviso",
+  "familia": "Aprepitant, terbinafina, trimetazidina, palbociclib y teofilina",
+  "cambio": "Quitar «alarga el QT».",
+  "dice": "No figura; en palbociclib, la ficha dice que no lo prolonga de forma relevante. Teofilina: arritmias, pero no QT.",
+  "ficha": "palbociclib",
+  "seccion": "4.4, 4.8 y 5.1",
+  "rec": "sí",
+  "en": [
+   "aprepitant",
+   "terbinafina",
+   "trimetazidina",
+   "palbociclib",
+   "teofilina"
+  ],
+  "senal_no": [
+   "qt"
+  ],
+  "ficha_nombre": "IBRANCE 100 MG CAPSULAS DURAS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1161147003/FT_1161147003.pdf"
+ },
+ {
+  "id": "B5",
+  "tipo": "Sobra un aviso",
+  "familia": "Teriparatida y romosozumab",
+  "cambio": "Quitar «aumenta el riesgo de trombosis»: lo heredan del raloxifeno. En romosozumab se cambia por su aviso propio (A17).",
+  "dice": "No figura trombosis venosa.",
+  "ficha": "teriparatida",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "teriparatida",
+   "romosozumab"
+  ],
+  "senal_no": [
+   "trombosis"
+  ],
+  "ficha_nombre": "DURATIL 20 MICROGRAMOS/80 MICROLITROS SOLUCION INYECTABLE EN PLUMA PRECARGADA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/85653/FT_85653.pdf"
+ },
+ {
+  "id": "B6",
+  "tipo": "Sobra un aviso",
+  "familia": "Nintedanib",
+  "cambio": "Quitar «baja las defensas»: lo hereda de otros fármacos del cáncer.",
+  "dice": "No figura como inmunosupresor.",
+  "ficha": "nintedanib_esilato",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "nintedanib_esilato"
+  ],
+  "senal_no": [
+   "inmunosupresion"
+  ],
+  "ficha_nombre": "NINTEDANIB ACCORD 100 MG CAPSULAS BLANDAS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1241803005/FT_1241803005.pdf"
+ },
+ {
+  "id": "B7",
+  "tipo": "Sobra un aviso",
+  "familia": "Ácido bempedoico",
+  "cambio": "Quitar la marca de tendones; el texto que ya lo explica se queda.",
+  "dice": "La ficha española no recoge rotura de tendón.",
+  "ficha": "bempedoico",
+  "seccion": "4.4 y 4.8",
+  "rec": "sí",
+  "en": [
+   "bempedoico"
+  ],
+  "senal_no": [
+   "tendon"
+  ],
+  "ficha_nombre": "NILEMDO 180 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1201425002/FT_1201425002.pdf"
+ },
+ {
+  "id": "C1",
+  "tipo": "Dato que no coincide",
+  "familia": "Metronidazol y alcohol",
+  "cambio": "La app dice «hasta 48 horas después». La ficha de Flagyl dice al menos un día. No lo cambio: 48 horas es más prudente.",
+  "dice": "Sin alcohol durante el tratamiento y al menos un día más.",
+  "ficha": "metronidazol",
+  "seccion": "4.5",
+  "rec": "dejarlo",
+  "en": [
+   "metronidazol"
+  ],
+  "nota": true,
+  "ficha_nombre": "FLAGYL 250 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/35034/FT_35034.pdf"
+ },
+ {
+  "id": "C2",
+  "tipo": "Dato que no coincide",
+  "familia": "Erenumab y tensión arterial",
+  "cambio": "La app aconseja vigilar la tensión. La ficha española consultada no recoge hipertensión como efecto adverso. No lo cambio.",
+  "dice": "No figura.",
+  "ficha": "erenumab",
+  "seccion": "4.4 y 4.8",
+  "rec": "dejarlo",
+  "en": [
+   "erenumab"
+  ],
+  "nota": true,
+  "ficha_nombre": "AIMOVIG 140 MG SOLUCIÓN INYECTABLE EN PLUMA PRECARGADA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1181293004/FT_1181293004.pdf"
+ },
+ {
+  "id": "U1",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Enalapril",
+  "cambio": "De 20 a 40 mg al día",
+  "dice": "Dosis habitual: 20 mg. Máxima: 40.",
+  "ficha": "enalapril",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "enalapril"
+  ],
+  "umbral": 40,
+  "actual": 20,
+  "habitual": "20",
+  "maxima": "40",
+  "ficha_nombre": "ENALAPRIL ALTER 20 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/64767/FT_64767.pdf"
+ },
+ {
+  "id": "U2",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Lisinopril",
+  "cambio": "De 20 a 40 mg al día",
+  "dice": "Dosis habitual: 20 mg. Máxima: 80.",
+  "ficha": "lisinopril",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "lisinopril"
+  ],
+  "umbral": 40,
+  "actual": 20,
+  "habitual": "20",
+  "maxima": "80",
+  "ficha_nombre": "LISINOPRIL TEVA-RATIOPHARM 5 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/63961/FT_63961.pdf"
+ },
+ {
+  "id": "U3",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Losartán",
+  "cambio": "De 50 a 100 mg al día",
+  "dice": "Dosis habitual: 50 mg. Máxima: 100 en hipertensión.",
+  "ficha": "losartan",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "losartan"
+  ],
+  "umbral": 100,
+  "actual": 50,
+  "habitual": "50",
+  "maxima": "100 en hipertensión",
+  "ficha_nombre": "LOSARTAN SANDOZ 100 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/67631/FT_67631.pdf"
+ },
+ {
+  "id": "U4",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Irbesartán",
+  "cambio": "De 150 a 300 mg al día",
+  "dice": "Dosis habitual: 150 mg. Máxima: 300.",
+  "ficha": "irbesartan",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "irbesartan"
+  ],
+  "umbral": 300,
+  "actual": 150,
+  "habitual": "150",
+  "maxima": "300",
+  "ficha_nombre": "IRBESARTAN SANDOZ 150 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/70159/FT_70159.pdf"
+ },
+ {
+  "id": "U5",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Olmesartán",
+  "cambio": "De 20 a 40 mg al día",
+  "dice": "Dosis habitual: 10-20 mg. Máxima: 40.",
+  "ficha": "olmesartan",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "olmesartan"
+  ],
+  "umbral": 40,
+  "actual": 20,
+  "habitual": "10-20",
+  "maxima": "40",
+  "ficha_nombre": "OLMESARTAN SANDOZ 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/73670/FT_73670.pdf"
+ },
+ {
+  "id": "U6",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Telmisartán",
+  "cambio": "De 40 a 80 mg al día",
+  "dice": "Dosis habitual: 40 mg. Máxima: 80.",
+  "ficha": "telmisartan",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "telmisartan"
+  ],
+  "umbral": 80,
+  "actual": 40,
+  "habitual": "40",
+  "maxima": "80",
+  "ficha_nombre": "MICARDIS 80 MG COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/98090006/FT_98090006.pdf"
+ },
+ {
+  "id": "U7",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Perindopril",
+  "cambio": "De 4 a 8 mg al día",
+  "dice": "Dosis habitual: 4 mg. Máxima: 8.",
+  "ficha": "perindopril",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "perindopril"
+  ],
+  "umbral": 8,
+  "actual": 4,
+  "habitual": "4",
+  "maxima": "8",
+  "ficha_nombre": "PERINDOPRIL KRKA 4 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/68827/FT_68827.pdf"
+ },
+ {
+  "id": "U8",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Nebivolol",
+  "cambio": "De 5 a 10 mg al día",
+  "dice": "Dosis habitual: 5 mg. Máxima: 10.",
+  "ficha": "nebivolol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "nebivolol"
+  ],
+  "umbral": 10,
+  "actual": 5,
+  "habitual": "5",
+  "maxima": "10",
+  "ficha_nombre": "NEBIVOLOL SANDOZ 5 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/69929/FT_69929.pdf"
+ },
+ {
+  "id": "U9",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Atenolol",
+  "cambio": "De 50 a 100 mg al día",
+  "dice": "Dosis habitual: 50-100 mg. Máxima: —.",
+  "ficha": "atenolol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "atenolol"
+  ],
+  "umbral": 100,
+  "actual": 50,
+  "habitual": "50-100",
+  "maxima": "—",
+  "ficha_nombre": "ATENOLOL ALTER 50 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/62446/FT_62446.pdf"
+ },
+ {
+  "id": "U10",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Metoprolol",
+  "cambio": "De 100 a 200 mg al día",
+  "dice": "Dosis habitual: 100-200 mg. Máxima: 400.",
+  "ficha": "metoprolol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "metoprolol"
+  ],
+  "umbral": 200,
+  "actual": 100,
+  "habitual": "100-200",
+  "maxima": "400",
+  "ficha_nombre": "LOPRESOR 100 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/54503/FT_54503.pdf"
+ },
+ {
+  "id": "U11",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Doxazosina",
+  "cambio": "De 4 a 8 mg al día",
+  "dice": "Dosis habitual: 4 mg. Máxima: 8.",
+  "ficha": "doxazosina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "doxazosina"
+  ],
+  "umbral": 8,
+  "actual": 4,
+  "habitual": "4",
+  "maxima": "8",
+  "ficha_nombre": "DOXAZOSINA NEO TEVA-RATIOPHARM 4 mg COMPRIMIDOS DE LIBERACION PROLONGADA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/66338/FT_66338.pdf"
+ },
+ {
+  "id": "U12",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Alfuzosina",
+  "cambio": "De 10 a 20 mg al día",
+  "dice": "Dosis habitual: 10 mg. Máxima: —.",
+  "ficha": "alfuzosina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "alfuzosina"
+  ],
+  "umbral": 20,
+  "actual": 10,
+  "habitual": "10",
+  "maxima": "—",
+  "ficha_nombre": "ALFUZOSINA AUROVITAS 10 MG COMPRIMIDOS DE LIBERACION PROLONGADA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/78895/FT_78895.pdf"
+ },
+ {
+  "id": "U13",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Indapamida",
+  "cambio": "De 2.5 a 5 mg al día",
+  "dice": "Dosis habitual: 2,5 (1 comprimido) mg. Máxima: —.",
+  "ficha": "indapamida",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "indapamida"
+  ],
+  "umbral": 5,
+  "actual": 2.5,
+  "habitual": "2,5 (1 comprimido)",
+  "maxima": "—",
+  "ficha_nombre": "INDAPAMIDA NORMON 2,5 mg COMPRIMIDOS RECUBIERTOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/63368/FT_63368.pdf"
+ },
+ {
+  "id": "U14",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Clortalidona",
+  "cambio": "De 25 a 50 mg al día",
+  "dice": "Dosis habitual: 25-50 mg. Máxima: —.",
+  "ficha": "clortalidona",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "clortalidona"
+  ],
+  "umbral": 50,
+  "actual": 25,
+  "habitual": "25-50",
+  "maxima": "—",
+  "ficha_nombre": "HIGROTONA 50 mg comprimidos",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/45843/FT_45843.pdf"
+ },
+ {
+  "id": "U15",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Ezetimiba",
+  "cambio": "De 10 a 20 mg al día",
+  "dice": "Dosis habitual: 10 mg. Máxima: —.",
+  "ficha": "ezetimiba",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "ezetimiba"
+  ],
+  "umbral": 20,
+  "actual": 10,
+  "habitual": "10",
+  "maxima": "—",
+  "ficha_nombre": "EZETIMIBA SANDOZ 10 MG COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/77541/FT_77541.pdf"
+ },
+ {
+  "id": "U16",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Fenofibrato",
+  "cambio": "Quitar el umbral",
+  "dice": "Dosis habitual: 145, 160 o 200 según la presentación mg. Máxima: —.",
+  "ficha": "fenofibrato",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "fenofibrato"
+  ],
+  "umbral": null,
+  "actual": 200,
+  "habitual": "145, 160 o 200 según la presentación",
+  "maxima": "—",
+  "ficha_nombre": "SECALIP 145 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/66861/FT_66861.pdf"
+ },
+ {
+  "id": "U17",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Ácido bempedoico (solo o con ezetimiba)",
+  "cambio": "De 180 a 360 mg al día",
+  "dice": "Dosis habitual: 180 mg. Máxima: —.",
+  "ficha": "bempedoico",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "bempedoico"
+  ],
+  "umbral": 360,
+  "actual": 180,
+  "habitual": "180",
+  "maxima": "—",
+  "ficha_nombre": "NILEMDO 180 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1201425002/FT_1201425002.pdf"
+ },
+ {
+  "id": "U18",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Dapagliflozina",
+  "cambio": "De 10 a 20 mg al día",
+  "dice": "Dosis habitual: 10 mg. Máxima: —.",
+  "ficha": "dapagliflozina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "dapagliflozina"
+  ],
+  "umbral": 20,
+  "actual": 10,
+  "habitual": "10",
+  "maxima": "—",
+  "ficha_nombre": "FORXIGA 10 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/112795007/FT_112795007.pdf"
+ },
+ {
+  "id": "U19",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Sitagliptina",
+  "cambio": "De 100 a 200 mg al día",
+  "dice": "Dosis habitual: 100 mg. Máxima: —.",
+  "ficha": "sitagliptina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "sitagliptina"
+  ],
+  "umbral": 200,
+  "actual": 100,
+  "habitual": "100",
+  "maxima": "—",
+  "ficha_nombre": "JANUVIA 100 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/07383014/FT_07383014.pdf"
+ },
+ {
+  "id": "U20",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Linagliptina",
+  "cambio": "De 5 a 10 mg al día",
+  "dice": "Dosis habitual: 5 mg. Máxima: —.",
+  "ficha": "linagliptina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "linagliptina"
+  ],
+  "umbral": 10,
+  "actual": 5,
+  "habitual": "5",
+  "maxima": "—",
+  "ficha_nombre": "TRAJENTA 5 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/11707004/FT_11707004.pdf"
+ },
+ {
+  "id": "U21",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Vildagliptina",
+  "cambio": "De 100 a 200 mg al día",
+  "dice": "Dosis habitual: 100 mg. Máxima: 100.",
+  "ficha": "vildagliptina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "vildagliptina"
+  ],
+  "umbral": 200,
+  "actual": 100,
+  "habitual": "100",
+  "maxima": "100",
+  "ficha_nombre": "GALVUS 50 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/07414003/FT_07414003.pdf"
+ },
+ {
+  "id": "U22",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Acarbosa",
+  "cambio": "De 300 a 600 mg al día",
+  "dice": "Dosis habitual: 300 mg. Máxima: 600.",
+  "ficha": "acarbosa",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "acarbosa"
+  ],
+  "umbral": 600,
+  "actual": 300,
+  "habitual": "300",
+  "maxima": "600",
+  "ficha_nombre": "ACARBOSA TECNIGEN 50 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/70451/FT_70451.pdf"
+ },
+ {
+  "id": "U23",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Ticagrelor",
+  "cambio": "De 180 a 360 mg al día",
+  "dice": "Dosis habitual: 180 (90 × 2) mg. Máxima: —.",
+  "ficha": "ticagrelor",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "ticagrelor"
+  ],
+  "umbral": 360,
+  "actual": 180,
+  "habitual": "180 (90 × 2)",
+  "maxima": "—",
+  "ficha_nombre": "BRILIQUE 90 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/10655004/FT_10655004.pdf"
+ },
+ {
+  "id": "U24",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Prasugrel",
+  "cambio": "De 10 a 20 mg al día",
+  "dice": "Dosis habitual: 10 mg. Máxima: —.",
+  "ficha": "prasugrel",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "prasugrel"
+  ],
+  "umbral": 20,
+  "actual": 10,
+  "habitual": "10",
+  "maxima": "—",
+  "ficha_nombre": "EFIENT 5 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/08503002/FT_08503002.pdf"
+ },
+ {
+  "id": "U25",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Cilostazol",
+  "cambio": "De 200 a 400 mg al día",
+  "dice": "Dosis habitual: 200 (100 × 2) mg. Máxima: —.",
+  "ficha": "cilostazol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "cilostazol"
+  ],
+  "umbral": 400,
+  "actual": 200,
+  "habitual": "200 (100 × 2)",
+  "maxima": "—",
+  "ficha_nombre": "EKISTOL 100 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/70125/FT_70125.pdf"
+ },
+ {
+  "id": "U26",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Duloxetina",
+  "cambio": "De 60 a 90 mg al día",
+  "dice": "Dosis habitual: 60 mg. Máxima: 120.",
+  "ficha": "duloxetina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "duloxetina"
+  ],
+  "umbral": 90,
+  "actual": 60,
+  "habitual": "60",
+  "maxima": "120",
+  "ficha_nombre": "DULOXETINA PENSA PHARMA 30 MG CAPSULAS DURAS GASTRORRESISTENTES EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/79370/FT_79370.pdf"
+ },
+ {
+  "id": "U27",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Atomoxetina",
+  "cambio": "De 80 a 100 mg al día",
+  "dice": "Dosis habitual: 80 mg. Máxima: 100.",
+  "ficha": "atomoxetina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "atomoxetina"
+  ],
+  "umbral": 100,
+  "actual": 80,
+  "habitual": "80",
+  "maxima": "100",
+  "ficha_nombre": "ATAMAX 10 MG CAPSULAS DURAS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/82386/FT_82386.pdf"
+ },
+ {
+  "id": "U28",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Citalopram",
+  "cambio": "De 20 a 30 mg al día",
+  "dice": "Dosis habitual: 20 mg. Máxima: 40 (20 en mayores de 65).",
+  "ficha": "citalopram",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "citalopram"
+  ],
+  "umbral": 30,
+  "actual": 20,
+  "habitual": "20",
+  "maxima": "40 (20 en mayores de 65)",
+  "ficha_nombre": "CITALVIR 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/66402/FT_66402.pdf"
+ },
+ {
+  "id": "U29",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Paliperidona",
+  "cambio": "De 6 a 9 mg al día",
+  "dice": "Dosis habitual: 6 mg. Máxima: 12.",
+  "ficha": "paliperidona",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "paliperidona"
+  ],
+  "umbral": 9,
+  "actual": 6,
+  "habitual": "6",
+  "maxima": "12",
+  "ficha_nombre": "PALIPERIDONA TAD 3 MG COMPRIMIDOS DE LIBERACION PROLONGADA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/83060/FT_83060.pdf"
+ },
+ {
+  "id": "U30",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Aripiprazol",
+  "cambio": "De 15 a 20 mg al día",
+  "dice": "Dosis habitual: 10-15 mg. Máxima: 30.",
+  "ficha": "aripiprazol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "aripiprazol"
+  ],
+  "umbral": 20,
+  "actual": 15,
+  "habitual": "10-15",
+  "maxima": "30",
+  "ficha_nombre": "ABILIFY 10 mg COMPRIMIDOS BUCODISPERSABLES",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/04276025/FT_04276025.pdf"
+ },
+ {
+  "id": "U31",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Olanzapina",
+  "cambio": "De 10 a 15 mg al día",
+  "dice": "Dosis habitual: 10 mg. Máxima: 20.",
+  "ficha": "olanzapina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "olanzapina"
+  ],
+  "umbral": 15,
+  "actual": 10,
+  "habitual": "10",
+  "maxima": "20",
+  "ficha_nombre": "OLANZAPINA SANDOZ 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/71754/FT_71754.pdf"
+ },
+ {
+  "id": "U32",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Risperidona",
+  "cambio": "De 2 a 6 mg al día",
+  "dice": "Dosis habitual: 4-6 mg. Máxima: 16.",
+  "ficha": "risperidona",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "risperidona"
+  ],
+  "umbral": 6,
+  "actual": 2,
+  "habitual": "4-6",
+  "maxima": "16",
+  "ficha_nombre": "RISPERIDONA STADA 1 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/66582/FT_66582.pdf"
+ },
+ {
+  "id": "U33",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Memantina",
+  "cambio": "De 20 a 40 mg al día",
+  "dice": "Dosis habitual: 20 mg. Máxima: 20.",
+  "ficha": "memantina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "memantina"
+  ],
+  "umbral": 40,
+  "actual": 20,
+  "habitual": "20",
+  "maxima": "20",
+  "ficha_nombre": "AXURA 20 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/02218020/FT_02218020.pdf"
+ },
+ {
+  "id": "U34",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Lormetazepam",
+  "cambio": "De 1 a 2 mg al día",
+  "dice": "Dosis habitual: 1 mg. Máxima: 2-3.",
+  "ficha": "lormetazepam",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "lormetazepam"
+  ],
+  "umbral": 2,
+  "actual": 1,
+  "habitual": "1",
+  "maxima": "2-3",
+  "ficha_nombre": "NOCTAMID 1 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/56296/FT_56296.pdf"
+ },
+ {
+  "id": "U35",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Rasagilina",
+  "cambio": "De 1 a 2 mg al día",
+  "dice": "Dosis habitual: 1 mg. Máxima: —.",
+  "ficha": "rasagilina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "rasagilina"
+  ],
+  "umbral": 2,
+  "actual": 1,
+  "habitual": "1",
+  "maxima": "—",
+  "ficha_nombre": "AZILECT 1 MG COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/04304004/FT_04304004.pdf"
+ },
+ {
+  "id": "U36",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Cinarizina",
+  "cambio": "De 75 a 150 mg al día",
+  "dice": "Dosis habitual: 75 mg. Máxima: 225.",
+  "ficha": "cinarizina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "cinarizina"
+  ],
+  "umbral": 150,
+  "actual": 75,
+  "habitual": "75",
+  "maxima": "225",
+  "ficha_nombre": "STUGERON 75 MG CAPSULAS DURAS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/53025/FT_53025.pdf"
+ },
+ {
+  "id": "U37",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Flunarizina",
+  "cambio": "De 10 a 15 mg al día",
+  "dice": "Dosis habitual: 10 (5 en mayores de 65) mg. Máxima: no pasar de la recomendada.",
+  "ficha": "flunarizina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "flunarizina"
+  ],
+  "umbral": 15,
+  "actual": 10,
+  "habitual": "10 (5 en mayores de 65)",
+  "maxima": "no pasar de la recomendada",
+  "ficha_nombre": "FLURPAX 5 mg CAPSULAS DURAS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/56129/FT_56129.pdf"
+ },
+ {
+  "id": "U38",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Tolterodina",
+  "cambio": "De 4 a 8 mg al día",
+  "dice": "Dosis habitual: 4 (2 × 2) mg. Máxima: —.",
+  "ficha": "tolterodina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "tolterodina"
+  ],
+  "umbral": 8,
+  "actual": 4,
+  "habitual": "4 (2 × 2)",
+  "maxima": "—",
+  "ficha_nombre": "DETRUSITOL 2 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/62022/FT_62022.pdf"
+ },
+ {
+  "id": "U39",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Mirabegrón / vibegrón",
+  "cambio": "De 50 a 100 mg al día",
+  "dice": "Dosis habitual: 50 mg. Máxima: 50.",
+  "ficha": "mirabegron",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "mirabegron"
+  ],
+  "umbral": 100,
+  "actual": 50,
+  "habitual": "50",
+  "maxima": "50",
+  "ficha_nombre": "BETMIGA 50mg comprimidos de liberacion prolongada",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/112809010/FT_112809010.pdf"
+ },
+ {
+  "id": "U40",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Lansoprazol",
+  "cambio": "De 30 a 60 mg al día",
+  "dice": "Dosis habitual: 30 mg. Máxima: —.",
+  "ficha": "lansoprazol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "lansoprazol"
+  ],
+  "umbral": 60,
+  "actual": 30,
+  "habitual": "30",
+  "maxima": "—",
+  "ficha_nombre": "LANSOPRAZOL CINFAMED 15 mg CAPSULAS GASTRORRESISTENTES EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/66349/FT_66349.pdf"
+ },
+ {
+  "id": "U41",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Celecoxib",
+  "cambio": "De 200 a 400 mg al día",
+  "dice": "Dosis habitual: 200 mg. Máxima: 400.",
+  "ficha": "celecoxib",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "celecoxib"
+  ],
+  "umbral": 400,
+  "actual": 200,
+  "habitual": "200",
+  "maxima": "400",
+  "ficha_nombre": "CELEBREX 100 MG CAPSULAS DURAS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/63072/FT_63072.pdf"
+ },
+ {
+  "id": "U42",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Aceclofenaco",
+  "cambio": "De 200 a 300 mg al día",
+  "dice": "Dosis habitual: 200 (100 × 2) mg. Máxima: —.",
+  "ficha": "aceclofenaco",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "aceclofenaco"
+  ],
+  "umbral": 300,
+  "actual": 200,
+  "habitual": "200 (100 × 2)",
+  "maxima": "—",
+  "ficha_nombre": "ACECLOFENACO CINFA 100 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/69223/FT_69223.pdf"
+ },
+ {
+  "id": "U43",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Dexclorfeniramina",
+  "cambio": "De 6 a 12 mg al día",
+  "dice": "Dosis habitual: 6-8 mg. Máxima: 12.",
+  "ficha": "dexclorfeniramina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "dexclorfeniramina"
+  ],
+  "umbral": 12,
+  "actual": 6,
+  "habitual": "6-8",
+  "maxima": "12",
+  "ficha_nombre": "POLARAMINE 2 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/31195/FT_31195.pdf"
+ },
+ {
+  "id": "U44",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Difenhidramina",
+  "cambio": "De 50 a 100 mg al día",
+  "dice": "Dosis habitual: 50 mg. Máxima: —.",
+  "ficha": "difenhidramina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "difenhidramina"
+  ],
+  "umbral": 100,
+  "actual": 50,
+  "habitual": "50",
+  "maxima": "—",
+  "ficha_nombre": "SOÑODOR DIFENHIDRAMINA 50 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/38322/FT_38322.pdf"
+ },
+ {
+  "id": "U45",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Febuxostat",
+  "cambio": "De 80 a 120 mg al día",
+  "dice": "Dosis habitual: 80 mg. Máxima: 120.",
+  "ficha": "febuxostat",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "febuxostat"
+  ],
+  "umbral": 120,
+  "actual": 80,
+  "habitual": "80",
+  "maxima": "120",
+  "ficha_nombre": "ADENURIC 80 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/08447001/FT_08447001.pdf"
+ },
+ {
+  "id": "U46",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Dronedarona",
+  "cambio": "De 800 a 1600 mg al día",
+  "dice": "Dosis habitual: 800 (400 × 2) mg. Máxima: —.",
+  "ficha": "dronedarona",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "dronedarona"
+  ],
+  "umbral": 1600,
+  "actual": 800,
+  "habitual": "800 (400 × 2)",
+  "maxima": "—",
+  "ficha_nombre": "MULTAQ 400 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/09591003/FT_09591003.pdf"
+ },
+ {
+  "id": "U47",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Propafenona",
+  "cambio": "De 450 a 900 mg al día",
+  "dice": "Dosis habitual: 450-600 mg. Máxima: 900.",
+  "ficha": "propafenona",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "propafenona"
+  ],
+  "umbral": 900,
+  "actual": 450,
+  "habitual": "450-600",
+  "maxima": "900",
+  "ficha_nombre": "RYTMONORM 150 mg COMPRIMIDOS RECUBIERTOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/55538/FT_55538.pdf"
+ },
+ {
+  "id": "U48",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Trimetazidina",
+  "cambio": "De 70 a 140 mg al día",
+  "dice": "Dosis habitual: 60-70 mg. Máxima: —.",
+  "ficha": "trimetazidina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "trimetazidina"
+  ],
+  "umbral": 140,
+  "actual": 70,
+  "habitual": "60-70",
+  "maxima": "—",
+  "ficha_nombre": "TRIMETAZIDINA CINFA 20 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/68228/FT_68228.pdf"
+ },
+ {
+  "id": "U49",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Alendronato",
+  "cambio": "De 70 a 140 mg al día",
+  "dice": "Dosis habitual: 70 a la semana mg. Máxima: —.",
+  "ficha": "alendronato",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "alendronato"
+  ],
+  "umbral": 140,
+  "actual": 70,
+  "habitual": "70 a la semana",
+  "maxima": "—",
+  "ficha_nombre": "ACIDO ALENDRONICO SEMANAL STADA 70 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/67028/FT_67028.pdf"
+ },
+ {
+  "id": "U50",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Montelukast",
+  "cambio": "De 10 a 20 mg al día",
+  "dice": "Dosis habitual: 10 mg. Máxima: —.",
+  "ficha": "montelukast",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "montelukast"
+  ],
+  "umbral": 20,
+  "actual": 10,
+  "habitual": "10",
+  "maxima": "—",
+  "ficha_nombre": "PLURALAIS 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/70232/FT_70232.pdf"
+ },
+ {
+  "id": "U51",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Roflumilast",
+  "cambio": "De 0.5 a 1 mg al día",
+  "dice": "Dosis habitual: 0,5 mg. Máxima: —.",
+  "ficha": "roflumilast",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "roflumilast"
+  ],
+  "umbral": 1,
+  "actual": 0.5,
+  "habitual": "0,5",
+  "maxima": "—",
+  "ficha_nombre": "DAXAS 500 MICROGRAMOS COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/10636002/FT_10636002.pdf"
+ },
+ {
+  "id": "U52",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Abiraterona",
+  "cambio": "De 1000 a 2000 mg al día",
+  "dice": "Dosis habitual: 1.000 mg. Máxima: —.",
+  "ficha": "abiraterona",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "abiraterona"
+  ],
+  "umbral": 2000,
+  "actual": 1000,
+  "habitual": "1.000",
+  "maxima": "—",
+  "ficha_nombre": "ZYTIGA 500 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/111714003/FT_111714003.pdf"
+ },
+ {
+  "id": "U53",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Tamoxifeno",
+  "cambio": "De 20 a 40 mg al día",
+  "dice": "Dosis habitual: 20-40 mg. Máxima: —.",
+  "ficha": "tamoxifeno",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "tamoxifeno"
+  ],
+  "umbral": 40,
+  "actual": 20,
+  "habitual": "20-40",
+  "maxima": "—",
+  "ficha_nombre": "TAMOXIFENO CINFA 10 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/63754/FT_63754.pdf"
+ },
+ {
+  "id": "U54",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Finerenona",
+  "cambio": "De 20 a 40 mg al día",
+  "dice": "Dosis habitual: 20 mg. Máxima: 40.",
+  "ficha": "finerenona",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "finerenona"
+  ],
+  "umbral": 40,
+  "actual": 20,
+  "habitual": "20",
+  "maxima": "40",
+  "ficha_nombre": "KERENDIA 10 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1211616002/FT_1211616002.pdf"
+ },
+ {
+  "id": "U55",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Vericiguat",
+  "cambio": "De 10 a 20 mg al día",
+  "dice": "Dosis habitual: 10 mg. Máxima: —.",
+  "ficha": "vericiguat",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "vericiguat"
+  ],
+  "umbral": 20,
+  "actual": 10,
+  "habitual": "10",
+  "maxima": "—",
+  "ficha_nombre": "VERQUVO 10 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/1211561023/FT_1211561023.pdf"
+ },
+ {
+  "id": "U56",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Micofenolato",
+  "cambio": "De 2000 a 3000 mg al día",
+  "dice": "Dosis habitual: 2.000 (trasplante de riñón) mg. Máxima: 3.000 (corazón).",
+  "ficha": "micofenolato",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "micofenolato"
+  ],
+  "umbral": 3000,
+  "actual": 2000,
+  "habitual": "2.000 (trasplante de riñón)",
+  "maxima": "3.000 (corazón)",
+  "ficha_nombre": "MICOFENOLATO DE MOFETILO SANDOZ 250 mg CAPSULAS DURAS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/69972/FT_69972.pdf"
+ },
+ {
+  "id": "U57",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Isoniazida",
+  "cambio": "De 300 a 600 mg al día",
+  "dice": "Dosis habitual: 300 mg. Máxima: 300.",
+  "ficha": "isoniazida",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "isoniazida"
+  ],
+  "umbral": 600,
+  "actual": 300,
+  "habitual": "300",
+  "maxima": "300",
+  "ficha_nombre": "CEMIDON B6 300 MG/50 MG COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/63335/FT_63335.pdf"
+ },
+ {
+  "id": "U58",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Levofloxacino",
+  "cambio": "De 500 a 1000 mg al día",
+  "dice": "Dosis habitual: 500 mg. Máxima: 1.000.",
+  "ficha": "levofloxacino",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "levofloxacino"
+  ],
+  "umbral": 1000,
+  "actual": 500,
+  "habitual": "500",
+  "maxima": "1.000",
+  "ficha_nombre": "TAVANIC 500 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/62065/FT_62065.pdf"
+ },
+ {
+  "id": "U59",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Ciprofloxacino",
+  "cambio": "De 1000 a 1500 mg al día",
+  "dice": "Dosis habitual: 1.000 (500 × 2) mg. Máxima: 1.500.",
+  "ficha": "ciprofloxacino",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "ciprofloxacino"
+  ],
+  "umbral": 1500,
+  "actual": 1000,
+  "habitual": "1.000 (500 × 2)",
+  "maxima": "1.500",
+  "ficha_nombre": "CIPROFLOXACINO ALTER 500 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/62485/FT_62485.pdf"
+ },
+ {
+  "id": "U60",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Moxifloxacino",
+  "cambio": "De 400 a 800 mg al día",
+  "dice": "Dosis habitual: 400 mg. Máxima: 400.",
+  "ficha": "moxifloxacino",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "moxifloxacino"
+  ],
+  "umbral": 800,
+  "actual": 400,
+  "habitual": "400",
+  "maxima": "400",
+  "ficha_nombre": "MOXIFLOXACINO CINFA 400 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/77662/FT_77662.pdf"
+ },
+ {
+  "id": "U61",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Terbinafina oral",
+  "cambio": "De 250 a 500 mg al día",
+  "dice": "Dosis habitual: 250 mg. Máxima: —.",
+  "ficha": "terbinafina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "terbinafina"
+  ],
+  "umbral": 500,
+  "actual": 250,
+  "habitual": "250",
+  "maxima": "—",
+  "ficha_nombre": "TERBINAFINA ALTER 250 mg COMPRIMIDOS EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/67718/FT_67718.pdf"
+ },
+ {
+  "id": "U62",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Azitromicina",
+  "cambio": "De 500 a 1000 mg al día",
+  "dice": "Dosis habitual: 500 mg. Máxima: —.",
+  "ficha": "azitromicina",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "azitromicina"
+  ],
+  "umbral": 1000,
+  "actual": 500,
+  "habitual": "500",
+  "maxima": "—",
+  "ficha_nombre": "AZITROMICINA SANDOZ 500 MG COMPRIMIDOS RECUBIERTOS CON PELÍCULA EFG",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/65638/FT_65638.pdf"
+ },
+ {
+  "id": "U63",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Cotrimoxazol (trimetoprim-sulfametoxazol)",
+  "cambio": "De 1920 a 2880 mg al día",
+  "dice": "Dosis habitual: 1.920 (forte × 2) mg. Máxima: —.",
+  "ficha": "cotrimoxazol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "cotrimoxazol"
+  ],
+  "umbral": 2880,
+  "actual": 1920,
+  "habitual": "1.920 (forte × 2)",
+  "maxima": "—",
+  "ficha_nombre": "SEPTRIN FORTE 160 mg/800 mg COMPRIMIDOS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/58501/FT_58501.pdf"
+ },
+ {
+  "id": "U64",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Orlistat",
+  "cambio": "De 360 a 720 mg al día",
+  "dice": "Dosis habitual: 360 (120 × 3) mg. Máxima: 360.",
+  "ficha": "orlistat",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "orlistat"
+  ],
+  "umbral": 720,
+  "actual": 360,
+  "habitual": "360 (120 × 3)",
+  "maxima": "360",
+  "ficha_nombre": "XENICAL 120 mg CAPSULAS DURAS",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/98071003/FT_98071003.pdf"
+ },
+ {
+  "id": "U65",
+  "tipo": "Umbral de dosis alta",
+  "familia": "Budesonida oral",
+  "cambio": "Quitar el umbral",
+  "dice": "Dosis habitual: 9 mg. Máxima: —.",
+  "ficha": "budesonida_oral",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "budesonida_oral"
+  ],
+  "umbral": null,
+  "actual": 9,
+  "habitual": "9",
+  "maxima": "—",
+  "ficha_nombre": "INTESTIFALK 3 mg CAPSULAS GASTRORRESISTENTES",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/65849/FT_65849.pdf"
+ }
+]

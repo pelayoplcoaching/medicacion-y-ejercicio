@@ -3,8 +3,8 @@
    - Pantalla de bloqueo: el teléfono solo enseña mandos si algo suena, así que de fondo suena un silencio (assets/silencio.wav).
    - Manos libres: solo con reconocimiento de voz EN el dispositivo (SpeechRecognition con processLocally). Si el navegador tiene que
      mandar el audio fuera, no se ofrece: se dice por qué. */
-import { idioma } from "./i18n.js?v=202612220656";
-import { textos, estilo } from "./ventana.js?v=202612220656";
+import { idioma } from "./i18n.js?v=202612220705";
+import { textos, estilo } from "./ventana.js?v=202612220705";
 
 const TXT = {
   es: { grande: "Ver en grande", salir: "Salir de pantalla grande", manos: "Manos libres", oye: "Le escucho: diga «siguiente», «pausa», «sigue», «repite» o «cuánto queda».", no_oye: "He dejado de escuchar.", sin: "Este navegador mandaría su voz fuera del teléfono para entenderla, y la aplicación no lo permite. Funciona en los navegadores que la entienden en el propio dispositivo.", bajando: "Descargando el reconocimiento de voz de su idioma. Pruebe en un minuto.", ahora: "Ahora", luego: "Después", fin: "Sesión completa", micro: "Hace falta permiso para usar el micrófono." },
@@ -81,7 +81,7 @@ export function montar(dlg, cuerpo, ctl) {
   const tele = document.createElement("div"); tele.className = "md-tele"; tele.hidden = true; dlg.append(tele);
   const B = bloqueo(ctl); let oido = null, ultimo = -1, visor = null;
   /** El dibujo del ejercicio pasa a figura en 3D si el dispositivo puede (js/visor.js). */
-  const en3d = async (pict) => { visor?.quitar(); visor = null; if (!pict || (navigator.webdriver && !window.__pa3d)) return; const i = ultimo; try { const V = await import("./visor.js?v=202612220656"), caja = tele.querySelector(".md-t-dib"); if (i !== ultimo || !caja || !V.hay(pict)) return; const n = document.createElement("div"); n.className = "md-t-3d"; const v = V.montar(n, pict, { mandos: false, noche: true, quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }); caja.append(n); if (v) { caja.querySelectorAll(":scope > svg").forEach((x) => x.remove()); visor = v; } else n.remove(); } catch { /* se queda el dibujo */ } };
+  const en3d = async (pict) => { visor?.quitar(); visor = null; if (!pict || (navigator.webdriver && !window.__pa3d)) return; const i = ultimo; try { const V = await import("./visor.js?v=202612220705"), caja = tele.querySelector(".md-t-dib"); if (i !== ultimo || !caja || !V.hay(pict)) return; const n = document.createElement("div"); n.className = "md-t-3d"; const v = V.montar(n, pict, { mandos: false, noche: true, quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }); caja.append(n); if (v) { caja.querySelectorAll(":scope > svg").forEach((x) => x.remove()); visor = v; } else n.remove(); } catch { /* se queda el dibujo */ } };
   const pintaTele = (e) => {
     if (tele.hidden) return;
     const li = cuerpo.querySelectorAll(".bloques.grande > li")[e.i];

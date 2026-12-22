@@ -1,6 +1,6 @@
 /* Motor de reglas: medicación + dosis + contexto → informe.
    Sin dependencias. Se usa igual en la app y en tests. */
-import { tC, tL } from "./tr.js?v=202612220656";
+import { tC, tL } from "./tr.js?v=202612220705";
 
 export const ORDEN_NIVEL = { alerta: 3, precaucion: 2, info: 1 };
 export const ORDEN_DDI = { mayor: 3, moderada: 2, menor: 1 };
@@ -204,6 +204,7 @@ export function evaluar({ kb, ddiCurado, ddi, indice }, meds, ctx = {}) {
     const total = m.dosis != null ? m.dosis * (esDiaria ? (m.tomas || 1) : 1) : null;
     const dosisCat = categoriaDosis(principio, total, unidad, !!m.aDemanda);
     const senales = new Set([...(clase.senales || []), ...(principio.senales_extra || [])]);
+    for (const s of principio.senales_no || []) senales.delete(s); // lo que la familia tiene y este principio no (la vitamina B12 no da trombosis como la eritropoyetina)
     items.push({ principio, clase, unidad, dosisPorToma: m.dosis, tomas: m.tomas || 1, dosisTotal: total, dosisCat, senales, esDiaria, aDemanda: !!m.aDemanda });
   }
 

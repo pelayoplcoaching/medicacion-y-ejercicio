@@ -1,6 +1,6 @@
 /* Generado por scripts/facil.py a partir de data/facil/es.txt: no editar aquí.
    Tres frases en lectura fácil por familia: para qué sirve, qué notará al moverse y qué hacer. */
-import { tC } from "./tr.js?v=202612220656";
+import { tC } from "./tr.js?v=202612220705";
 export const FACIL = tC({
   "betabloqueantes": ["Cuida el corazón y baja la tensión.", "El pulso sube menos de lo normal. Puede cansarse antes al principio.", "No mire el pulso: si puede hablar mientras se mueve, va bien. Con calor, baje el ritmo. Termine despacio."],
   "ieca_ara2": ["Baja la tensión y protege el corazón y el riñón.", "Puede marearse al terminar, si para de golpe.", "Baje el ritmo poco a poco y beba agua. Levántese despacio."],
@@ -42,12 +42,12 @@ export const FACIL = tC({
   "bifosfonatos": ["Hace los huesos más fuertes.", "No cambia nada al hacer ejercicio.", "Haga fuerza y camine: también fortalecen el hueso. No se agache con la espalda doblada para coger peso."],
   "antihistaminicos_sedantes": ["Alivia la alergia o el picor, o ayuda a dormir.", "Da sueño. Suda menos y aguanta peor el calor.", "No entrene con sueño ni con mucho calor. Pregunte por otro que no dé sueño."],
   "anticolinergicos_urinarios": ["Reduce las ganas urgentes de orinar.", "Da boca seca. Suda menos y aguanta peor el calor.", "Evite las horas de más calor y beba a sorbos."],
-  "fluoroquinolonas": ["Es un antibiótico.", "Los tendones se vuelven más débiles, sobre todo el del talón.", "Mientras lo toma y el mes siguiente, no corra ni salte. Si le duele un tendón, pare y consulte."],
+  "fluoroquinolonas": ["Es un antibiótico.", "Los tendones se vuelven más débiles, sobre todo el del talón. La piel se quema antes con el sol.", "Mientras lo toma y el mes siguiente, no corra ni salte. Si le duele un tendón, pare y consulte."],
   "colchicina": ["Trata la gota.", "A veces debilita los músculos.", "Entrene suave si tiene la articulación inflamada. Si nota debilidad o diarrea, consulte."],
   "alopurinol": ["Baja el ácido úrico para evitar la gota.", "No cambia nada al hacer ejercicio.", "Entrene con normalidad y beba agua. Si le sale un sarpullido, consulte enseguida."],
   "ezetimiba_otros_lipidos": ["Baja el colesterol.", "No cambia nada al hacer ejercicio.", "Entrene con normalidad."],
   "idpp4": ["Baja el azúcar de la sangre.", "Por sí sola no baja el azúcar demasiado.", "Entrene con normalidad."],
-  "metotrexato": ["Calma las defensas en la artritis o la psoriasis.", "Puede estar cansado al día siguiente de tomarlo.", "Se toma UN día a la semana. Deje el día siguiente para algo suave."],
+  "metotrexato": ["Calma las defensas en la artritis o la psoriasis.", "Puede estar cansado al día siguiente de tomarlo.", "Se toma UN día a la semana. Deje el día siguiente para algo suave. Protéjase del sol."],
   "pde5": ["Ayuda a la erección o a orinar mejor.", "Puede bajar un poco la tensión.", "Nunca lo junte con nitratos para el corazón. Si le duele el pecho, diga que lo ha tomado."],
   "hierro_vitd": ["Aporta hierro, calcio o vitamina D.", "No cambia nada al hacer ejercicio.", "Entrene con normalidad. El hierro puede dejar las heces negras."],
   "antiarritmicos_ic": ["Mantiene el ritmo del corazón.", "El ejercicio muy fuerte puede provocar arritmias.", "Pregunte a su cardiólogo hasta dónde puede llegar. Si nota palpitaciones o se marea, pare."],
