@@ -8,6 +8,7 @@ subprocess.run([sys.executable, str(ROOT / "scripts" / "bump_version.py")], chec
 app = ROOT / "app"
 WEB = "https://medicacionyejercicio.fuerzabasadaenevidencia.com"
 html = (app / "index.html").read_text(encoding="utf-8")
+html = re.sub(r'<link rel="apple-touch-startup-image"[^>]*>\n?', "", html)  # las pantallas de arranque son de la aplicación instalada
 # la web reparte los estilos en varias hojas (lo primero que se ve, papel, reserva para navegadores antiguos y capa de diseño); aquí van todas en línea y en ese orden
 hoja = lambda n: (app / "css" / n).read_text(encoding="utf-8").replace('url("../assets/', 'url("assets/') if (app / "css" / n).exists() else ""
 css = hoja("style.css") + "\n@media print {\n" + hoja("papel.css") + "\n}\n" + hoja("reserva.css") + hoja("capa.css")

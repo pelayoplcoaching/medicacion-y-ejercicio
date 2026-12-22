@@ -1,7 +1,7 @@
 /* Pantalla de «sesión completada» (mejora 946): tres cifras grandes, la medalla y una imagen para compartir. La imagen se dibuja en
    el dispositivo y no lleva medicación, enfermedades ni fechas: solo minutos, ejercicios y esfuerzo. Se carga al terminar una sesión. */
-import { t } from "./i18n.js?v=202612221358";
-import { textos, entregar } from "./ventana.js?v=202612221358";
+import { t } from "./i18n.js?v=202612221413";
+import { textos, entregar } from "./ventana.js?v=202612221413";
 const TXT = {
   es: { hecho: "Sesión completada", min: "minutos", ejer: "ejercicios", esf: "de esfuerzo", compartir: "Compartir", bien: "Buen trabajo." },
   en: { hecho: "Session complete", min: "minutes", ejer: "exercises", esf: "effort", compartir: "Share", bien: "Well done." },

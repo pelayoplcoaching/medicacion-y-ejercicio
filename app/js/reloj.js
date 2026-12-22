@@ -1,6 +1,6 @@
 /* «¿Cuándo?» como reloj de 24 horas (mejora 919): las mismas franjas que la tira de horas (engine.js: ventanaEntrenamiento), en un
    círculo con las 0 arriba y las 12 abajo, las tomas en su hora y la aguja de ahora. Es un dibujo de lo que ya dice el texto. */
-import { textos, num } from "./ventana.js?v=202612221358";
+import { textos, num } from "./ventana.js?v=202612221413";
 const TXT = {
   es: { aria: "Reloj de 24 horas con las franjas para entrenar y las tomas", ahora: "ahora", bien: "Momento preferible", ojo: "Mejor evitar", no: "No entrene", toma: "Toma de medicación" },
   en: { aria: "24-hour clock with training windows and doses", ahora: "now", bien: "Preferable time", ojo: "Better avoided", no: "Do not train", toma: "Medication dose" },

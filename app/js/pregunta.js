@@ -4,10 +4,10 @@
    tal cual, dice de dónde sale y, si no lo tiene, lo dice y ofrece apuntar la pregunta para la consulta. Nada sale del dispositivo.
    Lo urgente (dolor en el pecho, no poder respirar…) se reconoce antes de buscar nada. Interfaz en cinco idiomas; el contenido, como
    en el resto de la aplicación, en español o en inglés. */
-import { idioma } from "./i18n.js?v=202612221358";
-import { normalizar, ALARMA, unidadPorDia } from "./engine.js?v=202612221358";
-import { tL } from "./tr.js?v=202612221358";
-import { textos, esc, ventana } from "./ventana.js?v=202612221358";
+import { idioma } from "./i18n.js?v=202612221413";
+import { normalizar, ALARMA, unidadPorDia } from "./engine.js?v=202612221413";
+import { tL } from "./tr.js?v=202612221413";
+import { textos, esc, ventana } from "./ventana.js?v=202612221413";
 
 const TXT = {
   es: { titulo: "Pregunte a su plan", intro: "Escriba su duda con sus palabras. La aplicación busca la respuesta entre sus textos revisados y se la enseña tal cual: no se inventa nada y nada sale de su teléfono.", campo: "Su pregunta", ph: "Por ejemplo: ¿puedo tomar ibuprofeno para las agujetas?", buscar: "Buscar", ejemplos: "Pruebe con", de: "De su informe", de_mito: "Mitos", de_lecc: "Lecciones", de_pq: "¿Por qué?", de_herr: "Herramienta", de_ddi: "Interacción", de_base: "No está en su lista", abrir: "Abrir", ficha: "Ver la ficha",
@@ -158,7 +158,7 @@ let V = null, A = null, FIJOS = null, ultima = "";
 const marcar = (x, q) => { const s = new Set(palabras(q)); return esc(x).replace(/[\p{L}\p{N}]+/gu, (w) => (w.length > 3 && s.has(raiz(normalizar(w))) ? `<mark>${w}</mark>` : w)); };
 async function fijos() {
   if (FIJOS) return FIJOS;
-  const [m, l, p, c] = await Promise.all([import("./mitos.js?v=202612221358"), import("./aprende.js?v=202612221358"), import("./porque.js?v=202612221358"), import("./centro.js?v=202612221358")]);
+  const [m, l, p, c] = await Promise.all([import("./mitos.js?v=202612221413"), import("./aprende.js?v=202612221413"), import("./porque.js?v=202612221413"), import("./centro.js?v=202612221413")]);
   A.datos?.en?.trObj(m); A.datos?.en?.trObj(l); A.datos?.en?.trObj(p);
   return (FIJOS = { docs: docsFijos({ mitos: m.MITOS, lecciones: l.LECCIONES, porques: p.PORQUE, herramientas: c.HERRAMIENTAS.filter((h) => h.g !== "ajustes" && h.id !== "pregunta").map((h) => ({ id: h.id, nombre: c.nombreDe(h), que: c.queHace(h), p: h.p })) }), centro: c });
 }

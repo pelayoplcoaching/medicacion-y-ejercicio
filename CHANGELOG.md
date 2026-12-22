@@ -2,6 +2,10 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.15.1 · 2026-12-22 · dos retoques del repaso final
+- En modo oscuro, los campos de número ya no llevan un recuadro más oscuro dentro.
+- En el ordenador, los tres pasos caben en una línea.
+
 ## 1.15.0 · 2026-12-22 · mejoras visuales 986-1030: controles, color y letra, ordenador, app instalada y páginas
 - Tercera y última entrega de la tanda de 150 mejoras visuales (986-1030, docs/ESTILOS-MEJORAS.md). No cambia ningún texto clínico, ninguna cifra ni ningún cálculo.
 - Edad, pulso, dosis y tomas con botones − y + y la unidad dentro del campo; tomas del día con iconos de sol y luna; buscador de medicamentos a toda la pantalla en el móvil; zonas de toque de 48 píxeles.

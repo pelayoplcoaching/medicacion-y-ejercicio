@@ -1,7 +1,7 @@
 /* «Lo esencial» en modo historia (mejora 915): cada punto en una pantalla, con su nivel y una barra de avance arriba.
    No avanza sola: se pasa con el dedo, con los botones o con las flechas del teclado. El texto es el mismo del informe
    (se toma de la página); aquí no se escribe nada nuevo. Se carga al abrirlo. */
-import { textos } from "./ventana.js?v=202612221358";
+import { textos } from "./ventana.js?v=202612221413";
 const TXT = {
   es: { ant: "Anterior", sig: "Siguiente", fin: "Terminar", de: "{n} de {t}" },
   en: { ant: "Previous", sig: "Next", fin: "Finish", de: "{n} of {t}" },

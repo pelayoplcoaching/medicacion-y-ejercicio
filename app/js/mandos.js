@@ -3,9 +3,9 @@
    - Pantalla de bloqueo: el teléfono solo enseña mandos si algo suena, así que de fondo suena un silencio (assets/silencio.wav).
    - Manos libres: solo con reconocimiento de voz EN el dispositivo (SpeechRecognition con processLocally). Si el navegador tiene que
      mandar el audio fuera, no se ofrece: se dice por qué. */
-import { idioma, t } from "./i18n.js?v=202612221358";
-import { lamina } from "./laminas.js?v=202612221358";
-import { textos, estilo } from "./ventana.js?v=202612221358";
+import { idioma, t } from "./i18n.js?v=202612221413";
+import { lamina } from "./laminas.js?v=202612221413";
+import { textos, estilo } from "./ventana.js?v=202612221413";
 
 const TXT = {
   es: { grande: "Ver en grande", salir: "Salir de pantalla grande", manos: "Manos libres", oye: "Le escucho: diga «siguiente», «pausa», «sigue», «repite» o «cuánto queda».", no_oye: "He dejado de escuchar.", sin: "Este navegador mandaría su voz fuera del teléfono para entenderla, y la aplicación no lo permite. Funciona en los navegadores que la entienden en el propio dispositivo.", bajando: "Descargando el reconocimiento de voz de su idioma. Pruebe en un minuto.", ahora: "Ahora", luego: "Después", fin: "Sesión completa", micro: "Hace falta permiso para usar el micrófono." },
@@ -86,7 +86,7 @@ export function montar(dlg, cuerpo, ctl) {
   let mueve = false;
   const en3d = async (pict) => {
     visor?.quitar(); visor = null; const caja = tele.querySelector(".md-t-dib"), i = ultimo; if (!caja || !pict || (navigator.webdriver && !window.__pa3d)) return; caja.querySelector(".md-t-3d")?.remove(); caja.classList.toggle("en3d", false); if (!mueve) return;
-    try { const V = await import("./visor.js?v=202612221358"); if (i !== ultimo || !mueve || !caja.isConnected || !V.hay(pict)) return; const n = document.createElement("div"); n.className = "md-t-3d"; caja.append(n); const v = V.montar(n, pict, { mandos: false, noche: true, quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }); if (v) { visor = v; caja.classList.add("en3d"); } else { n.remove(); mueve = false; tele.querySelector('[data-md="mover"]')?.remove(); } } catch { /* se queda la ilustración */ }
+    try { const V = await import("./visor.js?v=202612221413"); if (i !== ultimo || !mueve || !caja.isConnected || !V.hay(pict)) return; const n = document.createElement("div"); n.className = "md-t-3d"; caja.append(n); const v = V.montar(n, pict, { mandos: false, noche: true, quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }); if (v) { visor = v; caja.classList.add("en3d"); } else { n.remove(); mueve = false; tele.querySelector('[data-md="mover"]')?.remove(); } } catch { /* se queda la ilustración */ }
   };
   const pintaTele = (e) => {
     if (tele.hidden) return;
