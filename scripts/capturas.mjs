@@ -21,23 +21,32 @@ async function pagina({ w = 390, h = 844, modo = "paciente", vacio = false } = {
   const p = await c.newPage(); await p.goto(`http://localhost:${PORT}/`, { waitUntil: "networkidle" }); await p.waitForFunction(() => /principios/.test(document.querySelector("#kb-version").textContent)); await p.waitForTimeout(1200); return p;
 }
 const abre = async (p, n, arg) => { await p.evaluate(([n, a]) => { const x = document.createElement("button"); x.dataset.abre = n; if (a) x.dataset.arg = a; document.body.append(x); x.click(); x.remove(); }, [n, arg]); await p.waitForSelector(`#${n}[open]`, { timeout: 60000 }); await p.waitForTimeout(900); };
-const ej = async (p, n) => { await p.evaluate((n) => { const x = document.createElement("button"); x.dataset.ejercicio = n; document.body.append(x); x.click(); x.remove(); }, n); await p.waitForSelector("#ejercicio .v3 canvas", { timeout: 60000 }); await p.fill("#ejercicio .v3-p input", "100"); await p.waitForTimeout(700); await p.evaluate(() => document.activeElement?.blur()); };
+const ej = async (p, n) => { await p.evaluate((n) => { const x = document.createElement("button"); x.dataset.ejercicio = n; document.body.append(x); x.click(); x.remove(); }, n); await p.waitForSelector("#ejercicio[open] [data-mover]"); await p.click("#ejercicio [data-mover]"); await p.waitForSelector("#ejercicio .v3 canvas", { timeout: 60000 }); await p.fill("#ejercicio .v3-p input", "100"); await p.waitForTimeout(700); await p.evaluate(() => document.activeElement?.blur()); };
 const quita = (p) => p.evaluate(() => { document.activeElement?.blur(); });
 const larga = async (p, sel, y, h) => { await p.evaluate(() => { for (const x of document.querySelectorAll("#barra-inferior, .recorrido, .tabs")) x.style.setProperty("display", "none", "important"); }); const r = await p.$eval(sel, (e) => e.getBoundingClientRect().top + scrollY); return { path: null, clip: { x: 0, y: r + y, width: 390, height: h }, fullPage: true }; };
+const ve = async (p, s) => { await p.evaluate((s) => { document.documentElement.style.scrollBehavior = "auto"; const e = document.querySelector(s); window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 74); document.documentElement.classList.remove("baja"); }, s); await p.waitForTimeout(700); await p.evaluate(() => document.documentElement.classList.remove("baja")); await p.waitForTimeout(300); };
 /* nombre: [opciones, qué hacer (devuelve opciones de captura), carpeta final o null] */
 const C = {
-  "movil-informe": [{}, async (p) => { await p.evaluate(() => document.querySelector("#informe").scrollIntoView()); await p.waitForTimeout(500); }],
+  "movil-informe": [{}, async (p) => { await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(700); }],
   "movil-ejercicio": [{}, async (p) => { await ej(p, "Sentadilla a la silla"); }],
   "movil-cuerpo": [{}, async (p) => { await abre(p, "cuerpo"); await p.waitForSelector("#cuerpo .cp-3d canvas", { timeout: 60000 }); await p.waitForTimeout(1500); await quita(p); }],
   "movil-anio": [{}, async (p) => { await abre(p, "anio"); await quita(p); }],
   "mesa-consulta": [{ w: 1280, h: 800, modo: "profesional" }, async (p) => { await abre(p, "panel"); await quita(p); }],
   "mesa-ejercicio": [{ w: 1280, h: 800 }, async (p) => { await ej(p, "Sentadilla a la silla"); }],
   "mesa-derivacion": [{ w: 1280, h: 800, modo: "profesional" }, async (p) => { await abre(p, "derivacion"); await quita(p); await p.evaluate(() => { const c = document.querySelector("#derivacion .ficha-cuerpo"); (c.scrollHeight > c.clientHeight ? c : document.querySelector("#derivacion")).scrollTop = 420; }); await p.waitForTimeout(300); }],
+  // guía rápida (app/assets/guia) y presentación: la pantalla entera del móvil, para ponerla en su marco
+  "guia-1-datos": [{}, async (p) => { await ve(p, "#panel-datos"); }],
+  "guia-2-buscar": [{}, async (p) => { await ve(p, "#panel-medicacion"); }],
+  "guia-3-anadir": [{}, async (p) => { await ve(p, "#panel-medicacion"); await p.evaluate(() => document.querySelector("#btn-anadir").click()); await p.waitForTimeout(500); await quita(p); }],
+  "guia-4-informe": [{}, async (p) => { await ve(p, "#informe"); }],
+  "guia-5-plan": [{}, async (p) => { await p.evaluate(() => document.querySelector('[data-tab="plan"]').click()); await p.waitForTimeout(900); await ve(p, ".tira"); }],
+  "guia-6-descargas": [{}, async (p) => { await ve(p, "#descargas"); }],
+  "pres-consulta": [{ w: 1360, h: 860, modo: "profesional" }, async (p) => { await p.evaluate(() => { document.querySelector("#btn-consulta-pantalla").click(); window.scrollTo(0, 0); }); await p.waitForTimeout(900); await p.evaluate(() => window.scrollTo(0, 250)); await p.waitForTimeout(500); }],
   // solo para el vídeo (PNG)
   "v-buscar": [{ vacio: true }, async (p) => { await p.evaluate(() => document.querySelector("#panel-medicacion").scrollIntoView()); await p.fill("#buscar", "biso"); await p.waitForSelector("#sugerencias li"); await p.waitForTimeout(400); }, true],
   "v-lista": [{}, async (p) => { await p.evaluate(() => document.querySelector("#panel-medicacion").scrollIntoView()); await p.waitForTimeout(400); }, true],
   "v-informe": [{}, async (p) => larga(p, "#informe", 0, 2300), true],
   "v-nevera": [{ w: 1280, h: 800 }, async (p) => { await abre(p, "nevera"); await p.waitForTimeout(9000); const e = await p.$("#nevera .nv-marco"); await e.screenshot({ path: path.join(PNG, "v-nevera.png") }); return "hecho"; }, true],
 };
-for (const [n, [o, f, soloPng]] of Object.entries(C)) { if (SOLO && !n.includes(SOLO)) continue; const p = await pagina(o), r = await f(p), png = path.join(PNG, n + ".png"); if (r !== "hecho") await p.screenshot({ ...(r || {}), path: png }); await p.context().close(); if (!soloPng) execFileSync("python3", ["-c", "import sys\nfrom PIL import Image\ni=Image.open(sys.argv[1]).convert('RGB'); w=int(sys.argv[3]); i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i.save(sys.argv[2],'WEBP',quality=80,method=6)", png, path.join(SAL, n + ".webp"), n.startsWith("mesa") ? "1280" : "780"]); console.log(n); }
+for (const [n, [o, f, soloPng]] of Object.entries(C)) { if (SOLO && !n.includes(SOLO)) continue; const p = await pagina(o), r = await f(p), png = path.join(PNG, n + ".png"); if (r !== "hecho") await p.screenshot({ ...(r || {}), path: png }); await p.context().close(); if (!soloPng) execFileSync("python3", ["-c", "import sys\nfrom PIL import Image\ni=Image.open(sys.argv[1]).convert('RGB'); w=int(sys.argv[3]); i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i.save(sys.argv[2],'WEBP',quality=80,method=6)", png, n.startsWith("guia-") ? path.join(ROOT, "app/assets/guia", n.slice(5) + ".webp") : n === "pres-consulta" ? path.join(ROOT, "app/assets/presentacion/consulta.webp") : path.join(SAL, n + ".webp"), n.startsWith("mesa") ? "1280" : n === "pres-consulta" ? "1360" : n.startsWith("guia-") ? "640" : "780"]); console.log(n); }
 await b.close(); srv.kill();

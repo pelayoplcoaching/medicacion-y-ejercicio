@@ -1024,6 +1024,47 @@ Primera pantalla e informe, al final de `css/style.css` (bloque N); lo demás, e
 | 983 | Escalas: el anillo del resultado se llena | escalas.js `.eq-aro` |
 | 984 | Aprende: anillo por lección y tic que se dibuja | aprende.js `TIC`, `.apr-aro` |
 | 985 | Favoritas: destello y vuelo a su fila | centro.js `volar` |
+| 986 | Muelle de verdad en botones, hojas y pestañas | `--ease-muelle` con `linear()` (masa y resorte) |
+| 987-989 | El botón cambia de forma al pulsarlo, los vecinos le ceden sitio y el elegido pasa a negrita | capa.css |
+| 990 | El tic se dibuja y el pulgar rebota | `tic-dibuja`, `tic-bota` |
+| 991-992 | Números con − y +, y la unidad dentro. El rótulo NO sube desde dentro del campo: se queda siempre arriba, a la vista | capa.js `numeros`, `salto`, `.paso-n` |
+| 993 | Error de campo con icono y una sacudida | `input:user-invalid` |
+| 994 | Buscador de medicamentos a toda la pantalla (móvil) | capa.js `buscarGrande`, `html.busca-med` |
+| 995 | Tomas del día con sol y luna | `.mom[data-m]::before` |
+| 996-997 | Onda al leer una foto o un PDF; forma que cambia al preparar un documento | capa.js `espera`, `.onda-lee`, `forma-va` |
+| 998 | 48 px de zona de toque | medido en 28 pantallas; los enlaces a estudios dentro de un texto siguen al tamaño del texto |
+| 999 | Estados completos: desactivado, foco, pulsado y preparando | capa.css |
+| 1000 | Avisos en cápsula, con «Deshacer» destacado | `.toast` |
+| 1001 | Sombras del color de lo que las proyecta | `--sombra`, `--n` |
+| 1002 | Modo oscuro por capas: fondo, tarjeta, hoja y menú | `--surface` y `--surface-2` en `dialog` |
+| 1003 | Cuatro radios | `--r-xs` a `--r-lg` (desde la 1.13.0) |
+| 1004 | Degradados sin gris en medio | `in oklab` |
+| 1005 | El color elegido tiñe anillos, gráficas y medallones | usan `--accent` |
+| 1006 | Letra de máquina solo en rótulos pequeños y códigos | `--mono` por elemento; `--rotulo` |
+| 1007 | Siete tamaños de letra | `--t1` a `--t7` (desde la 1.13.0) |
+| 1008 | Lectura a 17 px en el móvil | `body` |
+| 1009 | Cifras de ancho fijo | `tabular-nums` |
+| 1010 | Cifra y unidad juntas. Los intervalos se quedan con guion (150-300): es lo que pide la RAE y cambiarlo tocaba textos clínicos | `word-spacing` |
+| 1011 | Un solo grosor de trazo | 1.9 (desde la 1.13.0) |
+| 1012 | Iconos que se mueven una vez al verse | capa.js `iconosUnaVez` |
+| 1013 | Tema «Papel» | aspecto.js, `data-papel` (`medex.papel`) |
+| 1014 | Alto contraste en lo nuevo | capa.css |
+| 1015 | «Reducir transparencia»: todo sólido | `prefers-reduced-transparency` |
+| 1016 | Pantallas de arranque de iPhone y iPad | scripts/arranque.mjs, `assets/arranque/`; en Android, `background_color` |
+| 1017 | Icono de un solo color para Android | `assets/icon-mono-512.png` (`purpose: monochrome`) |
+| 1018 | Barra del sistema acorde con la pantalla | capa.js `colorBarra` |
+| 1019 | Avisos de versión nueva y sin conexión en cápsula | `.aviso-actualizar`, `.conexion` |
+| 1020 | Ordenador: cabecera que se recoge | capa.js `cabeceraFina`, `html.cab-fina` |
+| 1021 | Ctrl + K: herramientas y medicamentos (ya existía; ahora se ve en el botón) | `[data-atajo]` |
+| 1022 | Vista previa al pasar el ratón por un medicamento | capa.js `vistaPrevia` |
+| 1023 | Tres columnas: datos, informe y plan de hoy (desde 1180 px) | app.js `colocarHoy`, `html.tres-col`, `.col-lado` |
+| 1024 | Herramientas en un panel al lado | capa.css |
+| 1025 | Impresión con logotipo, fecha y página | papel.css `@page`; capa.js `alImprimir` |
+| 1026 | Foco con la forma de cada control | `:focus-visible` sin radio propio |
+| 1027 | Enciclopedia al nivel de la aplicación | enciclopedia/enc.css |
+| 1028 | Guía: capturas nuevas en su móvil y pasos que se encienden | paginas.css, `scripts/capturas.mjs --solo guia` |
+| 1029 | Novedades con ilustración y versión en pastilla | paginas.css `.con-img` |
+| 1030 | Presentación, imagen de WhatsApp y capturas de instalación | scripts/og.mjs, scripts/capturas.mjs |
 
 ## 20 mejoras grandes (v1.2)
 

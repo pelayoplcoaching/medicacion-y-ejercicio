@@ -14,7 +14,7 @@ export function iniciar(a) {
   if (A) return; A = a; raiz = document.documentElement; movil = matchMedia("(max-width: 959px)"); hojaMovil = matchMedia("(max-width: 639px)");
   const base = $('link[href*="css/style.css"]');
   if (base) { const l = document.createElement("link"); l.rel = "stylesheet"; l.media = "screen"; l.href = base.getAttribute("href").replace("style.css", "capa.css"); document.head.append(l); }
-  barraQueEncoge(); siguiente(); hojas(); pestanas(); riel(); modo(); luz(); avisosConElDedo();
+  barraQueEncoge(); siguiente(); hojas(); pestanas(); riel(); modo(); luz(); avisosConElDedo(); numeros(); buscarGrande(); espera(); iconosUnaVez(); cabeceraFina(); vistaPrevia(); colorBarra(); alImprimir();
   document.addEventListener("click", (e) => { if (e.target.closest?.(".btn, .barra-inferior button, .tabs [role=tab], .vn-segm button, .modo button")) tacto("tocar"); }, { passive: true });
   document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-amplia]"); if (b) { e.preventDefault(); ampliar(b); } });
   document.addEventListener("click", segmentos, true); document.addEventListener("click", filas, true); document.addEventListener("click", origen, true);
@@ -193,6 +193,81 @@ function modo() {
     d.innerHTML = `<div class="hoja-cab"><p id="hoja-modo-t">${A.t("modo.aria")}</p><button type="button" class="btn-sec sm" data-vn-cerrar>${A.t("ficha.cerrar")}</button></div><div class="hoja-opciones">${[["paciente", "persona"], ["profesional", "estetoscopio"]].map(([m, ic]) => `<button type="button" data-m="${m}" aria-pressed="${m === act}">${A.icono(ic)}<b>${A.t(m === "paciente" ? "modo.paciente" : "modo.pro")}</b></button>`).join("")}</div>`;
     d.showModal();
   });
+}
+
+/* ---------- 991, 992: los números, con − y + grandes y la unidad dentro. El campo es el de siempre: los botones solo le suman o le restan (no entran en el orden del teclado, que ya tiene las flechas). ---------- */
+const TXT = { es: { anos: "años" }, en: { anos: "years" }, ca: { anos: "anys" }, gl: { anos: "anos" }, eu: { anos: "urte" } };
+export const salto = (v, s) => { const x = s < 0 ? v - .001 : v; return s * (x < 5 ? .5 : x < 20 ? 1 : x < 100 ? 5 : x < 500 ? 25 : 50); }; // dosis: el paso crece con la cifra
+function numeros() {
+  const uni = { edad: () => (TXT[raiz.lang?.slice(0, 2)] || TXT.es).anos, "fc-reposo": () => A.t("datos.fcreposo_u").split(",")[0] };
+  new MutationObserver(() => { for (const [id, f] of Object.entries(uni)) { const u = document.getElementById(id)?.parentElement.querySelector("small"); if (u) u.textContent = f(); } opcional(); }).observe(raiz, { attributes: true, attributeFilter: ["lang"] });
+  const opcional = () => { const u = $('label[for="fc-reposo"] .unidad-mini'), x = u?.textContent.split(",")[1]; if (x) u.textContent = x.trim(); }; opcional();
+  for (const [id, ini, unidad] of [["edad", 60, uni.edad()], ["fc-reposo", 70, uni["fc-reposo"]()], ["dosis", null, "#unidad"], ["tomas", 1, ""]]) {
+    const i = document.getElementById(id); if (!i || i.closest(".paso-n")) continue;
+    const rot = i.closest("label"); if (rot) rot.htmlFor = id; /* el rótulo es del campo, no del primer botón */ const c = document.createElement("span"); c.className = "paso-n"; const foco = document.activeElement === i; i.before(c);
+    c.innerHTML = `<button type="button" tabindex="-1" aria-hidden="true" data-s="-1">−</button><span class="pn-v"></span><button type="button" tabindex="-1" aria-hidden="true" data-s="1">+</button>`;
+    const v = $(".pn-v", c); v.append(i); if (unidad === "#unidad") v.append($("#unidad")); else if (unidad) { const u = document.createElement("small"); u.setAttribute("aria-hidden", "true"); u.textContent = unidad; v.append(u); }
+    if (foco) i.focus();
+    const pon = (s) => { const n = parseFloat(i.value), mn = i.min === "" ? 0 : +i.min, mx = i.max === "" ? 1e5 : +i.max, x = isNaN(n) ? ini ?? (parseFloat(i.placeholder) || 1) : n + (id === "dosis" ? salto(n, s) : s); i.value = String(+Math.min(mx, Math.max(mn, x)).toFixed(2)); i.dispatchEvent(new Event("input", { bubbles: true })); };
+    let r = 0, k = 0; const para = () => { if (!r && !k) return; clearTimeout(r); clearInterval(k); r = k = 0; i.dispatchEvent(new Event("change", { bubbles: true })); };
+    c.addEventListener("pointerdown", (e) => { const b = e.target.closest("[data-s]"); if (!b || e.button) return; e.preventDefault(); const s = +b.dataset.s; pon(s); tacto("tocar"); r = setTimeout(() => { k = setInterval(() => pon(s), 90); }, 420); });
+    for (const e of ["pointerup", "pointerleave", "pointercancel"]) c.addEventListener(e, para);
+    c.addEventListener("click", (e) => { if (e.target.closest("[data-s]")) { e.preventDefault(); if (!e.detail) { pon(+e.target.closest("[data-s]").dataset.s); i.dispatchEvent(new Event("change", { bubbles: true })); } } });
+  }
+}
+/* ---------- 994: en el móvil, al tocar el buscador de medicamentos sube arriba y deja la pantalla a los resultados ---------- */
+function buscarGrande() {
+  const b = $(".buscador"), i = $("#buscar"), l = $("#sugerencias"); if (!b || !i) return;
+  const x = document.createElement("button"); x.type = "button"; x.className = "bg-atras"; x.setAttribute("aria-label", A.t("ficha.cerrar")); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'; b.prepend(x);
+  const fuera = () => { if (!raiz.classList.contains("busca-med")) return; raiz.classList.remove("busca-med"); b.scrollIntoView({ block: "center" }); };
+  i.addEventListener("click", () => { if (hojaMovil.matches && matchMedia("(pointer: coarse)").matches) raiz.classList.add("busca-med"); });
+  x.addEventListener("click", () => { fuera(); i.blur(); });
+  l.addEventListener("click", () => setTimeout(fuera, 0)); i.addEventListener("keydown", (e) => { if (e.key === "Escape" || e.key === "Enter") setTimeout(fuera, 0); });
+  addEventListener("popstate", fuera);
+}
+/* ---------- 1012: iconos que se mueven una vez, la primera vez que se ven: late el corazón, da la vuelta el reloj, bota la figura ---------- */
+function iconosUnaVez() {
+  if (!A.MOV.ok() || typeof IntersectionObserver !== "function") return;
+  const G = { late: [{ scale: 1 }, { scale: 1.22 }, { scale: 1 }, { scale: 1.16 }, { scale: 1 }], gira: [{ rotate: "0deg" }, { rotate: "360deg" }], bota: [{ translate: "0 0" }, { translate: "0 -4px" }, { translate: "0 0" }], suena: [{ rotate: "0deg" }, { rotate: "14deg" }, { rotate: "-12deg" }, { rotate: "7deg" }, { rotate: "0deg" }] };
+  const Q = [[".i-cuando", "gira"], [".i-aerobico, .i-paseo, .i-fuerza, .i-equilibrio", "bota"], [".i-interacciones, .i-pastilla, .i-info", "suena"], [".gr-cardio, .i-plan, .i-estrella", "late"]], hechos = new Set();
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const k = e.target.dataset.va; if (hechos.has(k)) continue; hechos.add(k); e.target.animate(G[k.split("|")[0]], { duration: 700, easing: "ease-in-out", delay: 250 }); } }, { threshold: 1, rootMargin: "-80px 0px" });
+  const busca = () => { for (const [q, g] of Q) $$(`#informe :is(${q}), #hoy :is(${q})`).forEach((x) => { const c = x.closest("section, details, article, h2, h3, button")?.id || x.getAttribute("class"); if (x.dataset.va || hechos.has(`${g}|${c}`)) return; x.dataset.va = `${g}|${c}`; io.observe(x); }); };
+  busca(); const inf = $("#informe"); let t = 0; if (inf) new MutationObserver(() => { clearTimeout(t); t = setTimeout(busca, 400); }).observe(inf, { childList: true, subtree: true });
+}
+/* ---------- 1020, 1021: en el ordenador, la cabecera se recoge a una barra fina de cristal al bajar; y el atajo del buscador, a la vista ---------- */
+function cabeceraFina() {
+  const c = $(".cabecera"), ancha = matchMedia("(min-width: 960px) and (min-height: 560px)"); let alto = 0, raf = 0;
+  const mirar = () => { raf = 0; const fina = raiz.classList.contains("cab-fina"), toca = ancha.matches && scrollY > (fina ? alto - 60 : c.offsetHeight - 10); if (toca === fina) return; if (toca) { const e = getComputedStyle(c); alto = c.offsetHeight + parseFloat(e.marginTop) + parseFloat(e.marginBottom); raiz.style.setProperty("--cab-alto", alto + "px"); } raiz.classList.toggle("cab-fina", toca); };
+  addEventListener("scroll", () => { raf ||= requestAnimationFrame(mirar); }, { passive: true }); ancha.addEventListener("change", mirar);
+  const b = $(".btn-centro"); if (b && matchMedia("(hover: hover) and (pointer: fine)").matches) { b.dataset.atajo = /Mac|iPhone|iPad/.test(navigator.platform) ? "\u2318 K" : "Ctrl K"; b.setAttribute("aria-keyshortcuts", "Control+K Meta+K"); }
+}
+/* ---------- 1022: en el ordenador, al pasar el ratón por un medicamento de la lista, lo primero que dice el informe de él ---------- */
+function vistaPrevia() {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const v = document.createElement("div"); v.className = "previa"; v.setAttribute("aria-hidden", "true"); v.hidden = true; document.body.append(v); let t = 0;
+  document.addEventListener("pointerover", (e) => {
+    const n = e.target.closest?.("#lista-meds .med-nombre"); if (!n) { if (!v.hidden || t) { clearTimeout(t); t = 0; v.hidden = true; } return; }
+    clearTimeout(t); t = setTimeout(() => {
+      const nom = $("strong", n)?.textContent.trim(), f = $$("#informe details.farmaco").find((d) => $("summary", d)?.textContent.includes(nom)); if (!nom || !f || !n.isConnected) return;
+      const av = $$(".cuerpo > ul > li", f).slice(0, 2).map((x) => { const p = x.querySelector(".punto + span")?.cloneNode(true); if (p) $(".pie-regla", p)?.remove(); return p ? `<li class="${x.className}">${p.innerHTML}</li>` : ""; }).join(""); if (!av) return;
+      v.innerHTML = `<b>${nom}</b><ul>${av}</ul>`; v.hidden = false; const r = n.getBoundingClientRect(), h = v.offsetHeight; v.style.left = `${Math.round(r.right + 14)}px`; v.style.top = `${Math.round(Math.max(76, Math.min(innerHeight - h - 12, r.top - 10)))}px`;
+    }, 380);
+  }, { passive: true });
+  addEventListener("scroll", () => { v.hidden = true; }, { passive: true, capture: true });
+}
+/* ---------- 1018: la barra del sistema, del color de lo que hay arriba ---------- */
+function colorBarra() {
+  const m = $('meta[name="theme-color"]'); if (!m) return; let ult = "";
+  const pon = () => { const e = getComputedStyle(raiz), claro = raiz.classList.contains("busca-med") || !!$("dialog.amplia[open]"), c = e.getPropertyValue(claro ? "--surface" : "--noche").trim(); if (c && c !== ult) { ult = c; m.content = c; } };
+  new MutationObserver(pon).observe(raiz, { attributes: true, attributeFilter: ["class", "data-theme", "data-acento", "data-papel"] }); new MutationObserver(pon).observe(document.body, { childList: true }); pon();
+}
+/* ---------- 1025: al imprimir, la fecha en la cabecera ---------- */
+function alImprimir() { addEventListener("beforeprint", () => { $(".cabecera").dataset.fecha = new Date().toLocaleDateString(raiz.lang || "es", { day: "numeric", month: "long", year: "numeric" }); }); }
+/* ---------- 996: mientras se lee una foto o un PDF, una onda que avanza con el tanto por ciento (si lo hay) ---------- */
+function espera() {
+  const el = $("#pegar-aviso"); if (!el) return;
+  const o = document.createElement("div"); o.className = "onda-lee"; o.hidden = true; o.setAttribute("aria-hidden", "true"); const d = "M2 10" + Array.from({ length: 20 }, (_, k) => `q5 ${k % 2 ? 9 : -9} 10 0`).join(""); o.innerHTML = `<svg viewBox="0 0 204 20" preserveAspectRatio="none"><path d="${d}"/><path class="v" d="${d}" pathLength="100"/></svg>`; el.before(o);
+  new MutationObserver(() => { const t = el.textContent, lee = /…/.test(t) && !el.querySelector("button"), p = t.match(/(\d+)\s*%/); o.hidden = !lee; o.classList.toggle("sin", !p); if (p) o.style.setProperty("--p", p[1]); }).observe(el, { childList: true, characterData: true, subtree: true });
 }
 
 /* ---------- 1000: los avisos breves se apartan con el dedo ---------- */

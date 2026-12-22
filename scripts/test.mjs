@@ -1506,7 +1506,8 @@ console.log("\nPeso y funcionamiento sin conexión (service worker)");
   // 5500 desde las bandas ilustradas de las herramientas (bloque de imágenes PA2, 23/11/2026): 17 imágenes de 3-19 KB (unos 190 KB) y doce más por llegar; no se descargan al abrir
   // 6500 desde la tercera tanda (v1.4, 21/12/2026): preguntar al plan, cámara, sensores, Bluetooth, mandos… Unos veinte módulos bajo demanda más, de 5-35 KB; el modelo de la cámara (12 MB) no entra
   // 7400 desde las ilustraciones de los 45 ejercicios (v1.10.0, 22/12/2026): 680 KB las grandes y 95 KB las miniaturas; no se descargan al abrir
-  check(`precarga total ≤ 7400 KB sin comprimir (ahora ${Math.round(totalPrecarga)} KB)`, totalPrecarga <= 7400);
+  // 7500 desde las 150 mejoras visuales (v1.15.0, 22/12/2026): la hoja de la capa (75 KB, 15 comprimidos), «Mi plan» y «sesión completada» aparte; no se descargan al abrir
+  check(`precarga total ≤ 7500 KB sin comprimir (ahora ${Math.round(totalPrecarga)} KB)`, totalPrecarga <= 7500);
   // presupuesto de peso de lo que se descarga al abrir la app (sin comprimir)
   const html = fs.readFileSync(path.join(APP, "index.html"), "utf8");
   const precargados = [...html.matchAll(/rel="modulepreload" href="(js\/[a-z0-9]+\.js)/g)].map((m) => m[1]);

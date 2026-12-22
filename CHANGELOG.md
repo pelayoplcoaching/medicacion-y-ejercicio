@@ -2,6 +2,15 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.15.0 · 2026-12-22 · mejoras visuales 986-1030: controles, color y letra, ordenador, app instalada y páginas
+- Tercera y última entrega de la tanda de 150 mejoras visuales (986-1030, docs/ESTILOS-MEJORAS.md). No cambia ningún texto clínico, ninguna cifra ni ningún cálculo.
+- Edad, pulso, dosis y tomas con botones − y + y la unidad dentro del campo; tomas del día con iconos de sol y luna; buscador de medicamentos a toda la pantalla en el móvil; zonas de toque de 48 píxeles.
+- La letra de máquina se queda en rótulos pequeños y códigos; texto de lectura a 17 píxeles en el móvil; cifras de ancho fijo; modo oscuro por capas y tema nuevo «Papel».
+- Tableta en horizontal y ordenador: tres columnas (datos, informe y el plan de hoy), cabecera que se recoge al bajar, herramientas en un panel lateral y vista previa de cada medicamento al pasar el ratón.
+- Aplicación instalada: pantallas de arranque propias en iPhone y iPad e icono de un solo color para Android.
+- Impresión con logotipo, fecha y número de página, sin fotos que gasten tinta. Enciclopedia, guía, novedades y presentación con el aspecto de la aplicación y capturas nuevas; imagen nueva al compartir el enlace.
+- Corregido: al recargar podía quedar en la consola un aviso de transición interrumpida.
+
 ## 1.14.0 · 2026-12-22 · mejoras visuales 926-985: Mi plan, sesión, gráficas y herramientas
 - Segunda entrega de la tanda de 150 mejoras visuales (926-985, docs/ESTILOS-MEJORAS.md). No cambia ningún texto clínico, ninguna cifra ni ningún cálculo.
 - Corregido: al anotar dolor en el pecho en el diario, el aviso con lo que hay que hacer quedaba tapado al momento por «sesión registrada». Ahora se queda quince segundos y se abre «Pare y consulte si nota…». Con prueba automática.

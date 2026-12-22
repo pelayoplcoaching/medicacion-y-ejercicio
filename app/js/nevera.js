@@ -1,11 +1,11 @@
 /* La semana en una hoja, para la nevera (tercera tanda, 49): siete columnas con lo que toca cada día, el dibujo de los ejercicios, casillas para
    marcar y lo que hay que recordar. Una sola cara, apaisada. La medicación solo sale si se pide: la hoja va a estar a la vista. */
-import { APP_VERSION } from "./version.js?v=202612221332";
-import { idioma } from "./i18n.js?v=202612221332";
-import { loEsencial, ALARMA } from "./engine.js?v=202612221332";
-import { textos, esc, ventana } from "./ventana.js?v=202612221332";
-import { trazo } from "./pictos.js?v=202612221332";
-import { papel, traerPapel } from "./laminas.js?v=202612221332";
+import { APP_VERSION } from "./version.js?v=202612221358";
+import { idioma } from "./i18n.js?v=202612221358";
+import { loEsencial, ALARMA } from "./engine.js?v=202612221358";
+import { textos, esc, ventana } from "./ventana.js?v=202612221358";
+import { trazo } from "./pictos.js?v=202612221358";
+import { papel, traerPapel } from "./laminas.js?v=202612221358";
 const TXT = {
   es: { titulo: "La semana, para la nevera", intro: "Una hoja apaisada con su semana y casillas para marcar. Se imprime o se guarda como PDF.", meds: "Incluir mi medicación (la hoja estará a la vista)", recuerda: "Incluir lo que debo recordar", imprimir: "Imprimir o guardar en PDF", sin: "Todavía no hay plan: añada su medicación primero.", mi: "Mi semana de ejercicio", descansa: "Descanso", descansa_x: "Un paseo corto también vale", hecho: "Hecho", nombre: "Nombre", semana: "Semana del", rec: "Recuerde", para: "Pare y llame al 112 si nota", med: "Mi medicación", hora: "Mejor hora: {h}", pie: "Información orientativa: no sustituye a su médico." },
   en: { titulo: "The week, for the fridge", intro: "A landscape sheet with your week and boxes to tick. Print it or save it as a PDF.", meds: "Include my medicines (the sheet will be in view)", recuerda: "Include what I should remember", imprimir: "Print or save as PDF", sin: "There is no plan yet: add your medicines first.", mi: "My exercise week", descansa: "Rest", descansa_x: "A short walk counts too", hecho: "Done", nombre: "Name", semana: "Week of", rec: "Remember", para: "Stop and call 112 if you notice", med: "My medicines", hora: "Best time: {h}", pie: "For guidance only: it does not replace your doctor." },

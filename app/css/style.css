@@ -44,7 +44,7 @@ p { margin: 0; }
 small { color: var(--muted); font-size: var(--t2); line-height: 1.4; }
 strong, b { font-weight: 700; }
 button { font: inherit; cursor: pointer; color: inherit; }
-:is(button, input, textarea, summary, [role="option"]):focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: var(--r-sm); }
+:is(button, input, textarea, summary, [role="option"]):focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
 input, textarea {
   font: inherit; color: var(--fg); background: var(--surface); border: 1.5px solid var(--line-strong);
   border-radius: var(--r-sm); padding: 11px 13px; width: 100%; min-height: var(--tap);
@@ -415,7 +415,7 @@ body.cargando aside .panel::after { content: ""; position: absolute; inset: 0; b
 @keyframes brillo { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 /* apertura suave de los desplegables */
 /* foco visible para teclado */
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .btn:focus-visible, .btn-sec:focus-visible { outline-offset: 3px; }
 /* alfa 11: hoy/diario, glosario, hoja inferior, tipografía... */
 .hoy { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; margin: 10px 0 6px; }
@@ -2263,7 +2263,7 @@ a.btn, a.btn-sec { text-decoration: none; }
 /* TRES TANDAS MAS: BELLEZA, VISUAL Y MOVIMIENTO FUTURISTA... */
 /* Tanda 13 (381-430): sistema de movimiento y entradas */
 /* 381 */
-:root { --ease-salida: cubic-bezier(.16, 1, .3, 1); --ease-muelle: cubic-bezier(.34, 1.56, .64, 1); --dur-corta: .18s; --pa-d: 14px; }
+:root { --rotulo: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; --ease-salida: cubic-bezier(.16, 1, .3, 1); --ease-muelle: cubic-bezier(.34, 1.56, .64, 1); --dur-corta: .18s; --pa-d: 14px; }
 /* 382 */
 @keyframes pa-entra { from { opacity: 0; translate: 0 var(--pa-d); } to { opacity: 1; translate: none; } }
 @keyframes pa-enfoca { from { opacity: 0; filter: blur(4px); translate: 0 8px; } to { opacity: 1; filter: none; translate: none; } }
@@ -3914,4 +3914,11 @@ ul.motivos li.nivel-rojo { --n: var(--alerta); --forma: polygon(50% 6%, 98% 94%,
 #pri-banda { position: relative; isolation: isolate; grid-template-columns: 48px minmax(0, 1fr) auto; padding: 16px; overflow: hidden; border: 0; border-radius: var(--r-lg); color: #fff; background: linear-gradient(90deg, #1b0f4d 30%, rgba(27, 15, 77, .55)), url("../assets/img/herr-primeros.webp") right center / auto 170% no-repeat, #1b0f4d; } #pri-banda small { color: #d8d2fb; } #pri-banda .val { stroke: #fff; } #pri-banda .btn-sec { border-color: transparent; background: #fff; color: #2f1c93; }
 :root[data-theme="contrast"] #pri-banda { background: #140b3a; border: 2px solid var(--fg); }
 .aprende-tile { border: 0; padding: 14px; background: var(--surface); box-shadow: var(--sombra); }
+/* 1006, 1009. Letra de maquina, solo en cifras sueltas y rotulos pequenos. Cifras de ancho fijo */
+:is(.chip, .chip-btn, .nivel, .marcadas, .cuenta-meds, .sup-cuenta, .recomendado, .unidad, .unidad-mini, .btn-ayuda, .ddi .mas, .med-dosis .editar, #sugerencias small, .sen-fecha, .docs .btn-doc, .pie-legal, .menu-lista, .timeline, .glosario, #perfil .num, .cambios, .hoy-resumen, .registro, .m12-tit, .bloques .min, .conexion, #kb-version, .dias-resumen, .estado-regla) { --mono: var(--font); letter-spacing: 0 !important; } body { font-variant-numeric: tabular-nums; }
+:is(.chip, .recomendado, .nivel) { text-transform: none !important; } .chip-btn { border-radius: 99px; } #rapido .chip-btn { min-height: 44px; padding: 8px 16px; font-weight: 650; } .cuenta-meds { align-self: flex-end; margin-bottom: 3px; }
+/* 1008. Texto de lectura a 17 px en el movil */
+@media (max-width: 639px) { body { font-size: 1.0625rem; } }
+/* 1023. Tres columnas: datos, informe y el plan de hoy */
+@media (min-width: 1180px) { html.tres-col .cabecera { max-width: 1440px; } html.tres-col .contenedor { grid-template-columns: minmax(300px, 370px) minmax(0, 1fr) minmax(290px, 340px); gap: 24px; max-width: 1440px; } .col-lado { position: sticky; top: 12px; align-self: start; display: grid; gap: 14px; max-height: calc(100dvh - 24px); overflow: auto; scrollbar-width: none; } #informe[hidden] ~ .col-lado { display: none; } .col-lado > * { margin: 0 !important; } .col-lado .indice-informe { position: static; } .col-lado .hoy-cab { grid-template-columns: minmax(0, 1fr); padding: 126px 18px 18px; } .col-lado .hoy-botones { width: auto; } .col-lado .hoy-img { height: 210px; } .col-lado .hoy-cab::after { background: linear-gradient(180deg, rgba(27, 15, 77, 0) 12%, rgba(27, 15, 77, .82) 44%, #1b0f4d 66%); } }
 }

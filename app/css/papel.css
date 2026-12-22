@@ -87,3 +87,9 @@ body.sencillo main.contenedor > :not(#sencillo) { display: block !important; }
 .ej-cambiar, .bib-tile { display: none !important; }
 .prg-tile { display: none !important; }
 .rato-enlaces { display: none !important; }
+
+/* 1025: logotipo, fecha y numero de pagina; nada se parte por la mitad */
+@page { margin: 14mm 12mm 16mm; @bottom-left { content: "Pauta Activa \B7  medicacionyejercicio.fuerzabasadaenevidencia.com"; color: #666; font: 8pt Archivo, Arial, sans-serif; } @bottom-right { content: counter(page) " / " counter(pages); color: #666; font: 8pt Archivo, Arial, sans-serif; } }
+.cabecera { display: grid !important; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding-bottom: 8px !important; border-bottom: 2px solid #6b35c4 !important; } .cabecera .logo { width: 44px; height: 44px; } .cabecera[data-fecha]::after { content: attr(data-fecha); display: block !important; position: static; inset: auto; width: auto; height: auto; background: none; color: #333; font-size: 10pt; } .cabecera > :not(.logo, .titulo) { display: none !important; } .chip-modo, .col-lado .indice-informe { display: none !important; } .col-lado { display: contents; }
+article, li, tr, figure, .tile, .semaforo-col, .plan-dia, .bloques > *, .hoy-cuid { break-inside: avoid; } h2, h3, h4, summary { break-after: avoid; }
+.paso-n button, .bg-atras, .onda-lee, .previa, .riel, .hoy-img, .hoy-ver, .esencial button, .gr-amp, .chispas, .silueta { display: none !important; } .hoy-cab { padding: 0 !important; } .semaforo { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px; } .semaforo-col { width: auto !important; }
