@@ -131,7 +131,7 @@ async function captura(navegador, puerto, e) {
     let s = 42; Math.random = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     try { localStorage.setItem("medex.guia", "1"); localStorage.setItem("medex.visto", vuelve ? "1" : "99"); if (tema) localStorage.setItem("medex.tema", tema); if (im) localStorage.setItem("medex.im-vista", im); } catch {}
   }, [FECHA, e.tema || null, e.im || null, !!e.vuelve]);
-  const p = await c.newPage(); p.setDefaultTimeout(8000); // si una pantalla no existe en la otra versión, se sabe pronto
+  const p = await c.newPage(); p.setDefaultTimeout(20000); // con la máquina cargada, 8 s no siempre bastaban para abrir una ventana; si una pantalla no existe en la otra versión, se tarda algo más en saberlo
   const errores = []; p.on("pageerror", (x) => errores.push(x.message));
   try {
     await p.goto(`http://localhost:${puerto}/${e.pg || ""}`, { waitUntil: "networkidle" });
@@ -146,7 +146,9 @@ async function captura(navegador, puerto, e) {
     // La pantalla, quieta antes de la foto (1.15.3). Sin esto, dos capturas de la misma versión salían distintas: la aplicación seguía
     // desplazándose, la ilustración de una ventana aún no había llegado o la barra de abajo estaba recogida en una y no en la otra.
     await p.waitForLoadState("networkidle").catch(() => {}); // módulos, hoja de la capa e ilustraciones que se piden al abrir una ventana
-    await p.evaluate(() => new Promise((ok) => { let y = scrollY, desde = performance.now(); const mira = () => { if (scrollY !== y) { y = scrollY; desde = performance.now(); } if (performance.now() - desde > 500) ok(); else requestAnimationFrame(mira); }; requestAnimationFrame(mira); setTimeout(ok, 5000); })); // medio segundo sin moverse
+    await p.evaluate(() => new Promise((ok) => { // medio segundo largo sin moverse, ni la página ni lo que se desplaza dentro de una ventana abierta
+      const firma = () => { let s = scrollY; for (const e of document.querySelectorAll("dialog[open], dialog[open] *")) if (e.scrollTop || e.scrollLeft) s += e.scrollTop * 7 + e.scrollLeft; return s; };
+      let y = firma(), desde = performance.now(); const id = setInterval(() => { const z = firma(); if (z !== y) { y = z; desde = performance.now(); } if (performance.now() - desde > 600) { clearInterval(id); ok(); } }, 100); setTimeout(() => { clearInterval(id); ok(); }, 6000); }));
     if (!e.pg) for (const paso of (e.pasos || []).filter((x) => x.coloca)) await paso(p); // y cada cosa, otra vez en su sitio
     await p.evaluate(() => document.documentElement.classList.remove("baja")); // la barra de abajo, siempre desplegada
     await p.addStyleTag({ content: OCULTAR });
