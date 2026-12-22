@@ -1,8 +1,8 @@
 /* «Su medicación en el cuerpo», en 3D (tercera tanda, 33): figura de cristal con los órganos dentro. Cada zona con medicamentos se enciende; al
    elegir una, la figura gira para enseñarla. Es un dibujo orientativo, no un atlas: lo que importa es dónde actúa cada cosa.
    Los once puntos y su contenido son los de js/cuerpo.js; esto solo los dibuja. montar() devuelve null si no hay WebGL. */
-import { escena, postura, esqueleto, V } from "./figura.js?v=202612220722";
-import { estilo, quieto } from "./ventana.js?v=202612220722";
+import { escena, postura, esqueleto, V } from "./figura.js?v=202612220724";
+import { estilo, quieto } from "./ventana.js?v=202612220724";
 const P = postura({ n: { f: [0, 0.08, 0.13] }, f: { f: [0, 0.08, -0.13] }, bn: { h: [0.05, 0.9, 0.42], e: [-1, -0.2, 0.6] }, bf: { h: [0.05, 0.9, -0.42], e: [-1, -0.2, -0.6] } });
 delete P.bn.l; delete P.bf.l;
 const S0 = esqueleto(P), en = (d, u, l) => V.s(S0.cad, V.s(V.s(V.e(S0.e0.del, d), V.e(S0.e0.up, u)), V.e(S0.e0.lado, l))); // delante, arriba, a su derecha

@@ -5,8 +5,8 @@
      .pauta en la carpeta elegida (Chrome y Edge de ordenador) o se deja a un toque (móviles). Es el mismo formato que «Crear copia cifrada».
    - Recordatorio: deja en IndexedDB lo que el service worker necesita para avisar con la aplicación cerrada (sincronización periódica de
      Chrome con la app instalada) y pone o quita el punto del icono. */
-import { lee, pon, quita } from "./almacen.js?v=202612220722";
-import { textos } from "./ventana.js?v=202612220722";
+import { lee, pon, quita } from "./almacen.js?v=202612220724";
+import { textos } from "./ventana.js?v=202612220724";
 
 const TXT = {
   es: { rec: "Falta su lista en este navegador, pero hay una copia interna del {f} con {n} medicamentos.", rec_si: "Recuperar", hecho: "Recuperado.", copia_ok: "Copia de la semana guardada en su carpeta." },
@@ -85,5 +85,5 @@ export async function arranca(A) {
   else espejar().catch(() => {});
   const cada = () => { if (localStorage.getItem("medex.estado") != null) espejar().catch(() => {}); sincroniza(A).catch(() => {}); };
   document.addEventListener("visibilitychange", cada); setInterval(cada, 60e3); sincroniza(A).catch(() => {});
-  const c = await lee("copia"); if (c?.carpeta && A.estado.meds.length && Date.now() - (c.ult || 0) > 7 * 864e5) import("./ocasional.js?v=202612220722").then((O) => copiaEnCarpeta(O.empaquetarTodo)).then((ok) => { if (ok) { A.ponerNum("medex.ultima_copia", Date.now()); A.toast(tx("copia_ok"), { ms: 4000 }); } }).catch(() => {});
+  const c = await lee("copia"); if (c?.carpeta && A.estado.meds.length && Date.now() - (c.ult || 0) > 7 * 864e5) import("./ocasional.js?v=202612220724").then((O) => copiaEnCarpeta(O.empaquetarTodo)).then((ok) => { if (ok) { A.ponerNum("medex.ultima_copia", Date.now()); A.toast(tx("copia_ok"), { ms: 4000 }); } }).catch(() => {});
 }

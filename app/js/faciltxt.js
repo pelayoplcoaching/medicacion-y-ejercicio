@@ -1,6 +1,6 @@
 /* Generado por scripts/facil.py a partir de data/facil/es.txt: no editar aquí.
    Tres frases en lectura fácil por familia: para qué sirve, qué notará al moverse y qué hacer. */
-import { tC } from "./tr.js?v=202612220722";
+import { tC } from "./tr.js?v=202612220724";
 export const FACIL = tC({
   "betabloqueantes": ["Cuida el corazón y baja la tensión.", "El pulso sube menos y se cansa antes. Con diabetes, puede no notar si baja el azúcar.", "No mire el pulso: si puede hablar, va bien. Con calor, baje el ritmo. Termine despacio. No lo deje de golpe."],
   "ieca_ara2": ["Baja la tensión y protege el corazón y el riñón.", "Puede marearse al terminar, si para de golpe.", "Baje el ritmo poco a poco y beba agua. Levántese despacio. Si tiene vómitos o diarrea, consulte."],
@@ -45,7 +45,7 @@ export const FACIL = tC({
   "fluoroquinolonas": ["Es un antibiótico.", "Los tendones se debilitan, sobre todo el del talón, incluso meses después. La piel se quema antes con el sol.", "Mientras lo toma y el mes siguiente, no corra ni salte. Si le duele un tendón, pare y llame ese día a su médico."],
   "colchicina": ["Trata la gota y otras inflamaciones, como la pericarditis.", "A veces debilita los músculos.", "Con ataque de gota, entrene suave. Con pericarditis, no entrene sin preguntar. Con diarrea o vómitos, llame ese día a su médico antes de tomar más."],
   "alopurinol": ["Baja el ácido úrico para evitar la gota.", "No cambia nada al hacer ejercicio.", "Entrene con normalidad y beba agua. Si le sale un sarpullido, consulte enseguida."],
-  "ezetimiba_otros_lipidos": ["Baja el colesterol o los triglicéridos.", "No cambia nada al hacer ejercicio.", "Entrene con normalidad."],
+  "ezetimiba_otros_lipidos": ["Baja el colesterol o los triglicéridos.", "Con ezetimiba, a veces duelen los músculos.", "Entrene con normalidad. Si el dolor es fuerte o la orina es oscura, consulte ese día."],
   "idpp4": ["Baja el azúcar de la sangre.", "Por sí sola no baja el azúcar demasiado.", "Entrene con normalidad."],
   "metotrexato": ["Calma las defensas en la artritis o la psoriasis.", "Puede estar cansado al día siguiente. La piel se quema antes con el sol.", "Se toma UN día a la semana. Al día siguiente, algo suave. Si tiene fiebre, tos o ahogo, consulte ese día."],
   "pde5": ["Ayuda a la erección o a orinar mejor.", "Puede bajar un poco la tensión.", "Nunca lo junte con nitratos para el corazón. Si le duele el pecho, diga que lo ha tomado."],

@@ -1,10 +1,10 @@
 /* «En pocas palabras» (tercera tanda, 3 y 4): cada medicamento de la lista en tres frases de lectura fácil. Para qué sirve, qué notará al
    moverse y qué hacer. Se puede escuchar, imprimir en grande y consultar cualquier otro medicamento. Los textos salen de js/faciltxt.js
    (generado por scripts/facil.py); los que Pelayo aún no ha revisado llevan la marca de borrador. */
-import { idioma } from "./i18n.js?v=202612220722";
-import { buscar } from "./engine.js?v=202612220722";
-import { textos, esc, ventana, borrador } from "./ventana.js?v=202612220722";
-import { FACIL, REVISADAS } from "./faciltxt.js?v=202612220722";
+import { idioma } from "./i18n.js?v=202612220724";
+import { buscar } from "./engine.js?v=202612220724";
+import { textos, esc, ventana, borrador } from "./ventana.js?v=202612220724";
+import { FACIL, REVISADAS } from "./faciltxt.js?v=202612220724";
 
 const TXT = {
   es: { titulo: "En pocas palabras", intro: "Cada medicamento, en tres frases.", para: "Para qué sirve", nota: "Qué notará al moverse", haga: "Qué hacer", oir: "Escuchar", parar: "Parar", oir_todo: "Escuchar todo", imprimir: "Imprimir en grande", otro: "¿Otro medicamento?", otro_ph: "Escriba su nombre", nada: "No lo encuentro. Pruebe con el nombre de la caja.", vacio: "Todavía no hay medicamentos en su lista. Escriba uno aquí debajo.", mas: "Ver la información completa", pie: "No deje ni cambie ningún medicamento por su cuenta. Pregunte a su médico o a su farmacéutico.", libre: "Este no está en la base. Pregunte a su farmacéutico." },

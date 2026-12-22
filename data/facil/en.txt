@@ -41,7 +41,7 @@ anticolinergicos_urinarios|It reduces sudden urges to pass urine.|It causes a dr
 fluoroquinolonas|It is an antibiotic.|Tendons become weaker, especially at the heel, even months later. Your skin burns sooner in the sun.|While taking it and for the following month, do not run or jump. If a tendon hurts, stop and call your doctor that day.
 colchicina|It treats gout and other inflammation, such as pericarditis.|It sometimes weakens the muscles.|During a gout attack, exercise gently. With pericarditis, do not exercise without asking. With diarrhoea or vomiting, call your doctor that day before taking more.
 alopurinol|It lowers uric acid to prevent gout.|It changes nothing when you exercise.|Exercise as usual and drink water. If you get a rash, see a doctor right away.
-ezetimiba_otros_lipidos|It lowers cholesterol or triglycerides.|It changes nothing when you exercise.|Exercise as usual.
+ezetimiba_otros_lipidos|It lowers cholesterol or triglycerides.|With ezetimibe, your muscles sometimes ache.|Exercise as usual. If the pain is strong or your urine is dark, see a doctor that day.
 idpp4|It lowers blood sugar.|On its own it does not lower sugar too much.|Exercise as usual.
 metotrexato|It calms the immune system in arthritis or psoriasis.|You may be tired the next day. Your skin burns sooner in the sun.|It is taken ONE day a week. The next day, something gentle. With a fever, cough or breathlessness, see a doctor that day.
 pde5|It helps with erections or with passing urine.|It may lower blood pressure a little.|Never combine it with nitrates for the heart. If your chest hurts, say that you have taken it.

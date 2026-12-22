@@ -424,6 +424,102 @@
   "enlace": "https://cima.aemps.es/cima/pdfs/ft/1191411/FT_1191411.pdf"
  },
  {
+  "id": "A18",
+  "tipo": "Se queda corto",
+  "familia": "iSGLT2 (empagliflozina, dapagliflozina…)",
+  "cambio": "Con náuseas, vómitos, dolor de barriga o respiración acelerada: «vaya a urgencias aunque el azúcar esté bien», en lugar de «consulte».",
+  "dice": "Ante síntomas de cetoacidosis hay que valorar al paciente de inmediato, sea cual sea la glucosa.",
+  "ficha": "empagliflozina",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "isglt2"
+  ],
+  "reglas": [
+   {
+    "clase": "isglt2",
+    "ambito": "general",
+    "nivel": "alerta",
+    "texto": "No combine este fármaco con dietas muy bajas en hidratos o ayunos prolongados y ejercicio intenso: puede aparecer cetoacidosis con glucosa normal. Náuseas, vómitos, dolor abdominal o respiración acelerada obligan a ir a urgencias, aunque el azúcar esté bien.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft",
+    "sustituye": "No combine este fármaco con dietas"
+   }
+  ],
+  "ficha_nombre": "JARDIANCE 10 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/114930014/FT_114930014.pdf",
+  "origen": "validador externo"
+ },
+ {
+  "id": "A19",
+  "tipo": "Se queda corto",
+  "familia": "Donepezilo, rivastigmina y galantamina",
+  "cambio": "Si hay un desmayo: «vaya a urgencias», en lugar de «consulte antes de continuar».",
+  "dice": "Ante un síncope hay que pensar en un bloqueo del corazón o en pausas largas.",
+  "ficha": "donepezilo",
+  "seccion": "4.4",
+  "rec": "sí",
+  "en": [
+   "anticolinesterasicos"
+  ],
+  "reglas": [
+   {
+    "clase": "anticolinesterasicos",
+    "ambito": "general",
+    "nivel": "precaucion",
+    "texto": "Donepezilo, rivastigmina y galantamina pueden frenar el pulso y provocar mareo o desmayo, sobre todo combinados con betabloqueantes. Si se desmaya, vaya a urgencias y no siga con el programa hasta que lo valoren.",
+    "fuente": "FT AEMPS 4.4",
+    "evidencia": "ft",
+    "sustituye": "Donepezilo, rivastigmina y galantamina pueden frenar"
+   }
+  ],
+  "ficha_nombre": "ARICEPT 10 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/61870/FT_61870.pdf",
+  "origen": "validador externo"
+ },
+ {
+  "id": "A20",
+  "tipo": "Se queda corto",
+  "familia": "Colirios de timolol",
+  "cambio": "Apretar el lagrimal dos minutos. Hoy un texto dice «1–2 minutos» y otro «un minuto».",
+  "dice": "Dos minutos de oclusión del lagrimal reducen lo que pasa a la sangre.",
+  "ficha": "timolol",
+  "seccion": "4.2",
+  "rec": "sí",
+  "en": [
+   "colirios_glaucoma"
+  ],
+  "reglas": [
+   {
+    "clase": "colirios_glaucoma",
+    "ambito": "general",
+    "nivel": "info",
+    "texto": "Tras ponerse el colirio, cierre el ojo y presione el lagrimal 2 minutos: pasa menos fármaco a la sangre.",
+    "fuente": "FT AEMPS 4.2",
+    "evidencia": "ft",
+    "sustituye": "Tras ponerse el colirio",
+    "si": {
+     "principio": "timolol_colirio"
+    }
+   },
+   {
+    "clase": "colirios_glaucoma",
+    "ambito": "general",
+    "nivel": "precaucion",
+    "texto": "Aunque sea un colirio, parte pasa a la sangre: puede frenar el pulso y cerrar los bronquios. El pulso puede no subir con el esfuerzo; guíese por la sensación de esfuerzo. Tras ponerlo, presione el lagrimal dos minutos.",
+    "fuente": "FT AEMPS 4.2/4.4",
+    "evidencia": "ft",
+    "sustituye": "Aunque sea un colirio",
+    "si": {
+     "principio": "carteolol"
+    }
+   }
+  ],
+  "ficha_nombre": "TIMOFTOL 2,5 mg/ml COLIRIO EN SOLUCION",
+  "enlace": "https://cima.aemps.es/cima/pdfs/ft/55237/FT_55237.pdf",
+  "origen": "validador externo"
+ },
+ {
   "id": "B1",
   "tipo": "Sobra un aviso",
   "familia": "Vitamina B12 y ácido fólico",

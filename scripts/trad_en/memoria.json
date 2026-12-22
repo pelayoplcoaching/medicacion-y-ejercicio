@@ -299,6 +299,10 @@
 "en": "You may feel dizzy at the end if you stop suddenly.",
 "es": "Puede marearse al terminar, si para de golpe."
 },
+"03abf254": {
+"en": "With ezetimibe, your muscles sometimes ache.",
+"es": "Con ezetimiba, a veces duelen los músculos."
+},
 "03b2f80d": {
 "en": "If you take insulin or diabetes tablets, your blood sugar may drop or rise more than usual: check it before and after exercise.",
 "es": "Si toma insulina o pastillas para la diabetes, el azúcar puede bajar o subir más de lo normal: mídaselo antes y después de entrenar."
@@ -426,6 +430,10 @@
 "04ea980d": {
 "en": "Arginine or citrulline + sildenafil/tadalafil: blood pressure can fall too far.",
 "es": "Arginina o citrulina + sildenafilo/tadalafilo: la tensión puede bajar demasiado."
+},
+"04ee1c70": {
+"en": "Exercise as usual. If the pain is strong or your urine is dark, see a doctor that day.",
+"es": "Entrene con normalidad. Si el dolor es fuerte o la orina es oscura, consulte ese día."
 },
 "050edb52": {
 "en": "Fall in the past year",
@@ -2318,6 +2326,10 @@
 "1aa7b8ae": {
 "en": "It mixes badly with many medicines. With voriconazole, your skin burns sooner.",
 "es": "Se mezcla mal con muchos medicamentos. Con voriconazol, la piel se quema antes."
+},
+"1ab0e864": {
+"en": "In rare cases a tendon becomes inflamed or tears. If one hurts or swells, stop loading it and seek advice before continuing.",
+"es": "En casos raros se inflama o se rompe un tendón. Si le duele o se le hincha uno, deje de cargarlo y consulte antes de seguir."
 },
 "1ac6e2eb": {
 "en": "GLP-1 agonists (semaglutide, liraglutide, dulaglutide, tirzepatide)",
@@ -4674,6 +4686,10 @@
 "364f3229": {
 "en": "Propranolol",
 "es": "Propranolol"
+},
+"36560fa8": {
+"en": "It is taken ONE day a week. Keep the next day for something gentle. Protect yourself from the sun.",
+"es": "Se toma UN día a la semana. Deje el día siguiente para algo suave. Protéjase del sol."
 },
 "366c1cb9": {
 "en": "Move a little every day, depending on how you feel. With a fever, bleeding, severe diarrhoea or breathlessness, call your hospital.",
@@ -8563,6 +8579,10 @@
 "en": "Valganciclovir",
 "es": "Valganciclovir"
 },
+"64871ff0": {
+"en": "After putting in the eye drops, close the eye and press the tear duct for 2 minutes: less of the drug passes into the blood.",
+"es": "Tras ponerse el colirio, cierre el ojo y presione el lagrimal 2 minutos: pasa menos fármaco a la sangre."
+},
 "64952005": {
 "en": "Folic acid",
 "es": "Ácido fólico"
@@ -9434,6 +9454,10 @@
 "6f69e77e": {
 "en": "Two medicines of the same class ({0}).",
 "es": "Dos fármacos de la misma clase ({0})."
+},
+"6f6ca491": {
+"en": "Do not combine this medicine with very low-carbohydrate diets or prolonged fasting and intense exercise: ketoacidosis with normal glucose may occur. Nausea, vomiting, abdominal pain or fast breathing mean you must go to the emergency department, even if your sugar is fine.",
+"es": "No combine este fármaco con dietas muy bajas en hidratos o ayunos prolongados y ejercicio intenso: puede aparecer cetoacidosis con glucosa normal. Náuseas, vómitos, dolor abdominal o respiración acelerada obligan a ir a urgencias, aunque el azúcar esté bien."
 },
 "6f6db1fd": {
 "en": "Quality of life probably improves appreciably (moderate certainty).",
@@ -11326,6 +11350,10 @@
 "85bc3d3f": {
 "en": "Over-the-counter CBD is not harmless: it causes drowsiness, can alter liver enzymes and changes the levels of several medicines. Products do not always contain what the label says and some contain THC.",
 "es": "El CBD de venta libre no es inocuo: da somnolencia, puede alterar las enzimas del hígado y cambia los niveles de varios fármacos. Los productos no siempre llevan lo que dice la etiqueta y algunos contienen THC."
+},
+"85c0bef9": {
+"en": "Donepezil, rivastigmine and galantamine can slow the pulse and cause dizziness or fainting, especially combined with beta-blockers. If you faint, go to the emergency department and do not continue the programme until you have been assessed.",
+"es": "Donepezilo, rivastigmina y galantamina pueden frenar el pulso y provocar mareo o desmayo, sobre todo combinados con betabloqueantes. Si se desmaya, vaya a urgencias y no siga con el programa hasta que lo valoren."
 },
 "85c5dfbc": {
 "en": "EULAR 2018 physical activity",
@@ -14931,6 +14959,10 @@
 "en": "NYHA functional class",
 "es": "Clase funcional NYHA"
 },
+"b27b3f7d": {
+"en": "Although it is an eye drop, part of it passes into the blood: it can slow the pulse and narrow the airways. The pulse may not rise with effort; go by how hard it feels. After putting it in, press the tear duct for two minutes.",
+"es": "Aunque sea un colirio, parte pasa a la sangre: puede frenar el pulso y cerrar los bronquios. El pulso puede no subir con el esfuerzo; guíese por la sensación de esfuerzo. Tras ponerlo, presione el lagrimal dos minutos."
+},
 "b27b9138": {
 "en": "Reading the image… {0} %",
 "es": "Leyendo la imagen… {0} %"
@@ -17966,6 +17998,10 @@
 "d57fe175": {
 "en": "Carry glucose tablets: with acarbose, ordinary sugar is slow to work. If you do not eat, do not take repaglinide.",
 "es": "Lleve pastillas de glucosa: con acarbosa, el azúcar normal tarda en actuar. Si no come, no tome repaglinida."
+},
+"d582a390": {
+"en": "In rare cases it lowers blood sugar a lot, even in people without diabetes. If you notice cold sweats, trembling or confusion while exercising, stop, have something with sugar and seek advice.",
+"es": "En casos raros baja mucho el azúcar, también sin tener diabetes. Si al entrenar nota sudor frío, temblor o confusión, pare, tome algo con azúcar y consulte."
 },
 "d58b932e": {
 "en": "Methylphenidate",
