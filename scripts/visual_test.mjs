@@ -36,8 +36,11 @@ const servidores = [await sirve(path.join(tmp, "app")), await sirve(path.join(RO
 
 /* ---------- pantallas ---------- */
 const menu = (attr) => async (p) => { await p.evaluate((a) => { document.querySelector("#menu-mas").open = true; document.querySelector(`#menu-mas [${a}]`).click(); }, attr); };
-const tab = (t) => async (p) => { await p.click(`.tabs [data-tab="${t}"]`); await p.waitForTimeout(400); };
-const verEl = (sel) => async (p) => { await p.evaluate((s) => { const el = document.querySelector(s); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ block: "start" }); } }, sel); await p.waitForTimeout(400); };
+// La pestaña se pulsa desde la página: con p.click() Playwright la acercaba al borde de abajo, quedaba debajo de la barra flotante y el toque no llegaba nunca (8 s de espera y pantalla sin captura)
+const tab = (t) => async (p) => { await p.evaluate((t) => document.querySelector(`.tabs [data-tab="${t}"]`).click(), t); await p.waitForFunction((t) => document.querySelector(`.tabs [data-tab="${t}"]`)?.getAttribute("aria-selected") === "true", t).catch(() => {}); await p.waitForTimeout(400); };
+// verEl deja dicho dónde tiene que quedar la pantalla: captura() lo repite justo antes de la foto, cuando la aplicación ya ha terminado de moverse
+const verEl = (sel) => Object.assign(async (p) => { await p.evaluate((s) => { const el = document.querySelector(s); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ block: "start", behavior: "instant" }); } }, sel); await p.waitForTimeout(400); }, { coloca: true });
+const fija = (fn) => Object.assign(fn, { coloca: true }); // un paso que solo coloca (desplaza hasta un sitio): se repite antes de la foto
 const prgEstado = (k) => async (p) => { await p.evaluate((k) => {
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, l = new Date(); l.setHours(12, 0, 0, 0); l.setDate(l.getDate() - ((l.getDay() + 6) % 7));
   const mas = (n) => { const d = new Date(l); d.setDate(d.getDate() + n); return iso(d); };
@@ -73,8 +76,8 @@ const PANTALLAS = [
   { n: "programa-elegir", w: 390, pasos: [prgEstado(""), async (p) => p.waitForSelector("#programa[open] .prg-niveles")] },
   { n: "programa-en-marcha-oscuro", w: 1280, tema: "dark", pasos: [prgEstado("medio"), async (p) => p.waitForSelector("#programa[open] .prg-tabla")] },
   { n: "programa-revision", w: 390, pasos: [prgEstado("fin"), async (p) => p.waitForSelector("#programa[open] .prg-sig")] },
-  { n: "vuelta-infeccion", w: 390, pasos: [abre("vuelta"), async (p) => { await p.click('#vuelta [data-vt="motivo"][data-v="infeccion"]'); await p.click('#vuelta [data-vt="tiempo"][data-v="t2"]'); await p.waitForSelector("#vuelta #vt-esc"); await p.$eval("#vt-ver", (e) => e.scrollIntoView({ block: "start" })); }] },
-  { n: "vuelta-ingreso-oscuro", w: 1280, tema: "dark", pasos: [abre("vuelta"), async (p) => { await p.click('#vuelta [data-vt="motivo"][data-v="ingreso"]'); await p.click('#vuelta [data-vt="tiempo"][data-v="t3"]'); await p.waitForSelector("#vuelta #vt-esc"); await p.$eval("#vt-ver", (e) => e.scrollIntoView({ block: "start" })); }] },
+  { n: "vuelta-infeccion", w: 390, pasos: [abre("vuelta"), async (p) => { await p.click('#vuelta [data-vt="motivo"][data-v="infeccion"]'); await p.click('#vuelta [data-vt="tiempo"][data-v="t2"]'); await p.waitForSelector("#vuelta #vt-esc"); }, fija((p) => p.$eval("#vt-ver", (e) => e.scrollIntoView({ block: "start", behavior: "instant" })))] },
+  { n: "vuelta-ingreso-oscuro", w: 1280, tema: "dark", pasos: [abre("vuelta"), async (p) => { await p.click('#vuelta [data-vt="motivo"][data-v="ingreso"]'); await p.click('#vuelta [data-vt="tiempo"][data-v="t3"]'); await p.waitForSelector("#vuelta #vt-esc"); }, fija((p) => p.$eval("#vt-ver", (e) => e.scrollIntoView({ block: "start", behavior: "instant" })))] },
   { n: "escalas-lista", w: 390, pasos: [abre("escalas")] },
   { n: "escalas-sarcf-oscuro", w: 1280, tema: "dark", pasos: [abre("escalas", "sarcf"), async (p) => { for (const [k, v] of [["fuerza", 2], ["andar", 1], ["silla", 1], ["escaleras", 1], ["caidas", 0]]) await p.check(`#escalas input[name="eq-${k}"][value="${v}"]`); await p.waitForSelector("#eq-cifra"); }] },
   { n: "receta-movil", w: 390, pasos: [abre("receta", "hipertension")] },
@@ -87,8 +90,8 @@ const PANTALLAS = [
   { n: "numeros-rojo-oscuro", w: 1280, tema: "dark", pasos: [abre("numeros"), async (p) => { await p.fill("#nm-ta_s", "184"); await p.fill("#nm-pulso", "124"); await p.fill("#nm-temp", "38,4"); await p.click("#numeros button[type=submit]"); await p.waitForSelector("#nm-ver"); }] },
   { n: "cien-movil", w: 390, pasos: [abre("cien")] },
   { n: "cien-oscuro", w: 1280, tema: "dark", pasos: [abre("cien", "ic")] },
-  { n: "mitos-movil", w: 390, pasos: [abre("mitos", "betabloqueante")] },
-  { n: "mitos-oscuro", w: 1280, tema: "dark", pasos: [abre("mitos", "metformina")] },
+  { n: "mitos-movil", w: 390, pasos: [abre("mitos", "betabloqueante"), fija((p) => p.$eval("#mit-betabloqueante", (e) => e.scrollIntoView({ block: "start", behavior: "instant" })))] },
+  { n: "mitos-oscuro", w: 1280, tema: "dark", pasos: [abre("mitos", "metformina"), fija((p) => p.$eval("#mit-metformina", (e) => e.scrollIntoView({ block: "start", behavior: "instant" })))] },
   { n: "preguntas-movil", w: 390, pasos: [abre("preguntas"), async (p) => { await p.click('#preguntas [data-pg="sugeridas"]'); await p.fill("#pg-nueva-i", "¿Puedo nadar?"); await p.press("#pg-nueva-i", "Enter"); }] },
   { n: "preguntas-oscuro", w: 1280, tema: "dark", pasos: [abre("preguntas")] },
   { n: "cuerpo-movil", w: 390, pasos: [abre("cuerpo")] },
@@ -96,7 +99,7 @@ const PANTALLAS = [
   { n: "primeros-dia1", w: 390, pasos: [abre("primeros"), async (p) => { await p.click('#primeros [data-pr="empezar"]'); await p.waitForSelector("#primeros #pr-hoy"); }] },
   { n: "primeros-oscuro", w: 1280, tema: "dark", pasos: [abre("primeros"), async (p) => { await p.click('#primeros [data-pr="empezar"]'); await p.waitForSelector("#primeros #pr-hoy"); await p.click('#pr-lista li[data-id="informe"] [data-pr="marcar"]'); }] },
   { n: "dolor-rodilla", w: 390, pasos: [abre("dolor", "rodilla"), async (p) => p.waitForSelector("#dolor #dl-ver")] },
-  { n: "dolor-lumbar-oscuro", w: 1280, tema: "dark", pasos: [abre("dolor", "lumbar"), async (p) => { await p.waitForSelector("#dolor #dl-ver"); await p.$eval("#dl-cuerpo", (e) => { e.scrollTop = e.querySelector("#dl-ver").offsetTop - 80; }); }] },
+  { n: "dolor-lumbar-oscuro", w: 1280, tema: "dark", pasos: [abre("dolor", "lumbar"), fija(async (p) => { await p.waitForSelector("#dolor #dl-ver"); await p.$eval("#dl-cuerpo", (e) => { e.scrollTop = e.querySelector("#dl-ver").offsetTop - 80; }); })] },
   { n: "paseo-preparar", w: 390, pasos: [abre("paseo"), async (p) => p.waitForSelector("#paseo .ps-barra")] },
   { n: "paseo-en-marcha-oscuro", w: 1280, tema: "dark", pasos: [abre("paseo"), async (p) => { await p.click('#paseo [data-ps="empezar"]'); await p.waitForSelector("#ps-marcha"); await p.evaluate(() => window.__paPaseo.fijar(400)); }] },
   { n: "rato-sesion", w: 390, pasos: [abre("rato"), async (p) => p.waitForSelector("#rato #rt-lista li")] },
@@ -135,14 +138,23 @@ async function captura(navegador, puerto, e) {
     if (e.pg && e.tema) await p.evaluate((t) => { document.documentElement.dataset.theme = t; }, e.tema);
     if (!e.pg) {
       await p.waitForFunction(() => /principios/.test(document.querySelector("#kb-version")?.textContent || ""), null, { timeout: 15000 });
+      await p.waitForFunction(() => [...document.styleSheets].some((h) => /css\/capa\.css/.test(h.href || "")), null, { timeout: 4000 }).catch(() => {}); // en las versiones anteriores a la 1.13 no existe
       if (e.pro) await p.click('.modo [data-modo="profesional"]');
       if (!e.vacio) { await p.evaluate(() => document.querySelector("#btn-ejemplo").click()); await p.waitForTimeout(900); }
       for (const paso of e.pasos || []) await paso(p);
     }
+    // La pantalla, quieta antes de la foto (1.15.3). Sin esto, dos capturas de la misma versión salían distintas: la aplicación seguía
+    // desplazándose, la ilustración de una ventana aún no había llegado o la barra de abajo estaba recogida en una y no en la otra.
+    await p.waitForLoadState("networkidle").catch(() => {}); // módulos, hoja de la capa e ilustraciones que se piden al abrir una ventana
+    await p.evaluate(() => new Promise((ok) => { let y = scrollY, desde = performance.now(); const mira = () => { if (scrollY !== y) { y = scrollY; desde = performance.now(); } if (performance.now() - desde > 500) ok(); else requestAnimationFrame(mira); }; requestAnimationFrame(mira); setTimeout(ok, 5000); })); // medio segundo sin moverse
+    if (!e.pg) for (const paso of (e.pasos || []).filter((x) => x.coloca)) await paso(p); // y cada cosa, otra vez en su sitio
+    await p.evaluate(() => document.documentElement.classList.remove("baja")); // la barra de abajo, siempre desplegada
     await p.addStyleTag({ content: OCULTAR });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(700);
     await p.waitForFunction(() => [...document.images].every((i) => { const r = i.getBoundingClientRect(); return !r.width || r.bottom < 0 || r.top > innerHeight || i.complete; }), null, { timeout: 6000 }).catch(() => {}); // las imágenes a la vista, ya cargadas
+    await p.evaluate(() => Promise.all([...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight && i.complete && i.naturalWidth; }).map((i) => i.decode().catch(() => {})))); // y ya descodificadas
+    await p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))));
     return { png: await p.screenshot(), errores };
   } catch (x) {
     return { png: null, errores: [...errores, "no se pudo preparar la pantalla: " + x.message.split("\n")[0]] };

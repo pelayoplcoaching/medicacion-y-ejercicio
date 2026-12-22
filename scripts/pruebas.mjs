@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null; };
 const ESTRICTO = process.argv.includes("--estricto");
-const A_LA_VEZ = Math.max(1, Number(arg("--a-la-vez")) || os.availableParallelism?.() || os.cpus().length);
+const A_LA_VEZ = Math.max(1, Number(arg("--a-la-vez")) || (os.availableParallelism?.() || os.cpus().length) + 1); // uno más que núcleos: las pruebas con navegador pasan parte del tiempo esperando
 const REG = path.join(ROOT, ".pruebas"); // aparte de .visual/, que visual_test.mjs vacía al empezar
 fs.mkdirSync(REG, { recursive: true });
 
