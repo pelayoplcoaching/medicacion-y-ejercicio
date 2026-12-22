@@ -6,7 +6,7 @@
    - Con fármacos que frenan el pulso avisa de que el pulso no sirve de guía. Al terminar, lo apunta en el diario.
    Preferencias y avance del programa en localStorage («medex.paseo»). Cifras de cadencia y prueba del habla comprobadas en
    PubMed (22/11/2026). El programa de 8 semanas es una progresión orientativa propia, no la de un estudio. */
-import { t, idioma } from "./i18n.js?v=202612221305";
+import { t, idioma } from "./i18n.js?v=202612221332";
 
 const TXT = {
   es: { titulo: "Paseo guiado", m_libre: "Paseo libre", m_prog: "Programa de 8 semanas", intro: "Un paseo con ritmo: el móvil marca el paso, avisa de los cambios y cuenta el tiempo.", cuanto: "¿Cuánto rato?", min: "{n} min",
@@ -158,12 +158,12 @@ const CSS = `
 .ps-marcha { display: grid; justify-items: center; gap: 6px; text-align: center; }
 .ps-seg { margin: 0; padding: 6px 18px; border-radius: 999px; background: var(--surface-2); font-size: var(--t5); font-weight: 800; }
 .ps-marcha[data-k="ligero"] .ps-seg { background: var(--accent); color: var(--surface); }
-.ps-reloj { position: relative; width: min(240px, 62vw); aspect-ratio: 1; }
-.ps-reloj svg { width: 100%; height: 100%; rotate: -90deg; }
-.ps-reloj circle { fill: none; stroke-width: 9; }
-.ps-reloj .f { stroke: var(--line-strong); } .ps-reloj .v { stroke: var(--accent); stroke-linecap: round; }
+.ps-reloj { position: relative; width: min(290px, 74vw); aspect-ratio: 1; }
+.ps-reloj svg { width: 100%; height: 100%; }
+.ps-reloj path { fill: none; stroke-width: 13; stroke: var(--line-strong); } .ps-reloj path.k-ligero { stroke: var(--accent); } .ps-reloj path.k-suave { stroke: color-mix(in srgb, var(--accent) 34%, var(--surface)); } .ps-reloj path.k-calienta { stroke: var(--precaucion); } .ps-reloj path.k-enfria { stroke: var(--azul, var(--info)); }
+.ps-reloj .v { stroke: var(--fg); stroke-width: 3; } .ps-reloj #ps-punto { fill: var(--surface); stroke: var(--fg); stroke-width: 4; }
 .ps-reloj > div { position: absolute; inset: 0; display: grid; place-content: center; }
-.ps-reloj b { font-family: var(--mono); font-size: var(--t7); line-height: 1; font-variant-numeric: tabular-nums; }
+.ps-reloj b { font-size: 2.9rem; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; }
 .ps-reloj small { color: var(--muted); }
 .ps-sig { margin: 0; color: var(--muted); font-size: var(--t3); min-height: 1.4em; }
 .ps-cad { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
@@ -186,7 +186,7 @@ const CSS = `
 .ps-rpe input { width: 100%; accent-color: var(--accent); }
 .ps-rpe output { font-family: var(--mono); font-size: var(--t6); font-weight: 700; }
 :root[data-theme="contrast"] .ps-semana, :root[data-theme="contrast"] .ps-habla { background: var(--surface); }
-@media (forced-colors: active) { .ps-reloj .v { stroke: Highlight; } .ps-barra i.k-ligero { background: Highlight; } }
+@media (forced-colors: active) { .ps-reloj .v { stroke: Highlight; } .ps-reloj path { stroke: CanvasText; } .ps-barra i.k-ligero { background: Highlight; } }
 @media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .ps-marcha.suena .ps-pulso { animation: ps-late var(--ps-paso, .6s) infinite; } }
 @keyframes ps-late { 0% { opacity: 1; scale: 1.25; } 60%, 100% { opacity: .25; scale: 1; } }
 /* 850-851: «Asi sera» en tres tonos con su leyenda; el anillo y el rotulo toman el color del tramo */
@@ -195,8 +195,6 @@ const CSS = `
 .ps-ley span { display: inline-flex; align-items: center; gap: 5px; }
 .ps-ley span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line-strong); background: var(--surface-2); }
 .ps-ley .k-calienta::before { background: var(--precaucion-soft); } .ps-ley .k-ligero::before { background: var(--accent); border-color: var(--accent); } .ps-ley .k-suave::before { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); } .ps-ley .k-enfria::before { background: var(--azul-soft, var(--surface-2)); }
-.ps-reloj .v { transition: stroke .4s; }
-.ps-marcha[data-k="calienta"] .ps-reloj .v { stroke: var(--precaucion); } .ps-marcha[data-k="enfria"] .ps-reloj .v { stroke: var(--azul, var(--accent)); } .ps-marcha[data-k="suave"] .ps-reloj .v { stroke: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
 .ps-marcha[data-k="calienta"] .ps-seg { background: var(--precaucion-soft); color: var(--precaucion-ink); } .ps-marcha[data-k="enfria"] .ps-seg { background: var(--azul-soft, var(--surface-2)); color: var(--azul-ink, var(--fg)); }
 @media (forced-colors: active) { .ps-ley span::before { forced-color-adjust: none; } }
 `;
@@ -289,12 +287,15 @@ async function activarSensor() {
     window.addEventListener("devicemotion", P.oyente);
   } catch {}
 }
+/** Arco de 260 grados con un trozo por tramo y el punto que avanza (mejora 951). p, de 0 a 1. */
+const GRADOS = 260, enArco = (p, r = 98) => { const a = ((-90 - GRADOS / 2 + GRADOS * p) * Math.PI) / 180; return [(110 + r * Math.cos(a)).toFixed(1), (110 + r * Math.sin(a)).toFixed(1)]; };
+const trozo = (p, q, r = 98) => { const [x1, y1] = enArco(p, r), [x2, y2] = enArco(q, r); return `M${x1} ${y1}A${r} ${r} 0 ${(q - p) * GRADOS > 180 ? 1 : 0} 1 ${x2} ${y2}`; };
 function pintarMarcha() {
   dlg.querySelector("#ps-cab-t").textContent = P.modo === "prog" ? `${tx("titulo")} · ${tx("sem", { n: P.sem })}` : tx("titulo");
-  const C = 2 * Math.PI * 54;
+  let ac = 0; const trozos = P.plan.map((x) => { const p = ac / P.total; ac += x.s; return `<path class="k-${x.k}" d="${trozo(p + .006, Math.max(p + .012, ac / P.total - .006))}"/>`; }).join("");
   cu().innerHTML = `<div class="ps-marcha" id="ps-marcha">
     <p class="ps-seg" id="ps-seg" aria-live="polite"></p>
-    <div class="ps-reloj"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="f" cx="60" cy="60" r="54"/><circle class="v" id="ps-arco" cx="60" cy="60" r="54" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/></svg><div><b id="ps-t" role="timer">${mmss(P.total)}</b><small>${tx("quedan")}</small></div></div>
+    <div class="ps-reloj"><svg viewBox="0 0 220 220" aria-hidden="true">${trozos}<path class="v" id="ps-arco" d="${trozo(0, 1, 84)}" pathLength="100" stroke-dasharray="0 100"/><circle id="ps-punto" r="10" cx="${enArco(0)[0]}" cy="${enArco(0)[1]}"/></svg><div><b id="ps-t" role="timer">${mmss(P.total)}</b><small>${tx("quedan")}</small></div></div>
     <p class="ps-sig" id="ps-sig"></p>
     <div class="ps-cad"><button type="button" data-ps="cad-" aria-label="${tx("mas_lento")}">−</button><span><b id="ps-cad">${O.cad}</b> ${tx("ppm")}</span><button type="button" data-ps="cad+" aria-label="${tx("mas_rapido")}">+</button><span class="ps-pulso" aria-hidden="true"></span></div>
     <div class="ps-datos" id="ps-datos"${O.sensor ? "" : " hidden"}><span>${tx("pasos")} <b id="ps-pasos">0</b></span><span>${tx("medido")} <b id="ps-rm">—</b></span></div>
@@ -329,7 +330,7 @@ function refrescar(soloRitmo = false) {
   caja.dataset.k = x.tramo.k;
   dlg.querySelector("#ps-seg").textContent = tx("k_" + x.tramo.k);
   dlg.querySelector("#ps-t").textContent = mmss(Math.ceil(P.total - tt));
-  const C = 2 * Math.PI * 54; dlg.querySelector("#ps-arco").setAttribute("stroke-dashoffset", (C * (1 - tt / P.total)).toFixed(1));
+  { const p = tt / P.total, [px, py] = enArco(p), pu = dlg.querySelector("#ps-punto"); dlg.querySelector("#ps-arco").setAttribute("stroke-dasharray", `${(p * 100).toFixed(2)} 100`); pu.setAttribute("cx", px); pu.setAttribute("cy", py); }
   const sig = P.plan[x.i + 1];
   dlg.querySelector("#ps-sig").textContent = `${mmss(Math.ceil(x.resto))} ${tx("tramo")} · ${sig ? tx("despues", { x: tx("k_" + sig.k).toLowerCase(), n: Math.round(sig.s / 60) }) : tx("ultimo")}`;
   if (P.sensor) { dlg.querySelector("#ps-datos").hidden = false; dlg.querySelector("#ps-pasos").textContent = P.pasos.n; dlg.querySelector("#ps-rm").textContent = cadenciaMedida(P.pasos, Date.now()) ?? "—"; }

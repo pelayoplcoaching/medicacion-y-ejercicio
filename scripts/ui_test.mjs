@@ -296,7 +296,8 @@ try {
     await p.click("#crono-btn"); await p.waitForTimeout(150);
   }
   await p.fill('#sesion-const input[name="glucosa_antes"]', "140"); await p.fill('#sesion-const input[name="fc"]', "95");
-  await p.click("#sesion-terminar"); await p.waitForTimeout(300);
+  await p.click("#sesion-terminar", { delay: 950 }); await p.waitForTimeout(400); // 945: con el tiempo en marcha se mantiene pulsado
+  if (await p.waitForSelector("#sesion-hecha[open]", { timeout: 4000 }).catch(() => null)) { check("al terminar, la pantalla de sesión completada con sus cifras", (await p.$$("#sesion-hecha .he-cifras dd")).length >= 2); await p.click("#sesion-hecha [data-vn-cerrar]"); }
   await p.waitForSelector(".plan-cab .anillos", { timeout: 5000 }).catch(() => {});
   check("sesión registrada en la semana", (await p.$$(".tira .dia.hecho")).length === 1 && !/^0\//.test((await p.textContent(".plan-cab .anillos-ley li.a1 b")) || "0/"));
   { const tipoReg = await p.evaluate(() => JSON.parse(localStorage.getItem("medex.diario"))[0].tipo); const f = ["fuerza", "fuerza_eq"].includes(tipoReg) ? 1 : 0, e = ["fuerza_eq", "equilibrio"].includes(tipoReg) ? 1 : 0;

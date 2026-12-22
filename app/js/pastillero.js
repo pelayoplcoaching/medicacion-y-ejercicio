@@ -5,7 +5,7 @@
    hoja de la semana en A4 apaisado: una casilla por toma y por día para marcarla, y la sesión de cada día.
    Los fármacos semanales o mensuales nunca se ponen en las casillas diarias (el metotrexato semanal tomado a diario
    es un error grave y conocido). Textos de la interfaz en los cinco idiomas dentro del módulo. Se carga al abrirlo. */
-import { t, idioma } from "./i18n.js?v=202612221305";
+import { t, idioma } from "./i18n.js?v=202612221332";
 
 export const MOMENTOS = ["desayuno", "comida", "cena", "noche"];
 const hh = (h) => `${String(h).padStart(2, "0")}:00`;
@@ -192,7 +192,7 @@ function imprimir() {
   setTimeout(() => { try { window.print(); } catch { fin(); } }, 120);
 }
 function caja(titulo, hora, icono, xs, extra = "", clase = "") {
-  return `<section class="pt-caja${xs.length ? "" : " vacia"}${clase}"><div class="pt-caja-cab"><span class="pt-caja-ic">${ic(icono)}</span><span><b>${titulo}</b>${hora ? `<small>${hora}</small>` : ""}</span></div>
+  return `<section class="pt-caja${xs.length ? "" : " vacia"}${clase}"${clase === " ya" ? ' aria-current="time"' : ""}><div class="pt-caja-cab"><span class="pt-caja-ic">${ic(icono)}</span><span><b>${titulo}</b>${hora ? `<small>${hora}</small>` : ""}</span></div>
     ${xs.length ? `<ul class="pt-meds">${xs.map(medHtml).join("")}</ul>` : `<p class="pt-caja-vacia">${tx("vacio")}</p>`}${extra}</section>`;
 }
 function pintar() {
@@ -200,12 +200,13 @@ function pintar() {
   const { por, demanda, periodicos, tomas } = compartimentos(ctx.meds), v = ctx.ventana || { horas: [], mejores: [], motivos: [] };
   const hoy = new Date().getDay(), hay = (n) => v.horas.some((x) => x.nivel === n);
   const tras = (m) => { const tr = trasToma(v, m); return por[m].length && tr.length ? `<ul class="pt-tras" aria-label="${tx("tras")}">${tr.slice(0, 3).map((x) => `<li class="n-${x.nivel}"><b>${x.farmaco}</b> <time>${hh(x.desde)}–${hh(x.hasta)}</time>: ${x.motivo}</li>`).join("")}</ul>` : ""; };
+  const ahora = new Date().getHours() + new Date().getMinutes() / 60, dist = (m) => { const d = Math.abs((ctx.horas?.[m] ?? 0) - ahora); return Math.min(d, 24 - d); }, ya = MOMENTOS.reduce((a, b) => (dist(b) < dist(a) ? b : a)); // 982: el momento del día en el que está
   cu().innerHTML = `<p class="pt-intro">${tx("intro")} <b>${tomas === 1 ? tx("toma1") : tx("tomas", { n: tomas })}</b></p>
     <section class="pt-dia" aria-labelledby="pt-dia-t"><h3 id="pt-dia-t">${tx("dia")}</h3>${lineaDia(v, ctx.horas, por, ctx.franja)}
       <ul class="pt-ley"><li class="l-t"><i></i>${tx("toma")}</li>${hay("verde") ? `<li class="l-v"><i></i>${tx("mejor")}</li>` : ""}${hay("ambar") ? `<li class="l-a"><i></i>${tx("precaucion")}</li>` : ""}${hay("rojo") ? `<li class="l-r"><i></i>${tx("evitar")}</li>` : ""}</ul>
       ${ctx.franja ? `<p class="pt-mejores">${tx("franja", { f: `<b>${ctx.franja}</b>` })}</p>` : ""}
     </section>
-    <div class="pt-cajas">${MOMENTOS.map((m) => caja(ctx.momentos?.[m] || m, hh(ctx.horas?.[m] ?? 0), ICON[m], por[m], tras(m))).join("")}
+    <div class="pt-cajas">${MOMENTOS.map((m) => caja(ctx.momentos?.[m] || m, hh(ctx.horas?.[m] ?? 0), ICON[m], por[m], tras(m), m === ya ? " ya" : "")).join("")}
       ${periodicos.length ? caja(tx("periodicos"), "", CALENDARIO, periodicos, `<p class="pt-per-x">${tx("periodicos_x")}</p>`, " pt-per") : ""}
       ${demanda.length ? caja(tx("demanda"), "", PILDORA, demanda) : ""}
     </div>

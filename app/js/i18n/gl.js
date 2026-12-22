@@ -122,7 +122,7 @@ export default {
   "lista.pausado": "en pausa (non conta no informe)", "lista.pausar": "Pausar: ver o informe sen este fármaco", "lista.reanudar": "Volver contar este fármaco", "lista.editar_dosis": "Cambiar a dose", "lista.deshacer": "Desfacer",
   "lista.quitado": "{f} quitado da lista.", "lista.pausado_msg": "{f} en pausa: o informe calcúlase sen el.", "lista.reanudado_msg": "{f} volve contar no informe.", "lista.actualizado": "Dose de {f} actualizada.",
   "pasos.1": "Os seus datos", "pasos.2": "A súa medicación", "pasos.3": "O seu plan",
-  "escuchar": "Escoitar", "historia.btn": "Unha a unha", "escuchar.parar": "Parar",
+  "escuchar": "Escoitar", "gr.amplia": "Ver en grande", "historia.btn": "Unha a unha", "escuchar.parar": "Parar",
   "plan.calendario": "Engadir o meu plan ao calendario", "plan.aerobico": "Exercicio aeróbico (camiñar, bici…)", "plan.fuerza": "Exercicio de forza", "plan.fuerza_eq": "Forza e equilibrio", "plan.mas_eq": "E equilibrio", "plan.pie": "Plan orientativo xerado con Medicación e Exercicio; adápteo co seu médico ou adestrador.",
   "plan.descargado": "Plan descargado: {n} sesións semanais durante 8 semanas, ás {h}, con aviso 30 minutos antes. Ábrao para engadilo ao seu calendario.",
   "instalar": "Instalar no móbil", "instalar.ios": "En iPhone/iPad: prema o botón Compartir de Safari e despois «Engadir á pantalla de inicio».", "instalar.otro": "No menú do navegador (⋮) escolla «Instalar aplicación» ou «Engadir á pantalla de inicio».", "instalar.ok": "Aplicación instalada.",

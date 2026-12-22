@@ -2,9 +2,9 @@
    y la de llegada, con cómo se hace, versión más fácil y más difícil, errores frecuentes y, según su medicación, con qué
    tener cuidado. El movimiento empieza al abrir o al pulsar «Ver otra vez» (animación SVG, también en Safari) y, con
    «reducir movimiento», se ven las dos posturas quietas, una junto a otra. Se carga al abrir un ejercicio. */
-import { t } from "./i18n.js?v=202612221305";
-import { tC } from "./tr.js?v=202612221305";
-import { lamina, altoLamina } from "./laminas.js?v=202612221305";
+import { t } from "./i18n.js?v=202612221332";
+import { tC } from "./tr.js?v=202612221332";
+import { lamina, altoLamina } from "./laminas.js?v=202612221332";
 
 /* ---------- piezas (mismo trazo que pictos.js: figura gruesa, apoyos finos, movimiento en el color de acento) ---------- */
 const prop = (d) => `<path class="prop" d="${d}"/>`;
@@ -212,7 +212,7 @@ const CSS = `
 `;
 let dlg = null, visor = null, turno = 0;
 /** El visor de la figura en 3D; en las pruebas automáticas, solo si lo piden. */
-const traerVisor = () => (navigator.webdriver && !window.__pa3d ? Promise.reject(new Error("sin visor")) : import("./visor.js?v=202612221305"));
+const traerVisor = () => (navigator.webdriver && !window.__pa3d ? Promise.reject(new Error("sin visor")) : import("./visor.js?v=202612221332"));
 const dosPosturas = (id) => (EJ[id].huellas ? postura(id, 0) : `<div class="ej-dos"><figure>${postura(id, 0)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado1" : "ej.inicio")}</figcaption></figure><figure>${postura(id, 1)}<figcaption>${t(EJ[id].ritmo === "rapido" ? "ej.lado2" : "ej.final")}</figcaption></figure></div>`);
 /** Bloque de la ilustración: la imagen y, con el botón, la figura en 3D (o el dibujo animado si el dispositivo no puede con ella). */
 function montarLamina(caja, id) {
@@ -226,7 +226,7 @@ function montarLamina(caja, id) {
     if (visor) mus.hidden = true; else dibujar(); // el visor ya dice qué músculos trabajan
   };
   foto(); bot.hidden = !src; bot.addEventListener("click", cambiar); otra.addEventListener("click", () => mover(marco.querySelector("svg.grande")));
-  import("./visor.js?v=202612221305").then((V) => { if (mio !== turno || !V.hay(id)) return; mus.textContent = V.musculos(id); mus.hidden = !mus.textContent || (en && !!visor); }).catch(() => {});
+  import("./visor.js?v=202612221332").then((V) => { if (mio !== turno || !V.hay(id)) return; mus.textContent = V.musculos(id); mus.hidden = !mus.textContent || (en && !!visor); }).catch(() => {});
 }
 function crear() {
   if (!document.getElementById("ej-css")) { const st = document.createElement("style"); st.id = "ej-css"; st.textContent = CSS; document.head.append(st); }
@@ -239,6 +239,8 @@ function crear() {
   dlg.querySelector("#ej-cerrar").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
 }
+/** 980: la explicación, frase a frase (o por sus puntos y coma), en pasos numerados; el texto es el mismo. Con una sola frase, se queda como párrafo. */
+const enPasos = (txt) => { const p = String(txt || "").split(/(?<=[.!?])\s+(?=[¿¡]?\p{Lu})|;\s+/u).filter(Boolean); return p.length > 1 ? `<ol class="ej-pasos">${p.map((x) => `<li>${x}</li>`).join("")}</ol>` : `<p>${txt}</p>`; };
 /** Abre la ficha de un ejercicio. b: bloque de la sesión (nombre, min, detalle, clave, facil, dificil, pict); presentes: mecanismos de su lista; variante elegida. */
 export function abrir(b, { presentes = [], variante = "normal" } = {}) {
   if (!dlg) crear();
@@ -248,7 +250,7 @@ export function abrir(b, { presentes = [], variante = "normal" } = {}) {
     <h2 id="ej-tit">${b.nombre}${b.min ? ` <small>${b.min}′</small>` : ""}</h2>
     ${EJ[id] ? `<div class="ej-lam"><div class="ej-marco"></div><p class="v3-m" hidden></p><div class="ej-ctrl"><button type="button" class="btn-sec sm" data-mover aria-pressed="false">${t("ej.mover")}</button><button type="button" class="btn-sec sm" data-otra hidden>${t("ej.repetir")}</button></div></div>` : ""}
     <h3>${t("ej.como")}</h3>
-    <p>${b.detalle}</p>${b.clave ? `<p class="clave">${t("ej.clave")}: ${b.clave}</p>` : ""}
+    ${enPasos(b.detalle)}${b.clave ? `<p class="clave">${t("ej.clave")}: ${b.clave}</p>` : ""}
     ${b.facil || b.dificil ? `<div class="ej-var">${b.facil ? `<div class="${variante === "facil" ? "elegida" : ""}"><b>${t("ej.facil")}</b>${b.facil}</div>` : ""}${b.dificil ? `<div class="${variante === "dificil" ? "elegida" : ""}"><b>${t("ej.dificil")}</b>${b.dificil}</div>` : ""}</div>` : ""}
     ${err.length ? `<h3>${t("ej.errores")}</h3><ul class="ej-errores">${err.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
     ${cuid.length ? `<h3>${t("ej.cuidado")}</h3><ul class="hoy-cuidados">${cuid.map((m) => `<li><span>${t("cuid." + m)}</span><button type="button" class="pq-mini" data-porque="${m}" aria-label="${t("pq.titulo")} ${t("pq.b." + m)}">${t("pq.titulo")}</button></li>`).join("")}</ul>` : ""}

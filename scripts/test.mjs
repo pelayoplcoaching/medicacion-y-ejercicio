@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const planJs = fs.readFileSync(path.join(ROOT, "app/js/plan.js"), "utf8"); // «Mi plan» vive en su módulo desde la 1.14
 const ORDEN ={ alerta: 3, precaucion: 2, info: 1 };
 const { construirIndice, evaluar, buscar, ventanaEntrenamiento, loEsencial, ALARMA, planSemana, minutosPorSemana, compararListas, constantesRelevantes, chequeoPrevio, veredictoChequeo, sesionTipo, cribadoACSM, enfermedadSugerida, nivelEvidencia, seccionFT, comprobarCaso, zonaIntensidad, impactoPorFarmaco, puntuarSPPB, evolucion, textoEvolucion } = await import(pathToFileURL(path.join(ROOT, "app/js/engine.js")).href);
 const { extraerMedicacion } = await import(pathToFileURL(path.join(ROOT, "app/js/parser.js")).href);
@@ -786,7 +787,7 @@ console.log("\n«Hoy tengo…»: sesión a la medida y píldoras de movimiento (
   const kEs = claves("es");
   check(`textos en cinco idiomas con las mismas ${kEs.size} claves`, kEs.size > 40 && ["en", "ca", "gl", "eu"].every((lg) => { const k = claves(lg); return k.size === kEs.size && [...kEs].every((x) => k.has(x)); }), ["en", "ca", "gl", "eu"].map((lg) => `${lg}:${claves(lg).size}`).join(" "));
   check("tres fuentes con DOI y su frase; las cifras citadas son las de los resúmenes de PubMed", R.FUENTES.length === 3 && R.FUENTES.every((f) => /^10\.\d{4,}\//.test(f.doi) && kEs.has("f_" + f.id)) && /11 ensayos \(414 personas/.test(src) && /un 31 %/.test(src) && /7 ensayos de un día/.test(src) && /91 %/.test(src));
-  check("módulo registrado en la aplicación (data-abre) y con dos accesos en Mi plan", /rato: \(\) => import\("\.\/rato\.js/.test(appJs) && (appJs.match(/data-abre="rato"/g) || []).length === 2 && appJs.includes('data-arg="pildoras"') && appJs.includes("[data-abre]"));
+  check("módulo registrado en la aplicación (data-abre) y con dos accesos en Mi plan", /rato: \(\) => import\("\.\/rato\.js/.test(appJs) && (planJs.match(/data-abre="rato"/g) || []).length === 2 && planJs.includes('data-arg="pildoras"') && appJs.includes("[data-abre]"));
   check("la interfaz común api() ofrece lo que usa el módulo", ["toast", "hoyISO", "esFragil", "planDeHoy", "sesionDe", "abrirSesion", "porquesDe", "vibrar", "anilloCrono", "cargarMov", "cargarBiblio"].every((k) => new RegExp(`const api = \\(\\) => \\(api\\.o \\|\\|= \\{[^}]*\\b${k}\\b`).test(appJs)) && /dibujo: \(id\)/.test(appJs) && /res: \(\) => evaluar/.test(appJs) && /cerrar: \(\) => t\(/.test(appJs));
 }
 
@@ -855,7 +856,7 @@ console.log("\n«Me duele…»: semáforo del dolor, adaptaciones por zona y cru
   const kEs = claves("es");
   check(`textos de la interfaz en cinco idiomas con las mismas ${kEs.size} claves`, kEs.size >= 55 && ["en", "ca", "gl", "eu"].every((lg) => { const k = claves(lg); return k.size === kEs.size && [...kEs].every((x) => k.has(x)); }), ["en", "ca", "gl", "eu"].map((lg) => `${lg}:${claves(lg).size}`).join(" "));
   check("etiquetas de zona y de veredicto; tres fuentes con DOI y su frase; sin marca de borrador", L.ZONAS.every((z) => kEs.has("z_" + z)) && ["verde", "amarillo", "rojo", "alarma"].every((k) => kEs.has("v_" + k) && L.CONT.veredicto[k].length > 30) && L.FUENTES.length === 3 && L.FUENTES.every((f) => /^10\.\d{4,}\//.test(f.doi) && kEs.has("f_" + f.id)) && !/dl-borrador">/.test(src));
-  check("módulo registrado y accesible desde Mi plan; quitar las adaptaciones solo retira lo que puso la herramienta", /dolor: \(\) => import\("\.\/dolor\.js/.test(appJs) && appJs.includes('data-abre="dolor"') && /if \(Object\.values\(Z\.cambia\)\.includes\(cam\[n\]\)\) delete cam\[n\]/.test(src) && /if \(vars\[n\] === "facil"\) delete vars\[n\]/.test(src));
+  check("módulo registrado y accesible desde Mi plan; quitar las adaptaciones solo retira lo que puso la herramienta", /dolor: \(\) => import\("\.\/dolor\.js/.test(appJs) && planJs.includes('data-abre="dolor"') && /if \(Object\.values\(Z\.cambia\)\.includes\(cam\[n\]\)\) delete cam\[n\]/.test(src) && /if \(vars\[n\] === "facil"\) delete vars\[n\]/.test(src));
 }
 
 console.log("\nVolver tras un parón, una enfermedad o un ingreso (segunda tanda, 8)");
@@ -891,7 +892,7 @@ console.log("\nVolver tras un parón, una enfermedad o un ingreso (segunda tanda
   check(`textos de la interfaz en cinco idiomas con las mismas ${kEs.size} claves`, kEs.size >= 55 && ["en", "ca", "gl", "eu"].every((lg) => { const k = claves(lg); return k.size === kEs.size && [...kEs].every((x) => k.has(x)); }), ["en", "ca", "gl", "eu"].map((lg) => `${lg}:${claves(lg).size}`).join(" "));
   check("etiquetas de motivos, tiempos y veredictos; textos de lo perdido para cada tiempo; sin marca de borrador", V.MOTIVOS.every((m) => kEs.has("m_" + m)) && V.TIEMPOS.every((x) => kEs.has("t_" + x) && V.CONT.perdido[x].length > 40) && ["adelante", "espera", "consulta", "medico", "indicacion"].every((k) => kEs.has("v_" + k) && V.CONT.veredicto[k].length > 30) && !/vt-borrador">/.test(src));
   check("tres fuentes con DOI y su frase; cifras de los resúmenes de PubMed (103 estudios; 32 y 15 semanas, 13-26 min; 370 personas, 2,2 puntos de SPPB)", V.FUENTES.length === 3 && V.FUENTES.every((f) => /^10\.\d{4,}\//.test(f.doi) && kEs.has("f_" + f.id)) && /103 estudios/.test(src) && /hasta 32 semanas/.test(src) && /13-26 minutos/.test(src) && /370 personas/.test(src) && /2,2 puntos más de SPPB/.test(src));
-  check("módulo registrado; en Mi plan el acceso sale tras diez días sin sesiones", /vuelta: \(\) => import\("\.\/vuelta\.js/.test(appJs) && /Date\.now\(\) - new Date\(diario\.at\(-1\)\.fecha \+ "T12:00"\) >= 10 \* 864e5/.test(appJs) && appJs.includes('data-abre="vuelta"'));
+  check("módulo registrado; en Mi plan el acceso sale tras diez días sin sesiones", /vuelta: \(\) => import\("\.\/vuelta\.js/.test(appJs) && /Date\.now\(\) - new Date\(diario\.at\(-1\)\.fecha \+ "T12:00"\) >= 10 \* 864e5/.test(planJs) && planJs.includes('data-abre="vuelta"'));
 }
 
 console.log("\nLos primeros 14 días (segunda tanda, 13)");

@@ -1,10 +1,10 @@
-import { construirIndice, buscar, evaluar, informeTexto, ORDEN_NIVEL, MOMENTOS, MOMENTO_TXT, HORA_MOMENTO, momentosPorDefecto, ventanaEntrenamiento, loEsencial, ALARMA, sintomasPosibles, SINTOMAS, sesionTipo, objetivoSemanal, rachaSemanas, progresion, planSemana, minutosPorSemana, compararListas, constantesRelevantes, chequeoPrevio, veredictoChequeo, SINTOMAS_ACSM, enfermedadSugerida, cribadoACSM, CRIBADO_TXT, nivelEvidencia, EVIDENCIA, seccionFT, comprobarCaso, zonaIntensidad, impactoPorFarmaco, puntuarSPPB, vivifrailDeSppb, evolucion, textoEvolucion, tipoProducto, unidadPorDia, unidadPorToma, normalizar } from "./engine.js?v=202612221305";
-import { APP_VERSION } from "./version.js?v=202612221305";
-import { picto } from "./pictos.js?v=202612221305";
-import { textoHistoria, prescripcion, listasVistazo, ritmoTexto, filasPlanPaciente } from "./informes.js?v=202612221305";
-import { cargarScript } from "./libs.js?v=202612221305";
-import { t, tEs, aplicarIdioma, detectarIdioma, idioma } from "./i18n.js?v=202612221305";
-import { tC, tL } from "./tr.js?v=202612221305";
+import { construirIndice, buscar, evaluar, informeTexto, ORDEN_NIVEL, MOMENTOS, MOMENTO_TXT, HORA_MOMENTO, momentosPorDefecto, ventanaEntrenamiento, loEsencial, ALARMA, sintomasPosibles, SINTOMAS, sesionTipo, objetivoSemanal, rachaSemanas, progresion, planSemana, minutosPorSemana, compararListas, constantesRelevantes, chequeoPrevio, veredictoChequeo, SINTOMAS_ACSM, enfermedadSugerida, cribadoACSM, CRIBADO_TXT, nivelEvidencia, EVIDENCIA, seccionFT, comprobarCaso, zonaIntensidad, impactoPorFarmaco, puntuarSPPB, vivifrailDeSppb, evolucion, textoEvolucion, tipoProducto, unidadPorDia, unidadPorToma, normalizar } from "./engine.js?v=202612221332";
+import { APP_VERSION } from "./version.js?v=202612221332";
+import { picto } from "./pictos.js?v=202612221332";
+import { textoHistoria, prescripcion, listasVistazo, ritmoTexto, filasPlanPaciente } from "./informes.js?v=202612221332";
+import { cargarScript } from "./libs.js?v=202612221332";
+import { t, tEs, aplicarIdioma, detectarIdioma, idioma } from "./i18n.js?v=202612221332";
+import { tC, tL } from "./tr.js?v=202612221332";
 
 // Si la hoja de estilos aún no ha llegado (los módulos se precargan en paralelo), esperar: así la primera maquetación ya es la definitiva y no hay saltos.
 await new Promise((ok) => { const l = document.querySelector('link[rel="stylesheet"]'); if (!l || l.sheet) ok(); else { l.addEventListener("load", ok, { once: true }); l.addEventListener("error", ok, { once: true }); setTimeout(ok, 4000); } });
@@ -31,13 +31,13 @@ if (navigator.webdriver) document.documentElement.classList.add("pa-quieto"); //
 const medsActivos = () => estado.meds.filter((m) => !m.pausado && !m.libre);
 const medsLibres = () => estado.meds.filter((m) => m.libre);
 /** Módulos que no hacen falta al abrir (se piden la primera vez que se usan y se precargan cuando el navegador está libre). */
-const cargarParser = () => (cargarParser.p ||= import("./parser.js?v=202612221305")); // lector de listas pegadas y PDF: solo al leer una lista
-const cargarOcr = () => (cargarOcr.p ||= import("./ocr.js?v=202612221305")); // lectura de fotos y escaneos
-const cargarSemana = () => (cargarSemana.p ||= import("./semana.js?v=202612221305"));
-const cargarPorque = () => (cargarPorque.p ||= import("./porque.js?v=202612221305"));
-const cargarMov = () => (cargarMov.p ||= import("./movimiento.js?v=202612221305"));
-const cargarAprende = () => (cargarAprende.p ||= import("./aprende.js?v=202612221305"));
-const cargarPruebas = () => (cargarPruebas.p ||= import("./pruebas.js?v=202612221305"));
+const cargarParser = () => (cargarParser.p ||= import("./parser.js?v=202612221332")); // lector de listas pegadas y PDF: solo al leer una lista
+const cargarOcr = () => (cargarOcr.p ||= import("./ocr.js?v=202612221332")); // lectura de fotos y escaneos
+const cargarSemana = () => (cargarSemana.p ||= import("./semana.js?v=202612221332"));
+const cargarPorque = () => (cargarPorque.p ||= import("./porque.js?v=202612221332"));
+const cargarMov = () => (cargarMov.p ||= import("./movimiento.js?v=202612221332"));
+const cargarAprende = () => (cargarAprende.p ||= import("./aprende.js?v=202612221332"));
+const cargarPruebas = () => (cargarPruebas.p ||= import("./pruebas.js?v=202612221332"));
 /** Pruebas de forma física (mejora grande 8): Senior Fitness Test con baremos por edad y sexo. El historial va en el estado (y con cada paciente guardado). */
 function abrirPruebas() {
   const res = datos ? evaluar(datos, medsActivos(), ctxActual()) : null, c = ctxActual(), crib = cribadoACSM(estado.cribado).clave;
@@ -45,7 +45,7 @@ function abrirPruebas() {
   cargarPruebas().then((m) => m.abrir(ctxP)).catch(() => { cargarPruebas.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-pruebas]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirPruebas(); } });
-const cargarMetas = () => (cargarMetas.p ||= import("./metas.js?v=202612221305"));
+const cargarMetas = () => (cargarMetas.p ||= import("./metas.js?v=202612221332"));
 /** Metas de la vida diaria (mejora grande 9): hasta 3, con 4 hitos cada una; el plan las señala en los ejercicios que las trabajan. */
 const METAS_IDS = ["escaleras", "suelo", "compra", "caminar", "nietos", "seguro", "vestirse", "viajar"];
 let metaRecien = null; // la meta que acaba de avanzar (su icono «salta» una vez)
@@ -66,7 +66,7 @@ document.addEventListener("click", (ev) => {
     toast(M.tx("hito_ok", { x: M.POR_ID[id].hitos[k] }), { accion: M.tx("deshacer"), onAccion: () => { estado.metas = antes; guardar(); render(); }, ms: 6000 });
   }).catch(() => { cargarMetas.p = null; });
 });
-const cargarMes = () => (cargarMes.p ||= import("./mes.js?v=202612221305"));
+const cargarMes = () => (cargarMes.p ||= import("./mes.js?v=202612221332"));
 /** Resumen del mes (mejora grande 12): comparado con el mes anterior y con imagen para la familia o el médico. */
 function abrirMes() {
   Promise.all([cargarMes(), cargarMetas(), cargarPruebas(), cargarSemana()]).then(([Mm, M, S, Se]) => {
@@ -78,7 +78,7 @@ function abrirMes() {
   }).catch(() => { cargarMes.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-mes]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirMes(); } });
-const cargarCalor = () => (cargarCalor.p ||= import("./calor.js?v=202612221305"));
+const cargarCalor = () => (cargarCalor.p ||= import("./calor.js?v=202612221332"));
 /** «Hoy hace calor» (mejora grande 10): la persona dice qué tiempo hace (nada de ubicación); se recuerda solo ese día, en este dispositivo. */
 function nivelCalorHoy() { try { const c = JSON.parse(localStorage.getItem("medex.calor") || "null"); return c?.fecha === hoyISO() && Number.isInteger(c.nivel) && c.nivel >= 0 && c.nivel <= 3 ? c.nivel : null; } catch { return null; } }
 function escribirCalor(nivel) { try { localStorage.setItem("medex.calor", JSON.stringify({ fecha: hoyISO(), nivel })); } catch {} }
@@ -102,7 +102,7 @@ document.addEventListener("click", (ev) => {
   escribirCalor(Number(b.dataset.calor)); renderHoy(); vibrar(10);
   $(`.hoy-calor [data-calor="${b.dataset.calor}"]`)?.focus({ preventScroll: true });
 });
-const cargarConstantes = () => (cargarConstantes.p ||= import("./constantes.js?v=202612221305"));
+const cargarConstantes = () => (cargarConstantes.p ||= import("./constantes.js?v=202612221332"));
 /** Mis constantes (mejora grande 13): gráficas de lo anotado en el diario con las franjas de su situación y valores para comentar. */
 function abrirConstantes() {
   const res = datos ? evaluar(datos, medsActivos(), ctxActual()) : null, sen = new Set(res ? res.items.flatMap((it) => [...it.senales]) : []);
@@ -111,7 +111,7 @@ function abrirConstantes() {
     .catch(() => { cargarConstantes.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-constantes]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirConstantes(); } });
-const cargarPastillero = () => (cargarPastillero.p ||= import("./pastillero.js?v=202612221305"));
+const cargarPastillero = () => (cargarPastillero.p ||= import("./pastillero.js?v=202612221332"));
 const ICONO_TIPO = { aerobico: "aerobico", fuerza: "fuerza", fuerza_eq: "fuerza", equilibrio: "equilibrio", descanso: "paseo", paseo: "paseo" };
 /** Mi pastillero (mejora grande 14): las tomas por momentos del día con la ventana de entrenamiento y la hoja de la semana para imprimir. */
 function abrirPastillero() {
@@ -125,11 +125,11 @@ function abrirPastillero() {
     .catch(() => { cargarPastillero.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-pastillero]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirPastillero(); } });
-const cargarDosis = () => (cargarDosis.p ||= import("./dosis.js?v=202612221305"));
+const cargarDosis = () => (cargarDosis.p ||= import("./dosis.js?v=202612221332"));
 /** «¿Cuánto movimiento hace falta?» (mejora grande 4): curvas de dosis y respuesta con su punto del diario. */
 function abrirDosis() { cargarDosis().then((D) => D.abrir({ diario: leerDiario(), edad: estado.edad })).catch(() => { cargarDosis.p = null; toast(t("pq.error"), { ms: 4000 }); }); }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-dosis]"); if (b) { ev.preventDefault(); $("#menu-mas").open = false; abrirDosis(); } });
-const cargarSimula = () => (cargarSimula.p ||= import("./simula.js?v=202612221305"));
+const cargarSimula = () => (cargarSimula.p ||= import("./simula.js?v=202612221332"));
 /** «¿Qué cambia si…?» (mejora grande 16): el escenario se calcula en simula.js con el motor que se le pasa; la lista real no se toca. */
 function abrirSimula(quitar = []) {
   const meds = datos ? medsActivos().map((m) => { const ref = indice.porId.get(m.pid); return ref ? { pid: m.pid, nombre: ref.principio.nombre, clase: ref.clase.id, ic: iconoGrupo(ref.clase) } : null; }).filter(Boolean) : [];
@@ -160,12 +160,12 @@ document.addEventListener("aprende", () => { const n = $(".aprende-tile .apr-n")
 /** Biblioteca de ejercicios (segunda tanda, 4): 45 ejercicios con dibujo y «Cambiar» uno del plan por otro del mismo tipo (js/biblioteca.js).
     Lo cambiado va en localStorage («medex.cambios»); se aplica en cuanto la biblioteca ha cargado (al arrancar, solo si hay cambios). */
 let BIB = null, MOVM = null;
-const cargarBiblio = () => (cargarBiblio.p ||= Promise.all([import("./biblioteca.js?v=202612221305"), cargarMov()]).then(([B, M]) => { BIB = B; MOVM = M; return B; }));
+const cargarBiblio = () => (cargarBiblio.p ||= Promise.all([import("./biblioteca.js?v=202612221332"), cargarMov()]).then(([B, M]) => { BIB = B; MOVM = M; return B; }));
 const hayCambios = () => { try { return (localStorage.getItem("medex.cambios") || "").length > 2; } catch { return false; } };
 /** Programa de 12 semanas (segunda tanda, 3; js/programa.js): fija los minutos de paseo y las series de la semana, y avanza solo con el diario.
     El estado va en localStorage («medex.programa»); el módulo se carga al arrancar solo si hay un programa en marcha. */
 let PRG = null;
-const cargarPrograma = () => (cargarPrograma.p ||= import("./programa.js?v=202612221305").then((m) => { PRG = m; return m; }));
+const cargarPrograma = () => (cargarPrograma.p ||= import("./programa.js?v=202612221332").then((m) => { PRG = m; return m; }));
 const hayPrograma = () => { try { return !!localStorage.getItem("medex.programa"); } catch { return false; } };
 const diasConSesion = () => Object.values(planActual()).filter((x) => x && x !== "descanso");
 /** Semana del programa en vigor (o null). Una vez al día pone el programa al día con el diario y avisa de lo decidido. */
@@ -191,41 +191,41 @@ document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-
 /** Módulos bajo demanda de la segunda tanda (desde la mejora 5): se abren con data-abre="nombre" (y data-arg opcional) y reciben todos
     la misma interfaz de la aplicación, api(). Así cada módulo nuevo solo añade aquí su línea de import y app.js no crece. */
 const MODULOS = {
-  rato: () => import("./rato.js?v=202612221305"), // 5 · «Hoy tengo…»: sesión de 5 a 30 minutos y píldoras de movimiento
-  paseo: () => import("./paseo.js?v=202612221305"), // 6 · paseo guiado con metrónomo, voz, prueba del habla y programa de 8 semanas
-  dolor: () => import("./dolor.js?v=202612221305"), // 7 · «Me duele…»: semáforo del dolor y plan adaptado por zona
-  vuelta: () => import("./vuelta.js?v=202612221305"), // 8 · volver tras un parón, una enfermedad o un ingreso
-  primeros: () => import("./primeros.js?v=202612221305"), // 13 · los primeros 14 días: un paso pequeño cada día
-  cuerpo: () => import("./cuerpo.js?v=202612221305"), // 9 · su medicación en el cuerpo: figura con once zonas
-  preguntas: () => import("./preguntas.js?v=202612221305"), // 11 · mis preguntas para la consulta
-  mitos: () => import("./mitos.js?v=202612221305"), // 12 · mitos sobre medicación y ejercicio
-  cien: () => import("./cien.js?v=202612221305"), // 10 · «De cada 100 personas…»: cajas de datos en números absolutos
-  numeros: () => import("./numeros.js?v=202612221305"), // 17 · números antes de entrenar: adelante, suave u hoy no
-  enfermedad: () => import("./enfermedad.js?v=202612221305"), // 18 · plan para los días de enfermedad (se pacta con el médico)
-  frid: () => import("./frid.js?v=202612221305"), // 14 · panel de caídas y carga anticolinérgica (modo profesional)
-  escalas: () => import("./escalas.js?v=202612221305"), // 15 · escalas rápidas: FRAIL, SARC-F, tres preguntas de caídas y constante vital de actividad
-  receta: () => import("./receta.js?v=202612221305"), // 16 · receta de ejercicio por enfermedad: tabla FITT y lo específico de cada situación
+  rato: () => import("./rato.js?v=202612221332"), // 5 · «Hoy tengo…»: sesión de 5 a 30 minutos y píldoras de movimiento
+  paseo: () => import("./paseo.js?v=202612221332"), // 6 · paseo guiado con metrónomo, voz, prueba del habla y programa de 8 semanas
+  dolor: () => import("./dolor.js?v=202612221332"), // 7 · «Me duele…»: semáforo del dolor y plan adaptado por zona
+  vuelta: () => import("./vuelta.js?v=202612221332"), // 8 · volver tras un parón, una enfermedad o un ingreso
+  primeros: () => import("./primeros.js?v=202612221332"), // 13 · los primeros 14 días: un paso pequeño cada día
+  cuerpo: () => import("./cuerpo.js?v=202612221332"), // 9 · su medicación en el cuerpo: figura con once zonas
+  preguntas: () => import("./preguntas.js?v=202612221332"), // 11 · mis preguntas para la consulta
+  mitos: () => import("./mitos.js?v=202612221332"), // 12 · mitos sobre medicación y ejercicio
+  cien: () => import("./cien.js?v=202612221332"), // 10 · «De cada 100 personas…»: cajas de datos en números absolutos
+  numeros: () => import("./numeros.js?v=202612221332"), // 17 · números antes de entrenar: adelante, suave u hoy no
+  enfermedad: () => import("./enfermedad.js?v=202612221332"), // 18 · plan para los días de enfermedad (se pacta con el médico)
+  frid: () => import("./frid.js?v=202612221332"), // 14 · panel de caídas y carga anticolinérgica (modo profesional)
+  escalas: () => import("./escalas.js?v=202612221332"), // 15 · escalas rápidas: FRAIL, SARC-F, tres preguntas de caídas y constante vital de actividad
+  receta: () => import("./receta.js?v=202612221332"), // 16 · receta de ejercicio por enfermedad: tabla FITT y lo específico de cada situación
   // tercera tanda (v1.4)
-  pregunta: () => import("./pregunta.js?v=202612221305"), // pregunte a su plan: busca en los textos revisados, no redacta
-  sensores: () => import("./sensores.js?v=202612221305"), // equilibrio y velocidad al andar con el acelerómetro
-  camara: () => import("./camara.js?v=202612221305"), // contar levantadas de la silla y flexiones de codo con la cámara, en el dispositivo
-  pulso: () => import("./pulso.js?v=202612221305"), // banda de pulso, tensiómetro y glucómetro por Bluetooth
-  movil: () => import("./movil.js?v=202612221305"), // en su móvil: instalar, recordatorios, copia automática, sonidos y espacio
-  pasar: () => import("./pasar.js?v=202612221305"), // pasar todo a otro móvil con códigos QR que van cambiando
-  recibir: () => import("./recibir.js?v=202612221305"), // lo que llega con «Compartir» desde otra app (lo deja sw.js)
-  cuidador: () => import("./cuidador.js?v=202612221305"), // ayudo a otra persona: qué toca hoy, qué vigilar y resumen para la familia
-  facil: () => import("./facil.js?v=202612221305"), // en pocas palabras: tres frases de lectura fácil por medicamento
-  anio: () => import("./anio.js?v=202612221305"), // su año en movimiento: el diario de doce meses en seis pantallas
-  aspecto: () => import("./aspecto.js?v=202612221305"), // color principal y modo noche según la hora
-  nevera: () => import("./nevera.js?v=202612221305"), // la semana en una hoja para la nevera
-  panel: () => import("./panel.js?v=202612221305"), // panel de la consulta: a quién revisar primero
-  visitas: () => import("./visitas.js?v=202612221305"), // comparar dos visitas del mismo paciente
-  derivacion: () => import("./derivacion.js?v=202612221305"), // hoja de derivación al fisioterapeuta o al entrenador, con QR
-  docente: () => import("./docente.js?v=202612221305"), // casos para enseñar, con los de validación
-  patrones: () => import("./patrones.js?v=202612221305"), // lo que dice su diario: coincidencias en lo anotado
-  salud: () => import("./salud.js?v=202612221305"), // traer sesiones de Salud (iPhone), TCX y GPX
-  traducir: () => import("./traducir.js?v=202612221305"), // lo esencial en otro idioma, con el traductor del navegador
-  cuaderno: () => import("./cuaderno.js?v=202612221305"), // cuaderno para imprimir: portada, semana, ejercicios con fotos en 3D y registro
+  pregunta: () => import("./pregunta.js?v=202612221332"), // pregunte a su plan: busca en los textos revisados, no redacta
+  sensores: () => import("./sensores.js?v=202612221332"), // equilibrio y velocidad al andar con el acelerómetro
+  camara: () => import("./camara.js?v=202612221332"), // contar levantadas de la silla y flexiones de codo con la cámara, en el dispositivo
+  pulso: () => import("./pulso.js?v=202612221332"), // banda de pulso, tensiómetro y glucómetro por Bluetooth
+  movil: () => import("./movil.js?v=202612221332"), // en su móvil: instalar, recordatorios, copia automática, sonidos y espacio
+  pasar: () => import("./pasar.js?v=202612221332"), // pasar todo a otro móvil con códigos QR que van cambiando
+  recibir: () => import("./recibir.js?v=202612221332"), // lo que llega con «Compartir» desde otra app (lo deja sw.js)
+  cuidador: () => import("./cuidador.js?v=202612221332"), // ayudo a otra persona: qué toca hoy, qué vigilar y resumen para la familia
+  facil: () => import("./facil.js?v=202612221332"), // en pocas palabras: tres frases de lectura fácil por medicamento
+  anio: () => import("./anio.js?v=202612221332"), // su año en movimiento: el diario de doce meses en seis pantallas
+  aspecto: () => import("./aspecto.js?v=202612221332"), // color principal y modo noche según la hora
+  nevera: () => import("./nevera.js?v=202612221332"), // la semana en una hoja para la nevera
+  panel: () => import("./panel.js?v=202612221332"), // panel de la consulta: a quién revisar primero
+  visitas: () => import("./visitas.js?v=202612221332"), // comparar dos visitas del mismo paciente
+  derivacion: () => import("./derivacion.js?v=202612221332"), // hoja de derivación al fisioterapeuta o al entrenador, con QR
+  docente: () => import("./docente.js?v=202612221332"), // casos para enseñar, con los de validación
+  patrones: () => import("./patrones.js?v=202612221332"), // lo que dice su diario: coincidencias en lo anotado
+  salud: () => import("./salud.js?v=202612221332"), // traer sesiones de Salud (iPhone), TCX y GPX
+  traducir: () => import("./traducir.js?v=202612221332"), // lo esencial en otro idioma, con el traductor del navegador
+  cuaderno: () => import("./cuaderno.js?v=202612221332"), // cuaderno para imprimir: portada, semana, ejercicios con fotos en 3D y registro
 };
 /** Aviso de instalación de Chrome y Edge: se guarda para «En su móvil». */
 let avisoInst = null; addEventListener("beforeinstallprompt", (e) => { avisoInst = e; });
@@ -237,11 +237,13 @@ function bandaCuidador() {
 }
 /** Banda de «Los primeros 14 días» en el panel de hoy: mientras dura el arranque (hasta 4 semanas) o, si aún no hay sesiones, como invitación. */
 function bandaPrimeros(diario) { return bandaCuidador() + bandaArranque(diario); }
+/** Anillo pequeño con su cifra dentro; p, de 0 a 1 (931, 938, 940). */
+const mini = (p, txt = "", clase = "") => `<span class="mini-an ${clase}" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/>${p > 0 ? `<circle class="val" cx="22" cy="22" r="19" pathLength="100" style="--a:${Math.round(Math.min(1, p) * 100)}"/>` : ""}</svg><b>${txt}</b></span>`;
 function bandaArranque(diario) {
   let o = null; try { o = JSON.parse(localStorage.getItem("medex.primeros") || "null"); } catch {}
   const d = o?.inicio ? Math.floor((new Date(hoyISO() + "T12:00") - new Date(o.inicio + "T12:00")) / 864e5) + 1 : 0;
   if (o?.fin || d > 28 || (!d && diario.length > 2)) return "";
-  return `<div class="aprende-tile prg-tile" id="pri-banda"><span class="apr-ic-t" aria-hidden="true">14</span><span><b>${t("pri.titulo")}</b><small>${d ? t("pri.dia", { n: Math.min(14, Math.max(1, d)) }) : t("pri.invita")}</small></span><button type="button" class="btn-sec sm" data-abre="primeros" aria-label="${t(d ? "sft.abrir" : "prg.empezar")}: ${t("pri.titulo")}">${t(d ? "sft.abrir" : "prg.empezar")}</button></div>`;
+  return `<div class="aprende-tile prg-tile" id="pri-banda">${mini(d / 14, d ? Math.min(14, d) : 14, d ? "" : "puntos")}<span><b>${t("pri.titulo")}</b><small>${d ? t("pri.dia", { n: Math.min(14, Math.max(1, d)) }) : t("pri.invita")}</small></span><button type="button" class="btn-sec sm" data-abre="primeros" aria-label="${t(d ? "sft.abrir" : "prg.empezar")}: ${t("pri.titulo")}">${t(d ? "sft.abrir" : "prg.empezar")}</button></div>`;
 }
 const api = () => (api.o ||= { toast, icono, render, guardar, hoyISO, lunesDe, leerDiario, escribirDiario, registrarSesion, celebrar, esFragil, ctxActual, medsActivos, planActual, planDeHoy, franjaHoy, nivelCalorHoy, sesionDe, abrirSesion, abrirEjercicio, abrirBiblioteca, abrirPrograma, porquesDe, cribadoActual, glosar, leerVariantes, descargarTexto, vibrar, anilloCrono, desplazar, leerNum, ponerNum, cargarVoz, cargarMov, cargarBiblio, cargarPrograma, MOV, abrir: abrirModulo,
   leerAviso, escribirAviso, pedirPermisoAviso, programarAviso, textoAviso, oc: () => apiOc(), instalador: () => avisoInst,
@@ -305,7 +307,7 @@ function abrirPorque(id) {
 }
 document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-porque]"); if (b) { ev.preventDefault(); abrirPorque(b.dataset.porque); } });
 /** Centro de herramientas (segunda tanda, 2): todo en una pantalla, con buscador, favoritas y «Para usted hoy» (js/centro.js). */
-const cargarCentro = () => (cargarCentro.p ||= import("./centro.js?v=202612221305"));
+const cargarCentro = () => (cargarCentro.p ||= import("./centro.js?v=202612221332"));
 // Marco común de las ventanas de las herramientas (icono y color de su grupo en la cabecera): lo pone centro.js al abrirse cada una.
 new MutationObserver((ms) => { for (const m of ms) { const d = m.target; if (d.nodeName === "DIALOG" && d.open && d.id && d.dataset.marco !== "0" && d.classList.contains("ficha")) cargarCentro().then((C) => C.decorar?.(d)).catch(() => {}); } }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
 function abrirCentro(foco = false) {
@@ -556,13 +558,14 @@ async function cargar() {
   const [kb, ddiCurado] = await Promise.all([cargarJson("kb.json"), cargarJson("ddi_curated.json")]);
   if (!kb) { $("#kb-version").textContent = t("kb.error"); $("#kb-version").classList.add("error"); return; }
   // con la interfaz en inglés, el contenido clínico también (traducción sin revisar; si falla, se queda en español)
-  let en = null; if (idioma() === "en") try { en = await (await import("./contenido.js?v=202612221305")).aplicar(kb, ddiCurado); repintarSintomasCribado(); } catch {}
+  let en = null; if (idioma() === "en") try { en = await (await import("./contenido.js?v=202612221332")).aplicar(kb, ddiCurado); repintarSintomasCribado(); } catch {}
   datos = { kb, ddiCurado: ddiCurado || { interacciones: [] }, ddi: { pares: [] }, fichas: {}, en };
   indice = construirIndice(kb, []);
   datos.indice = indice;
   // Fase 2, en segundo plano y cuando el hilo principal esté libre: nomenclátor (1 MB), DDInter y fichas; se reconstruye el índice sin interrumpir
   const enIdle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 800));
-  enIdle(() => import("./capa.js?v=202612221305").then((C) => C.iniciar({ MOV, toast, t, irTab: (x) => { estado.tab = x; render(); }, tab: () => estado.tab, textoCompartir, icono, compartir: () => $("#btn-whatsapp") }), () => {})); // mejoras 881-1030: gestos y todo lo que no hace falta para pintar
+  enIdle(() => cargarPlan().catch(() => { cargarPlan.p = null; }));
+  enIdle(() => import("./capa.js?v=202612221332").then((C) => C.iniciar({ MOV, toast, t, irTab: (x) => { estado.tab = x; render(); }, tab: () => estado.tab, textoCompartir, icono, compartir: () => $("#btn-whatsapp") }), () => {})); // mejoras 881-1030: gestos y todo lo que no hace falta para pintar
   new Promise((ok) => enIdle(ok)).then(() => Promise.all([cargarJson("marcas.json"), cargarJson("ddi.json"), cargarJson("fichas.json")])).then(([marcas, ddi, fichas]) => {
     if (ddi) datos.ddi = ddi;
     if (fichas) datos.fichas = fichas;
@@ -1112,7 +1115,7 @@ const normalizarTxt = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]
 /* ---------- Resúmenes en PDF ---------- */
 // El maquetador de PDF (60 KB) se descarga solo la primera vez que se pide un documento.
 let modPdf = null;
-const cargarPdf = () => (modPdf ??= import("./pdf.js?v=202612221305").catch((e) => { modPdf = null; throw e; }));
+const cargarPdf = () => (modPdf ??= import("./pdf.js?v=202612221332").catch((e) => { modPdf = null; throw e; }));
 async function descargarPdf(tipo) {
   const btn = { medico: $("#btn-pdf-medico"), paciente: $("#btn-pdf-paciente"), entrenador: $("#btn-pdf-entrenador"), tarjeta: $("#btn-pdf-tarjeta") }[tipo];
   btn.disabled = true; btn.setAttribute("aria-busy", "true"); toast(t("pdf.generando"), { ms: 20000 });
@@ -1217,7 +1220,7 @@ function pintarConexion() {
 window.addEventListener("offline", pintarConexion);
 window.addEventListener("online", () => { pintarConexion(); toast(t("conexion.on"), { ms: 3000 }); });
 pintarConexion();
-$("#esencial").addEventListener("click", (ev) => { if (ev.target.closest("#btn-escuchar")) escuchar(); if (ev.target.closest("[data-historia]")) import("./historia.js?v=202612221305").then((H) => H.abrir({ cerrar: t("ficha.cerrar") }), () => toast(t("pq.error"), { ms: 4000 })); }); // 915
+$("#esencial").addEventListener("click", (ev) => { if (ev.target.closest("#btn-escuchar")) escuchar(); if (ev.target.closest("[data-historia]")) import("./historia.js?v=202612221332").then((H) => H.abrir({ cerrar: t("ficha.cerrar") }), () => toast(t("pq.error"), { ms: 4000 })); }); // 915
 for (const b of $$("#btn-como, [data-como]")) b.addEventListener("click", () => { document.documentElement.classList.remove("retorno"); colocarHoy(); iniciarTour(); });
 // barra inferior (móvil): lleva al informe o, estando en él, de vuelta a la medicación
 let enInforme = false;
@@ -1307,7 +1310,7 @@ $("#btn-tema").addEventListener("click", (ev) => {
   vt.finished.finally(() => raiz.classList.remove("vt-tema"));
 });
 try { aplicarTema(localStorage.getItem("medex.tema") || "auto"); } catch { aplicarTema("auto"); }
-try { if (localStorage.getItem("medex.acento") || localStorage.getItem("medex.temahora")) import("./aspecto.js?v=202612221305").then((m) => m.aplica(), () => {}); } catch {}
+try { if (localStorage.getItem("medex.acento") || localStorage.getItem("medex.temahora")) import("./aspecto.js?v=202612221332").then((m) => m.aplica(), () => {}); } catch {}
 
 $("#btn-historia").addEventListener("click", async () => {
   const ctx = { ...ctxActual(), ventana: ventanaEntrenamiento(indice, medsActivos(), estado.horas), diario: leerDiario(), prescriptor: prescriptorActual(), prescrito: estado.prescrito, appVersion: APP_VERSION, libres: medsLibres().map((m) => m.nombre + (m.dosis != null ? ` ${m.dosis} mg` : "")) };
@@ -1505,6 +1508,20 @@ $("#btn-sencillo")?.addEventListener("click", () => { $("#menu-mas").open = fals
 
 let diarioAbierto = false;
 /** Palabras bajo la barra de esfuerzo (mejora 209): el número solo no dice nada a quien no conoce la escala. */
+/** Esfuerzo percibido en diez peldaños (949). El deslizador sigue debajo, para el teclado y los lectores de pantalla; los peldaños lo mueven. */
+const campoRpe = (attrs) => `<div class="rpe-campo"><label><span>${t("hoy.rpe")}</span> <input type="range" ${attrs} min="1" max="10" value="5" aria-valuetext="5"><output>5</output></label><span class="rpe10" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<i data-rpe="${n}" class="${n === 5 ? "si" : ""}">${n}</i>`).join("")}</span>${escalaRpe()}</div>`;
+document.addEventListener("click", (ev) => { const i = ev.target.closest?.("[data-rpe]"); if (!i) return; const r = i.closest(".rpe-campo").querySelector("input"); r.value = i.dataset.rpe; r.dispatchEvent(new Event("input", { bubbles: true })); vibrar(8); });
+document.addEventListener("input", (ev) => { const c = ev.target.closest?.(".rpe-campo"); if (!c || ev.target.type !== "range") return; const v = ev.target.value; c.querySelector("output").textContent = v; ev.target.setAttribute("aria-valuetext", v); c.querySelectorAll("[data-rpe]").forEach((x) => x.classList.toggle("si", x.dataset.rpe === v)); });
+/** Molestias como rejilla de dibujos (955): los mismos que ya tiene cada síntoma. */
+const rejillaSintomas = () => `<fieldset class="sint-rej"><legend>${t("hoy.sintomas")}</legend><div>${SINTOMAS.filter((x, i) => i < 7 || x.soloDiario).map((x) => `<label><input type="checkbox" name="sint" value="${x.id}"><img src="assets/img/sintoma-${x.id}.webp" alt="" width="104" height="104" loading="lazy" decoding="async"><span>${x.nombre}</span></label>`).join("")}</div></fieldset>`;
+/** Tras apuntar una sesión con molestias: el aviso de siempre y a la tarjeta que dice qué puede explicarlas. */
+function trasSintomas(sint) {
+  if (sint.includes("dolor_pecho")) toast(SINTOMAS.find((y) => y.id === "dolor_pecho").consejo, { ms: 15000 }); // validación externa, 23/11/2026: el dolor de pecho se puede apuntar y lleva su aviso
+  else toast(t("hoy.guardado_sintomas"), { ms: 6000 });
+  sintomaAbierto = sint.find((x) => x !== "dolor_pecho") || null; render();
+  if (sint.includes("dolor_pecho")) { const d = $("#alarma-card"); if (d) d.open = true; d?.scrollIntoView({ block: "center" }); } // «Pare y consulte si nota…», antes que nada
+  else $("#sintomas-card")?.scrollIntoView({ block: "center" });
+}
 const escalaRpe = () => `<span class="rpe-escala" aria-hidden="true"><span>${t("rpe.suave")}</span><span>${t("rpe.moderado")}</span><span>${t("rpe.duro")}</span></span>`;
 /** Mejora 883: en el móvil y a partir de la segunda visita, lo primero de la página es «Hoy» (con el veredicto en una línea que lleva al informe). */
 let veredictoHoy = null;
@@ -1537,9 +1554,8 @@ function renderHoy() {
     <p class="hoy-sencillo"><button type="button" class="btn-sec sm" id="btn-sencillo-hoy">${icono("ojo")} ${t("hoy.sencillo")}</button></p>
     ${diarioAbierto ? `<form class="registro" id="form-registro">
       <div class="chips">${TIPOS_SESION.map((x) => `<label class="chip chip-btn"><input type="radio" name="tipo" value="${x}"${x === (plan.tipo === "descanso" ? "paseo" : plan.tipo) ? " checked" : ""}> ${t("sesion." + x)}</label>`).join("")}</div>
-      <div class="fila"><label>${t("hoy.minutos")} <input type="number" name="min" min="1" max="300" value="30" inputmode="numeric"></label><label class="rpe-campo">${t("hoy.rpe")} <input type="range" name="rpe" min="1" max="10" value="5"><output>5</output>${escalaRpe()}</label></div>
-      <small>${t("hoy.sintomas")}</small>
-      <div class="chips">${SINTOMAS.filter((x, i) => i < 7 || x.soloDiario).map((x) => `<label class="chip chip-btn"><input type="checkbox" name="sint" value="${x.id}"> ${x.nombre}</label>`).join("")}</div>
+      <div class="fila"><label>${t("hoy.minutos")} <input type="number" name="min" min="1" max="300" value="30" inputmode="numeric"></label></div>${campoRpe('name="rpe"')}
+      ${rejillaSintomas()}
       ${camposConstantes()}
       <div class="acciones" style="margin:8px 0 0"><button type="submit" class="btn sm">${t("perf.guardar")}</button></div>
     </form>` : ""}
@@ -1548,16 +1564,13 @@ function renderHoy() {
   $("#btn-sencillo-hoy")?.addEventListener("click", () => ponerSencillo(true));
   $("#btn-ver-plan").addEventListener("click", () => { estado.tab = "plan"; render(); $(".tabs")?.scrollIntoView({ block: "start" }); });
   $("#btn-empezar-hoy")?.addEventListener("click", () => abrirSesion(plan.tipo));
-  box.querySelector("input[name=rpe]")?.addEventListener("input", (ev) => { ev.target.nextElementSibling.textContent = ev.target.value; });
   box.querySelector("#form-registro")?.addEventListener("submit", (ev) => {
     ev.preventDefault();
     const f = new FormData(ev.target);
     const sint = f.getAll("sint");
     const d = leerDiario(); d.push({ id: Date.now().toString(36), fecha: hoyISO(), tipo: f.get("tipo") || "aerobico", min: parseInt(f.get("min"), 10) || 0, rpe: parseInt(f.get("rpe"), 10) || 5, sintomas: sint, const: leerConstantes(f) });
-    if (sint.includes("dolor_pecho")) toast(SINTOMAS.find((y) => y.id === "dolor_pecho").consejo); // validación externa, 23/11/2026: el dolor de pecho se puede apuntar y lleva su aviso
     escribirDiario(d); diarioAbierto = false; renderHoy();
-    toast(sint.length ? t("hoy.guardado_sintomas") : t("hoy.guardado"), { ms: 6000 });
-    if (sint.length) { sintomaAbierto = sint[0]; render(); $("#sintomas-card")?.scrollIntoView({ block: "center" }); }
+    if (sint.length) trasSintomas(sint); else toast(t("hoy.guardado"), { ms: 6000 });
   });
   box.querySelectorAll(".diario-lista .quitar").forEach((b) => b.addEventListener("click", () => { escribirDiario(leerDiario().filter((x) => x.id !== b.dataset.id)); renderHoy(); }));
 }
@@ -1633,7 +1646,7 @@ $("#btn-ver-enlace")?.addEventListener("click", async () => {
 });
 
 /* ---------- v1.0: estadísticas y exportación de la consulta (pacientes guardados en este dispositivo); el cálculo va en consulta.js, bajo demanda ---------- */
-const cargarConsulta = () => (cargarConsulta.p ||= import("./consulta.js?v=202612221305"));
+const cargarConsulta = () => (cargarConsulta.p ||= import("./consulta.js?v=202612221332"));
 function abrirEstadisticas() {
   const evaluarE = (e) => ({ ctx: ctxDe({ ...estado, ...e, condiciones: e.condiciones || [], pac: e.pac || {}, pro: e.pro || {} }), res: evaluarEstado(e), crib: cribadoACSM(sanearCribado(e.cribado)) });
   cargarConsulta().then((C) => C.abrir({ perfiles: leerPerfiles(), evaluar: evaluarE, sit: (c) => ETIQUETAS_CTX[c] || t("sit." + c), senales: datos.kb.senales, crib: (k) => t("crib.chip." + k), version: APP_VERSION, kbVersion: datos.kb.version, descargar: descargarTexto, toast, hoy: hoyISO() }))
@@ -1692,7 +1705,7 @@ function pintarAvisoKb() {
 }
 $("#kbcambios-cerrar")?.addEventListener("click", () => $("#kbcambios").close());
 
-const cargarBeneficios = () => (cargarBeneficios.p ||= import("./beneficios.js?v=202612221305"));
+const cargarBeneficios = () => (cargarBeneficios.p ||= import("./beneficios.js?v=202612221332"));
 /** «Lo que el ejercicio hace por usted» (mejora grande 3): cifras de revisiones para lo marcado; el contenido va en beneficios.js. */
 function seccionBeneficios() {
   const ctx = ctxActual(), sec = seccion(t("ben.titulo"), { clave: "beneficios", resumen: "…" }), cuerpo = sec.querySelector(".cuerpo-sec");
@@ -1700,7 +1713,7 @@ function seccionBeneficios() {
     .catch(() => { cargarBeneficios.p = null; sec.remove(); });
   return sec;
 }
-const cargarHabitos = () => (cargarHabitos.p ||= import("./habitos.js?v=202612221305"));
+const cargarHabitos = () => (cargarHabitos.p ||= import("./habitos.js?v=202612221332"));
 function irHabitos() { const d = $("#bloque-habitos"); if (!d) return; d.open = true; desplazar(d); setTimeout(() => d.querySelector("input:checked, input")?.focus({ preventScroll: true }), 400); }
 /** «Alcohol, tabaco y café con su medicación» (mejora grande 5): abierta si alguna respuesta tiene algo que cruzar. */
 function seccionHabitos(res) {
@@ -1712,7 +1725,7 @@ function seccionHabitos(res) {
   }).catch(() => { cargarHabitos.p = null; sec.remove(); });
   return sec;
 }
-const cargarConversa = () => (cargarConversa.p ||= import("./conversa.js?v=202612221305"));
+const cargarConversa = () => (cargarConversa.p ||= import("./conversa.js?v=202612221332"));
 /** «Guía de conversación» (mejora grande 15, modo profesional): reúne lo que la guía adapta y la abre. */
 async function abrirConversa() {
   const ctx = ctxActual(), res = evaluar(datos, medsActivos(), ctx), M = estado.metas?.ids?.length ? await cargarMetas() : null;
@@ -2077,24 +2090,7 @@ function tarjetaFarmaco(g, amb, abierta) {
 }
 
 /* ---------- pestaña «Mi plan»: semana, objetivo, sesión de hoy, progresión ---------- */
-let diaPlan = null; // día seleccionado en la tira semanal (ISO)
 function lunesDe(d = new Date()) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
-function anillo(pct, texto, sub) {
-  const r = 34, c = 2 * Math.PI * r, p = Math.min(1, Math.max(0, pct));
-  return `<svg class="anillo" viewBox="0 0 90 90" role="img" aria-label="${texto} ${sub}"><circle cx="45" cy="45" r="${r}" class="fondo"/><circle cx="45" cy="45" r="${r}" class="valor" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 45 45)"/><text x="45" y="43" text-anchor="middle" class="num">${texto}</text><text x="45" y="58" text-anchor="middle" class="sub">${sub}</text></svg>`;
-}
-/** Tendencia de las últimas 8 semanas (barras) y comparación con la semana anterior. */
-function tendenciaSemanas(diario, objMin) {
-  const sem = minutosPorSemana(diario, 8);
-  if (!sem.some((x) => x.min)) return "";
-  const max = Math.max(objMin, ...sem.map((x) => x.min));
-  const act = sem[sem.length - 1].min, ant = sem[sem.length - 2]?.min || 0;
-  const dif = act - ant;
-  const txt = !ant && act ? t("tend.primera") : dif > 0 ? t("tend.mas", { n: dif }) : dif < 0 ? t("tend.menos", { n: -dif }) : t("tend.igual");
-  const yObj = 30 - Math.round((objMin / max) * 26);
-  return `<div class="tend-cab"><small>${t("tend.titulo")}</small><span class="${dif > 0 ? "t-ok" : dif < 0 ? "t-menos" : ""}">${txt}</span></div>
-    <svg class="tend" viewBox="0 0 168 36" role="img" aria-label="${t("tend.titulo")}: ${sem.map((x) => x.min).join(", ")} min">${sem.map((x, i) => { const h = Math.round((x.min / max) * 26); return `<rect x="${i * 21 + 3}" y="${30 - h}" width="15" height="${Math.max(h, 2)}" rx="3" class="${x.min >= objMin ? "obj" : x.min ? "con" : "sin"}"${i === sem.length - 1 ? ' opacity=".55"' : ""}><title>${x.desde}: ${x.min} min</title></rect>`; }).join("")}<line x1="2" x2="166" y1="${yObj}" y2="${yObj}" class="linea-obj"/></svg>`;
-}
 /** Variante elegida de cada ejercicio (más fácil / normal / más difícil), por nombre, en este dispositivo. */
 function leerVariantes() { try { return JSON.parse(localStorage.getItem("medex.variantes") || "{}"); } catch { return {}; } }
 function bloqueHtml(b, i, { grande = false } = {}) {
@@ -2120,128 +2116,31 @@ function activarVariantes(raiz) {
     else render();
   }));
 }
+/** «Mi plan» vive en js/plan.js (v1.14.0): se pide con el navegador libre y, si se abre antes, enseña su silueta un momento. */
+let PLN = null;
+const cargarPlan = () => (cargarPlan.p ||= import("./plan.js?v=202612221332").then((m) => (PLN = m)));
+const apiPlan = () => ({ leerDiario, esFragil, objetivoPrograma, hoyISO, planActual, sesionDe, res: evaluar(datos, medsActivos(), ctxActual()), ctx: ctxActual(), franjaHoy, estado, leerAviso, icono, bloqueHtml, glosar, leccionesHechas, tileSft, cargarSemana, cargarMetas, cargarPruebas, ctxMetas, metaRecien: () => { const m = metaRecien; metaRecien = null; return m; }, centrarEnFila, bordesDesplazables, conTransicion, render, guardar, toast, pedirPermisoAviso, escribirAviso, programarAviso, exportarDiarioCsv, activarVariantes, abrirSesion, imprimirSesion, registrarSesion, celebrar, imgHoy, mini, prg: PRG, hayPrograma: hayPrograma(), MOV });
 function renderPlan(cont) {
-  const diario = leerDiario();
-  const fragil = esFragil();
-  // con el programa de 12 semanas en marcha, el objetivo de la semana es el suyo; la racha y el mapa siguen con el objetivo de salud
-  const oficial = objetivoSemanal({ fragil }), objProg = objetivoPrograma();
-  const obj = objProg ? { min: objProg.min, sesiones: objProg.ses } : oficial;
-  const lunes = lunesDe();
-  const hoy = hoyISO();
-  const dias = [...Array(7)].map((_, i) => { const d = new Date(lunes); d.setDate(lunes.getDate() + i); return d; });
-  const semana = diario.filter((x) => { const d = new Date(x.fecha + "T12:00"); return d >= lunes && d < new Date(lunes.getTime() + 7 * 864e5); });
-  const minSem = semana.reduce((n, x) => n + (x.min || 0), 0), nSem = semana.length;
-  const racha = rachaSemanas(diario, oficial.min);
-  const prog = progresion(diario);
-  if (!diaPlan) diaPlan = hoy;
-  const sel = dias.find((d) => hoyISO(d) === diaPlan) || new Date();
-  const plan = planActual();
-  const tipoSel = plan[sel.getDay()] || "descanso";
-  const hechoSel = diario.filter((x) => x.fecha === hoyISO(sel));
-  const ses = tipoSel === "descanso" ? null : sesionDe(tipoSel, { fragil, minutosAer: fragil ? 10 : 30 });
-  const res = evaluar(datos, medsActivos(), ctxActual());
-  const P = prescripcion(res, ctxActual());
-  const fmtDia = (d) => d.toLocaleDateString(idioma(), { weekday: "short" }).replace(".", "");
-  const sec = document.createElement("section"); sec.className = "plan";
-  sec.innerHTML = `
-    <div class="plan-cab">
-      ${anillo(minSem / obj.min, `${minSem}`, `/ ${obj.min} min`)}
-      <div class="plan-obj">
-        <h3>${t("plan.objetivo")}</h3>
-        <p>${t("plan.objetivo_txt", { m: obj.min, s: obj.sesiones })}</p>
-        <p class="plan-racha">${racha ? t("plan.racha", { n: racha }) : t("plan.racha0")} · ${nSem} ${t("hoy.sesiones")} ${t("hoy.esta_semana")}</p>
-      </div>
-    </div>
-    <div class="metas-plan" hidden></div>
-    <div class="prg-plan">${PRG?.leer() ? PRG.tarjeta({ obj: objProg, hechas: nSem }) : hayPrograma() ? "" : `<div class="aprende-tile prg-tile"><span class="apr-ic-t" aria-hidden="true">12</span><span><b>${t("prg.tile")}</b><small>${t("prg.tile_txt")}</small></span><button type="button" class="btn-sec sm" data-programa="" aria-label="${t("prg.empezar")}: ${t("prg.tile")}">${t("prg.empezar")}</button></div>`}</div>
-    <div class="mapa-semanas" hidden></div>
-    <div class="tendencia">${tendenciaSemanas(diario, obj.min)}</div>
-    <details class="bloque mis-dias"${estado.secciones?.misdias ? " open" : ""}><summary><span class="sub-label">${t("plan.dias")} <span class="dias-resumen">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<b class="${estado.plan.dias.includes(d) ? "on" : "off"}">${new Date(2024, 0, 7 + d).toLocaleDateString(idioma(), { weekday: "narrow" })}</b>`).join("")}</span></span><span class="flecha" aria-hidden="true">⌄</span></summary>
-      <div class="dias-chips" role="group" aria-label="${t("plan.dias")}">${[1, 2, 3, 4, 5, 6, 0].map((d) => { const on = estado.plan.dias.includes(d); const nombre = new Date(2024, 0, 7 + d).toLocaleDateString(idioma(), { weekday: "short" }).replace(".", ""); return `<button type="button" class="chip chip-btn${on ? " activo" : ""}" data-dia="${d}" aria-pressed="${on}">${nombre}</button>`; }).join("")}<button type="button" class="btn-sec sm" data-dias="tipo">${t("plan.restablecer")}</button></div>
-      <small>${t("plan.dias_nota")}</small>
-      ${"Notification" in window ? `<div class="aviso-plan"><label class="check"><input type="checkbox" id="aviso-on"${leerAviso().on ? " checked" : ""}> <span>${t("aviso.toggle")}</span></label><label class="aviso-hora"><span>${t("aviso.hora")}</span><input type="time" id="aviso-hora" value="${leerAviso().hora}"></label><small class="muted">${t("aviso.nota")}</small></div>` : ""}
-    </details>
-    <div class="tira" role="group" aria-label="${t("hoy.esta_semana")}">${dias.map((d) => { const iso = hoyISO(d); const tipo = plan[d.getDay()] || "descanso"; const hecho = diario.some((x) => x.fecha === iso); const clase = ["dia", iso === hoy ? "hoy" : "", iso < hoy ? "pasado" : "", iso === diaPlan ? "sel" : "", hecho ? "hecho" : "", tipo === "descanso" ? "descanso" : ""].filter(Boolean).join(" "); return `<button type="button" class="${clase}" data-iso="${iso}" aria-pressed="${iso === diaPlan}"><span class="d">${fmtDia(d)}</span><span class="n">${d.getDate()}</span>${icono({ aerobico: "aerobico", fuerza: "fuerza", fuerza_eq: "fuerza", descanso: "paseo" }[tipo] || "fuerza")}<span class="tipo">${{ aerobico: t("sesion.aerobico"), fuerza: t("sesion.fuerza"), fuerza_eq: t("plan.fuerza_eq_corto"), descanso: t("plan.descanso_corto") }[tipo]}</span>${hecho ? `<span class="ok">✓</span>` : ""}</button>`; }).join("")}</div>
-    <div class="plan-dia">
-      <img class="plan-banda" src="assets/img/${{ aerobico: "plan-aerobico", fuerza: "plan-fuerza", fuerza_eq: "plan-equilibrio", equilibrio: "plan-equilibrio" }[tipoSel] || "plan-paseo"}.webp" alt="" width="960" height="480" loading="lazy" decoding="async">
-      <div class="plan-dia-cab"><h3>${sel.toLocaleDateString(idioma(), { weekday: "long", day: "numeric", month: "long" })}${hoyISO(sel) === hoy ? ` · ${t("hoy.titulo").toLowerCase()}` : ""}</h3>${hechoSel.length ? `<span class="chip chip-ok">${t("plan.hecho", { m: hechoSel.reduce((n, x) => n + (x.min || 0), 0) })}</span>` : ""}</div>
-      ${ses ? `
-        <p class="plan-dia-tit"><b>${ses.titulo}</b> · ${ses.min} min</p>
-        <ol class="bloques con-picto">${ses.bloques.map((b, i) => bloqueHtml(b, i)).join("")}</ol>
-        <p class="plan-fitt">${glosar(tipoSel === "aerobico" ? P.aer.int : P.fue.int)}</p>
-        <div class="acciones"><button type="button" class="btn" id="btn-sesion">${hoyISO(sel) === hoy ? t("plan.empezar") : t("plan.ver_sesion")}</button><button type="button" class="btn-sec" id="btn-marcar">${t("plan.marcar")}</button><button type="button" class="btn-sec" id="btn-hoja-sesion">${t("hoja.imprimir")}</button></div>`
-      : `<p class="vacio">${t("plan.descanso_txt")}</p>`}
-      <p class="rato-enlaces"><button type="button" class="btn-sec sm" data-abre="rato">${t("rato.btn")}</button><button type="button" class="btn-sec sm" data-abre="rato" data-arg="pildoras">${t("rato.pildoras")}</button><button type="button" class="btn-sec sm" data-abre="paseo">${t("paseo.btn")}</button><button type="button" class="btn-sec sm" data-abre="dolor">${t("dolor.btn")}</button>${diario.length && Date.now() - new Date(diario.at(-1).fecha + "T12:00") >= 10 * 864e5 ? `<button type="button" class="btn-sec sm" data-abre="vuelta">${t("vuelta.btn")}</button>` : ""}</p>
-    </div>
-    <div class="plan-prog ${prog.clave}"><b>${t("prog.titulo")}</b> ${t("prog." + prog.clave, { n: prog.n, r: prog.rpe || "" })}</div>
-    <div class="aprende-tile"><span class="apr-ic-t" aria-hidden="true">?</span><span><b>${t("apr.tile")}</b><small class="apr-n">${t("apr.tile_n", { n: leccionesHechas() })}</small></span><button type="button" class="btn-sec sm" data-aprende="">${t("apr.abrir")}</button></div>
-    <div class="aprende-tile bib-tile"><span class="apr-ic-t" aria-hidden="true">${icono("cambiar")}</span><span><b>${t("bib.tile")}</b><small>${t("bib.tile_n")}</small></span><button type="button" class="btn-sec sm" data-biblioteca="" aria-label="${t("apr.abrir")}: ${t("bib.tile")}">${t("apr.abrir")}</button></div>
-    ${tileSft()}
-    <div class="acciones"><button type="button" class="btn-sec sm" id="btn-cal2">${icono("calendario")} ${t("plan.calendario")}</button><button type="button" class="btn-sec sm" id="btn-semana-wa">${icono("whatsapp")} ${t("plan.compartir_semana")}</button><button type="button" class="btn-sec sm" id="btn-mes" data-mes="">${icono("calendario")} ${t("mes.btn")}</button>${constantesRelevantes(res, ctxActual()).length || diario.some((x) => x.const) ? `<button type="button" class="btn-sec sm" id="btn-constantes" data-constantes="">${icono("grafica")} ${t("ct.btn")}</button>` : ""}<button type="button" class="btn-sec sm" id="btn-diario-csv">${icono("guardar")} ${t("diario.csv")}</button></div>
-    <p class="esencial-nota">${t("plan.nota")}</p>`;
-  cont.append(sec);
-  // Mejora grande 11: tres anillos (moverse, fuerza, equilibrio), racha amable y mapa de 12 semanas (módulo aparte, js/semana.js)
-  cargarSemana().then((S) => {
-    if (!sec.isConnected) return;
-    const l = S.lunesDe(), r = S.resumen(diario, l, new Date(l.getFullYear(), l.getMonth(), l.getDate() + 7));
-    const o = S.objetivos({ fragil, eq: P.eq.n }), minOficial = o.min;
-    if (objProg) o.min = objProg.min;
-    const cab = sec.querySelector(".plan-cab");
-    cab.classList.add("con-anillos");
-    cab.innerHTML = `<div class="anillos-caja">${S.htmlAnillos(r, o)}</div>
-      <div class="plan-obj"><h3>${t("plan.objetivo")} <button type="button" class="btn-ayuda" data-ayuda="semana" aria-label="${t("sem.ayuda_aria")}">?</button></h3>${S.htmlLeyenda(r, o)}<p class="plan-racha">${S.textoRacha(S.rachaAmable(diario, minOficial))}</p><button type="button" class="btn-sec sm ds-btn" data-dosis="">${icono("grafica")} ${t("ds.btn")}</button></div>`;
-    const m = sec.querySelector(".mapa-semanas");
-    m.innerHTML = `<h4 class="m12-tit">${t("sem.mapa")}</h4>${S.htmlMapa(S.mapaSemanas(diario, minOficial))}`; m.hidden = false; S.activarMapa(m);
-  }).catch(() => { cargarSemana.p = null; });
-  // Mejora grande 9: «Mis metas» arriba del plan e insignias en los ejercicios del día que las trabajan
-  Promise.all([cargarMetas(), cargarPruebas()]).then(([M, S]) => {
-    if (!sec.isConnected) return;
-    const c = ctxMetas(S), box = sec.querySelector(".metas-plan");
-    box.innerHTML = M.tarjeta(c, { recien: metaRecien }); box.hidden = false; metaRecien = null;
-    M.insignias(sec.querySelector(".plan-dia"), c);
-  }).catch(() => { cargarMetas.p = null; });
-  { const tira = sec.querySelector(".tira"); centrarEnFila(tira, tira.querySelector(".dia.sel") || tira.querySelector(".dia.hoy")); bordesDesplazables(tira); } // mejora 201
-  sec.querySelectorAll(".tira .dia").forEach((b) => b.addEventListener("click", () => { if (diaPlan === b.dataset.iso) return; conTransicion("vt-dia", () => { diaPlan = b.dataset.iso; render(); }); })); // mejoras 693-694
-  sec.querySelectorAll(".dias-chips [data-dia]").forEach((b) => b.addEventListener("click", () => {
-    const d = Number(b.dataset.dia); const set = new Set(estado.plan.dias);
-    if (set.has(d)) { if (set.size === 1) { toast(t("plan.dias_min"), { ms: 3000 }); return; } set.delete(d); } else set.add(d);
-    estado.plan = { dias: [...set] }; guardar(); render();
-  }));
-  sec.querySelector(".mis-dias").addEventListener("toggle", (ev) => { (estado.secciones ||= {}).misdias = ev.target.open; });
-  sec.querySelector("#aviso-on")?.addEventListener("change", async (ev) => {
-    if (ev.target.checked) { const ok = await pedirPermisoAviso(); if (!ok) { ev.target.checked = false; toast(t("aviso.permiso_no"), { ms: 6000 }); return; } }
-    escribirAviso({ ...leerAviso(), on: ev.target.checked }); programarAviso(); toast(t(ev.target.checked ? "aviso.activado" : "aviso.desactivado"), { ms: 3000 });
-  });
-  sec.querySelector("#aviso-hora")?.addEventListener("change", (ev) => { escribirAviso({ ...leerAviso(), hora: ev.target.value || "18:00" }); programarAviso(); });
-  sec.querySelector('[data-dias="tipo"]').addEventListener("click", () => { estado.plan = { dias: [1, 2, 3, 4, 5, 6] }; guardar(); render(); });
-  sec.querySelector("#btn-diario-csv").addEventListener("click", exportarDiarioCsv);
-  activarVariantes(sec);
-  sec.querySelector("#btn-sesion")?.addEventListener("click", () => abrirSesion(tipoSel, hoyISO(sel)));
-  sec.querySelector("#btn-hoja-sesion")?.addEventListener("click", () => imprimirSesion(tipoSel));
-  sec.querySelector("#btn-marcar")?.addEventListener("click", () => { registrarSesion({ fecha: hoyISO(sel), tipo: tipoSel, min: ses.min, rpe: 5, sintomas: [] }); celebrar(); });
-  sec.querySelector("#btn-cal2").addEventListener("click", () => $("#btn-calendario").click());
-  sec.querySelector("#btn-semana-wa").addEventListener("click", async () => {
-    const txt = `*${t("meta.titulo")}* · ${t("plan.semana_txt", { n: nSem, m: minSem, o: obj.min })}${racha ? " · " + t("plan.racha", { n: racha }) : ""}\n${dias.map((d) => `${fmtDia(d)} ${diario.some((x) => x.fecha === hoyISO(d)) ? "✅" : (plan[d.getDay()] === "descanso" ? "—" : "·")}`).join("  ")}\n${t("compartir.pie")}`;
-    if (navigator.share) { try { await navigator.share({ text: txt }); return; } catch {} }
-    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
-  });
+  if (PLN) return PLN.pintar(cont, apiPlan());
+  cont.innerHTML = `<div class="silueta ver" aria-hidden="true"><i></i><i></i></div>`;
+  cargarPlan().then(() => { if (cont.isConnected) render(); }, () => { cargarPlan.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 function registrarSesion(x) {
   const d = leerDiario(); d.push({ id: Date.now().toString(36), ...x }); escribirDiario(d); render();
 }
 function celebrar() {
-  toast(`<span class="celebra">✓</span> ${t("hoy.guardado")}`, { ms: 5000 });
+  toast(`<span class="celebra">✓</span> ${t("hoy.guardado")}`, { ms: 5000 }); document.dispatchEvent(new CustomEvent("pa-tacto", { detail: "completar" }));
 }
 
 /* ---------- entrenador por voz (js/voz.js) y sesión guiada (js/sesion.js): se cargan al abrir la sesión ---------- */
-const cargarVoz = () => (cargarVoz.p ||= import("./voz.js?v=202612221305").then((m) => m.VOZ));
-const cargarSesion = () => (cargarSesion.p ||= import("./sesion.js?v=202612221305"));
+const cargarVoz = () => (cargarVoz.p ||= import("./voz.js?v=202612221332").then((m) => m.VOZ));
+const cargarSesion = () => (cargarSesion.p ||= import("./sesion.js?v=202612221332"));
 /** Sesión guiada: chequeo previo, bloques con cronómetro y voz. «extra» permite pasar una sesión ya armada (extra.sesion). */
 function abrirSesion(tipo, fecha = hoyISO(), extra = {}) {
   const ctx = ctxActual(), fragil = esFragil();
   // con ejercicios cambiados (biblioteca), la sesión guiada usa los mismos que el plan
   const antes = Promise.all([hayCambios() && !BIB ? cargarBiblio().catch(() => { cargarBiblio.p = null; }) : null, hayPrograma() && !PRG ? cargarPrograma().catch(() => { cargarPrograma.p = null; }) : null]);
-  antes.then(() => cargarSesion()).then((S) => S.abrir(tipo, fecha, { sesion: sesionDe(tipo, { fragil, minutosAer: fragil ? 10 : 30 }), res: evaluar(datos, medsActivos(), ctx), ctx, fragil, hoyISO, nivelCalorHoy, abrirCalor, toast, icono, vibrar, MOV, ALARMA, anilloCrono, bloqueHtml, escalaRpe, camposConstantes, activarVariantes, leerVariantes, leerConstantes, registrarSesion, celebrar, cargarVoz: () => cargarVoz().catch((e) => { cargarVoz.p = null; throw e; }), ...extra }))
+  antes.then(() => cargarSesion()).then((S) => S.abrir(tipo, fecha, { sesion: sesionDe(tipo, { fragil, minutosAer: fragil ? 10 : 30 }), res: evaluar(datos, medsActivos(), ctx), ctx, fragil, hoyISO, nivelCalorHoy, abrirCalor, toast, icono, vibrar, MOV, ALARMA, anilloCrono, bloqueHtml, escalaRpe, campoRpe, rejillaSintomas, trasSintomas, camposConstantes, activarVariantes, leerVariantes, leerConstantes, registrarSesion, celebrar, cargarVoz: () => cargarVoz().catch((e) => { cargarVoz.p = null; throw e; }), ...extra }))
     .catch(() => { cargarSesion.p = null; toast(t("pq.error"), { ms: 4000 }); });
 }
 /** Anillo de progreso del cronómetro respecto a la duración prevista (r = 18 → perímetro 113,1). */
@@ -2269,7 +2168,7 @@ function renderCuando(cont) {
   cont.append(sec);
   // 919: el mismo día, como reloj de 24 horas con las tomas en su hora
   const porHora = {}; for (const m of medsActivos()) for (const k of m.momentos?.length ? m.momentos : momentosPorDefecto(m.tomas || 1)) porHora[estado.horas[k]] = (porHora[estado.horas[k]] || 0) + 1;
-  import("./reloj.js?v=202612221305").then((R) => { const d = new Date(); sec.querySelector(".reloj24").innerHTML = R.reloj({ horas: v.horas, tomas: Object.entries(porHora).map(([h, n]) => ({ h: Number(h), n })), ahora: d.getHours() + d.getMinutes() / 60 }); }, () => {});
+  import("./reloj.js?v=202612221332").then((R) => { const d = new Date(); sec.querySelector(".reloj24").innerHTML = R.reloj({ horas: v.horas, tomas: Object.entries(porHora).map(([h, n]) => ({ h: Number(h), n })), ahora: d.getHours() + d.getMinutes() / 60 }); }, () => {});
 }
 
 function renderInteracciones(cont, res) {
@@ -2296,7 +2195,7 @@ function renderInteracciones(cont, res) {
   cont.append(sec);
   if (res.interacciones.length) pintarMapaInter(sec.querySelector(".im-caja"), res);
 }
-const cargarMapa = () => (cargarMapa.p ||= import("./mapa.js?v=202612221305"));
+const cargarMapa = () => (cargarMapa.p ||= import("./mapa.js?v=202612221332"));
 /** Mapa de interacciones (mejora grande 17): tabla de cruces o red, con la ficha de cada cruce; el texto completo sigue en la lista. */
 function pintarMapaInter(caja, res) {
   const fuente = (x) => (x.fuente === "curada" ? x.fuenteTxt || t("ddi.fuente_propia") : x.fuente === "ddinter" ? "DDInter 2.0" : t("ddi.duplicidad"));
@@ -2451,7 +2350,7 @@ function evolucionActual() {
 }
 function nombresPids() { const o = {}; for (const c of datos.kb.clases) for (const pr of c.principios) o[pr.id] = pr.nombre; return o; }
 // La ventana de evolución y los casos (exportar, importar, CSV, caso de prueba) viven en js/pro.js (se cargan al pulsar su botón)
-const cargarPro = () => (cargarPro.p ||= import("./pro.js?v=202612221305"));
+const cargarPro = () => (cargarPro.p ||= import("./pro.js?v=202612221332"));
 const pro = (f) => cargarPro().then(f, () => { cargarPro.p = null; toast(t("pq.error"), { ms: 4000 }); });
 function abrirEvolucion() {
   const evo = evolucionActual(); if (!evo) return;
@@ -2513,7 +2412,7 @@ $("#btn-imprimir").addEventListener("click", () => { estado.tab = "general"; ren
 
 /* ---------- SPPB guiado (Guralnik 1994): equilibrio, marcha 4 m y 5 levantadas de la silla ---------- */
 // El SPPB guiado, el escáner de cajas, la copia cifrada y el paso a otro dispositivo viven en js/ocasional.js (se cargan al pulsar su botón)
-const cargarOcasional = () => (cargarOcasional.p ||= import("./ocasional.js?v=202612221305"));
+const cargarOcasional = () => (cargarOcasional.p ||= import("./ocasional.js?v=202612221332"));
 const ocasional = (f) => cargarOcasional().then(f, () => { cargarOcasional.p = null; toast(t("pq.error"), { ms: 4000 }); });
 const apiOc = () => ({ estado, indice, toast, vibrar, anilloCrono, elegir, leerPerfiles, leerDiario,
   guardarSppb: (s) => { estado.sppb = s; estado.pro.sppb = s.total; $("#pro-sppb").value = s.total; aplicarVivifrailAuto(); guardar(); render(); },
@@ -2577,7 +2476,7 @@ $("#btn-glosario").addEventListener("click", () => {
 });
 
 // recorrido guiado sobre los elementos reales (primera visita o desde «¿Cómo funciona?»)
-const cargarTour = () => (cargarTour.p ||= import("./tour.js?v=202612221305")); // vive en js/tour.js y se carga al iniciarlo
+const cargarTour = () => (cargarTour.p ||= import("./tour.js?v=202612221332")); // vive en js/tour.js y se carga al iniciarlo
 function iniciarTour(bienvenida = false) { cargarTour().then((T) => T.iniciar({ MOV, conTransicion, bienvenida }), () => { cargarTour.p = null; }); }
 
 // «Su plan está al N %»: qué falta por rellenar para afinar el plan, con un botón directo
@@ -2613,7 +2512,7 @@ function pintarCompletitud(res) {
 // acciones del veredicto: ver mi plan · descargar · compartir
 $("#btn-ver-mi-plan").addEventListener("click", () => { estado.tab = "plan"; render(); desplazar($(".tabs")); });
 $("#btn-ir-descargas").addEventListener("click", () => desplazar($("#descargas")));
-$("#btn-compartir").addEventListener("click", () => import("./compartir.js?v=202612221305").then((C) => C.abrir({ t, toast, texto: textoCompartir() }), () => $("#btn-whatsapp").click())); // 922
+$("#btn-compartir").addEventListener("click", () => import("./compartir.js?v=202612221332").then((C) => C.abrir({ t, toast, texto: textoCompartir() }), () => $("#btn-whatsapp").click())); // 922
 
 // pestañas: flechas del teclado (patrón WAI-ARIA tabs)
 $(".tabs").addEventListener("keydown", (ev) => {
@@ -2694,7 +2593,7 @@ $("#btn-sync").addEventListener("click", () => ocasional((O) => O.abrirSync(apiO
 
 
 /* ---------- beta 3: exportación FHIR R4 (Bundle de colección; el constructor va en fhir.js, bajo demanda) y versión en texto accesible ---------- */
-const cargarFhir = () => (cargarFhir.p ||= import("./fhir.js?v=202612221305"));
+const cargarFhir = () => (cargarFhir.p ||= import("./fhir.js?v=202612221332"));
 $("#btn-fhir").addEventListener("click", () => {
   if (!estado.meds.length) return;
   const res = evaluar(datos, medsActivos(), ctxActual()), ctx = ctxActual();
@@ -2818,7 +2717,7 @@ function programarAviso() {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") programarAviso(); });
 setTimeout(programarAviso, 3000);
 // espejo de los datos, copia de la semana y recordatorio con la app cerrada: a los pocos segundos, para no estorbar al abrir (js/segundo.js)
-if (!location.hostname.endsWith("claude.ai")) setTimeout(() => { if (!soloLectura) import("./segundo.js?v=202612221305").then((S) => S.arranca(api())).catch(() => {}); }, 4000);
+if (!location.hostname.endsWith("claude.ai")) setTimeout(() => { if (!soloLectura) import("./segundo.js?v=202612221332").then((S) => S.arranca(api())).catch(() => {}); }, 4000);
 
 cargar();
 

@@ -122,7 +122,7 @@ export default {
   "lista.pausado": "paused (not counted in the report)", "lista.pausar": "Pause: see the report without this drug", "lista.reanudar": "Count this drug again", "lista.editar_dosis": "Change the dose", "lista.deshacer": "Undo",
   "lista.quitado": "{f} removed from the list.", "lista.pausado_msg": "{f} paused: the report is calculated without it.", "lista.reanudado_msg": "{f} counts in the report again.", "lista.actualizado": "Dose of {f} updated.",
   "pasos.1": "Your details", "pasos.2": "Your medication", "pasos.3": "Your plan",
-  "escuchar": "Listen", "historia.btn": "One by one", "escuchar.parar": "Stop",
+  "escuchar": "Listen", "gr.amplia": "View larger", "historia.btn": "One by one", "escuchar.parar": "Stop",
   "plan.calendario": "Add my plan to the calendar", "plan.aerobico": "Aerobic exercise (walking, cycling…)", "plan.fuerza": "Strength training", "plan.fuerza_eq": "Strength and balance", "plan.mas_eq": "Plus balance", "plan.pie": "Indicative plan generated with Medicación y Ejercicio; adapt it with your doctor or trainer.",
   "plan.descargado": "Plan downloaded: {n} weekly sessions for 8 weeks at {h}, with a reminder 30 minutes before. Open it to add it to your calendar.",
   "instalar": "Install on your phone", "instalar.ios": "On iPhone/iPad: tap Safari's Share button, then “Add to Home Screen”.", "instalar.otro": "In the browser menu (⋮) choose “Install app” or “Add to Home screen”.", "instalar.ok": "App installed.",

@@ -973,6 +973,57 @@ Primera pantalla e informe, al final de `css/style.css` (bloque N); lo demás, e
 | 923 | Forma además de color en los niveles | `--forma` (triángulo, rombo, círculo) |
 | 924 | La ficha crece desde su fila | `details.farmaco[open]` (altura interpolada y sombra) |
 | 925 | Contadores de pestañas: punto y número | `.tabs .cnt` |
+| 926 | Anillos con degradado y punta con sombra | semana.js `anillo` (`--gr`, `.punta`) |
+| 927-928 | Al cerrar un anillo, destello y vibración; semana cumplida, chispas una vez | plan.js `festejar`; capa.js `chispas` |
+| 929 | Primer día: objetivo en punteado y una frase | semana.js `.vacios`, `.cero` |
+| 930 | Doce semanas sin datos: casillas fantasma | plan.js `.fantasma` |
+| 931 | Tira de días con mini anillos | plan.js `.tira` |
+| 932 | La sesión de hoy como un billete | `.billete` |
+| 933 | Ejercicios del día con miniatura y número | `.bloques` |
+| 934-935 | Metas: camino con cuatro hitos; elegir con tarjetas | metas.js `.mt-camino`, `.mt-carta` |
+| 936 | Medallas de lavanda, plata y oro, en vitrina | plan.js `vitrina`, `MEDALLAS` |
+| 937 | La planta de la racha (1, 4, 8 y 12 semanas) | `assets/img/racha-1..4.webp`; plan.js `etapaPlanta` |
+| 938 | Programa de 12 semanas con anillo | programa.js, app.js `mini` |
+| 939 | Tendencia de ocho semanas con objetivo | plan.js `tendenciaSemanas` |
+| 940 | Los primeros 14 días con anillo y dibujo | `#pri-banda` |
+| 941 | 3-2-1 al empezar | sesion.js `cuentaAtras` |
+| 942 | Dígitos que ruedan | sesion.js `rodar` |
+| 943-944 | Sesión en tramos; el ejercicio siguiente entra deslizando | `.tramos`, `#crono-ahora` |
+| 945 | Mantener pulsado para terminar (o dos toques; con el teclado, uno) | sesion.js `#sesion-terminar` |
+| 946 | Sesión completada, con imagen para compartir (sin medicación ni fechas) | js/fin.js |
+| 947-948 | Pausa atenuada; últimos cinco segundos | `.en-pausa`, `.ultimos` |
+| 949 | Esfuerzo en diez peldaños (el deslizador sigue para el teclado) | app.js `campoRpe` |
+| 950 | Cámara: esquinas de visor y contador translúcido | capa.css |
+| 951 | Paseo: tramos en un arco | paseo.js |
+| 952 | Onda junto al altavoz mientras habla | voz.js `suena`, `html.habla` |
+| 953 | «Después», con su miniatura | sesion.js, tarjeta bajo el dibujo |
+| 954 | Chequeo con interruptores y resultado con forma | capa.css |
+| 955 | Molestias en rejilla de dibujos | app.js `rejillaSintomas` |
+| 956 | Un solo lenguaje de gráficas | constantes.js, dosis.js, plan.js, `.hoy .semana` |
+| 957 | Gráficas a toda la pantalla | capa.js `ampliar`, `dialog.amplia`, `.gr-amp` |
+| 958-960 | Se dibujan al abrir, relleno suave, lectura con el dedo y vibración | `.ct-area`, `.ds-area`, `activar` |
+| 961 | Mínimo, máximo y media rotulados | constantes.js `.ct-ext`, `.ct-med` |
+| 962 | Zona recomendada como banda | dosis.js `banda` |
+| 963-964 | Cifra grande con su unidad y su cambio. La flecha va en gris: en tensión, pulso o glucosa «sube» no es bueno ni malo por sí mismo | `.cifra` |
+| 965 | Minigráficas de ocho semanas | centro.js `chispa` |
+| 966 | Barras redondeadas y la de hoy resaltada | `.sem-barra` |
+| 967 | Ejes con menos tinta | constantes.js y dosis.js |
+| 968 | «De cada 100»: las figuras que cambian se encienden una a una | cien.js `cn-luz` |
+| 969 | Simulador: las cifras ruedan | simula.js `contar` |
+| 970 | Tabla de interacciones con los nombres enteros. No van inclinados: la tabla es un triángulo y cada nombre ocupa su fila, en horizontal, que se lee mejor | mapa.js |
+| 971-973 | La ilustración se funde con la ventana, va más despacio que el texto y se apaga al bajar | `.mh-banda`, `banda-va` (`animation-timeline: scroll`) |
+| 974 | Centro de herramientas con miniaturas | centro.js `mini`, `.ce-min` |
+| 975 | «Para usted hoy», tarjetas grandes que se pasan | `.ce-hoy` |
+| 976 | La ventana crece desde su tarjeta | capa.js `origen`, `crecer` |
+| 977 | Un solo control de dos opciones, con pulgar que se desliza | capa.js `segmentos`; `.vn-segm, .ds-vistas, .im-vista, .ps-tabs, .rt-tabs` |
+| 978 | Filas de opciones que se deslizan (biblioteca: zona, material y postura). En «Me duele…» las zonas siguen todas a la vista | capa.js `filas`, `.bib-chips` |
+| 979 | Biblioteca en dibujos o en lista | biblioteca.js `vistaL` |
+| 980 | Ficha de ejercicio: dibujo a todo el ancho y pasos numerados | movimiento.js `enPasos` |
+| 981 | Cuerpo en 3D: lo demás se atenúa y la explicación sube como una hoja | cuerpo3d.js `organos`; `.cp-det` |
+| 982 | Pastillero: momento del día resaltado y grupo en color | pastillero.js `ya` |
+| 983 | Escalas: el anillo del resultado se llena | escalas.js `.eq-aro` |
+| 984 | Aprende: anillo por lección y tic que se dibuja | aprende.js `TIC`, `.apr-aro` |
+| 985 | Favoritas: destello y vuelo a su fila | centro.js `volar` |
 
 ## 20 mejoras grandes (v1.2)
 

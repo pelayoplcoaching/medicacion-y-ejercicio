@@ -5,12 +5,12 @@
    original -> id del que lo sustituye) y la aplicación lo aplica al plan, a la sesión guiada y a la hoja imprimible.
    Los dibujos y la ficha animada viven en movimiento.js; la aplicación se los pasa (un módulo bajo demanda no importa a otro).
    Textos de la interfaz en cinco idiomas; los de cada ejercicio, en español como el resto del contenido de las sesiones. */
-import { idioma } from "./i18n.js?v=202612221305";
-import { sesionTipo, normalizar } from "./engine.js?v=202612221305";
-import { tC } from "./tr.js?v=202612221305";
+import { idioma } from "./i18n.js?v=202612221332";
+import { sesionTipo, normalizar } from "./engine.js?v=202612221332";
+import { tC } from "./tr.js?v=202612221332";
 
 const TXT = {
-  es: { titulo: "Biblioteca de ejercicios", intro: "{n} ejercicios con su dibujo. Toque uno para ver cómo se hace.", zona: "Zona", material: "Con qué", postura: "Postura", todo: "Todo", cualquiera: "Cualquiera",
+  es: { v_rejilla: "En dibujos", v_lista: "En lista", titulo: "Biblioteca de ejercicios", intro: "{n} ejercicios con su dibujo. Toque uno para ver cómo se hace.", zona: "Zona", material: "Con qué", postura: "Postura", todo: "Todo", cualquiera: "Cualquiera",
     z_piernas: "Piernas", z_cadera: "Cadera y glúteos", z_empuje: "Pecho y hombros", z_traccion: "Espalda", z_brazos: "Brazos y agarre", z_tronco: "Tronco", z_equilibrio: "Equilibrio", z_corazon: "Corazón y pulmones", z_movilidad: "Movilidad",
     m_nada: "Sin nada", m_silla: "Silla", m_banda: "Banda elástica", m_peso: "Botellas o mancuernas", m_pared: "Pared o mueble firme", m_escalon: "Escalón", m_suelo: "Esterilla", m_pelota: "Pelota o toalla", m_bici: "Bicicleta estática",
     p_sentado: "Sentado", p_pie: "De pie", p_suelo: "En el suelo", niv_1: "Suave", niv_2: "Medio", niv_3: "Exigente", nivel: "Nivel",
@@ -18,7 +18,7 @@ const TXT = {
     cambiar_tit: "Cambiar «{x}»", cambiar_intro: "Ejercicios que trabajan lo mismo. Elija el que le venga mejor hoy: por el material que tiene, por una molestia o por variar.", usar: "Usar este", original: "Volver al original", ahora: "Ahora en su plan",
     cambiado: "Cambiado: {a} → {b}", restaurado: "Ha vuelto «{a}» a su plan", deshacer: "Deshacer", ver_todos: "Ver toda la biblioteca", volver: "Volver al cambio",
     nota: "Los cambios se guardan en este dispositivo y valen para el plan, la sesión guiada y la hoja imprimible. Si un ejercicio le produce dolor, pare y elija otro.", sin_alt: "No hay alternativas para este ejercicio." },
-  en: { titulo: "Exercise library", intro: "{n} exercises with drawings. Tap one to see how it is done.", zona: "Area", material: "Equipment", postura: "Position", todo: "All", cualquiera: "Any",
+  en: { v_rejilla: "Pictures", v_lista: "List", titulo: "Exercise library", intro: "{n} exercises with drawings. Tap one to see how it is done.", zona: "Area", material: "Equipment", postura: "Position", todo: "All", cualquiera: "Any",
     z_piernas: "Legs", z_cadera: "Hips and glutes", z_empuje: "Chest and shoulders", z_traccion: "Back", z_brazos: "Arms and grip", z_tronco: "Core", z_equilibrio: "Balance", z_corazon: "Heart and lungs", z_movilidad: "Mobility",
     m_nada: "Nothing", m_silla: "Chair", m_banda: "Resistance band", m_peso: "Bottles or dumbbells", m_pared: "Wall or sturdy furniture", m_escalon: "Step", m_suelo: "Mat", m_pelota: "Ball or towel", m_bici: "Exercise bike",
     p_sentado: "Seated", p_pie: "Standing", p_suelo: "On the floor", niv_1: "Gentle", niv_2: "Moderate", niv_3: "Demanding", nivel: "Level",
@@ -26,7 +26,7 @@ const TXT = {
     cambiar_tit: "Swap “{x}”", cambiar_intro: "Exercises that train the same thing. Pick the one that suits you today: the equipment you have, a sore spot or simply for variety.", usar: "Use this one", original: "Back to the original", ahora: "Now in your plan",
     cambiado: "Swapped: {a} → {b}", restaurado: "“{a}” is back in your plan", deshacer: "Undo", ver_todos: "See the whole library", volver: "Back to the swap",
     nota: "Swaps are saved on this device and apply to the plan, the guided session and the printable sheet. If an exercise hurts, stop and choose another.", sin_alt: "There are no alternatives for this exercise." },
-  ca: { titulo: "Biblioteca d'exercicis", intro: "{n} exercicis amb el seu dibuix. Toqueu-ne un per veure com es fa.", zona: "Zona", material: "Amb què", postura: "Postura", todo: "Tot", cualquiera: "Qualsevol",
+  ca: { v_rejilla: "En dibuixos", v_lista: "En llista", titulo: "Biblioteca d'exercicis", intro: "{n} exercicis amb el seu dibuix. Toqueu-ne un per veure com es fa.", zona: "Zona", material: "Amb què", postura: "Postura", todo: "Tot", cualquiera: "Qualsevol",
     z_piernas: "Cames", z_cadera: "Maluc i glutis", z_empuje: "Pit i espatlles", z_traccion: "Esquena", z_brazos: "Braços i agafada", z_tronco: "Tronc", z_equilibrio: "Equilibri", z_corazon: "Cor i pulmons", z_movilidad: "Mobilitat",
     m_nada: "Sense res", m_silla: "Cadira", m_banda: "Banda elàstica", m_peso: "Ampolles o manuelles", m_pared: "Paret o moble ferm", m_escalon: "Esglaó", m_suelo: "Estoreta", m_pelota: "Pilota o tovallola", m_bici: "Bicicleta estàtica",
     p_sentado: "Assegut", p_pie: "Dret", p_suelo: "A terra", niv_1: "Suau", niv_2: "Mitjà", niv_3: "Exigent", nivel: "Nivell",
@@ -34,7 +34,7 @@ const TXT = {
     cambiar_tit: "Canviar «{x}»", cambiar_intro: "Exercicis que treballen el mateix. Trieu el que us vagi millor avui: pel material que teniu, per una molèstia o per variar.", usar: "Fer servir aquest", original: "Tornar a l'original", ahora: "Ara al vostre pla",
     cambiado: "Canviat: {a} → {b}", restaurado: "«{a}» ha tornat al vostre pla", deshacer: "Desfer", ver_todos: "Veure tota la biblioteca", volver: "Tornar al canvi",
     nota: "Els canvis es desen en aquest dispositiu i valen per al pla, la sessió guiada i el full imprimible. Si un exercici us fa mal, pareu i trieu-ne un altre.", sin_alt: "No hi ha alternatives per a aquest exercici." },
-  gl: { titulo: "Biblioteca de exercicios", intro: "{n} exercicios co seu debuxo. Toque un para ver como se fai.", zona: "Zona", material: "Con que", postura: "Postura", todo: "Todo", cualquiera: "Calquera",
+  gl: { v_rejilla: "En debuxos", v_lista: "En lista", titulo: "Biblioteca de exercicios", intro: "{n} exercicios co seu debuxo. Toque un para ver como se fai.", zona: "Zona", material: "Con que", postura: "Postura", todo: "Todo", cualquiera: "Calquera",
     z_piernas: "Pernas", z_cadera: "Cadeira e glúteos", z_empuje: "Peito e ombreiros", z_traccion: "Costas", z_brazos: "Brazos e agarre", z_tronco: "Tronco", z_equilibrio: "Equilibrio", z_corazon: "Corazón e pulmóns", z_movilidad: "Mobilidade",
     m_nada: "Sen nada", m_silla: "Cadeira", m_banda: "Banda elástica", m_peso: "Botellas ou pesas", m_pared: "Parede ou moble firme", m_escalon: "Chanzo", m_suelo: "Esteira", m_pelota: "Pelota ou toalla", m_bici: "Bicicleta estática",
     p_sentado: "Sentado", p_pie: "De pé", p_suelo: "No chan", niv_1: "Suave", niv_2: "Medio", niv_3: "Esixente", nivel: "Nivel",
@@ -42,7 +42,7 @@ const TXT = {
     cambiar_tit: "Cambiar «{x}»", cambiar_intro: "Exercicios que traballan o mesmo. Escolla o que lle veña mellor hoxe: polo material que ten, por unha molestia ou por variar.", usar: "Usar este", original: "Volver ao orixinal", ahora: "Agora no seu plan",
     cambiado: "Cambiado: {a} → {b}", restaurado: "«{a}» volveu ao seu plan", deshacer: "Desfacer", ver_todos: "Ver toda a biblioteca", volver: "Volver ao cambio",
     nota: "Os cambios gárdanse neste dispositivo e valen para o plan, a sesión guiada e a folla imprimible. Se un exercicio lle produce dor, pare e escolla outro.", sin_alt: "Non hai alternativas para este exercicio." },
-  eu: { titulo: "Ariketa-liburutegia", intro: "{n} ariketa bere marrazkiarekin. Ukitu bat nola egiten den ikusteko.", zona: "Gunea", material: "Zerekin", postura: "Jarrera", todo: "Dena", cualquiera: "Edozein",
+  eu: { v_rejilla: "Irudiak", v_lista: "Zerrenda", titulo: "Ariketa-liburutegia", intro: "{n} ariketa bere marrazkiarekin. Ukitu bat nola egiten den ikusteko.", zona: "Gunea", material: "Zerekin", postura: "Jarrera", todo: "Dena", cualquiera: "Edozein",
     z_piernas: "Hankak", z_cadera: "Aldaka eta gluteoak", z_empuje: "Bularra eta sorbaldak", z_traccion: "Bizkarra", z_brazos: "Besoak eta heldulekua", z_tronco: "Enborra", z_equilibrio: "Oreka", z_corazon: "Bihotza eta birikak", z_movilidad: "Mugikortasuna",
     m_nada: "Ezer gabe", m_silla: "Aulkia", m_banda: "Banda elastikoa", m_peso: "Botilak edo pisuak", m_pared: "Horma edo altzari sendoa", m_escalon: "Mailaren bat", m_suelo: "Esterilla", m_pelota: "Pilota edo eskuoihala", m_bici: "Bizikleta estatikoa",
     p_sentado: "Eserita", p_pie: "Zutik", p_suelo: "Lurrean", niv_1: "Leuna", niv_2: "Ertaina", niv_3: "Zorrotza", nivel: "Maila",
@@ -223,6 +223,7 @@ function crear() {
     if (ev.target.closest("[data-bib-quitar]")) { fil = { zona: null, material: null, postura: null }; pintar(); return; }
     const ver = ev.target.closest("[data-bib-ver]");
     if (ver) { ev.preventDefault(); const e = porId(ver.dataset.bibVer); if (e) A.verEjercicio(bloqueDe(e.id)); return; }
+    const v = ev.target.closest("[data-bib-v]"); if (v) { vistaL = v.dataset.bibV; try { localStorage.setItem("medex.bib-vista", vistaL); } catch { /* sin almacenamiento */ } pintar(); cu().querySelector(`[data-bib-v="${vistaL}"]`)?.focus({ preventScroll: true }); return; }
     const usar = ev.target.closest("[data-bib-usar]");
     if (usar) { elegir(usar.dataset.bibUsar); return; }
     if (ev.target.closest("[data-bib-original]")) { elegir(null); return; }
@@ -248,6 +249,8 @@ function tarjeta(e, { cambio = false, actual = false, enPlan = false } = {}) {
 }
 const chips = (k, valores, pref, todoK) => `<div class="bib-fila"><span id="bib-l-${k}">${tx(k)}</span><div class="bib-chips" role="group" aria-labelledby="bib-l-${k}"><button type="button" data-bib-f="${k}" data-v="" aria-pressed="${!fil[k]}">${tx(todoK)}</button>${valores.map((v) => `<button type="button" data-bib-f="${k}" data-v="${v}" aria-pressed="${fil[k] === v}">${tx(pref + v)}</button>`).join("")}</div></div>`;
 
+/** 979: en dibujos (rejilla) o en lista; se recuerda. */
+let vistaL = (() => { try { return localStorage.getItem("medex.bib-vista") === "lista" ? "lista" : "rejilla"; } catch { return "rejilla"; } })();
 function pintar() {
   const enPlan = new Set(A.enPlan?.() || []);
   if (modo && !modo.todos) {
@@ -267,7 +270,7 @@ function pintar() {
   cu().innerHTML = `<p class="bib-intro">${tx("intro", { n: catalogo().length })}</p>
     <div class="bib-fil">${chips("zona", ZONAS, "z_", "todo")}${chips("material", MATERIALES, "m_", "cualquiera")}${chips("postura", POSTURAS, "p_", "cualquiera")}</div>
     <p class="bib-cuenta" aria-live="polite"><span id="bib-n">${lista.length === 1 ? tx("cuenta_1") : tx("cuenta", { n: lista.length })}</span>${hayFiltro ? `<button type="button" class="btn-sec sm" data-bib-quitar>${tx("quitar")}</button>` : ""}</p>
-    ${lista.length ? `<ul class="bib-lista" id="bib-lista">${lista.map((e) => tarjeta(e, { enPlan: enPlan.has(e.nombre) })).join("")}</ul>` : `<p class="bib-vacio">${tx("vacio")}</p>`}
+    ${lista.length ? `<div class="vn-segm bib-vista" role="group" aria-label="${tx("titulo")}">${["rejilla", "lista"].map((v) => `<button type="button" data-bib-v="${v}" aria-pressed="${vistaL === v}">${tx("v_" + v)}</button>`).join("")}</div><ul class="bib-lista${vistaL === "rejilla" ? " rejilla" : ""}" id="bib-lista">${lista.map((e) => tarjeta(e, { enPlan: enPlan.has(e.nombre) })).join("")}</ul>` : `<p class="bib-vacio">${tx("vacio")}</p>`}
     ${modo ? `<div class="bib-acc"><button type="button" class="btn-sec" data-bib-volver>${tx("volver")}</button></div>` : ""}
     <p class="bib-nota">${tx("nota")}</p>`;
 }

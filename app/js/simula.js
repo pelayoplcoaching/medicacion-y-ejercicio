@@ -5,7 +5,7 @@
    cambios en su plan de ejercicio. Todo se calcula con el mismo motor que el informe (app.js le pasa «calc»). Avisa de
    los grupos que no se dejan de golpe o que no se deben dejar sin indicación (fichas técnicas; revisado por un clínico el
    22/11/2026). Nunca cambia la lista de verdad. Textos de la interfaz en cinco idiomas dentro del módulo. */
-import { t, idioma } from "./i18n.js?v=202612221305";
+import { t, idioma } from "./i18n.js?v=202612221332";
 
 /* grupos con aviso propio al quitarlos: «gradual» (no se dejan de golpe) e «imprescindible» (no se dejan sin indicación
    expresa). Fuente: fichas técnicas (AEMPS), apartados 4.2 y 4.4. Tras la validación externa del 23/11/2026: los
@@ -179,8 +179,17 @@ function crear() {
 }
 const tile = (k, a, extra = "") => {
   const d = a[1] - a[0], cl = d < 0 ? "baja" : d > 0 ? "sube" : "";
-  return `<li class="sim-tile"><small>${tx(k)}</small><b>${a[1]}</b><span class="sim-d ${cl}">${d === 0 ? "=" : (d > 0 ? "+" : "−") + Math.abs(d)}</span><em>${tx("antes", { n: a[0] })}${extra}</em></li>`;
+  return `<li class="sim-tile"><small>${tx(k)}</small><b data-de="${a[0]}">${a[1]}</b><span class="sim-d ${cl}">${d === 0 ? "=" : (d > 0 ? "↑ " : "↓ ") + Math.abs(d)}</span><em>${tx("antes", { n: a[0] })}${extra}</em></li>`;
 };
+/** 969: las cifras ruedan de lo que había a lo que hay. Con «reducir movimiento», salen ya puestas. */
+function contar(caja) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("pa-quieto")) return;
+  for (const b of caja.querySelectorAll("b[data-de]")) {
+    const a = Number(b.dataset.de), z = Number(b.textContent), txt = b.textContent; if (!Number.isFinite(a) || !Number.isFinite(z) || a === z) continue;
+    const t0 = performance.now(), paso = (n) => { if (!b.isConnected) return; const k = Math.min(1, (n - t0) / 520), e = 1 - (1 - k) ** 3; b.textContent = k < 1 ? Math.round(a + (z - a) * e) : txt; if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+}
 function resultado() {
   const caja = cu().querySelector(".sim-res");
   if (!quitados.size) {
@@ -202,6 +211,7 @@ function resultado() {
     ${D.plan.length ? `<section class="sim-sec"><h4>${tx("plan")}</h4><dl class="sim-plan">${D.plan.map((p) => `<div><dt>${planTxt(p.k)}</dt><dd class="antes">${esc(p.antes)}</dd><dd class="despues">${esc(p.despues)}</dd></div>`).join("")}</dl></section>` : ""}
     ${D.reglasFuera.length ? `<section class="sim-sec"><h4>${tx("reglas_fuera")} (${D.reglasFuera.length})</h4><ul class="sim-lista">${D.reglasFuera.slice(0, M).map((x) => `<li class="n-${x.nivel}"><i aria-hidden="true"></i><span>${x.farmaco ? `<b>${esc(x.farmaco)}</b> · ` : ""}${esc(x.txt)}</span></li>`).join("")}${D.reglasFuera.length > M ? `<li><span>${tx("y_mas", { n: D.reglasFuera.length - M })}</span></li>` : ""}</ul></section>` : ""}
     <div class="sim-acciones"><button type="button" class="btn" data-sim-copiar="">${tx("copiar")}</button><button type="button" class="btn-sec sm" data-sim-reiniciar="">${tx("reiniciar")}</button></div>`;
+  contar(caja);
   ultimo = { D, nombres: quit.map((m) => m.nombre) };
   vivo(`${tx("alerta")}: ${D.alerta[0]} → ${D.alerta[1]}. ${tx("inter")}: ${D.inter[0]} → ${D.inter[1]}.`);
 }

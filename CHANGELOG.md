@@ -2,6 +2,15 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.14.0 · 2026-12-22 · mejoras visuales 926-985: Mi plan, sesión, gráficas y herramientas
+- Segunda entrega de la tanda de 150 mejoras visuales (926-985, docs/ESTILOS-MEJORAS.md). No cambia ningún texto clínico, ninguna cifra ni ningún cálculo.
+- Corregido: al anotar dolor en el pecho en el diario, el aviso con lo que hay que hacer quedaba tapado al momento por «sesión registrada». Ahora se queda quince segundos y se abre «Pare y consulte si nota…». Con prueba automática.
+- Mi plan: anillos con degradado, la sesión del día como un billete, la planta de la racha en cuatro etapas (ilustraciones de Pelayo), medallas en tres materiales, metas como un camino con cuatro hitos y programa con su anillo.
+- Sesión: cuenta atrás, un tramo por ejercicio, el dibujo en grande, dígitos que ruedan, mantener pulsado para terminar, esfuerzo en diez peldaños, molestias en rejilla de dibujos y pantalla de «sesión completada» con imagen para compartir (sin medicación ni fechas).
+- Gráficas con un mismo lenguaje: último valor en grande con su cambio, mínimo, máximo y media rotulados, a pantalla completa y en horizontal, y minigráficas en el centro de herramientas.
+- Herramientas: ilustraciones que se funden con la ventana, centro con miniaturas, biblioteca en dibujos o en lista, pasos numerados en cada ejercicio, controles de dos opciones iguales en toda la aplicación y momento del día resaltado en el pastillero.
+- Arranque más ligero: «Mi plan» y el buzón de sugerencias salen de app.js a módulos que se cargan con el navegador libre.
+
 ## 1.13.0 · 2026-12-22 · mejoras visuales 881-925: cabecera, «Hoy», barra flotante, gestos e informe
 - Tanda de 150 mejoras visuales (881-1030, docs/ESTILOS-MEJORAS.md), primera entrega: 881-925. No cambia ningún texto clínico, ninguna cifra ni ningún cálculo.
 - Desde la segunda visita, en el móvil la cabecera es una tira que encoge y se aparta al bajar; «Hoy» es lo primero de la página, con la ilustración del día, los minutos, la mejor franja, un botón grande y el veredicto en una línea que lleva al informe.

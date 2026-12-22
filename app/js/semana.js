@@ -1,7 +1,7 @@
 /* Semana activa (mejora grande 11): tres anillos (moverse, fuerza y equilibrio), racha amable y mapa de 12 semanas.
    Lógica pura (se prueba en scripts/test.mjs) y el HTML de «Mi plan» y «Hoy». Se carga al abrir esas pantallas,
    no al arrancar la aplicación. */
-import { t, idioma } from "./i18n.js?v=202612221305";
+import { t, idioma } from "./i18n.js?v=202612221332";
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** Lunes (00:00) de la semana de una fecha. */
@@ -75,9 +75,11 @@ export function htmlAnillos(r, o) {
   const filas = filasAnillos(r, o);
   const todos = filas.every((f) => f.v >= f.obj);
   const aria = t("sem.aria", { m: r.min, om: o.min, f: r.fuerza, of: o.fuerza, e: r.equilibrio, oe: o.equilibrio });
-  return `<svg class="anillos${todos ? " completos" : ""}" viewBox="0 0 120 120" role="img" aria-label="${aria}">${filas.map((f, i) => {
+  const u = "an" + (htmlAnillos.n = (htmlAnillos.n || 0) + 1); // cada dibujo, con sus degradados (926): los ids no se repiten en la página
+  const punta = (p, r) => { const a = 2 * Math.PI * p - Math.PI / 2; return `cx="${(60 + r * Math.cos(a)).toFixed(1)}" cy="${(60 + r * Math.sin(a)).toFixed(1)}"`; };
+  return `<svg class="anillos${todos ? " completos" : ""}${r.sesiones === 0 ? " vacios" : ""}" viewBox="0 0 120 120" role="img" aria-label="${aria}"><defs>${filas.map((f) => `<linearGradient id="${u}${f.k}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" class="${f.k}-0"/><stop offset="1" class="${f.k}-1"/></linearGradient>`).join("")}</defs>${filas.map((f, i) => {
     const p = Math.min(1, f.obj ? f.v / f.obj : 0), c = CIRC[i];
-    return `<circle class="pista ${f.k}" cx="60" cy="60" r="${R[i]}"/><circle class="v ${f.k}${p >= 1 ? " ok" : ""}" cx="60" cy="60" r="${R[i]}" transform="rotate(-90 60 60)" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" style="--d:${(c * p).toFixed(1)};--c:${c.toFixed(1)}"/>`;
+    return `<circle class="pista ${f.k}" cx="60" cy="60" r="${R[i]}"/><circle class="v ${f.k}${p >= 1 ? " ok" : p ? "" : " cero"}" cx="60" cy="60" r="${R[i]}" transform="rotate(-90 60 60)" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" style="--d:${(c * p).toFixed(1)};--c:${c.toFixed(1)};--gr:url(#${u}${f.k})"/>${f.v > f.obj && f.obj ? `<circle class="punta ${f.k}" ${punta(1, R[i])} r="5"/>` : ""}`;
   }).join("")}${todos ? `<path class="todo-ok" d="M50 61l7 7 14-15"/>` : ""}</svg>`;
 }
 /** Leyenda de los anillos: nombre, valor y objetivo; marca cuando se cumple. */

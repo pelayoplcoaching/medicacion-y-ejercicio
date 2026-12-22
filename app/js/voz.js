@@ -1,8 +1,8 @@
 /* Entrenador por voz de la sesión guiada (mejora grande 6). Se carga al abrir la sesión, no al arrancar la aplicación.
    Usa la síntesis de voz del propio navegador (nada sale del dispositivo). Las frases de la interfaz van en el idioma
    elegido; el contenido de la sesión se lee con voz española (o inglesa, cuando js/contenido.js lo ha traducido). Sin voz para el idioma elegido, todo en español. */
-import { t, tEs, idioma } from "./i18n.js?v=202612221305";
-import { tL } from "./tr.js?v=202612221305";
+import { t, tEs, idioma } from "./i18n.js?v=202612221332";
+import { tL } from "./tr.js?v=202612221332";
 
 const VOZ_LANG = { es: "es-ES", en: "en-GB", ca: "ca-ES", gl: "gl-ES", eu: "eu-ES" };
 export const VOZ = {
@@ -43,10 +43,12 @@ export const VOZ = {
       const x = trozo.trim(); if (!x) continue;
       const u = new SpeechSynthesisUtterance(x);
       u.lang = p.lang; const v = this.voz(p.lang).voz; if (v) u.voice = v; u.rate = 0.92;
+      u.onstart = () => this.suena(true); u.onend = u.onerror = () => { if (!speechSynthesis.pending) this.suena(false); }; // 952: la onda junto al altavoz
       speechSynthesis.speak(u);
     }
   },
-  callar() { if (this.disponible()) speechSynthesis.cancel(); },
+  suena(on) { document.documentElement.classList.toggle("habla", on); },
+  callar() { this.suena(false); if (this.disponible()) speechSynthesis.cancel(); },
   /** El sonido se prepara dentro del toque en «Iniciar»: los navegadores solo dejan sonar tras un gesto. */
   preparar() {
     if (navigator.webdriver || !this.on) return;

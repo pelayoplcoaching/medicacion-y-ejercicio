@@ -14,8 +14,8 @@
      y avisarles; solo se enlaza su web.
    Las preguntas son traducción de la aplicación del original en inglés (hay versiones validadas en español de México de FRAIL y SARC-F).
    Contenido en español, como la base; la interfaz, en cinco idiomas. */
-import { idioma, t } from "./i18n.js?v=202612221305";
-import { tL } from "./tr.js?v=202612221305";
+import { idioma, t } from "./i18n.js?v=202612221332";
+import { tL } from "./tr.js?v=202612221332";
 
 const TXT = {
   es: { titulo: "Escalas rápidas", borrador: "Borrador pendiente de revisión clínica", intro: "Cuatro cuestionarios cortos de cribado, traducidos por esta aplicación. Orientan, no diagnostican.", preguntas: "{n} preguntas", ultimo: "Último: {x} · {f}", sin_hacer: "Sin hacer", volver: "Todas las escalas", faltan: "Faltan {n} respuestas", resultado: "Resultado", de: "{p} de {m}", anterior: "La vez anterior: {x} ({f})", guardado: "Guardado en este dispositivo.", borrar: "Borrar este resultado", borrado: "Resultado borrado.",
@@ -309,7 +309,7 @@ function resultado(guardarlo) {
   acc.push(`<button type="button" class="btn-sec" data-eq="copiar">${tx("copiar")}</button>`, `<button type="button" class="btn-sec sm" data-eq="borrar">${tx("borrar")}</button>`);
   const ps = textos(vista, res).map((x) => `<p class="eq-t">${x}</p>`).join("");
   caja.className = `eq-res v-${cat.v}`;
-  caja.innerHTML = `<h4>${tx("resultado")}</h4><p class="eq-cifra" id="eq-cifra">${cifra(vista, res)}</p><p class="eq-cat" id="eq-cat">${cat.n}</p>${regla(vista, res)}${ps}
+  caja.innerHTML = `<div class="eq-top"><svg class="eq-aro" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="27"/><circle class="v" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="${Math.max(3, Math.min(100, Math.round(res.p / (e.max ?? META_PAVS) * 100)))} 100"/></svg><div><h4>${tx("resultado")}</h4><p class="eq-cifra" id="eq-cifra">${cifra(vista, res)}</p><p class="eq-cat" id="eq-cat">${cat.n}</p></div></div>${regla(vista, res)}${ps}
     ${vista === "caidas" && res.extra.miedo ? `<p class="eq-t"><a href="${URL_FESI}" target="_blank" rel="noopener">${tx("fesi")}</a></p>` : ""}
     <p class="eq-meta">${tx("guardado")}${g.ant ? " " + tx("anterior", { x: `${cifra(vista, g.ant)} · ${CATEGORIAS[vista][g.ant.cat]?.n.toLowerCase() || ""}`, f: fecha(g.ant.f) }) : ""}</p>
     <div class="eq-acc">${acc.join("")}</div>`;

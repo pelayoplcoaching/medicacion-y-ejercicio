@@ -6,7 +6,7 @@
    el 22/11/2026) y se guardan exactas en «x»; lo que se enseña es su redondeo a personas enteras. La revisión de cardiopatía
    isquémica no da las cifras de cada grupo, solo la diferencia (NNT): se enseña así. Contenido en español, como la base;
    la interfaz, en cinco idiomas. */
-import { idioma } from "./i18n.js?v=202612221305";
+import { idioma } from "./i18n.js?v=202612221332";
 
 const TXT = {
   es: { titulo: "De cada 100 personas…", borrador: "Borrador pendiente de revisión clínica", intro: "Los porcentajes engañan; las personas se cuentan mejor. Aquí verá qué les pasa a 100 personas sin ejercicio y con ejercicio, según los mejores estudios.", para_usted: "Para su situación", otras: "Otras situaciones", todas: "Las seis cajas",
@@ -118,11 +118,12 @@ const CSS = `
 @media (max-width: 520px) { .cn-tabla td { width: 27%; } .cn-tabla td b { font-size: var(--t6); } }
 @media (forced-colors: active) { .cn-p-si { fill: CanvasText; } .cn-p-no { fill: GrayText; } .cn-p-dif { stroke: Highlight; } }
 /* 861-863: figuras de persona en lugar de puntos, la columna «con ejercicio» resaltada y las figuras que entran contando */
-.cn-p-dif { stroke-width: .9; fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+.cn-p-dif { stroke-width: .9; fill: var(--accent); fill-opacity: .16; }
 .cn-p-no { opacity: .55; }
 .cn-tabla td.con { background: linear-gradient(180deg, var(--accent-soft), transparent 3.2em); box-shadow: inset 0 3px 0 var(--accent); border-radius: var(--r-xs) var(--r-xs) 0 0; }
 @media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .cn-caja svg g[style] { animation: cn-cuenta .28s ease-out both; animation-delay: calc(var(--i) * 7ms); } }
-@keyframes cn-cuenta { from { opacity: 0; } }
+@media screen and (prefers-reduced-motion: no-preference) { html:not(.pa-quieto) .cn-caja svg g.cn-p-dif[style] { animation: cn-luz .5s ease-out both; animation-delay: calc(500ms + var(--i) * 26ms); } }
+@keyframes cn-cuenta { from { opacity: 0; } } @keyframes cn-luz { from { opacity: .15; } 45% { opacity: 1; stroke-width: 2.4; fill-opacity: 1; } }
 :root[data-theme="contrast"] .cn-tabla td.con { background: none; }
 `;
 /** Figura de una persona (cabeza y tronco) en una casilla de 10 × 10, centrada en el origen. */

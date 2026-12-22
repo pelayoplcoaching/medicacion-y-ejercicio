@@ -3,8 +3,8 @@
    «Para usted hoy»: hasta tres sugerencias según la lista, el plan y lo que queda por hacer.
    Se carga al abrirlo (botón «Más» de la barra inferior, «Herramientas» de la cabecera o Ctrl/⌘ + K). No guarda nada fuera
    del dispositivo: las favoritas van en localStorage («medex.favoritas»). Textos de la interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612221305";
-import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612221305";
+import { t, idioma } from "./i18n.js?v=202612221332";
+import { normalizar, buscar, sesionTipo } from "./engine.js?v=202612221332";
 
 const TXT = {
   es: { titulo: "Herramientas", recientes: "Usadas hace poco", nuevo: "Nuevo", ultima: "Última", buscar: "Buscar herramientas, medicamentos, ejercicios…", buscar_aria: "Buscar en toda la aplicación", hoy: "Para usted hoy", favoritas: "Sus favoritas", fav_on: "Quitar de favoritas", fav_off: "Añadir a favoritas", nada: "Nada con «{q}». Pruebe con otra palabra o mire las herramientas de abajo.", falta_meds: "Añada antes su medicación", solo_pro: "Modo profesional", atajo: "Ctrl + K abre este buscador desde cualquier pantalla.", n_res: "{n} resultados", limpiar: "Borrar la búsqueda",
@@ -519,7 +519,7 @@ function crear() {
   // Una sola escucha para todo lo que se pulsa dentro: favoritas, vistas, pestañas, botones que ya existen y funciones de la aplicación
   dlg.addEventListener("click", (ev) => {
     const fav = ev.target.closest(".ce-fav");
-    if (fav) { ev.preventDefault(); const l = leerFavoritas(), id = fav.dataset.fav; guardarFavoritas(l.includes(id) ? l.filter((x) => x !== id) : [...l, id]); const y = dlg.querySelector(".ficha-cuerpo").scrollTop; pintar(); dlg.querySelector(".ficha-cuerpo").scrollTop = y; dlg.querySelector(`.ce-fav[data-fav="${id}"]`)?.focus(); return; }
+    if (fav) { ev.preventDefault(); const l = leerFavoritas(), id = fav.dataset.fav; guardarFavoritas(l.includes(id) ? l.filter((x) => x !== id) : [...l, id]); const teja1 = fav.closest(".ce-t"), r0 = teja1.getBoundingClientRect(), enFila = !!fav.closest(".ce-favs"), marcada = !l.includes(id), copia = marcada ? teja1.cloneNode(true) : null; pintar(); const donde = cu().querySelector(`${enFila && marcada ? ".ce-favs" : ".ce-rejilla:not(.ce-favs)"} .ce-t[data-id="${id}"]`); if (donde) cu().scrollTop += donde.getBoundingClientRect().top - r0.top; const nueva = donde?.querySelector(".ce-fav"); nueva?.focus({ preventScroll: true }); if (marcada) volar(copia, r0, id, nueva); return; }
     const b = ev.target.closest("[data-ce]"); if (!b) return;
     if (b.getAttribute("aria-disabled") === "true") { ev.preventDefault(); ev.stopPropagation(); A.toast(tx(b.dataset.motivo || "falta_meds"), { ms: 3500 }); return; }
     const teja0 = b.closest(".ce-t"); if (teja0?.dataset.id) apuntarUso(teja0.dataset.id);
@@ -535,14 +535,34 @@ function crear() {
   });
 }
 
+/** 985: al marcar una favorita, la estrella se enciende con un destello y una copia de la tarjeta vuela a su fila. */
+function volar(copia, r, id, boton) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("pa-quieto") || !copia.animate) return;
+  boton?.classList.add("destello"); setTimeout(() => boton?.classList.remove("destello"), 700);
+  const meta = cu().querySelector(`.ce-favs .ce-t[data-id="${id}"]`)?.getBoundingClientRect(); if (!meta) return;
+  copia.setAttribute("aria-hidden", "true"); copia.inert = true; copia.classList.add("ce-vuela"); Object.assign(copia.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }); dlg.append(copia);
+  const dr = dlg.getBoundingClientRect(), c = copia.getBoundingClientRect(); if (Math.abs(c.left - r.left) > 1 || Math.abs(c.top - r.top) > 1) Object.assign(copia.style, { left: r.left - (c.left - r.left) + "px", top: r.top - (c.top - r.top) + "px" }); // con la hoja transformada, «fixed» se cuenta desde ella
+  copia.animate([{ opacity: 1 }, { translate: `${meta.left - r.left}px ${Math.max(dr.top - r.height, meta.top) - r.top}px`, scale: .8, opacity: 0 }], { duration: 520, easing: "cubic-bezier(.4,0,.2,1)" }).finished.finally(() => copia.remove());
+}
 const attrsDe = (x) => x.d ? `data-ce="d" data-${x.d}="${x.dv ?? ""}"${x.arg ? ` data-arg="${x.arg}"` : ""}` : x.tab ? `data-ce="tab" data-v="${x.tab}"` : x.clic ? `data-ce="clic" data-v="${x.clic}"` : x.f ? `data-ce="f" data-v="${x.f}"` : x.vista ? `data-ce="vista" data-v="${x.vista}"` : "";
+/** 965: las últimas ocho semanas de un vistazo, en las tarjetas que salen del diario. */
+const CON_CHISPA = new Set(["plan", "mes", "anio", "constantes", "patrones"]);
+function chispa(id) {
+  if (!CON_CHISPA.has(id)) return "";
+  if (chispa.v === undefined) { let d = []; try { d = JSON.parse(localStorage.getItem("medex.diario") || "[]"); } catch { /* sin diario */ } const w = Array(8).fill(0), hoy = Date.now(); for (const x of d) { const k = 7 - Math.floor((hoy - new Date(x.fecha + "T12:00")) / (7 * 864e5)); if (k >= 0 && k < 8) w[k] += x.min || 0; } chispa.v = w.filter(Boolean).length > 1 ? w : null; }
+  const v = chispa.v; if (!v) return ""; const m = Math.max(...v);
+  return `<svg class="ce-chispa" viewBox="0 0 62 22" aria-hidden="true" focusable="false">${v.map((n, i) => { const h = Math.max(3, (n / m) * 21); return `<rect x="${i * 8}" y="${(22 - h).toFixed(1)}" width="5" height="${h.toFixed(1)}" rx="2.5"${i === 7 ? ' class="ya"' : ""}/>`; }).join("")}</svg>`;
+}
+/** 974: cada tarjeta con su ilustración (la misma de la cabecera de su ventana); sin ella, su icono sobre el color del grupo. Los ajustes van sin nada: son interruptores. */
+const MINI = { beneficios: "herr-beneficios", habitos: "herr-habitos", mapa: "herr-mapa", sesion: "plan-fuerza", plan: "plan-aerobico" };
+const mini = (id, g) => (BANDAS.has(id) || MINI[id] ? `<span class="ce-min"><img src="assets/img/${MINI[id] || "herr-" + id}.webp" alt="" width="960" height="360" loading="lazy" decoding="async"></span>` : g === "ajustes" ? "" : `<span class="ce-min sin">${ic(P[id] ? id : "ficha")}</span>`);
 function teja(h, hechos, favs) {
   const falta = h.meds && !hechos.n;
-  const cuerpo = `<span class="ce-ic">${ic(h.id)}</span><b>${nombre(h)}</b><small>${falta ? tx("falta_meds") : que(h)}</small>`;
+  const m = h.g === "ajustes" ? "" : mini(h.id, h.g), cuerpo = `${m}<span class="ce-ic">${ic(h.id)}</span><b>${nombre(h)}</b><small>${falta ? tx("falta_meds") : que(h)}</small>${chispa(h.id)}`;
   const boton = h.url ? `<a class="ce-b" href="${h.url}" data-ce="url">${cuerpo}</a>` : `<button type="button" class="ce-b" ${attrsDe(h)}${falta ? ' aria-disabled="true"' : ""}>${cuerpo}</button>`;
   const es = favs.includes(h.id);
   const marca = NUEVAS.has(h.id) && !leerVistas().includes(h.id) ? `<i class="ce-nuevo">${tx("nuevo")}</i>` : leerUltima() === h.id ? `<i class="ce-ult">${tx("ultima")}</i>` : "";
-  return `<div class="ce-t${falta ? " no" : ""}" data-g="${h.g}" data-id="${h.id}">${marca}${boton}<button type="button" class="ce-fav" data-fav="${h.id}" aria-pressed="${es}" aria-label="${tx(es ? "fav_on" : "fav_off")}: ${nombre(h)}" title="${tx(es ? "fav_on" : "fav_off")}">${ic("estrella")}</button></div>`;
+  return `<div class="ce-t${falta ? " no" : ""}${m ? " con-min" : ""}" data-g="${h.g}" data-id="${h.id}">${marca}${boton}<button type="button" class="ce-fav" data-fav="${h.id}" aria-pressed="${es}" aria-label="${tx(es ? "fav_on" : "fav_off")}: ${nombre(h)}" title="${tx(es ? "fav_on" : "fav_off")}">${ic("estrella")}</button></div>`;
 }
 function resultado(r, hechos) {
   if (r.tipo === "herr") { const h = r.h, falta = h.meds && !hechos.n; const dentro = `<span class="ce-ic">${ic(h.id)}</span><b>${nombre(h)}</b><small>${falta ? tx("falta_meds") : que(h)}</small>`; return h.url ? `<li><a class="ce-b" href="${h.url}" data-ce="url">${dentro}</a></li>` : `<li><button type="button" ${attrsDe(h)}${falta ? ' aria-disabled="true"' : ""}>${dentro}</button></li>`; }
@@ -572,7 +592,7 @@ function pintar() {
   if (rec.length) { cu().innerHTML = `<h3 class="ce-tit">${tx("recientes")}</h3><ul class="ce-res">${rec.map((id) => resultado({ tipo: "herr", h: POR_ID[id] }, hechos)).join("")}</ul>`; return; }
   const sug = sugerencias(hechos);
   const visibles = HERRAMIENTAS.filter((h) => !h.pro || hechos.pro);
-  cu().innerHTML = `<h3 class="ce-tit">${tx("hoy")}</h3><div class="ce-hoy">${sug.map((s) => { const h = POR_ID[s.id]; return `<button type="button" data-g="${h?.g || "moverse"}" ${s.clic ? `data-ce="clic" data-v="${s.clic}"` : attrsDe(h)}><span class="ce-ic">${ic(P[s.id] ? s.id : "ficha")}</span><b>${s.titulo}</b><small>${s.texto}</small></button>`; }).join("")}</div>
+  cu().innerHTML = `<h3 class="ce-tit">${tx("hoy")}</h3><div class="ce-hoy">${sug.map((s) => { const h = POR_ID[s.id]; return `<button type="button" data-g="${h?.g || "moverse"}" ${s.clic ? `data-ce="clic" data-v="${s.clic}"` : attrsDe(h)}>${mini(s.id)}<span class="ce-ic">${ic(P[s.id] ? s.id : "ficha")}</span><b>${s.titulo}</b><small>${s.texto}</small></button>`; }).join("")}</div>
     ${favs.length ? `<h3 class="ce-tit">${tx("favoritas")}</h3><div class="ce-rejilla ce-favs">${favs.map((id) => teja(POR_ID[id], hechos, favs)).join("")}</div>` : ""}
     ${GRUPOS.map((g) => { const l = visibles.filter((h) => h.g === g); return l.length ? `<h3 class="ce-tit" data-g="${g}">${tx("g_" + g)} <small>${l.length}</small></h3><div class="ce-rejilla">${l.map((h) => teja(h, hechos, favs)).join("")}</div>` : ""; }).join("")}
     <p class="ce-pie">${tx("atajo")}</p>`;
@@ -582,7 +602,7 @@ function pintar() {
     sesionHoy(), irHabitos(), irCribado(), irBeneficios(), irDescargas() }. opts.foco: poner el cursor en el buscador. */
 export function abrir(a, { foco = false } = {}) {
   if (!dlg) crear();
-  A = a; vista = null;
+  A = a; vista = null; chispa.v = undefined;
   fuentes = { indice: a.indice, enLista: a.enLista, glosario: a.glosario, porques: a.porques, ejercicios: ejerciciosTipo(), masEjercicios: a.masEjercicios, lecciones: fuentes?.lecciones || [] };
   a.cargarAprende?.().then((m) => { fuentes.lecciones = (m.LECCIONES || []).map((l) => ({ id: l.id, titulo: l.titulo })); }).catch(() => {});
   dlg.querySelector("#ce-cab-t").textContent = tx("titulo");

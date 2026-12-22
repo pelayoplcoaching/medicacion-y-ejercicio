@@ -10,8 +10,8 @@
    Su punto: la media de minutos a la semana de su diario (últimas 4 semanas); con el deslizador, «¿y si…?». Son estudios
    de observación: asociación, no prueba de causa (se dice). Gráficas según la guía de visualización (una serie sin
    leyenda, líneas de 2 px, puntos con anillo, rejilla fina, cruz y globo al pasar, tabla). Interfaz en cinco idiomas. */
-import { t, idioma } from "./i18n.js?v=202612221305";
-import { tC } from "./tr.js?v=202612221305";
+import { t, idioma } from "./i18n.js?v=202612221332";
+import { tC } from "./tr.js?v=202612221332";
 
 export const MINUTOS = [
   { desde: 0, hasta: 0, x: 0, hr: 1, k: "g0" },
@@ -84,29 +84,31 @@ const M = { i: 40, d: 14, a: 18, b: 32 };
 /** SVG de la curva. o: { w, h, pts: [{x, y, etq}], xMax, xMin, yMax, ticksX, fmtX, usted, banda, hueco: [i] (tramo i→i+1 discontinuo) }. */
 export function grafica(o) {
   const W = o.w || 600, H = o.h || 250, xMin = o.xMin ?? 0, sx = (x) => M.i + ((Math.min(x, o.xMax) - xMin) / (o.xMax - xMin)) * (W - M.i - M.d), sy = (y) => H - M.b - (y / o.yMax) * (H - M.a - M.b);
-  const rej = [0, 10, 20, 30, 40, 50, 60].filter((v) => v <= o.yMax).map((v) => `<line class="ds-rej" x1="${M.i}" x2="${W - M.d}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}"/><text class="ds-ey" x="${M.i - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join("");
+  const rej = [0, 20, 40, 60].filter((v) => v <= o.yMax).map((v) => `<line class="ds-rej" x1="${M.i}" x2="${W - M.d}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}"/><text class="ds-ey" x="${M.i - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join("");
   const tx_ = o.ticksX.map((v) => `<text class="ds-ex" x="${sx(v).toFixed(1)}" y="${H - M.b + 18}" text-anchor="middle">${o.fmtX(v)}</text>`).join("");
-  const banda = o.banda ? `<rect class="ds-banda" x="${sx(o.banda[0]).toFixed(1)}" y="${M.a}" width="${(sx(o.banda[1]) - sx(o.banda[0])).toFixed(1)}" height="${H - M.a - M.b}"/><text class="ds-banda-t" x="${((sx(o.banda[0]) + sx(o.banda[1])) / 2).toFixed(1)}" y="${M.a + 14}" text-anchor="middle">${tx("meseta", { a: num(o.banda[0]), b: num(o.banda[1]) })}</text>` : "";
+  const banda = o.banda ? `<rect class="ds-banda" x="${sx(o.banda[0]).toFixed(1)}" y="${M.a}" width="${(sx(o.banda[1]) - sx(o.banda[0])).toFixed(1)}" height="${H - M.a - M.b}"/><text class="ds-banda-t" x="${((sx(o.banda[0]) + sx(o.banda[1])) / 2).toFixed(1)}" y="${M.a + 14}" text-anchor="middle">${o.bandaT ?? tx("meseta", { a: num(o.banda[0]), b: num(o.banda[1]) })}</text>` : "";
   let lineas = "";
   for (let i = 0; i < o.pts.length - 1; i++) {
     const a = o.pts[i], b = o.pts[i + 1];
     lineas += `<line class="ds-l${(o.hueco || []).includes(i) ? " ds-hueco" : ""}" x1="${sx(a.x).toFixed(1)}" y1="${sy(a.y).toFixed(1)}" x2="${sx(b.x).toFixed(1)}" y2="${sy(b.y).toFixed(1)}"/>`;
   }
+  const con = o.pts.filter((p) => p.y != null), area = `<path class="ds-area" d="M${sx(con[0].x).toFixed(1)} ${sy(0).toFixed(1)}L${con.map((p) => `${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join("L")}L${sx(con.at(-1).x).toFixed(1)} ${sy(0).toFixed(1)}Z"/>`; // 959
   const puntos = o.pts.map((p, i) => `<circle class="ds-p" data-i="${i}" cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="5"/>`).join("");
   const usted = o.usted != null ? `<line class="ds-usted" x1="${sx(o.usted).toFixed(1)}" x2="${sx(o.usted).toFixed(1)}" y1="${M.a}" y2="${H - M.b}"/><text class="ds-usted-t" x="${Math.min(sx(o.usted) + 6, W - M.d - 40).toFixed(1)}" y="${H - M.b - 8}">${tx("usted")}</text>` : "";
   const aria = o.pts.map((p) => `${p.etq}: ${p.y === null ? tx("sin_dato") : `−${p.y} %`}`).join("; ");
-  return { W, H, svg: `<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${tx("y_eje")}. ${aria}"><text class="ds-ey ds-ytit" x="${M.i}" y="10">${tx("y_eje")}</text>${banda}${rej}<line class="ds-base" x1="${M.i}" x2="${W - M.d}" y1="${sy(0)}" y2="${sy(0)}"/>${tx_}${lineas}${usted}${puntos}<line class="ds-foco" y1="${M.a}" y2="${H - M.b}" x1="0" x2="0" visibility="hidden"/></svg>`, sx, sy };
+  return { W, H, svg: `<svg class="ds-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${tx("y_eje")}. ${aria}"><text class="ds-ey ds-ytit" x="${M.i}" y="10">${tx("y_eje")}</text>${banda}${rej}<line class="ds-base" x1="${M.i}" x2="${W - M.d}" y1="${sy(0)}" y2="${sy(0)}"/>${tx_}${area}${lineas}${usted}${puntos}<line class="ds-foco" y1="${M.a}" y2="${H - M.b}" x1="0" x2="0" visibility="hidden"/></svg>`, sx, sy };
 }
 function activar(caja, o, g) {
   const svg = caja.querySelector(".ds-svg"), tip = caja.querySelector(".ds-tip"), foco = svg.querySelector(".ds-foco"), W = g.W, H = g.H;
+  let ult = -1;
   const mover = (ev) => {
     const r = svg.getBoundingClientRect(), x = ((ev.clientX - r.left) / r.width) * W;
     let mejor = 0; o.pts.forEach((p, i) => { if (Math.abs(g.sx(p.x) - x) < Math.abs(g.sx(o.pts[mejor].x) - x)) mejor = i; });
-    const p = o.pts[mejor], px = g.sx(p.x);
+    const p = o.pts[mejor], px = g.sx(p.x); if (mejor !== ult) { if (ult >= 0 && ev.pointerType !== "mouse") try { navigator.vibrate?.(5); } catch { /* sin vibración */ } ult = mejor; }
     foco.setAttribute("x1", px); foco.setAttribute("x2", px); foco.setAttribute("visibility", "visible");
     svg.querySelectorAll(".ds-p").forEach((c) => c.classList.toggle("on", Number(c.dataset.i) === mejor));
     tip.innerHTML = `<b>−${p.y} %</b><span>${p.etq}</span>`; tip.hidden = false;
-    tip.style.left = `${Math.min(Math.max((px / W) * 100, 12), 88)}%`; tip.style.top = `${(g.sy(p.y) / H) * 100}%`;
+    tip.style.left = `${Math.min(Math.max((px / W) * 100, 12), 88)}%`; tip.style.top = ev.pointerType === "mouse" ? `${(g.sy(p.y) / H) * 100}%` : "44px"; // con el dedo, arriba: que no lo tape la mano
   };
   svg.addEventListener("pointermove", mover); svg.addEventListener("pointerdown", mover);
   svg.addEventListener("pointerleave", () => { foco.setAttribute("visibility", "hidden"); tip.hidden = true; svg.querySelectorAll(".ds-p.on").forEach((c) => c.classList.remove("on")); });
@@ -126,16 +128,17 @@ const CSS = `
 .ds-control label { grid-column: 1 / -1; font-weight: 700; font-size: var(--t3); }
 .ds-control input[type=range] { width: 100%; accent-color: var(--ds-1); }
 :root:not([data-theme="contrast"]) .ds-control input[type="range"] { background: linear-gradient(90deg, var(--ds-1) var(--p, 0%), var(--surface-2) var(--p, 0%)); box-shadow: inset 0 0 0 1px var(--line); }
-.ds-control output { font: 800 1.05rem var(--mono); color: var(--fg); white-space: nowrap; }
+.ds-control output { font: 800 1.25rem var(--font); color: var(--fg); white-space: nowrap; }
 .ds-control small { grid-column: 1 / -1; color: var(--muted); }
 @media (max-width: 480px) { .ds-control { grid-template-columns: 1fr; } }
 .ds-graf { position: relative; margin: 0 0 6px; }
 .ds-svg { display: block; max-width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .ds-rej { stroke: var(--line); stroke-width: 1; }
 .ds-base { stroke: var(--line-strong); stroke-width: 1; }
-.ds-ey, .ds-ex { fill: var(--muted); font: 600 11px var(--mono); }
+.ds-ey, .ds-ex { fill: var(--muted); font: 600 11px var(--font); }
 .ds-ytit { font-family: var(--font); }
-.ds-l { stroke: var(--ds-1); stroke-width: 2; stroke-linecap: round; }
+.ds-area { fill: var(--ds-1); fill-opacity: .1; }
+.ds-l { stroke: var(--ds-1); stroke-width: 3; stroke-linecap: round; }
 .ds-l.ds-hueco { stroke-dasharray: 4 5; opacity: .7; }
 .ds-p { fill: var(--ds-1); stroke: var(--surface); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
 .ds-p.on { r: 7; }
@@ -191,13 +194,13 @@ const ptsPasos = () => PASOS.map((p) => ({ x: p.x, y: menos(p.hr), etq: tx("paso
 function opciones(w) {
   const dim = { w, h: w < 480 ? 230 : 250 };
   return vista === "min"
-    ? { ...dim, pts: ptsMin(), xMin: -0.4, xMax: 6.4, yMax: 50, ticksX: [0, 1, 2, 3, 4, 5, 6], fmtX: (v) => SLOTS[v].etq, usted: posMinutos(valMin) }
+    ? { ...dim, pts: ptsMin(), xMin: -0.4, xMax: 6.4, yMax: 50, ticksX: [0, 1, 2, 3, 4, 5, 6], fmtX: (v) => SLOTS[v].etq, usted: posMinutos(valMin), banda: [1.5, 2.5], bandaT: "" }
     : { ...dim, pts: ptsPasos(), xMin: 2000, xMax: 12000, yMax: 60, ticksX: w < 480 ? [2000, 4000, 6000, 8000, 10000, 12000] : [2000, 4000, 6000, 8000, 10000, 12000], fmtX: (v) => `${v / 1000}k`, usted: valPasos, banda: ctx.edad != null && ctx.edad < 60 ? MESETA.jovenes : MESETA.mayores };
 }
 function actualizar() {
   const c = cu(), caja = c.querySelector(".ds-graf"), o = opciones(Math.round(Math.max(300, Math.min(640, caja.clientWidth || 600)))), g = grafica(o);
   const r0 = c.querySelector("input[type=range]"); r0.style.setProperty("--p", `${((r0.value - r0.min) / (r0.max - r0.min)) * 100}%`);
-  c.querySelector(".ds-graf").innerHTML = `${g.svg}<div class="ds-tip" hidden></div>`;
+  c.querySelector(".ds-graf").innerHTML = `${g.svg}<div class="ds-tip" hidden></div><button type="button" class="gr-amp" data-amplia aria-label="${t("gr.amplia")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>`;
   activar(c.querySelector(".ds-graf"), o, g);
   if (vista === "min") {
     const f = fraseMinutos(valMin);

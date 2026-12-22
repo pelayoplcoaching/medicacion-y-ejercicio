@@ -1,8 +1,8 @@
 /* «Su medicación en el cuerpo», en 3D (tercera tanda, 33): figura de cristal con los órganos dentro. Cada zona con medicamentos se enciende; al
    elegir una, la figura gira para enseñarla. Es un dibujo orientativo, no un atlas: lo que importa es dónde actúa cada cosa.
    Los once puntos y su contenido son los de js/cuerpo.js; esto solo los dibuja. montar() devuelve null si no hay WebGL. */
-import { escena, postura, esqueleto, V } from "./figura.js?v=202612221305";
-import { estilo, quieto } from "./ventana.js?v=202612221305";
+import { escena, postura, esqueleto, V } from "./figura.js?v=202612221332";
+import { estilo, quieto } from "./ventana.js?v=202612221332";
 const P = postura({ n: { f: [0, 0.08, 0.13] }, f: { f: [0, 0.08, -0.13] }, bn: { h: [0.05, 0.9, 0.42], e: [-1, -0.2, 0.6] }, bf: { h: [0.05, 0.9, -0.42], e: [-1, -0.2, -0.6] } });
 delete P.bn.l; delete P.bf.l;
 const S0 = esqueleto(P), en = (d, u, l) => V.s(S0.cad, V.s(V.s(V.e(S0.e0.del, d), V.e(S0.e0.up, u)), V.e(S0.e0.lado, l))); // delante, arriba, a su derecha
@@ -16,7 +16,7 @@ const Z = {
 };
 export const ZONAS3D = Object.keys(Z);
 function organos(M, S, E) {
-  const c = (id, k = 1) => { const z = Z[id], on = E.con.has(id), q = on ? z.c : GRIS, b = E.zona === id ? 1.18 : on ? 1 : 0.92; return q.map((x) => Math.min(1, x * b * k)); }, bola = (id, o, a, b, d, k, giro = 0) => { const X = [0, Math.sin(giro), Math.cos(giro)], Y = [0, Math.cos(giro), -Math.sin(giro)]; M.bola(o, V.e(X, a), V.e(Y, b), [d, 0, 0], c(id, k), 10); };
+  const c = (id, k = 1) => { const z = Z[id], on = E.con.has(id), q = on ? z.c : GRIS, b = E.zona === id ? 1.18 : on ? 1 : 0.92, foco = E.zona && E.zona !== id ? 0.55 : 0; return q.map((x, i) => Math.min(1, (x * (1 - foco) + GRIS[i] * foco) * b * k)); }, bola = (id, o, a, b, d, k, giro = 0) => { const X = [0, Math.sin(giro), Math.cos(giro)], Y = [0, Math.cos(giro), -Math.sin(giro)]; M.bola(o, V.e(X, a), V.e(Y, b), [d, 0, 0], c(id, k), 10); };
   const lat = E.zona === "corazon" || E.con.has("corazon") ? 1 + 0.07 * Math.max(0, Math.sin(E.t * 6.6)) ** 3 : 1;
   for (const s of [1, -1]) bola("cerebro", V.s(S.cabeza, [-0.004, 0.034, 0.026 * s]), 0.028, 0.046, 0.066, s > 0 ? 1 : 0.95);
   bola("cerebro", V.s(S.cabeza, [-0.045, -0.012, 0]), 0.03, 0.02, 0.026, 0.9);

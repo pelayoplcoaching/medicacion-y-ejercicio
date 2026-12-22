@@ -4,8 +4,8 @@
    prueba de forma física que las mide (con su último resultado) y una insignia en los ejercicios de la sesión que las
    trabajan. Los hitos son pasos funcionales, no cifras clínicas. Los textos de la interfaz van en los cinco idiomas
    dentro del módulo; el contenido de las metas, en español como el resto de explicadores. Se guarda en el estado. */
-import { t, idioma } from "./i18n.js?v=202612221305";
-import { tC } from "./tr.js?v=202612221305";
+import { t, idioma } from "./i18n.js?v=202612221332";
+import { tC } from "./tr.js?v=202612221332";
 
 /* ---------- las metas ---------- */
 export const MAX_METAS = 3;
@@ -86,7 +86,9 @@ export function tx(k, vars) {
 /* ---------- piezas ---------- */
 const ic = (d, clase = "mt-i") => `<svg class="${clase}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const fecha = (ms) => new Date(ms).toLocaleDateString(idioma(), { day: "numeric", month: "short" });
-const barra = (p) => `<span class="mt-barra" aria-hidden="true">${[0, 1, 2, 3].map((k) => `<i class="${k < p.n ? "on" : k === p.n ? "sig" : ""}"></i>`).join("")}</span>`;
+/** Camino con cuatro hitos y bandera al final (mejora 934). */
+const PASO = [[14, 34], [98, 14], [182, 34], [262, 14]];
+const barra = (p) => `<svg class="mt-camino" viewBox="0 0 300 50" aria-hidden="true" focusable="false">${PASO.slice(1).map(([x, y], i) => { const [a, b] = PASO[i], m = (a + x) / 2; return `<path class="${i + 1 < p.n || p.completa ? "on" : ""}" d="M${a} ${b}C${m} ${b} ${m} ${y} ${x} ${y}"/>`; }).join("")}${PASO.map(([x, y], k) => `<circle class="${k < p.n ? "on" : k === p.n ? "sig" : ""}" cx="${x}" cy="${y}" r="${k === p.n ? 8 : 6.5}"/>${k < p.n ? `<path class="tic" d="M${x - 2.8} ${y}l2 2 3.6-4"/>` : ""}`).join("")}<path class="bandera${p.completa ? " on" : ""}" d="M284 40V6M284 7c5-3 8 3 13 0v11c-5 3-8-3-13 0"/></svg>`;
 /** Último resultado de cada prueba que mide la meta (si hay pruebas guardadas), con su nivel para su edad. */
 function medidas(meta, c) {
   const S = c.pruebas, hist = c.sft?.hist || [];
@@ -104,8 +106,8 @@ const CSS = `
 .mt-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
 .mt-cab h3 { margin: 0; }
 .mt-lista { display: grid; gap: 10px; }
-.mt-card { position: relative; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 62%); }
-.mt-card.completa { border-color: var(--info); background: linear-gradient(135deg, var(--info-soft), var(--surface) 62%); }
+.mt-card { position: relative; padding: 16px; border: 0; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--sombra); }
+.mt-card.completa { background: linear-gradient(135deg, var(--info-soft), var(--surface) 62%); }
 .mt-card-cab { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 .mt-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-fg); box-shadow: 0 6px 16px -8px var(--accent); }
 .mt-card.completa .mt-ic { background: var(--info); color: var(--surface); }
@@ -114,21 +116,22 @@ const CSS = `
 .mt-tit:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 .mt-por { display: block; font-size: var(--t2); color: var(--muted); }
 .mt-n { font: 800 .95rem var(--mono); color: var(--accent-deep); white-space: nowrap; }
-.mt-barra { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0 8px; }
-.mt-barra i { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong); }
-.mt-barra i.on { border-color: transparent; background: linear-gradient(90deg, var(--accent), var(--marca-clara)); }
-.mt-card.completa .mt-barra i.on { background: var(--info); }
-.mt-barra i.sig { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.mt-camino { display: block; width: 100%; max-width: 420px; height: auto; margin: 10px 0 6px; overflow: visible; }
+.mt-camino path { fill: none; stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 1 6; stroke-linecap: round; } .mt-camino path.on { stroke: var(--accent); stroke-dasharray: none; }
+.mt-camino circle { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2.5; } .mt-camino circle.on { fill: var(--accent); stroke: var(--accent); } .mt-camino circle.sig { stroke: var(--accent); stroke-width: 3.5; }
+.mt-camino .tic { stroke: var(--accent-fg); stroke-width: 2; stroke-dasharray: none; } .mt-camino .bandera { stroke: var(--muted); stroke-width: 2.4; stroke-dasharray: none; stroke-linejoin: round; } .mt-camino .bandera.on { stroke: var(--info); fill: var(--info-soft); }
+.mt-card.completa .mt-camino :is(path.on, circle.on) { stroke: var(--info); } .mt-card.completa .mt-camino circle.on { fill: var(--info); }
+.mt-carta { display: grid; justify-items: start; align-content: start; gap: 10px; min-height: 104px; padding: 14px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--fg); font: inherit; text-align: left; cursor: pointer; } .mt-carta:hover { background: var(--accent-soft); } .mt-carta b { font-size: var(--t3); line-height: 1.25; } .mt-carta .mt-i { width: 22px; height: 22px; }
 .mt-prox { margin: 0; font-size: var(--t3); }
 .mt-prox small { display: block; font-family: var(--mono); font-size: var(--t1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .mt-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }
 .mt-mide { font-size: var(--t2); color: var(--muted); }
 .mt-mide .d-mejor { color: var(--info-ink); font-weight: 700; }
 .mt-mide .d-peor { color: var(--precaucion-ink); font-weight: 700; }
-.mt-vacio { padding: 14px; border: 1.5px dashed var(--accent); border-radius: var(--r-md); background: var(--surface); }
+.mt-vacio { padding: 16px; border: 0; box-shadow: var(--sombra); border-radius: var(--r-md); background: var(--surface); }
 .mt-vacio b { display: block; font-size: var(--t4); }
 .mt-vacio p { margin: 2px 0 0; font-size: var(--t3); color: var(--muted); }
-.mt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mt-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0; }
 .mt-chips .chip-btn { display: inline-flex; align-items: center; gap: 6px; }
 .mt-chips .mt-i { width: 16px; height: 16px; }
 .meta-badge { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: var(--t1); font-weight: 700; line-height: 1.6; vertical-align: middle; white-space: nowrap; }
@@ -177,7 +180,7 @@ function estilos() { if (typeof document !== "undefined" && !document.getElement
 export function tarjeta(c, { recien = null } = {}) {
   estilos();
   const e = sanear(c.metas);
-  if (!e?.ids.length) return `<div class="mt-vacio"><b>${tx("vacio_t")}</b><p>${tx("vacio_x")}</p><div class="mt-chips">${METAS.slice(0, 4).map((m) => `<button type="button" class="chip chip-btn" data-meta-elegir="${m.id}">${ic(m.icono)}${m.titulo}</button>`).join("")}<button type="button" class="btn-sec sm" data-metas="">${tx("todas")}</button></div></div>`;
+  if (!e?.ids.length) return `<div class="mt-vacio"><b>${tx("vacio_t")}</b><p>${tx("vacio_x")}</p><div class="mt-chips">${METAS.slice(0, 4).map((m) => `<button type="button" class="mt-carta" data-meta-elegir="${m.id}"><span class="mt-ic">${ic(m.icono)}</span><b>${m.titulo}</b></button>`).join("")}</div><button type="button" class="btn-sec sm" data-metas="">${tx("todas")}</button></div>`;
   return `<div class="mt-cab"><h3>${tx("titulo")}</h3><button type="button" class="btn-sec sm" data-metas="">${tx("cambiar")}</button></div>
     <div class="mt-lista">${e.ids.map((id) => {
       const m = POR_ID[id], p = progreso(e, id), med = medidas(m, c);

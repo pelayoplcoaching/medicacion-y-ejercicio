@@ -6,8 +6,8 @@
    hist: [{ lunes, paso, ses, obj, min, rpe, clave }], fin, mant, ciclo, creado }.
    CONTENIDO NUEVO, PENDIENTE DE REVISIÓN CLÍNICA: las tablas de dosis y las reglas de decisión son una propuesta elaborada a
    partir de las recomendaciones citadas en FUENTES (comprobadas en PubMed); no salen de un estudio concreto. */
-import { idioma } from "./i18n.js?v=202612221305";
-import { tC } from "./tr.js?v=202612221305";
+import { idioma } from "./i18n.js?v=202612221332";
+import { tC } from "./tr.js?v=202612221332";
 
 const TXT = {
   es: { titulo: "Programa de 12 semanas", borrador: "Borrador pendiente de revisión clínica", intro: "De menos a más y a su ritmo: cada semana, un poco más de paseo y de fuerza. El programa mira su diario y decide solo si toca subir, repetir o aflojar.",
@@ -242,7 +242,8 @@ export function veredicto(h) {
 const CSS = `
 .prg-fin-img { display: block; width: 160px; height: 160px; margin: 0 auto 12px; border-radius: var(--r-lg); }
 @media print { .prg-fin-img { display: none !important; } }
-.prg-card { margin: 10px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+.prg-card { margin: 10px 0; padding: 16px; border: 0; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--sombra); }
+.prg-cab.con-an { flex-wrap: nowrap; } .prg-cab.con-an > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .prg-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; }
 .prg-cab b { font-size: var(--t4); }
 .prg-fase { padding: 1px 9px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: var(--t1); font-weight: 700; }
@@ -343,7 +344,8 @@ export function tarjeta(c = {}, hoy = new Date()) {
   const cab = s.mant ? `<b>${tx("programa")} · ${tx("mant")}</b>` : `<b>${tx("programa")} · ${tx("sem_de", { n: s.paso })}</b><span class="prg-fase">${tx("fase_" + s.fase)}</span>${s.previa ? `<span class="prg-chip">${tx("previa")}</span>` : s.descarga ? `<span class="prg-chip">${tx("descarga")}</span>` : s.pruebas ? `<span class="prg-chip">${tx("pruebas")}</span>` : ""}`;
   const hint = s.mant ? tx("hint_mant") : s.descarga ? tx("hint_descarga") : s.pruebas ? tx("hint_pruebas") : s.dificil ? tx("hint_dificil") : "";
   const ses = c.obj?.ses ?? s.ses;
-  return `<div class="prg-card"><div class="prg-cab">${cab}</div>${s.mant ? "" : pasosHtml(s.previa ? 0 : s.paso)}
+  const an = `<span class="mini-an gr" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/>${s.previa ? "" : `<circle class="val" cx="22" cy="22" r="19" pathLength="100" style="--a:${s.mant ? 100 : Math.round(s.paso / 12 * 100)}"/>`}</svg><b>${s.mant ? "✓" : s.previa ? 0 : s.paso}</b></span>`; // 938
+  return `<div class="prg-card"><div class="prg-cab con-an">${an}<div>${cab}</div></div>${s.mant ? "" : pasosHtml(s.previa ? 0 : s.paso)}
     <p class="prg-obj"><b>${tx("esta")}</b></p><div class="prg-dosis">${[["M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 15l2 2 4-4", tSes(ses), c.obj?.min ? tx("obj_min", { n: c.obj.min }) : ""], ["M13 4.500a1.500 1.500 0 1 0 0-.01M9 21l2-6-2-3 1-4 4 2 3 1M11 15l3 2 1 4M8 11l2-3", tx("obj_aer", { n: s.aer }), ""], ["M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12", tSer(s.ser), ""], ["M4 16a8 8 0 1 1 16 0M12 16l4-6", rpeTexto(s), ""]].filter((x) => x[1]).map(([d, a, b]) => `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${a}${b ? `<small>${b}</small>` : ""}</span></div>`).join("")}</div>
     ${c.hechas != null && !s.previa ? `<p class="prg-sub">${tx("lleva", { a: c.hechas, b: ses })}${hint ? " " + hint : ""}</p>` : hint ? `<p class="prg-sub">${hint}</p>` : ""}
     ${ult && !s.previa && !s.mant ? `<p class="prg-sub"><b>${tx("anterior")}:</b> ${esc(veredicto(ult).texto)}</p>` : ""}

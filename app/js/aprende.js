@@ -2,8 +2,8 @@
    Contenido en español, como la base, con sus fuentes (las cifras, comprobadas en PubMed el 21/11/2026: OMS 2020,
    Arem 2015, Sherrington 2019, Fragala 2019, Colberg 2016, Gardner 2012) o las mismas guías que citan las reglas.
    Lo que se acierta se guarda solo en este dispositivo («medex.aprende»). Se carga al abrir «Aprende». */
-import { t } from "./i18n.js?v=202612221305";
-import { tC } from "./tr.js?v=202612221305";
+import { t } from "./i18n.js?v=202612221332";
+import { tC } from "./tr.js?v=202612221332";
 
 const OMS = tC({ txt: "OMS 2020: guía de actividad física y sedentarismo (Bull et al., Br J Sports Med 2020)", doi: "10.1136/bjsports-2020-102955" });
 export const LECCIONES = tC([
@@ -183,8 +183,8 @@ function lista() {
   const n = hechas();
   cuerpo().innerHTML = `<p class="apr-intro">${t("apr.intro")}</p>
     <div class="apr-cab"><small>${t("apr.progreso", { n, t: LECCIONES.length })}</small></div>
-    <div class="apr-prog" role="img" aria-label="${t("apr.progreso", { n, t: LECCIONES.length })}"><i style="width:${Math.round((n / LECCIONES.length) * 100)}%"></i></div>
-    <ul class="apr-lista">${orden.map((l) => { const h = prog[l.id]; return `<li><button type="button" data-apr="${l.id}"><span class="apr-ic">${ic(l.icono)}</span><span><b>${l.titulo}</b><small>${t("apr.min")}</small></span>${h ? `<span class="apr-chip ok">${t("apr.hecha", { a: h.aciertos, t: 3 })}</span>` : rec.includes(l.id) ? `<span class="apr-chip">${t("apr.recomendada")}</span>` : "<span></span>"}</button></li>`; }).join("")}</ul>`;
+    <div class="apr-prog" role="img" aria-label="${t("apr.progreso", { n, t: LECCIONES.length })}">${LECCIONES.map((l) => `<i${prog[l.id] ? ' class="si"' : ""}></i>`).join("")}</div>
+    <ul class="apr-lista">${orden.map((l) => { const h = prog[l.id]; return `<li><button type="button" data-apr="${l.id}"><span class="apr-ic${h ? " hecha" : ""}">${h ? `<svg class="apr-aro" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" pathLength="3" stroke-dasharray="${h.aciertos} 3"/></svg>` : ""}${ic(l.icono)}</span><span><b>${l.titulo}</b><small>${t("apr.min")}</small></span>${h ? `<span class="apr-chip ok">${t("apr.hecha", { a: h.aciertos, t: 3 })}</span>` : rec.includes(l.id) ? `<span class="apr-chip">${t("apr.recomendada")}</span>` : "<span></span>"}</button></li>`; }).join("")}</ul>`;
   cuerpo().querySelectorAll("[data-apr]").forEach((b) => b.addEventListener("click", () => leccion(b.dataset.apr)));
   cuerpo().scrollTop = 0;
 }
@@ -201,6 +201,8 @@ function leccion(id, i = 0) {
   cuerpo().querySelector("[data-sig]").addEventListener("click", () => (i === n - 1 ? pregunta(id, 0, 0) : leccion(id, i + 1)));
   cuerpo().querySelector("[data-sig]").focus();
 }
+/** 984: la respuesta buena, con un tic que se dibuja. */
+const TIC = '<svg class="apr-tic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.500l4.500 4.500L19 7.500" pathLength="1"/></svg>';
 function pregunta(id, k, aciertos) {
   const l = POR_ID[id], q = l.preguntas[k], n = l.preguntas.length;
   cuerpo().innerHTML = `
@@ -211,7 +213,8 @@ function pregunta(id, k, aciertos) {
   cuerpo().querySelector("[data-volver]").addEventListener("click", lista);
   cuerpo().querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => {
     const j = Number(b.dataset.o), bien = j === q.ok;
-    cuerpo().querySelectorAll("[data-o]").forEach((x) => { x.disabled = true; if (Number(x.dataset.o) === q.ok) x.classList.add("bien"); });
+    cuerpo().querySelectorAll("[data-o]").forEach((x) => { x.disabled = true; if (Number(x.dataset.o) === q.ok) { x.classList.add("bien"); x.insertAdjacentHTML("beforeend", TIC); } });
+    if (bien) document.dispatchEvent(new CustomEvent("pa-tacto", { detail: "completar" }));
     if (!bien) b.classList.add("mal");
     const a = aciertos + (bien ? 1 : 0);
     cuerpo().querySelector(".apr-sigue").innerHTML = `<p class="apr-expl"><b>${bien ? t("apr.bien") : t("apr.mal")}</b>${q.x}</p><div class="apr-nav"><span></span><button type="button" class="btn sm" data-sig>${k === n - 1 ? t("apr.ver_resultado") : t("apr.siguiente")}</button></div>`;
@@ -226,7 +229,7 @@ function final(id, aciertos) {
   const sig = LECCIONES.find((x) => !prog[x.id]);
   cuerpo().innerHTML = `
     <h2 class="pq-titulo">${l.titulo}</h2>
-    <div class="apr-final"><div class="apr-nota">${aciertos}/${n}</div><p>${aciertos === n ? t("apr.genial") : t("apr.repasar")}</p></div>
+    <div class="apr-final"><div class="apr-nota"><svg class="apr-aro" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22"/><circle class="v" cx="24" cy="24" r="22" pathLength="${n}" stroke-dasharray="${aciertos} ${n}"/></svg>${aciertos}/${n}</div><p>${aciertos === n ? t("apr.genial") : t("apr.repasar")}</p></div>
     <p class="pq-fuentes">${t("apr.fuentes")}:</p>
     <ul class="apr-fuentes">${l.fuentes.map((f) => `<li>${f.txt}${f.doi ? ` · <a href="https://doi.org/${f.doi}" target="_blank" rel="noopener">doi:${f.doi}</a>` : ""}</li>`).join("")}</ul>
     <div class="apr-acciones"><button type="button" class="btn-sec sm" data-rep>${t("apr.repetir")}</button>${sig ? `<button type="button" class="btn sm" data-otra="${sig.id}">${t("apr.otra")}</button>` : ""}<button type="button" class="btn-sec sm" data-volver>${t("apr.volver")}</button></div>`;

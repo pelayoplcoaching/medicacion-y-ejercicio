@@ -16,7 +16,10 @@ export function iniciar(a) {
   if (base) { const l = document.createElement("link"); l.rel = "stylesheet"; l.media = "screen"; l.href = base.getAttribute("href").replace("style.css", "capa.css"); document.head.append(l); }
   barraQueEncoge(); siguiente(); hojas(); pestanas(); riel(); modo(); luz(); avisosConElDedo();
   document.addEventListener("click", (e) => { if (e.target.closest?.(".btn, .barra-inferior button, .tabs [role=tab], .vn-segm button, .modo button")) tacto("tocar"); }, { passive: true });
+  document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-amplia]"); if (b) { e.preventDefault(); ampliar(b); } });
+  document.addEventListener("click", segmentos, true); document.addEventListener("click", filas, true); document.addEventListener("click", origen, true);
   document.addEventListener("pa-tacto", (e) => tacto(e.detail));
+  document.addEventListener("pa-chispas", (e) => chispas(e.detail));
 }
 
 /* ---------- 882, 898: al bajar, la cabecera se aparta y la barra se queda en iconos; al subir, vuelven ---------- */
@@ -32,6 +35,48 @@ function barraQueEncoge() {
   };
   addEventListener("scroll", () => { if (movil.matches) raf ||= requestAnimationFrame(mirar); }, { passive: true });
   document.addEventListener("focusin", (e) => { if (e.target.matches?.("input, select, textarea")) raiz.classList.remove("baja"); });
+}
+
+/** 928: semana cumplida: chispas lila y oro, una vez y dos segundos. No tapan nada ni se pueden tocar. */
+export function chispas(el) {
+  if (!A?.MOV.ok()) return;
+  const r = (el || document.body).getBoundingClientRect(), c = document.createElement("div"); c.className = "chispas"; c.setAttribute("aria-hidden", "true");
+  c.style.left = `${Math.round(r.left + r.width / 2)}px`; c.style.top = `${Math.round(Math.max(80, r.top + r.height / 3))}px`;
+  c.innerHTML = Array.from({ length: 34 }, (_, i) => { const a = (i / 34) * 2 * Math.PI + Math.random() * .3, d = 70 + Math.random() * 130; return `<i style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d - 60)}px;--g:${Math.round(Math.random() * 540 - 270)}deg;--t:${Math.round(Math.random() * 160)}ms" class="c${i % 4}"></i>`; }).join("");
+  document.body.append(c); setTimeout(() => c.remove(), 2300);
+}
+
+/** 957: una gráfica a toda la pantalla (y en horizontal al girar el móvil). Se mueve la gráfica de verdad, con su lectura al pasar el dedo, y al cerrar vuelve a su sitio. */
+function ampliar(boton) {
+  const caja = boton.closest(".gr-caja") || boton.parentElement, hueco = document.createComment("grafica"), d = document.createElement("dialog"); d.className = "amplia"; d.setAttribute("aria-label", boton.getAttribute("aria-label"));
+  d.innerHTML = `<button type="button" class="btn-sec sm" data-vn-cerrar>${A.t("ficha.cerrar")}</button>`;
+  for (const k of ["--ct-1", "--ct-2", "--ds-1"]) d.style.setProperty(k, getComputedStyle(caja).getPropertyValue(k));
+  caja.before(hueco); d.append(caja); document.body.append(d); d.showModal(); d.querySelector("[data-vn-cerrar]").focus();
+  d.addEventListener("click", (e) => { if (e.target.closest("[data-vn-cerrar]")) d.close(); });
+  d.addEventListener("close", () => { if (hueco.isConnected) hueco.replaceWith(caja); d.remove(); });
+}
+
+/* ---------- 977: en los controles de dos o tres opciones, el pulgar se desliza de la anterior a la nueva ---------- */
+const SEGM = ".vn-segm, .ds-vistas, .im-vista, .ps-tabs, .rt-tabs", ELEGIDA = '[aria-pressed="true"], [aria-selected="true"]';
+function segmentos(e) {
+  const g = e.target.closest?.(SEGM), b = e.target.closest?.("button"); if (!g || !b || !A.MOV.ok()) return;
+  const antes = $(ELEGIDA, g), caja = g.closest("dialog, .panel, main") || document.body, i = $$(SEGM, caja).indexOf(g); if (!antes || antes === b) return;
+  const r = antes.getBoundingClientRect(), a = { x: r.left, w: r.width };
+  requestAnimationFrame(() => { const n = $(ELEGIDA, $$(SEGM, caja)[i] || g); if (!n || !n.animate) return; const s = n.getBoundingClientRect(); if (Math.abs(s.left - a.x) < 2) return; try { n.animate([{ transform: `translateX(${a.x - s.left}px) scaleX(${a.w / s.width})` }, { transform: "none" }], { pseudoElement: "::before", duration: 280, easing: "cubic-bezier(.3,1.25,.5,1)" }); } catch { /* sin animar */ } });
+}
+/* ---------- 978: filas de opciones que se deslizan: al volver a pintarse no pierden el sitio y la elegida se centra ---------- */
+function filas(e) {
+  const f = e.target.closest?.(".bib-chips"); if (!f || !e.target.closest("button")) return;
+  const id = f.getAttribute("aria-labelledby"), x = f.scrollLeft;
+  requestAnimationFrame(() => { const n = $(`.bib-chips[aria-labelledby="${id}"]`), b = n && $(ELEGIDA, n); if (!b) return; n.scrollLeft = x; n.scrollTo({ left: b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2, behavior: A.MOV.ok() ? "smooth" : "auto" }); });
+}
+/* ---------- 976: la ventana de una herramienta crece desde la tarjeta que se ha pulsado ---------- */
+let salida = null;
+function origen(e) { const b = e.target.closest?.(".ce-t .ce-b, .ce-hoy button, .bib-t, .eq-tarjeta, .pr-carta"); if (b && !e.target.closest(".ce-fav")) { const r = b.getBoundingClientRect(); salida = { r, t: performance.now() }; } }
+function crecer(d) {
+  const s = salida; salida = null; if (!s || performance.now() - s.t > 1500 || !A.MOV.ok() || d.id === "centro" || !d.animate) return;
+  const r = d.getBoundingClientRect(), k = (v, max) => Math.max(0, Math.min(max, v)), arriba = k(s.r.top - r.top, r.height - 60), izq = k(s.r.left - r.left, r.width - 60), der = k(r.right - s.r.right, r.width - 60), abajo = k(r.bottom - s.r.bottom, r.height - 60);
+  d.classList.add("crece"); d.animate([{ clipPath: `inset(${arriba}px ${der}px ${abajo}px ${izq}px round 18px)`, opacity: .35 }, { opacity: 1, offset: .4 }, { clipPath: "inset(0px 0px 0px 0px round 26px)", opacity: 1 }], { duration: 360, easing: "cubic-bezier(.2,.9,.25,1)" }).finished.finally(() => d.classList.remove("crece"));
 }
 
 /** 893: el botón «Siguiente» del pulgar se aparta cuando ya se está en el sitio al que lleva. */
@@ -78,6 +123,7 @@ function hojas() {
 
   const alAbrir = (d) => {
     if (d.open) {
+      crecer(d);
       if (hojaMovil.matches && d.matches(MEDIA)) d.classList.add("media");
       if (hojaMovil.matches && A.MOV.ok() && (navigator.deviceMemory || 8) >= 4) { const m = $("main.contenedor"); m.style.setProperty("--oy", `${Math.round(scrollY + innerHeight / 2 - m.offsetTop)}px`); raiz.classList.add("con-hoja"); }
     } else d.classList.remove("media", "pasa");
