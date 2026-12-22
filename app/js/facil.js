@@ -1,10 +1,10 @@
 /* «En pocas palabras» (tercera tanda, 3 y 4): cada medicamento de la lista en tres frases de lectura fácil. Para qué sirve, qué notará al
    moverse y qué hacer. Se puede escuchar, imprimir en grande y consultar cualquier otro medicamento. Los textos salen de js/faciltxt.js
    (generado por scripts/facil.py); los que Pelayo aún no ha revisado llevan la marca de borrador. */
-import { idioma } from "./i18n.js?v=202612220724";
-import { buscar } from "./engine.js?v=202612220724";
-import { textos, esc, ventana, borrador } from "./ventana.js?v=202612220724";
-import { FACIL, REVISADAS } from "./faciltxt.js?v=202612220724";
+import { idioma } from "./i18n.js?v=202612220732";
+import { buscar } from "./engine.js?v=202612220732";
+import { textos, esc, ventana, borrador } from "./ventana.js?v=202612220732";
+import { FACIL, REVISADAS } from "./faciltxt.js?v=202612220732";
 
 const TXT = {
   es: { titulo: "En pocas palabras", intro: "Cada medicamento, en tres frases.", para: "Para qué sirve", nota: "Qué notará al moverse", haga: "Qué hacer", oir: "Escuchar", parar: "Parar", oir_todo: "Escuchar todo", imprimir: "Imprimir en grande", otro: "¿Otro medicamento?", otro_ph: "Escriba su nombre", nada: "No lo encuentro. Pruebe con el nombre de la caja.", vacio: "Todavía no hay medicamentos en su lista. Escriba uno aquí debajo.", mas: "Ver la información completa", pie: "No deje ni cambie ningún medicamento por su cuenta. Pregunte a su médico o a su farmacéutico.", libre: "Este no está en la base. Pregunte a su farmacéutico." },
@@ -20,7 +20,7 @@ export function fichas(meds, indice) { const m = new Map(); for (const x of meds
 const CSS = `
 .fc-l { display: grid; gap: 14px; margin: 0 0 16px; }
 .fc-t { padding: 16px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
-.vn-dlg .fc-t h3 { margin: 0 0 6px; font: 800 1.45rem/1.2 var(--sans, inherit); font-family: inherit; letter-spacing: 0; text-transform: none; color: var(--fg); } .vn-dlg .fc-t h3::after { display: none; } .fc-t dl { margin: 10px 0 0; display: grid; gap: 14px; }
+.vn-dlg .fc-t h3 { margin: 0 0 6px; font-family: inherit; font-size: 1.45rem; font-weight: 800; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--fg); } .vn-dlg .fc-t h3::after { display: none; } .fc-t dl { margin: 10px 0 0; display: grid; gap: 14px; }
 .fc-t dt { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-deep, var(--accent)); } .fc-t dt svg { width: 26px; height: 26px; }
 .fc-t dd { margin: 4px 0 0 34px; font-size: 1.18rem; line-height: 1.5; } .fc-t.leyendo { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fc-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .fc-pie { font-size: 1.05rem; font-weight: 600; } .fc-otro { display: grid; gap: 6px; margin: 0 0 10px; } .fc-otro input { width: 100%; font-size: 1.1rem; }
