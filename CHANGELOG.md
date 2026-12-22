@@ -2,6 +2,15 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.11.0 · 2026-12-22 · diario, ayuda al cuidador y ejercicios, tras la validación externa
+- Validación externa de las cuatro partes (hoja en `data/revision/validacion_externa_20261222_cuatro-partes.xlsx`): diario, ayuda al cuidador, ejercicios y parche de lidocaína.
+- «Lo que dice su diario»: cada coincidencia dice ahora qué hacer, y arriba salen en rojo, sin esperar a las 12 sesiones, el dolor en el pecho (hasta que la persona marca «Ya lo he consultado»), las glucosas bajas (dos escalones: una sola de 54 a 69 mg/dL, o repetidas o por debajo de 54), las palpitaciones, la tensión alta o baja repetida, la glucosa de 300 o más, los sangrados con un fármaco que los facilita y los síntomas de bajada de azúcar con insulina, sulfonilurea o repaglinida. Lo que ya sale en rojo no se repite abajo con un consejo más tibio.
+- La tensión lleva textos distintos si sube o si baja, y la casilla del diario pide la de antes de empezar, para que se puedan comparar.
+- «Ayudo a otra persona»: respuestas nuevas, tres preguntas más (ahogo o tobillos hinchados, líos con la medicación y, solo si toma algo que facilita el sangrado o un antiinflamatorio, heces negras o sangrado) y reglas según la lista (`js/rasgos.js`): el golpe en la cabeza manda a urgencias con anticoagulantes y antiagregantes, pero no con aspirina sola ni antiinflamatorios. Recuerda en qué semanas hubo caídas, durante 12 meses.
+- Figura en 3D: 15 posturas corregidas (codos pegados al cuerpo, puente en línea recta, apoyo al lado en los ejercicios de equilibrio, sentadilla en la pared menos profunda…). Cuatro ilustraciones no enseñaban bien el movimiento (giros, giro de tronco sentado, sentadilla en la pared y pasos laterales) y, hasta que estén repetidas, las sustituye la figura en 3D.
+- Parche de lidocaína: sin cruce con amiodarona, dronedarona y sotalol (la ficha solo nombra los antiarrítmicos de clase I); con flecainida y propafenona, aviso «menor» con lo que hay que hacer. Consejo nuevo para el ejercicio.
+- El informe de evolución nunca enseñaba la tensión anotada en el diario: buscaba el dato con otro nombre. Corregido, con su prueba.
+
 ## 1.10.0 · 2026-12-22 · ilustraciones nuevas en los 45 ejercicios
 - Ilustraciones propias para los 45 ejercicios, generadas por Pelayo con las posturas de referencia de la app y comprobadas una a una. De cada una hay tres archivos en `app/assets/img`: la escena (`ej-<id>.webp`, 960 px), la miniatura (`-m`, 176 px) y la de papel (`-p`, fondo blanco, una tira con todas las posturas). Medidas y ayudas en `js/laminas.js`; las miniaturas las pone `js/pictos.js`.
 - Ficha del ejercicio: primero la ilustración y los músculos; la figura en 3D pasa al botón «Ver en movimiento» y no arranca sola. Sin WebGL, el botón enseña el dibujo animado de siempre.

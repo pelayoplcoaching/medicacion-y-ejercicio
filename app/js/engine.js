@@ -1,6 +1,6 @@
 /* Motor de reglas: medicación + dosis + contexto → informe.
    Sin dependencias. Se usa igual en la app y en tests. */
-import { tC, tL } from "./tr.js?v=202612220859";
+import { tC, tL } from "./tr.js?v=202612220957";
 
 export const ORDEN_NIVEL = { alerta: 3, precaucion: 2, info: 1 };
 export const ORDEN_DDI = { mayor: 3, moderada: 2, menor: 1 };
@@ -457,7 +457,7 @@ export function evolucion(diario, prescrito, { planDias = [1, 2, 3, 4, 5, 6], ac
   // constantes del diario
   const glu = enPeriodo.flatMap((x) => [x.const?.glucosa_antes, x.const?.glucosa_despues]).map(Number).filter((v) => v > 0);
   const hipos = glu.filter((v) => v < 70).length;
-  const tas = enPeriodo.map((x) => Number(x.const?.ta_sis)).filter((v) => v > 0);
+  const tas = enPeriodo.map((x) => Number(x.const?.ta)).filter((v) => v > 0);
   const constantes = { glucosa: glu.length ? { n: glu.length, media: Math.round(glu.reduce((a, b) => a + b, 0) / glu.length), min: Math.min(...glu), max: Math.max(...glu), hipos } : null, ta: tas.length ? { n: tas.length, max: Math.max(...tas), media: Math.round(tas.reduce((a, b) => a + b, 0) / tas.length) } : null };
   // semanas (desde la prescripción)
   const nSem = Math.min(26, Math.ceil(semanas));
@@ -549,13 +549,13 @@ export function sesionTipo(tipo, { fragil = false, minutosAer = 30, aer = null }
     { nombre: tL("Levantarse de la silla"), detalle: tL("2 series de 8–12; si es fácil, sin manos"), min: 5, pict: "silla", clave: tL("Tronco hacia delante («nariz sobre los pies») y empuje con los talones."), facil: tL("Con las manos en los reposabrazos; silla más alta con un cojín."), dificil: tL("Sin manos y bajando despacio en 3 segundos; con una mochila ligera.") },
     { nombre: tL("Elevación de talones"), detalle: tL("Apoyado en el respaldo, 2 × 10–15"), min: 3, pict: "talones", clave: tL("Suba despacio hasta la punta de los pies y baje en 2 segundos."), facil: tL("Sentado, levantando los talones con las manos sobre los muslos."), dificil: tL("Sobre una sola pierna, o en el borde de un escalón.") },
     { nombre: tL("Extensión de rodilla sentado"), detalle: tL("Estirar la pierna y aguantar 2 s, 2 × 10 cada lado"), min: 4, pict: "rodilla", clave: tL("Punta del pie hacia usted; espalda apoyada en el respaldo."), facil: tL("Sin aguantar arriba; menos repeticiones."), dificil: tL("Con una tobillera lastrada de 0,5–1 kg o una banda en el tobillo.") },
-    { nombre: tL("Flexión de brazos con botella o banda"), detalle: tL("2 × 10–12 cada brazo"), min: 4, pict: "brazo", clave: tL("Codo pegado al cuerpo; suba y baje sin balancear el tronco."), facil: tL("Botella de medio litro, o sin peso."), dificil: tL("Botella de 1,5 L o banda más dura; los dos brazos a la vez.") },
+    { nombre: tL("Flexión de brazos con botella o banda"), detalle: tL("2 × 10–12 cada brazo"), min: 4, pict: "brazo", clave: tL("Codo pegado al cuerpo; suba y baje sin balancear el tronco."), facil: tL("Botella de medio litro, o sin peso."), dificil: tL("Botella de 1,5 L o banda más dura.") },
     { nombre: tL("Puente de glúteo o marcha en el sitio"), detalle: tL("2 × 10, o 1 minuto de marcha levantando rodillas"), min: 4, pict: "puente", clave: tL("Apriete los glúteos arriba; no arquee la espalda."), facil: tL("Marcha en el sitio sentado, levantando las rodillas."), dificil: tL("Puente con una pierna estirada; marcha levantando más las rodillas, 2 minutos.") },
   ];
   const fuerzaStd = [
     { nombre: tL("Sentadilla a la silla"), detalle: tL("2–3 series de 8–15; bajar despacio, subir sin impulso"), min: 6, pict: "sentadilla", clave: tL("Rodillas en la dirección de los pies, peso en los talones; la silla es solo referencia."), facil: tL("Sentarse del todo y levantarse con ayuda de las manos."), dificil: tL("Sin tocar la silla, con una mochila o mancuernas; o sentadilla búlgara ligera.") },
     { nombre: tL("Empuje (flexiones en pared o inclinadas)"), detalle: "2–3 × 8–15", min: 5, pict: "pared", clave: tL("Cuerpo en línea recta, codos a 45°, baje el pecho hacia el apoyo."), facil: tL("Más cerca de la pared, manos más altas."), dificil: tL("Manos en una mesa baja o en el suelo con rodillas apoyadas.") },
-    { nombre: tL("Remo con banda elástica"), detalle: tL("2–3 × 10–15, hombros atrás"), min: 5, pict: "remo", clave: tL("Lleve los codos hacia atrás y junte las escápulas; cuello largo."), facil: tL("Banda más suave, o con una sola mano."), dificil: tL("Banda más dura, aguantando 2 s atrás; o con mancuerna inclinado.") },
+    { nombre: tL("Remo con banda elástica"), detalle: tL("2–3 × 10–15, hombros atrás"), min: 5, pict: "remo", clave: tL("Sujete la banda a la altura del pecho, en una puerta cerrada o en un punto fijo. Lleve los codos hacia atrás y junte las escápulas; cuello largo."), facil: tL("Banda más suave, o con una sola mano."), dificil: tL("Banda más dura, aguantando 2 s atrás; o con mancuerna inclinado.") },
     { nombre: tL("Bisagra de cadera"), detalle: tL("Con mancuerna ligera o botella, 2–3 × 8–12; espalda recta"), min: 5, pict: "bisagra", clave: tL("Cadera atrás como para cerrar un cajón con el trasero; rodillas poco flexionadas."), facil: tL("Sin peso, con las manos deslizando por los muslos."), dificil: tL("Peso muerto con mancuernas o garrafa; una pierna si tiene buen equilibrio.") },
     { nombre: tL("Elevación de talones"), detalle: "2 × 12–15", min: 3, pict: "talones", clave: tL("Suba despacio hasta la punta de los pies y baje en 2 segundos."), facil: tL("Con las dos manos en el respaldo."), dificil: tL("A una pierna, o en el borde de un escalón.") },
     { nombre: tL("Press de hombro ligero"), detalle: tL("2 × 10–12; respire siempre, nunca aguante el aire"), min: 5, pict: "hombro", clave: tL("Expulse el aire al subir; no arquee la espalda baja."), facil: tL("Sentado, con botellas pequeñas, sin llegar a estirar del todo."), dificil: tL("Mancuernas de 3–5 kg o banda bajo los pies; de pie.") },

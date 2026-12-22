@@ -1,12 +1,12 @@
 /* Herramientas de uso ocasional que salen de app.js en la v1.3.0 (segunda tanda de mejoras grandes, 1):
    SPPB guiado, escáner de códigos de barras, copia cifrada y paso a otro dispositivo. Se cargan al pulsar su botón;
    app.js les pasa en «a» lo que necesitan de la aplicación. Nada sale del dispositivo. */
-import { t, idioma } from "./i18n.js?v=202612220859";
-import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612220859";
-import { picto, trazo } from "./pictos.js?v=202612220859";
-import { papel, traerPapel } from "./laminas.js?v=202612220859";
-import { cargarScript } from "./libs.js?v=202612220859";
-import { APP_VERSION } from "./version.js?v=202612220859";
+import { t, idioma } from "./i18n.js?v=202612220957";
+import { puntuarSPPB, vivifrailDeSppb } from "./engine.js?v=202612220957";
+import { picto, trazo } from "./pictos.js?v=202612220957";
+import { papel, traerPapel } from "./laminas.js?v=202612220957";
+import { cargarScript } from "./libs.js?v=202612220957";
+import { APP_VERSION } from "./version.js?v=202612220957";
 
 const $ = (s) => document.querySelector(s);
 const hechos = new Set();
@@ -74,7 +74,7 @@ export async function abrirBarras(a) {
     video.srcObject = barrasStream; dlg.showModal(); estadoEl.textContent = t("barras.buscando");
     // si el navegador no trae lector de códigos (iPhone, Firefox), el nuestro
     const nativo = "BarcodeDetector" in window && (await window.BarcodeDetector.getSupportedFormats?.().catch(() => []) || []).includes("ean_13");
-    const det = nativo ? new window.BarcodeDetector({ formats: ["ean_13"] }) : (await import("./ean.js?v=202612220859")).detector();
+    const det = nativo ? new window.BarcodeDetector({ formats: ["ean_13"] }) : (await import("./ean.js?v=202612220957")).detector();
     barrasTimer = setInterval(async () => {
       try {
         const codes = await det.detect(video);
@@ -92,7 +92,7 @@ export async function abrirBarras(a) {
 }
 
 /* ---------- copia cifrada (AES-GCM 256; clave derivada de la contraseña con PBKDF2-SHA-256, 250 000 iteraciones) ---------- */
-const CLAVES_LOCALES = ["medex.estado", "medex.perfiles", "medex.diario", "medex.prescriptor", "medex.variantes", "medex.letra", "medex.tema", "medex.idioma", "medex.recientes", "medex.aviso", "medex.favoritas", "medex.aprende", "medex.cambios", "medex.programa", "medex.pildoras", "medex.rato", "medex.paseo", "medex.dolor", "medex.vuelta", "medex.primeros", "medex.preguntas", "medex.mitos", "medex.numeros", "medex.enfermedad", "medex.escalas", "medex.herr", "medex.sensores", "medex.camara", "medex.sonido", "medex.cuidador", "medex.acento", "medex.temahora", "medex.traducir"]; // de «medex.mitos» a «medex.escalas», desde la v1.3.3; «medex.herr» (herramientas ya vistas y la última usada), desde la v1.3.21
+const CLAVES_LOCALES = ["medex.estado", "medex.perfiles", "medex.diario", "medex.prescriptor", "medex.variantes", "medex.letra", "medex.tema", "medex.idioma", "medex.recientes", "medex.aviso", "medex.favoritas", "medex.aprende", "medex.cambios", "medex.programa", "medex.pildoras", "medex.rato", "medex.paseo", "medex.dolor", "medex.vuelta", "medex.primeros", "medex.preguntas", "medex.mitos", "medex.numeros", "medex.enfermedad", "medex.escalas", "medex.herr", "medex.sensores", "medex.camara", "medex.sonido", "medex.cuidador", "medex.acento", "medex.temahora", "medex.traducir", "medex.patrones"]; // de «medex.mitos» a «medex.escalas», desde la v1.3.3; «medex.herr» (herramientas ya vistas y la última usada), desde la v1.3.21
 export function empaquetarTodo() { const o = {}; for (const k of CLAVES_LOCALES) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch {} } return { app: "pauta-activa", v: 1, fecha: new Date().toISOString(), version_app: APP_VERSION, datos: o }; }
 export function aplicarTodo(paq, { fusionar = false } = {}) {
   if (!paq || paq.app !== "pauta-activa" || !paq.datos || typeof paq.datos !== "object") throw new Error("formato");
@@ -245,7 +245,7 @@ export function calendario(a) {
 export async function hojaSesion(a) {
   // en papel, la ilustración sobre blanco; si alguna no ha llegado (sin conexión), la figura en 3D o el dibujo
   const lam = await traerPapel(a.ses.bloques.map((b) => b.pict)), d = a.dibujo; let V = null;
-  if (a.ses.bloques.some((b) => !lam.has(b.pict)) && (!navigator.webdriver || window.__pa3d)) try { V = await import("./visor.js?v=202612220859"); } catch { /* se quedan los dibujos */ }
+  if (a.ses.bloques.some((b) => !lam.has(b.pict)) && (!navigator.webdriver || window.__pa3d)) try { V = await import("./visor.js?v=202612220957"); } catch { /* se quedan los dibujos */ }
   a = { ...a, dibujo: (id) => (lam.has(id) ? papel(id, null, "picto picto-hoja") : V?.imagen(id, trazo(id) || d(id), "picto picto-hoja") || trazo(id) || d(id)) };
   const hoja = $("#hoja-sesion"), ses = a.ses;
   hoja.innerHTML = `

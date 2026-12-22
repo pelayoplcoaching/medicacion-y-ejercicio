@@ -1,10 +1,10 @@
 /* Visor de los ejercicios en 3D (tercera tanda, 33 y 34): pone la figura de js/figura.js a hacer el ejercicio, con sus músculos encendidos.
    Se gira con el dedo o con las flechas, se ve despacio o paso a paso y se para sola al minuto. Lo usan la ficha de cada ejercicio
    (js/movimiento.js) y la pantalla grande de la sesión (js/mandos.js). montar() devuelve null si el dispositivo no tiene WebGL. */
-import { idioma } from "./i18n.js?v=202612220859";
-import { textos, estilo } from "./ventana.js?v=202612220859";
-import { escena, mezcla, esqueleto } from "./figura.js?v=202612220859";
-import { POSES, secuencia } from "./poses.js?v=202612220859";
+import { idioma } from "./i18n.js?v=202612220957";
+import { textos, estilo } from "./ventana.js?v=202612220957";
+import { escena, mezcla, esqueleto } from "./figura.js?v=202612220957";
+import { POSES, secuencia } from "./poses.js?v=202612220957";
 
 const TXT = {
   es: { pausa: "Pausar", sigue: "Mover", lento: "Despacio", normal: "Normal", frente: "De frente", lado: "De lado", atras: "De espaldas", gira: "Gire la figura con el dedo", paso: "Paso a paso", trabaja: "Trabaja: {m}", y: " y ", img: "Figura en 3D haciendo el ejercicio. Use las flechas para girarla.",
@@ -35,7 +35,7 @@ export function fase(e, t) { if (e.r === "ciclo") return (t / (e.dur || 2)) % 1;
 export function en(id, u) { const S = secuencia(id), n = S.length, c = POSES[id].r === "ciclo", x = c ? (u % 1) * n : Math.min(0.99999, Math.max(0, u)) * (n - 1), i = Math.floor(x); return mezcla(S[i], S[c ? (i + 1) % n : Math.min(n - 1, i + 1)], x - i); }
 export const hay = (id) => !!POSES[id];
 export const ciclico = (id) => POSES[id]?.r === "ciclo";
-export const musculos = (id) => { const m = POSES[id].m.map((x) => tx(x)); return m.length ? tx("trabaja", { m: m.length > 1 ? m.slice(0, -1).join(", ") + tx("y") + m.at(-1) : m[0] }) : ""; };
+export const musculos = (id) => { const m = POSES[id].m.map((x) => tx(x.split(":")[0])); return m.length ? tx("trabaja", { m: m.length > 1 ? m.slice(0, -1).join(", ") + tx("y") + m.at(-1) : m[0] }) : ""; };
 
 /** Foto fija (PNG) para las hojas impresas: la postura que mejor explica el ejercicio, o la del momento «u» (0 a 1). null sin WebGL. */
 const FOTOS = new Map();

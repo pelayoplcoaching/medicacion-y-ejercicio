@@ -82,7 +82,7 @@ const ES = {
   "cambios.titulo": "Cambios respecto a la lista anterior", "cambios.nuevos": "Nuevos", "cambios.retirados": "Retirados", "cambios.dosis": "Cambio de dosis", "cambios.ninguno": "La lista es igual que la anterior.", "cambios.deshacer": "Volver a la lista anterior", "cambios.deshecho": "Lista anterior recuperada.",
   "chequeo.titulo": "Antes de empezar", "chequeo.intro": "Marque lo que se cumple hoy. Lo que no marque convierte la sesión en suave o la deja para otro día.", "chequeo.continuar": "Continuar", "chequeo.saltar": "Saltar el chequeo", "chequeo.por": "por {f}",
   "chequeo.no": "Hoy mejor no entrenar.", "chequeo.suave": "Hoy, sesión suave:", "chequeo.seguir_suave": "Hacer la sesión suave", "chequeo.suave_banner": "Sesión suave: la mitad de series o de minutos, sin llegar a cansarse, y pare ante cualquier molestia.",
-  "const.titulo": "Constantes (opcional, solo si las mide)", "const.glucosa": "Glucosa", "const.ta": "Tensión (sistólica)", "const.fc": "Pulso al terminar", "const.antes": "antes", "const.despues": "después", "const.glu_corto": "Glu",
+  "const.titulo": "Constantes (opcional, solo si las mide)", "const.glucosa": "Glucosa", "const.ta": "Tensión antes de empezar (sistólica)", "const.fc": "Pulso al terminar", "const.antes": "antes", "const.despues": "después", "const.glu_corto": "Glu",
   "diario.csv": "Exportar diario (CSV)", "diario.csv_vacio": "Aún no hay sesiones que exportar.", "diario.csv_ok": "Diario exportado: {n} sesiones.",
   "plan.dias": "Mis días de ejercicio", "plan.dias_nota": "Toque los días que quiere entrenar: la app reparte fuerza, aeróbico y equilibrio entre ellos.", "plan.dias_min": "Deje al menos un día.", "plan.restablecer": "Plan tipo (L–S)",
   "ej.facil": "Más fácil", "ej.normal": "Normal", "ej.dificil": "Más difícil", "ej.clave": "Clave", "ej.variante": "Dificultad del ejercicio",
@@ -228,10 +228,10 @@ const ES = {
 // Las claves que falten en un idioma se muestran en español.
 const DICC = { es: ES };
 const CARGAR = {
-  en: () => import("./i18n/en.js?v=202612220859"),
-  ca: () => import("./i18n/ca.js?v=202612220859"),
-  gl: () => import("./i18n/gl.js?v=202612220859"),
-  eu: () => import("./i18n/eu.js?v=202612220859"),
+  en: () => import("./i18n/en.js?v=202612220957"),
+  ca: () => import("./i18n/ca.js?v=202612220957"),
+  gl: () => import("./i18n/gl.js?v=202612220957"),
+  eu: () => import("./i18n/eu.js?v=202612220957"),
 };
 let actual = "es";
 
