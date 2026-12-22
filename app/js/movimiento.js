@@ -2,8 +2,8 @@
    y la de llegada, con cómo se hace, versión más fácil y más difícil, errores frecuentes y, según su medicación, con qué
    tener cuidado. El movimiento empieza al abrir o al pulsar «Ver otra vez» (animación SVG, también en Safari) y, con
    «reducir movimiento», se ven las dos posturas quietas, una junto a otra. Se carga al abrir un ejercicio. */
-import { t } from "./i18n.js?v=202612220656";
-import { tC } from "./tr.js?v=202612220656";
+import { t } from "./i18n.js?v=202612220722";
+import { tC } from "./tr.js?v=202612220722";
 
 /* ---------- piezas (mismo trazo que pictos.js: figura gruesa, apoyos finos, movimiento en el color de acento) ---------- */
 const prop = (d) => `<path class="prop" d="${d}"/>`;
@@ -208,7 +208,7 @@ let dlg = null, visor = null;
 /** La figura en 3D (js/visor.js) ocupa el sitio del dibujo cuando ha cargado; si no hay WebGL o falla, se queda el dibujo. */
 async function en3d(id, quietoAhora) {
   const caja = dlg.querySelector(".ej-escena"); if (!caja || (navigator.webdriver && !window.__pa3d)) return;
-  try { const V = await import("./visor.js?v=202612220656"); if (!dlg.open || !caja.isConnected || !V.hay(id)) return; const n = document.createElement("div"); n.className = "ej-3d"; caja.before(n); visor = V.montar(n, id, { quieto: quietoAhora }); if (visor) { caja.remove(); dlg.querySelector(".ej-ctrl")?.remove(); } else n.remove(); } catch { /* se queda el dibujo */ }
+  try { const V = await import("./visor.js?v=202612220722"); if (!dlg.open || !caja.isConnected || !V.hay(id)) return; const n = document.createElement("div"); n.className = "ej-3d"; caja.before(n); visor = V.montar(n, id, { quieto: quietoAhora }); if (visor) { caja.remove(); dlg.querySelector(".ej-ctrl")?.remove(); } else n.remove(); } catch { /* se queda el dibujo */ }
 }
 function crear() {
   if (!document.getElementById("ej-css")) { const st = document.createElement("style"); st.id = "ej-css"; st.textContent = CSS; document.head.append(st); }

@@ -139,7 +139,7 @@ D("prohormonas_dhea", "clase:hormonoterapia_prostata", "mayor", "Las prohormonas
 D("prohormonas_dhea", "testosterona", "moderada", "Duplica el efecto hormonal: más riesgo de efectos adversos.", "No los combine.", "Revisión clínica")
 
 # ---- Levadura roja y Q10
-D("levadura_roja", "clase:estatinas", "mayor", "La levadura roja es una estatina (monacolina K = lovastatina): sería tomar dos estatinas.", "No los combine. Deje la levadura roja si le pautan una estatina.", "Reglamento (UE) 2022/860 · EFSA 2018 (monacolinas)")
+D("levadura_roja", "clase:estatinas", "mayor", "La levadura roja es una estatina (monacolina K = lovastatina): sería tomar dos estatinas.", "No los combine. Deje la levadura roja si le pautan una estatina.", "Reglamento (UE) 2026/2677 · EFSA 2018 (monacolinas)")
 D("levadura_roja", "claritromicina", "mayor", "La claritromicina dispara los niveles de monacolina K: riesgo de daño muscular grave.", "Suspenda la levadura roja mientras dure el antibiótico.", "FT AEMPS 4.3/4.5 (lovastatina)")
 D("levadura_roja", "itraconazol", "mayor", "El itraconazol dispara los niveles de monacolina K: riesgo de daño muscular grave.", "Suspenda la levadura roja durante el tratamiento.", "FT AEMPS 4.3/4.5 (lovastatina)")
 D("levadura_roja", "ciclosporina", "mayor", "La ciclosporina sube mucho los niveles de monacolina K: riesgo de daño muscular.", "No la tome.", "FT AEMPS 4.5 (lovastatina)")

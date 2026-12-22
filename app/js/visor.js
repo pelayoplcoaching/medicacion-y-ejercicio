@@ -1,10 +1,10 @@
 /* Visor de los ejercicios en 3D (tercera tanda, 33 y 34): pone la figura de js/figura.js a hacer el ejercicio, con sus músculos encendidos.
    Se gira con el dedo o con las flechas, se ve despacio o paso a paso y se para sola al minuto. Lo usan la ficha de cada ejercicio
    (js/movimiento.js) y la pantalla grande de la sesión (js/mandos.js). montar() devuelve null si el dispositivo no tiene WebGL. */
-import { idioma } from "./i18n.js?v=202612220656";
-import { textos, estilo } from "./ventana.js?v=202612220656";
-import { escena, mezcla, esqueleto } from "./figura.js?v=202612220656";
-import { POSES, secuencia } from "./poses.js?v=202612220656";
+import { idioma } from "./i18n.js?v=202612220722";
+import { textos, estilo } from "./ventana.js?v=202612220722";
+import { escena, mezcla, esqueleto } from "./figura.js?v=202612220722";
+import { POSES, secuencia } from "./poses.js?v=202612220722";
 
 const TXT = {
   es: { pausa: "Pausar", sigue: "Mover", lento: "Despacio", normal: "Normal", frente: "De frente", lado: "De lado", atras: "De espaldas", gira: "Gire la figura con el dedo", paso: "Paso a paso", trabaja: "Trabaja: {m}", y: " y ", img: "Figura en 3D haciendo el ejercicio. Use las flechas para girarla.",

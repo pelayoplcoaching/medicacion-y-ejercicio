@@ -2,6 +2,13 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.8.2 · 2026-12-22 · «En pocas palabras», revisado por un validador externo
+- «En pocas palabras»: el validador externo da por buenas 59 familias y corrige 67; aplicadas 71 (97 frases), en español y en inglés. Citas comprobadas en CIMA. La hoja, en `data/revision/validacion_externa_20261222_en-pocas-palabras.xlsx`.
+- Entran avisos que faltaban: qué hacer ante un sangrado que no para, un desmayo, dolor en el muslo con bifosfonatos, calor sobre un parche de opioide, vómitos o diarrea con diuréticos, iSGLT2 y litio, y no dejar de golpe betabloqueantes, benzodiacepinas o baclofeno.
+- Donde la corrección chocaba con la base ya revisada (benzodiacepinas, relajantes y triptanes: no entrenar justo después de la toma) se ha mantenido el criterio de la base.
+- Levadura roja de arroz: la base citaba el límite de 3 mg de monacolinas; ahora recoge su prohibición (Reglamento (UE) 2026/2677).
+- Las 126 familias siguen con la marca de borrador hasta el visto bueno de Pelayo.
+
 ## 1.8.1 · 2026-12-22 · la base, cotejada con las fichas técnicas de la AEMPS (primera parte)
 - Auditoría con CIMA: 384 de los 390 fármacos de la base, comparados con su ficha técnica por apartados. Esta versión lleva solo lo que no cambia ningún consejo; los cambios clínicos esperan revisión.
 - Nomenclátor: los laxantes de macrogol (Movicol, Molaxole…) y el yodo del embarazo (Yodocefol, Natifar…) ya no cuentan como suplemento de potasio; Riptanax es almotriptán (salía como eletriptán); Tanakene, Tavonin y Tebofortan son ginkgo (salían como multivitamínico).
