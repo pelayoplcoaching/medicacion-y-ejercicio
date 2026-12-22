@@ -7,6 +7,8 @@ Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación
 - La base ya no se describe a sí misma como «borrador v0»: textos redactados con ayuda de un modelo de lenguaje y revisados por el autor.
 - La copia que se archiva no incluye la página legal (`.gitattributes`): sus datos de contacto pueden cambiar y el archivo no. La página sigue en la web.
 - El correo de contacto de toda la aplicación (formulario, «Acerca de» e información legal, en los cinco idiomas) pasa a ser el de Fuerza Basada en Evidencia.
+- Archivada en Zenodo con DOI 10.5281/zenodo.25523668 (22/12/2026): puesto en «Acerca de», la presentación, el README, `CITATION.cff` y el conjunto de datos. El de la 1.0.2 se conserva como versión anterior.
+- «Acerca de» ya no dice «versión 1.0» en la cabecera.
 - «Acerca de» y la información legal ya dicen que el contenido clínico está también en inglés, traducido y sin revisión clínica.
 
 ## 1.11.1 · 2026-12-22 · cinco ilustraciones nuevas y sin la marca de borrador en el diario y el cuidador

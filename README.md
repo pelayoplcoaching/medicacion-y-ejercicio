@@ -1,6 +1,6 @@
 # Pauta Activa · Medicación y Ejercicio
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23423114.svg)](https://doi.org/10.5281/zenodo.23423114)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25523668.svg)](https://doi.org/10.5281/zenodo.25523668)
 
 Aplicación web para introducir la medicación habitual (con dosis) y obtener:
 
@@ -145,7 +145,7 @@ El selector "Soy paciente / Soy profesional sanitario" cambia qué datos se pide
 
 ## Publicar la base como dataset (DOI)
 
-`python3 scripts/dataset.py` genera `dist/dataset/pauta-activa-dataset-<versión>.zip` con `kb.json`, `ddi_curated.json`, `casos.json`, las mismas tablas en CSV, un README con método, limitaciones y cita, y la licencia. Para obtener un DOI: (a) subir el zip a Zenodo («New upload», tipo *Dataset*, licencia CC BY-NC-SA 4.0), o (b) activar la integración GitHub–Zenodo del repositorio y crear una *release* en GitHub: Zenodo archiva automáticamente el código con los metadatos de `.zenodo.json` y `CITATION.cff` y asigna un DOI por versión. La versión 1.0.2 está archivada con DOI [10.5281/zenodo.23423114](https://doi.org/10.5281/zenodo.23423114); cada release nueva recibe un DOI propio bajo el mismo concepto.
+`python3 scripts/dataset.py` genera `dist/dataset/pauta-activa-dataset-<versión>.zip` con `kb.json`, `ddi_curated.json`, `casos.json`, las mismas tablas en CSV, un README con método, limitaciones y cita, y la licencia. Para obtener un DOI: (a) subir el zip a Zenodo («New upload», tipo *Dataset*, licencia CC BY-NC-SA 4.0), o (b) activar la integración GitHub–Zenodo del repositorio y crear una *release* en GitHub: Zenodo archiva automáticamente el código con los metadatos de `.zenodo.json` y `CITATION.cff` y asigna un DOI por versión. Archivadas: la versión 1.11.2 con DOI [10.5281/zenodo.25523668](https://doi.org/10.5281/zenodo.25523668) y la 1.0.2 con DOI [10.5281/zenodo.23423114](https://doi.org/10.5281/zenodo.23423114); cada release nueva recibe un DOI propio bajo el mismo concepto.
 
 ## Revisión clínica de la base
 

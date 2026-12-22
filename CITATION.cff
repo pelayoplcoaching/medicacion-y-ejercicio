@@ -7,8 +7,12 @@ authors:
     given-names: "Pelayo"
     affiliation: "Hospital Universitario La Paz (Medicina Interna); Fuerza Basada en Evidencia"
 version: "1.11.2"
+doi: 10.5281/zenodo.25523668
 date-released: "2026-12-22"
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25523668
+    description: "Versión 1.11.2 archivada en Zenodo"
   - type: doi
     value: 10.5281/zenodo.23423114
     description: "Versión 1.0.2 archivada en Zenodo"
