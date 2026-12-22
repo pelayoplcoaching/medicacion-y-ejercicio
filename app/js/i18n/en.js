@@ -137,7 +137,7 @@ export default {
   "util.pregunta": "Was this useful?", "util.si": "Yes", "util.no": "Not much", "util.gracias": "Thank you; your answer helps improve the app.",
   "compartir.whatsapp": "Share on WhatsApp", "compartir.email": "Email to my doctor", "compartir.cab": "my exercise plan with my medication", "compartir.meds": "Medication", "compartir.pie": "Guidance generated on the device; it does not replace medical assessment.",
   "cab.sugerencia": "Feedback",
-  "sug.abierto": "The form opened in a new tab (one minute; do not include any patient data). If it did not open, write to pelayoplcoaching@gmail.com.",
+  "sug.abierto": "The form opened in a new tab (one minute; do not include any patient data). If it did not open, write to pelayofbe@fuerzabasadaenevidencia.com.",
   "desc.paciente.pro": "Plan for the patient (PDF)", "desc.paciente.pac": "Your plan (PDF)",
   "meta.titulo": "Pauta Activa", "meta.subtitulo": "Medication and Exercise",
   "cab.alfa": "beta", "cab.alfa.title": "Test version",

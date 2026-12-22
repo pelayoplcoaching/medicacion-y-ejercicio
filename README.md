@@ -106,7 +106,7 @@ python3 scripts/build_artifact.py      # empaqueta y sella la versión
 ```
 Una clase con el mismo `id` en un bloque sustituye a la existente: es la forma de corregir una clase sin tocar `kb.json` a mano. Las interacciones nuevas se añaden con el fichero `ddi_*.json` correspondiente (ver `scripts/`).
 
-Cobertura actual (v1.1): 126 clases, 443 principios (390 fármacos + 53 suplementos y plantas medicinales), 63 reglas combinadas (situación clínica × medicación) y ~50 combinaciones a dosis fijas (`kb.combinaciones`: una marca → varios componentes con su dosis) (incluye cardiovascular completo, diabetes, psiquiatría, neurología, dolor, infecciosos, inmunosupresores, oncología oral, urología, oftalmología, suplementos). Fuente de la lista de fármacos comercializados en España: nomenclátor AEMPS (`build_cima.py`). Marco para los efectos sobre el ejercicio: ACSM *Guidelines for Exercise Testing and Prescription* (Apéndice A, efectos de los fármacos sobre FC, TA, ECG y capacidad de esfuerzo), fichas técnicas AEMPS, criterios Beers/STOPP-START y guías de cada especialidad; todo el contenido es un borrador pendiente de revisión clínica.
+Cobertura actual (v1.11): 126 clases, 443 principios (390 fármacos + 53 suplementos y plantas medicinales), 63 reglas combinadas (situación clínica × medicación) y ~50 combinaciones a dosis fijas (`kb.combinaciones`: una marca → varios componentes con su dosis) (incluye cardiovascular completo, diabetes, psiquiatría, neurología, dolor, infecciosos, inmunosupresores, oncología oral, urología, oftalmología, suplementos). Fuente de la lista de fármacos comercializados en España: nomenclátor AEMPS (`build_cima.py`). Marco para los efectos sobre el ejercicio: ACSM *Guidelines for Exercise Testing and Prescription* (Apéndice A, efectos de los fármacos sobre FC, TA, ECG y capacidad de esfuerzo), fichas técnicas AEMPS, criterios Beers/STOPP-START y guías de cada especialidad; todo el contenido es un borrador pendiente de revisión clínica.
 
 ## ¿Cuándo entrenar?
 
@@ -135,12 +135,13 @@ Un principio puede añadir `senales_extra` (p. ej. citalopram → `qt`).
 
 El selector "Soy paciente / Soy profesional sanitario" cambia qué datos se piden (preguntas sencillas de movilidad frente a FG, FEVI, NYHA, SPPB/Vivifrail y FC de detección del DAI) y el orden y nombre de los PDF. Lo que quede en blanco no se usa. De los datos numéricos se derivan condiciones (`renal` si FG < 45, `renal_grave` si < 30, `nyha34`, `fevi_baja`, `fragil`/`prefragil` por SPPB, Vivifrail o las preguntas del paciente) que disparan reglas y adaptan la prescripción FITT del informe clínico.
 
-## Pendiente de revisión clínica (v0)
+## Estado de la revisión clínica
 
-- Todos los textos de `kb.json` y `ddi_curated.json` son un borrador generado para revisión; en particular los **umbrales de dosis** (`umbral_mg.alta`) se fijaron de forma orientativa en la mitad superior del rango habitual.
-- Faltan clases: antibióticos distintos de quinolonas, antirretrovirales, quimioterapia oral, inmunosupresores (tacrolimus, ciclosporina), anticonceptivos/THS, antimigrañosos (triptanes), antiarrítmicos clase I, nuevos anticoagulantes en situaciones especiales, suplementos deportivos.
-- DDInter solo aporta nivel (mayor/moderada/menor); mecanismo y recomendación hay que añadirlos a mano en `ddi_curated.json` para los pares que se quieran explicar.
-- Variables de contexto que todavía no se piden: función renal, insuficiencia cardíaca, neuropatía, fragilidad (Vivifrail).
+- Las 727 reglas por ámbito, las 63 combinadas y las 326 interacciones con texto en español están revisadas por el autor: ninguna queda en borrador. Los textos se redactaron con ayuda de un modelo de lenguaje (Claude). Las hojas de revisión están en `data/revision/`.
+- Las señales, las dosis y las interacciones de 384 fármacos se han comparado con su ficha técnica de CIMA (diciembre de 2026).
+- Los umbrales de dosis alta (`umbral_mg.alta`) son orientativos: no sirven para ajustar un tratamiento.
+- DDInter solo aporta el nivel (mayor, moderada o menor). El mecanismo y la recomendación solo existen en las interacciones de `ddi_curated.json`.
+- La versión en inglés es una traducción sin revisión clínica, y la aplicación lo avisa.
 
 ## Publicar la base como dataset (DOI)
 
@@ -148,7 +149,7 @@ El selector "Soy paciente / Soy profesional sanitario" cambia qué datos se pide
 
 ## Revisión clínica de la base
 
-La base es un borrador hasta que un clínico la revise. Flujo:
+Lo nuevo entra como borrador hasta que se revisa. Flujo:
 
 ```bash
 python3 scripts/export_revision.py                       # → data/revision/revision_<fecha>.xlsx

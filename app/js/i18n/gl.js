@@ -137,7 +137,7 @@ export default {
   "util.pregunta": "Foille útil?", "util.si": "Si", "util.no": "Non moito", "util.gracias": "Grazas; a súa resposta axuda a mellorar a aplicación.",
   "compartir.whatsapp": "Compartir por WhatsApp", "compartir.email": "Enviar ao meu médico por correo", "compartir.cab": "o meu plan de exercicio coa medicación", "compartir.meds": "Medicación", "compartir.pie": "Información orientativa, xerada no dispositivo; non substitúe a valoración médica.",
   "cab.sugerencia": "Suxestións",
-  "sug.abierto": "Abriuse o formulario nunha lapela nova (un minuto; non inclúa datos de ningún paciente). Se non se abre, escriba a pelayoplcoaching@gmail.com.",
+  "sug.abierto": "Abriuse o formulario nunha lapela nova (un minuto; non inclúa datos de ningún paciente). Se non se abre, escriba a pelayofbe@fuerzabasadaenevidencia.com.",
   "desc.paciente.pro": "Plan para o paciente (PDF)", "desc.paciente.pac": "O seu plan (PDF)",
   "meta.titulo": "Pauta Activa", "meta.subtitulo": "Medicación e Exercicio",
   "cab.alfa": "beta", "cab.alfa.title": "Versión en probas",

@@ -1,0 +1,2 @@
+# Lo que no entra en las copias descargables de cada versión (GitHub y Zenodo). La página legal sigue en la web.
+app/legal.html export-ignore

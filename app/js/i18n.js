@@ -141,7 +141,7 @@ const ES = {
   "util.pregunta": "¿Le ha sido útil?", "util.si": "Sí", "util.no": "No mucho", "util.gracias": "Gracias; su respuesta ayuda a mejorar la aplicación.",
   "compartir.whatsapp": "Compartir por WhatsApp", "compartir.email": "Enviar a mi médico por correo", "compartir.cab": "mi plan de ejercicio con la medicación", "compartir.meds": "Medicación", "compartir.pie": "Información orientativa, generada en el dispositivo; no sustituye la valoración médica.",
   "cab.sugerencia": "Sugerencias",
-  "sug.abierto": "Se ha abierto el formulario en una pestaña nueva (un minuto; no incluya datos de ningún paciente). Si no se abre, escriba a pelayoplcoaching@gmail.com.",
+  "sug.abierto": "Se ha abierto el formulario en una pestaña nueva (un minuto; no incluya datos de ningún paciente). Si no se abre, escriba a pelayofbe@fuerzabasadaenevidencia.com.",
   "desc.paciente.pro": "Plan para el paciente (PDF)", "desc.paciente.pac": "Su plan (PDF)",
   "meta.titulo": "Pauta Activa", "meta.subtitulo": "Medicación y Ejercicio",
   "cab.alfa": "beta", "cab.alfa.title": "Versión en pruebas",
@@ -228,10 +228,10 @@ const ES = {
 // Las claves que falten en un idioma se muestran en español.
 const DICC = { es: ES };
 const CARGAR = {
-  en: () => import("./i18n/en.js?v=202612221018"),
-  ca: () => import("./i18n/ca.js?v=202612221018"),
-  gl: () => import("./i18n/gl.js?v=202612221018"),
-  eu: () => import("./i18n/eu.js?v=202612221018"),
+  en: () => import("./i18n/en.js?v=202612221043"),
+  ca: () => import("./i18n/ca.js?v=202612221043"),
+  gl: () => import("./i18n/gl.js?v=202612221043"),
+  eu: () => import("./i18n/eu.js?v=202612221043"),
 };
 let actual = "es";
 

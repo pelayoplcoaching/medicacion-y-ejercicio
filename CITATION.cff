@@ -6,9 +6,8 @@ authors:
   - family-names: "Fernández Cidón"
     given-names: "Pelayo"
     affiliation: "Hospital Universitario La Paz (Medicina Interna); Fuerza Basada en Evidencia"
-version: "1.0.2"
-date-released: "2026-10-16"
-doi: 10.5281/zenodo.23423114
+version: "1.11.2"
+date-released: "2026-12-22"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.23423114
@@ -16,7 +15,7 @@ identifiers:
 license: MIT
 repository-code: "https://github.com/pelayoplcoaching/medicacion-y-ejercicio"
 url: "https://medicacionyejercicio.fuerzabasadaenevidencia.com"
-abstract: "Aplicación web que, a partir de la medicación habitual de una persona y su situación clínica, genera precauciones para el ejercicio aeróbico, de fuerza y de equilibrio, detecta interacciones y produce una prescripción de ejercicio (FITT) con informes para el paciente, el médico y el entrenador. Todo el cálculo ocurre en el navegador; la base de conocimiento (CC BY-NC-SA 4.0) incluye grupos terapéuticos, principios activos, reglas con fuente y nivel de evidencia e interacciones revisadas."
+abstract: "Aplicación web que, a partir de la medicación habitual de una persona y su situación clínica, genera precauciones para el ejercicio aeróbico, de fuerza y de equilibrio, detecta interacciones y produce una prescripción de ejercicio (FITT) con informes para el paciente, el médico y el entrenador. Todo el cálculo ocurre en el navegador. La base de conocimiento 2026.12.22 (CC BY-NC-SA 4.0) incluye 126 grupos terapéuticos, 390 fármacos, 53 suplementos y plantas medicinales, 727 reglas por ámbito con fuente y nivel de evidencia, 63 reglas combinadas, 326 interacciones con texto y 32 casos de validación."
 keywords:
   - medicación
   - ejercicio físico

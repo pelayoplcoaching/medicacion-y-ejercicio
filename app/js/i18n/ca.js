@@ -137,7 +137,7 @@ export default {
   "util.pregunta": "Us ha estat útil?", "util.si": "Sí", "util.no": "No gaire", "util.gracias": "Gràcies; la vostra resposta ajuda a millorar l'aplicació.",
   "compartir.whatsapp": "Compartir per WhatsApp", "compartir.email": "Enviar al meu metge per correu", "compartir.cab": "el meu pla d'exercici amb la medicació", "compartir.meds": "Medicació", "compartir.pie": "Informació orientativa, generada al dispositiu; no substitueix la valoració mèdica.",
   "cab.sugerencia": "Suggeriments",
-  "sug.abierto": "S'ha obert el formulari en una pestanya nova (un minut; no inclogueu dades de cap pacient). Si no s'obre, escriviu a pelayoplcoaching@gmail.com.",
+  "sug.abierto": "S'ha obert el formulari en una pestanya nova (un minut; no inclogueu dades de cap pacient). Si no s'obre, escriviu a pelayofbe@fuerzabasadaenevidencia.com.",
   "desc.paciente.pro": "Pla per al pacient (PDF)", "desc.paciente.pac": "El vostre pla (PDF)",
   "meta.titulo": "Pauta Activa", "meta.subtitulo": "Medicació i Exercici",
   "cab.alfa": "beta", "cab.alfa.title": "Versió en proves",

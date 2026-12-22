@@ -157,7 +157,7 @@ export default {
   "util.pregunta": "Erabilgarria izan zaizu?", "util.si": "Bai", "util.no": "Ez asko", "util.gracias": "Eskerrik asko; zure erantzunak aplikazioa hobetzen laguntzen du.",
   "compartir.whatsapp": "Partekatu WhatsApp bidez", "compartir.email": "Bidali nire medikuari posta elektronikoz", "compartir.cab": "nire ariketa-plana medikazioarekin", "compartir.meds": "Medikazioa", "compartir.pie": "Informazio orientagarria, gailuan sortua; ez du balorazio medikoa ordezkatzen.",
   "cab.sugerencia": "Iradokizunak",
-  "sug.abierto": "Inprimakia fitxa berri batean ireki da (minutu bat; ez sartu pazienteen daturik). Irekitzen ez bada, idatzi pelayoplcoaching@gmail.com helbidera.",
+  "sug.abierto": "Inprimakia fitxa berri batean ireki da (minutu bat; ez sartu pazienteen daturik). Irekitzen ez bada, idatzi pelayofbe@fuerzabasadaenevidencia.com helbidera.",
   "desc.paciente.pro": "Plana pazientearentzat (PDF)", "desc.paciente.pac": "Zure plana (PDF)",
   "meta.titulo": "Pauta Activa", "meta.subtitulo": "Medikazioa eta Ariketa",
   "cab.alfa": "beta", "cab.alfa.title": "Probako bertsioa", "cab.autor": "By <strong>Pelayo Fdez. Cidón</strong>. Barne Medikuntzako mediku espezialista eta ariketa fisikoaren preskriptorea.", "cab.intro": "Sartu zure ohiko medikazioa dosiarekin eta jakin zer hartu behar duzun kontuan ariketa aerobikoa, indarrekoa eta orekakoa egiteko, eta zure farmakoen arteko interakzioak.",

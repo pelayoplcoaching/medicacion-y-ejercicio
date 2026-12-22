@@ -2,6 +2,13 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.11.2 · 2026-12-22 · versión preparada para archivar con DOI
+- Preparada para archivarse en Zenodo con un DOI nuevo: `CITATION.cff`, `.zenodo.json` y el README llevan las cifras de la base 2026.12.22 (126 grupos, 390 fármacos, 53 suplementos y plantas, 727 reglas por ámbito, 63 combinadas, 326 interacciones y 32 casos).
+- La base ya no se describe a sí misma como «borrador v0»: textos redactados con ayuda de un modelo de lenguaje y revisados por el autor.
+- La copia que se archiva no incluye la página legal (`.gitattributes`): sus datos de contacto pueden cambiar y el archivo no. La página sigue en la web.
+- El correo de contacto de toda la aplicación (formulario, «Acerca de» e información legal, en los cinco idiomas) pasa a ser el de Fuerza Basada en Evidencia.
+- «Acerca de» y la información legal ya dicen que el contenido clínico está también en inglés, traducido y sin revisión clínica.
+
 ## 1.11.1 · 2026-12-22 · cinco ilustraciones nuevas y sin la marca de borrador en el diario y el cuidador
 - Cinco ilustraciones repetidas por Pelayo tras la validación externa: giros (gira también el tronco), giro de tronco sentado (giran los hombros con la cabeza), sentadilla en la pared (menos profunda y con una silla al lado), pasos laterales (paso corto, junto a una encimera) y pierna al lado, de pie (la punta del pie mira al frente). Las tres versiones de cada una (escena, miniatura y papel) sustituyen a las que había; las cuatro primeras se veían mientras tanto con la figura en 3D.
 - «Lo que dice su diario» y «Ayudo a otra persona» ya no llevan la marca «Borrador pendiente de revisión clínica»: revisados por un validador externo y con el visto bueno de Pelayo (22/12/2026).
