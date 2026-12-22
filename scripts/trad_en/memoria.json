@@ -675,6 +675,10 @@
 "en": "Lifting your knees and moving your arms; seated if you prefer.",
 "es": "Levantando las rodillas y moviendo los brazos; sentado si lo prefiere."
 },
+"07d4f1d8": {
+"en": "During a gout attack, exercise gently. With pericarditis, do not exercise without asking. With diarrhoea or vomiting, call your doctor that day before taking more.",
+"es": "Con ataque de gota, entrene suave. Con pericarditis, no entrene sin preguntar. Con diarrea o vómitos, llame ese día a su médico antes de tomar más."
+},
 "07dceb50": {
 "en": "Clozapine",
 "es": "Clozapina"
@@ -1062,6 +1066,10 @@
 "0c019b7e": {
 "en": "atrial fibrillation",
 "es": "fibrilación auricular"
+},
+"0c043d06": {
+"en": "Walk until it hurts, rest and carry on. If your chest hurts, stop. If it does not go away in 5 minutes, call 112.",
+"es": "Camine hasta que le duela, descanse y siga. Si le duele el pecho, pare. Si no se pasa en 5 minutos, llame al 112."
 },
 "0c1117dd": {
 "en": "Ziprasidone",
@@ -1975,6 +1983,10 @@
 "en": "Atezolizumab / durvalumab / avelumab",
 "es": "Atezolizumab / durvalumab / avelumab"
 },
+"1722b7ac": {
+"en": "You may feel dizzy, especially at the start of treatment.",
+"es": "Puede marearse, sobre todo al principio del tratamiento."
+},
 "1723c538": {
 "en": "During the antibiotic, measure your glucose before training and carry sugar; reduce the intensity.",
 "es": "Durante el antibiótico, mida la glucosa antes de entrenar y lleve azúcar; reduzca la intensidad."
@@ -2167,6 +2179,10 @@
 "en": "Avoid the hot hours and lower the intensity on those days.",
 "es": "Evite las horas de calor y baje la intensidad esos días."
 },
+"191a24ff": {
+"en": "Several cause dizziness or sleepiness, especially methadone. Moving eases cravings.",
+"es": "Varios dan mareo o sueño, sobre todo la metadona. Moverse alivia las ganas."
+},
 "1921527a": {
 "en": "HR is not a valid indicator of intensity ({0}): use RPE (Borg 6–20) and the talk test.",
 "es": "La FC no es un indicador válido de intensidad ({0}): usar RPE (Borg 6–20) y prueba del habla."
@@ -2299,9 +2315,9 @@
 "en": "No limitation once the effect has worn off.",
 "es": "Sin limitación pasado el efecto."
 },
-"1ab0e864": {
-"en": "In rare cases a tendon becomes inflamed or tears. If one hurts or swells, stop loading it and seek advice before continuing.",
-"es": "En casos raros se inflama o se rompe un tendón. Si le duele o se le hincha uno, deje de cargarlo y consulte antes de seguir."
+"1aa7b8ae": {
+"en": "It mixes badly with many medicines. With voriconazole, your skin burns sooner.",
+"es": "Se mezcla mal con muchos medicamentos. Con voriconazol, la piel se quema antes."
 },
 "1ac6e2eb": {
 "en": "GLP-1 agonists (semaglutide, liraglutide, dulaglutide, tirzepatide)",
@@ -2451,6 +2467,10 @@
 "en": "Some medicines make the kidneys get rid of more water and salts; others, such as lithium, need you not to be short of water.",
 "es": "Algunos fármacos hacen que el riñón elimine más agua y sales; otros necesitan que no le falte agua, como el litio."
 },
+"1ce3c389": {
+"en": "When a craving comes, walk for 10 minutes. Do not exercise if you are drowsy.",
+"es": "Cuando le entren ganas, camine 10 minutos. No entrene si está adormilado."
+},
 "1d132b93": {
 "en": "I go out without worrying about falling.",
 "es": "Salgo a la calle sin estar pendiente de caerme."
@@ -2583,6 +2603,10 @@
 "en": "Pitavastatin",
 "es": "Pitavastatina"
 },
+"1e5d0d43": {
+"en": "You may be tired the next day. Your skin burns sooner in the sun.",
+"es": "Puede estar cansado al día siguiente. La piel se quema antes con el sol."
+},
 "1e5dbd94": {
 "en": "Added glucose-lowering effect; in addition the SGLT2 inhibitor promotes dehydration with exercise.",
 "es": "Suma de efecto hipoglucemiante; además el iSGLT2 favorece la deshidratación con el ejercicio."
@@ -2675,6 +2699,10 @@
 "en": "Move every day, little by little. Do not exercise if you are drowsy.",
 "es": "Muévase cada día, poco a poco. No entrene si está adormilado."
 },
+"1f6a477a": {
+"en": "Do not look at your pulse and drink water. With diarrhoea or vomiting, see your doctor. With palpitations, stop. If they continue or you faint, call 112.",
+"es": "No mire el pulso y beba agua. Con diarrea o vómitos, consulte. Con palpitaciones, pare. Si siguen o se desmaya, llame al 112."
+},
 "1f741440": {
 "en": "Avoid it or check your cholesterol.",
 "es": "Evítelo o controle el colesterol."
@@ -2726,6 +2754,10 @@
 "1fc68e0a": {
 "en": "Medicines",
 "es": "Fármacos"
+},
+"1fdfd605": {
+"en": "Do strength exercise and walk. Do not lift weight with a rounded back. If your thigh or groin hurts, see your doctor.",
+"es": "Haga fuerza y camine. No coja peso con la espalda doblada. Si le duele el muslo o la ingle, consulte."
 },
 "1fe198de": {
 "en": "Spironolactone",
@@ -2846,6 +2878,10 @@
 "212a87c8": {
 "en": "Fluvastatin is one of the statins with the lowest risk of muscle damage and the fewest interactions. The warning signs are the same: muscle pain all over the body, weakness or dark urine.",
 "es": "La fluvastatina es de las estatinas con menos riesgo de daño muscular y con menos interacciones. Las señales de alarma son las mismas: dolor muscular por todo el cuerpo, debilidad u orina oscura."
+},
+"212ac7da": {
+"en": "Slow down little by little and drink water. Stand up slowly. If you vomit or have diarrhoea, see your doctor.",
+"es": "Baje el ritmo poco a poco y beba agua. Levántese despacio. Si tiene vómitos o diarrea, consulte."
 },
 "213db925": {
 "en": "Ritonavir and cobicistat slow the elimination of many medicines. Simvastatin and lovastatin are contraindicated; atorvastatin only at a low dose. Inhaled or nasal corticosteroids, such as fluticasone and budesonide, can cause Cushing's syndrome. Check any new medicine or supplement with your HIV doctor.",
@@ -3367,6 +3403,10 @@
 "en": "If you feel drowsy on waking, do not train first thing or drive to the gym. Leave at least 7–8 hours between the dose and exercise.",
 "es": "Si nota somnolencia al despertar, no entrene a primera hora ni conduzca al gimnasio. Deje al menos 7–8 horas entre la toma y el ejercicio."
 },
+"26a89663": {
+"en": "If taken for a long time, it weakens muscles, bones and tendons. It raises sugar.",
+"es": "Si se toma mucho tiempo, debilita músculos, huesos y tendones. Sube el azúcar."
+},
 "26a89cbd": {
 "en": "You get dizzy on standing: start with seated exercises, get up slowly and drink water. If it does not pass in a few days, seek advice.",
 "es": "Se marea al levantarse: empiece con ejercicios sentado, levántese despacio y beba agua. Si no se le pasa en unos días, consúltelo."
@@ -3479,6 +3519,10 @@
 "en": "Sunburn with little sun",
 "es": "Quemaduras solares con poco sol"
 },
+"27e33c10": {
+"en": "Exercise when you are wide awake, well away from the dose and with support nearby. Stand up slowly. Baclofen or tizanidine: do not stop them suddenly.",
+"es": "Entrene bien despierto, lejos de la toma y con apoyo cerca. Levántese despacio. Baclofeno o tizanidina: no los deje de golpe."
+},
 "27e4e181": {
 "en": "Acarbose",
 "es": "Acarbosa"
@@ -3587,6 +3631,10 @@
 "en": "Leg flexibility",
 "es": "Flexibilidad de piernas"
 },
+"2901cca1": {
+"en": "Do strength exercise and walk. If a leg swells or hurts, or your chest hurts, go to the emergency department.",
+"es": "Haga fuerza y camine. Si se hincha o duele una pierna, o le duele el pecho, vaya a urgencias."
+},
 "2915725f": {
 "en": "Sitting on the front half of the chair, with your arms crossed or out in front. Turn your trunk to one side, return to the centre and turn to the other. 8–10 times each side.",
 "es": "Sentado en la mitad delantera de la silla, con los brazos cruzados o al frente. Gire el tronco a un lado, vuelva al centro y gire al otro. 8–10 veces por lado."
@@ -3678,6 +3726,10 @@
 "2a3fa21b": {
 "en": "Grow tall before turning; the head follows the trunk.",
 "es": "Crezca hacia arriba antes de girar; la cabeza acompaña al tronco."
+},
+"2a4efa44": {
+"en": "It slows arthritis or bowel inflammation.",
+"es": "Frena la artritis o la inflamación del intestino."
 },
 "2a53f460": {
 "en": "Mesalazine",
@@ -4006,6 +4058,10 @@
 "2e6ff0bd": {
 "en": "Additive fast heart rate, high blood pressure and insomnia.",
 "es": "Taquicardia, hipertensión, insomnio aditivos."
+},
+"2e797a31": {
+"en": "Do the balance exercises you are given. Ask whether you still need it. With stiffness or shaking, see your doctor.",
+"es": "Haga los ejercicios de equilibrio que le indiquen. Pregunte si aún lo necesita. Con rigidez o temblor, consulte."
 },
 "2e8afb12": {
 "en": "Accelerated bone loss: strength with progressive loads and moderate impact, in addition to calcium, vitamin D and the bisphosphonate if you have been prescribed one.",
@@ -4619,9 +4675,9 @@
 "en": "Propranolol",
 "es": "Propranolol"
 },
-"36560fa8": {
-"en": "It is taken ONE day a week. Keep the next day for something gentle. Protect yourself from the sun.",
-"es": "Se toma UN día a la semana. Deje el día siguiente para algo suave. Protéjase del sol."
+"366c1cb9": {
+"en": "Move a little every day, depending on how you feel. With a fever, bleeding, severe diarrhoea or breathlessness, call your hospital.",
+"es": "Muévase un poco cada día, según se encuentre. Con fiebre, sangrado, diarrea fuerte o ahogo, llame a su hospital."
 },
 "366c5bf2": {
 "en": "You can move at whatever time suits you. If you go out in the sun, wear a cap and take a bottle of water.",
@@ -4686,6 +4742,10 @@
 "3739c3a1": {
 "en": "My exercise plan · {0}",
 "es": "Mi plan de ejercicio · {0}"
+},
+"376dd119": {
+"en": "Avoid heat and drink water. Fever or severe constipation: see a doctor that day. Chest pain: go to the emergency department.",
+"es": "Evite el calor y beba agua. Fiebre o estreñimiento fuerte: consulte ese día. Dolor en el pecho: vaya a urgencias."
 },
 "37740132": {
 "en": "2–3 sessions a week. If you have lymphoedema or are at risk, progressive, supervised strength training is safe and improves it (it is not contraindicated).",
@@ -4798,6 +4858,10 @@
 "3863c662": {
 "en": "You take {n} medicines that promote the loss of muscle mass. Strength training (2–3 sessions a week) and enough protein intake are priorities.",
 "es": "Toma {n} fármacos que favorecen la pérdida de masa muscular. El entrenamiento de fuerza (2–3 sesiones semanales) y una ingesta suficiente de proteína son prioritarios."
+},
+"387551ce": {
+"en": "Carry your spray if you have one. If your chest hurts, stop, sit down and use it. If it continues after 5 minutes, call 112. Never combine it with erection pills.",
+"es": "Lleve su espray si lo tiene. Si le duele el pecho, pare, siéntese y úselo. Si sigue a los 5 minutos, llame al 112. Nunca lo junte con pastillas para la erección."
 },
 "387d4c06": {
 "en": "Osteoarthritis",
@@ -4971,6 +5035,10 @@
 "en": "No maximal efforts, intense isometrics or holding your breath",
 "es": "Sin esfuerzos máximos, isométricos intensos ni aguantar la respiración"
 },
+"3a04c2cc": {
+"en": "It treats anaemia or replaces missing vitamins.",
+"es": "Trata la anemia o repone vitaminas que faltan."
+},
 "3a2a2806": {
 "en": "It helps the body release insulin to lower sugar.",
 "es": "Ayuda al cuerpo a soltar insulina para bajar el azúcar."
@@ -4991,9 +5059,17 @@
 "en": "Antiepileptics and neuromodulators (levetiracetam, pregabalin, gabapentin, carbamazepine…)",
 "es": "Antiepilépticos y neuromoduladores (levetiracetam, pregabalina, gabapentina, carbamazepina…)"
 },
+"3a469680": {
+"en": "Ask your cardiologist how far you can go. If you notice palpitations or feel dizzy, stop. If you faint, call 112.",
+"es": "Pregunte a su cardiólogo hasta dónde llegar. Si nota palpitaciones o mareo, pare. Si se desmaya, llame al 112."
+},
 "3a4ee603": {
 "en": "If you have visual field loss, train balance with good lighting and support.",
 "es": "Si tiene pérdida de campo visual, entrene el equilibrio con buena iluminación y apoyo."
+},
+"3a52de9e": {
+"en": "If you sweat a lot and do not drink, lithium rises too much.",
+"es": "Si suda mucho y no bebe, el litio sube demasiado."
 },
 "3a560d69": {
 "en": "Some cause sleepiness.",
@@ -5139,6 +5215,10 @@
 "en": "Preferred time slots: ",
 "es": "Franjas preferibles: "
 },
+"3c350ce9": {
+"en": "Move every day, little by little. Do not exercise if you are drowsy. With a patch, keep it away from heat: no sauna or direct sun.",
+"es": "Muévase cada día, poco a poco. No entrene si está adormilado. Con parche, no le dé calor: ni sauna ni sol directo."
+},
 "3c417dbe": {
 "en": "Always finish with 5–10 gentle minutes, get up slowly, drink water and do not train on an empty stomach if you take medication for blood sugar. If it happens again or you actually faint, seek advice: a dose may need adjusting.",
 "es": "Termine siempre con 5–10 minutos suaves, levántese despacio, beba agua y no entrene en ayunas si toma medicación para el azúcar. Si se repite o llega a desmayarse, consulte: puede que haya que ajustar alguna dosis."
@@ -5171,6 +5251,10 @@
 "en": "Do not combine them without seeking advice.",
 "es": "No los combine sin consultar."
 },
+"3cc4c458": {
+"en": "Do not look at your pulse: if you can talk, you are doing well. In hot weather, slow down. Finish slowly. Do not stop it suddenly.",
+"es": "No mire el pulso: si puede hablar, va bien. Con calor, baje el ritmo. Termine despacio. No lo deje de golpe."
+},
 "3cc69f80": {
 "en": "AEMPS SmPC 4.5 (digoxin) · EMA HMPC (St John's wort, CYP3A4/P-gp inducer)",
 "es": "FT AEMPS 4.5 (digoxina) · EMA HMPC (hipérico, inductor CYP3A4/P-gp)"
@@ -5186,6 +5270,10 @@
 "3cf0ed5e": {
 "en": "Several medicines that cause tiredness",
 "es": "Varios fármacos que producen cansancio"
+},
+"3cf9cd3c": {
+"en": "Your joints may ache. Some weaken the bones.",
+"es": "Pueden doler las articulaciones. Algunos debilitan los huesos."
 },
 "3cfa56c7": {
 "en": "Functional assessment: ",
@@ -5271,6 +5359,10 @@
 "en": "NICE guideline on ADHD 2018",
 "es": "Guía NICE TDAH 2018"
 },
+"3db743df": {
+"en": "Do not exercise with a fever. Return little by little. With doxycycline, avoid strong sun and wear sunscreen.",
+"es": "Con fiebre no entrene. Vuelva poco a poco. Con doxiciclina, evite el sol fuerte y use crema solar."
+},
 "3dd082a5": {
 "en": "It is not a contraindication: your cardiologist should know about the combination. Take the rescue nitroglycerin sitting down and get up slowly.",
 "es": "No es una contraindicación: su cardiólogo debe conocer la combinación. Tome la nitroglicerina de rescate sentado y levántese despacio."
@@ -5310,6 +5402,10 @@
 "3e78b9ab": {
 "en": "Readings recorded in {0} sessions (min.–max.): {1}.",
 "es": "Constantes anotadas en {0} sesiones (mín.–máx.): {1}."
+},
+"3e827f16": {
+"en": "Do strength and balance exercise two or three days a week. That is what helps most.",
+"es": "Haga fuerza y equilibrio dos o tres días por semana. Es lo que más ayuda."
 },
 "3e85a168": {
 "en": "Balance with a support nearby.",
@@ -5674,6 +5770,10 @@
 "4314531e": {
 "en": "Side steps",
 "es": "Pasos laterales"
+},
+"4314a870": {
+"en": "Exercise as usual and avoid hard knocks. If you are more breathless than before, see your doctor.",
+"es": "Haga ejercicio con normalidad y evite los golpes fuertes. Si le falta más el aire que antes, consulte."
 },
 "4317c917": {
 "en": "Endocrine Society guideline on adrenal insufficiency 2016",
@@ -6250,6 +6350,10 @@
 "4a12671d": {
 "en": "Manidipine",
 "es": "Manidipino"
+},
+"4a18a006": {
+"en": "Exercise during your good hours and away from strong heat. Stand up slowly. With a patch, avoid saunas and sun on it.",
+"es": "Entrene en sus horas buenas y sin calor fuerte. Levántese despacio. Con parche, evite sauna y sol sobre él."
 },
 "4a216f85": {
 "en": "Parra-Rodríguez et al. Spanish (Mexico) version of the SARC-F. J Am Med Dir Assoc 2016",
@@ -6895,6 +6999,10 @@
 "en": "Enalapril",
 "es": "Enalapril"
 },
+"51921a77": {
+"en": "Do not exercise without having eaten. Carry fast sugar. If you shake, have a cold sweat or feel very hungry, stop and take it.",
+"es": "No entrene sin haber comido. Lleve azúcar rápido. Si tiembla, suda frío o tiene mucha hambre, pare y tómelo."
+},
 "519b3459": {
 "en": "Going above shoulder height.",
 "es": "Pasar de la altura del hombro."
@@ -7411,6 +7519,10 @@
 "en": "the scale lists levodopa with carbidopa (1); with benserazide it is not listed",
 "es": "la escala recoge la levodopa con carbidopa (1); con benserazida no figura"
 },
+"57873fec": {
+"en": "Do not take salt substitutes or potassium supplements without asking. Stand up slowly.",
+"es": "No tome sal de régimen ni suplementos de potasio sin preguntar. Levántese despacio."
+},
 "57a49e3b": {
 "en": "{0} · Medication and Exercise · {1}",
 "es": "{0} · Medicación y Ejercicio · {1}"
@@ -7491,6 +7603,10 @@
 "en": "The reduction was decided by the medical team according to the blood tests: nobody stopped it on their own.",
 "es": "La reducción la decidió el equipo médico según los análisis: nadie la dejó por su cuenta."
 },
+"597c1e77": {
+"en": "Move a little every day. If you are much more tired or have diarrhoea, call your hospital. If you are suddenly breathless or your chest hurts, go to the emergency department and say what treatment you are on.",
+"es": "Muévase un poco cada día. Si se cansa mucho más o tiene diarrea, llame a su hospital. Si de pronto se ahoga o le duele el pecho, vaya a urgencias y diga qué tratamiento lleva."
+},
 "5996662b": {
 "en": "Rodríguez MÁ et al. Br J Sports Med 2026;60:133-41",
 "es": "Rodríguez MÁ et al. Br J Sports Med 2026;60:133-41"
@@ -7554,6 +7670,10 @@
 "5a3ddb1b": {
 "en": "Before you start",
 "es": "Antes de empezar"
+},
+"5a4eaacc": {
+"en": "Work on balance with support. Do not swim alone if you have epilepsy. With topiramate, drink water and avoid strong heat.",
+"es": "Trabaje el equilibrio con apoyo. No nade solo si tiene epilepsia. Con topiramato, beba agua y evite el calor fuerte."
 },
 "5a64416c": {
 "en": "Breathe throughout: count out loud so as not to hold your breath.",
@@ -7775,6 +7895,10 @@
 "en": "Fitter and lower blood pressure",
 "es": "Más forma y menos tensión"
 },
+"5d72fef9": {
+"en": "Do not take red yeast rice together with a statin: you would be doubling the same drug. It has the same risks (muscle and liver damage) and the same interactions (clarithromycin, antifungals, grapefruit, fibrates). The European Union bans it in foods and supplements from 29 December 2026; stock already in shops can be sold until 29 December 2027.",
+"es": "No tome levadura roja junto con una estatina: sería duplicar el mismo fármaco. Tiene sus mismos riesgos (daño muscular y del hígado) y sus mismas interacciones (claritromicina, antifúngicos, pomelo, fibratos). La Unión Europea la prohíbe en alimentos y complementos desde el 29 de diciembre de 2026; lo que ya estaba en las tiendas puede venderse hasta el 29 de diciembre de 2027."
+},
 "5d733ba5": {
 "en": "If you sweat a lot and do not drink, lithium can rise too much.",
 "es": "Si suda mucho y no bebe, el litio puede subir demasiado."
@@ -7827,6 +7951,14 @@
 "en": "Clinical review (published cases) · EMA HMPC (devil's claw)",
 "es": "Revisión clínica (casos publicados) · EMA HMPC (harpagofito)"
 },
+"5dfbdd9a": {
+"en": "You may notice palpitations, a headache or more bruises.",
+"es": "Puede notar palpitaciones, dolor de cabeza o más moratones."
+},
+"5e244ca0": {
+"en": "It helps with the prostate, the bladder or hair loss.",
+"es": "Ayuda con la próstata, la vejiga o la caída del pelo."
+},
 "5e2a76f8": {
 "en": "Severe low blood pressure: nicorandil has a nitrate effect and the PDE5 inhibitor enhances it.",
 "es": "Hipotensión grave: nicorandil tiene efecto nitrato y el inhibidor de la PDE5 lo potencia."
@@ -7858,6 +7990,10 @@
 "5e8ae348": {
 "en": "Stop the statin during treatment.",
 "es": "Suspender la estatina durante el tratamiento."
+},
+"5e903edd": {
+"en": "Your pulse rises less than normal. You may feel dizzy when you stop.",
+"es": "El pulso sube menos de lo normal. Puede marearse al parar."
 },
 "5e9aa1d5": {
 "en": "- Intensity zone: {0}. {1}",
@@ -8063,6 +8199,10 @@
 "en": "Fransen 2015, Cochrane (knee)",
 "es": "Fransen 2015, Cochrane (rodilla)"
 },
+"60cf7e2b": {
+"en": "While taking it and for the following month, do not run or jump. If a tendon hurts, stop and call your doctor that day.",
+"es": "Mientras lo toma y el mes siguiente, no corra ni salte. Si le duele un tendón, pare y llame ese día a su médico."
+},
 "60cfb7e9": {
 "en": "The same as clarithromycin.",
 "es": "Igual que claritromicina."
@@ -8086,6 +8226,10 @@
 "611123b4": {
 "en": "It helps you quit tobacco, alcohol or other drugs.",
 "es": "Ayuda a dejar el tabaco, el alcohol u otras drogas."
+},
+"611613e2": {
+"en": "Your pulse rises less than normal. You may sometimes see flashes of light.",
+"es": "El pulso sube menos de lo normal. A veces se ven destellos de luz."
 },
 "6138f22a": {
 "en": "Fewer heart attacks and admissions",
@@ -8243,6 +8387,10 @@
 "en": "Phenobarbital",
 "es": "Fenobarbital"
 },
+"62b70057": {
+"en": "With a very big effort or an illness, your body needs a higher dose.",
+"es": "Con un esfuerzo muy grande o una enfermedad, su cuerpo necesita más dosis."
+},
 "62bae39d": {
 "en": "Verapamil and diltiazem",
 "es": "Verapamilo y diltiazem"
@@ -8350,6 +8498,10 @@
 "63a29821": {
 "en": "Bicalutamide",
 "es": "Bicalutamida"
+},
+"63ae641a": {
+"en": "Do not apply heat to the treated area or let the sun reach it. Wash your hands well afterwards.",
+"es": "No ponga calor ni deje que le dé el sol en la zona tratada. Lávese bien las manos después."
 },
 "63c606fe": {
 "en": "Aortic aneurysm",
@@ -8563,6 +8715,10 @@
 "en": "Coffee in pregnancy or breastfeeding",
 "es": "Café en el embarazo o la lactancia"
 },
+"664670bc": {
+"en": "Press the corner of your eye for two minutes when you put them in. If you get breathless with exercise, say so.",
+"es": "Apriete el lagrimal dos minutos al ponérselas. Si se ahoga al hacer ejercicio, dígalo."
+},
 "6671e79e": {
 "en": "On the Borg scale (6–20), which number is moderate?",
 "es": "En la escala de Borg (6–20), ¿qué número es moderado?"
@@ -8671,6 +8827,10 @@
 "en": "Avoid stimulants: energy drinks, pre-workout supplements and decongestants.",
 "es": "Evite estimulantes: bebidas energéticas, preentrenos y descongestionantes."
 },
+"67b87350": {
+"en": "We do not recommend them. You may test positive in an anti-doping test.",
+"es": "No los recomendamos. Pueden dar positivo en un control antidopaje."
+},
 "67c17fcf": {
 "en": "{0} and {1} more",
 "es": "{0} y {1} más"
@@ -8678,6 +8838,10 @@
 "67c81fa4": {
 "en": "Avoid the combination.",
 "es": "Evitar la combinación."
+},
+"67dbfa47": {
+"en": "Exercise as usual. If a tendon hurts or a joint swells, stop and see your doctor.",
+"es": "Entrene con normalidad. Si le duele un tendón o se le hincha una articulación, pare y consulte."
 },
 "67df10e0": {
 "en": "They are used for epilepsy, nerve pain or anxiety. They can cause dizziness, unsteadiness and sleepiness, especially pregabalin and gabapentin.",
@@ -8819,6 +8983,10 @@
 "en": "Open my plan",
 "es": "Abrir mi plan"
 },
+"69d5a5f4": {
+"en": "It lowers cholesterol or triglycerides.",
+"es": "Baja el colesterol o los triglicéridos."
+},
 "69dc8ef5": {
 "en": "By the breathlessness scale: you should be able to speak in short sentences",
 "es": "Por la escala de disnea: debe poder hablar frases cortas"
@@ -8866,6 +9034,10 @@
 "6a9d8f5c": {
 "en": "With moclobemide avoid sports supplements with tyramine, ephedrine, synephrine or stimulant 'pre-workouts' and limit mature cheeses and cured meats: risk of a sudden rise in blood pressure.",
 "es": "Con moclobemida evite suplementos deportivos con tiramina, efedrina, sinefrina o 'pre-entrenos' estimulantes y limite los quesos curados y embutidos: riesgo de subida brusca de tensión."
+},
+"6aa44de8": {
+"en": "Do exercise, but without knocks or falls. If you hit your head or bleeding does not stop, go to the emergency department.",
+"es": "Haga ejercicio, pero sin golpes ni caídas. Si se golpea la cabeza o un sangrado no para, vaya a urgencias."
 },
 "6abbd816": {
 "en": "Chest pain, palpitations or breathlessness that you did not have before.",
@@ -9651,6 +9823,10 @@
 "en": "EMA HMPC, EU monograph (Liquiritiae radix, Sennae folium, Frangulae cortex, Rhamni purshianae cortex, Aloe)",
 "es": "EMA HMPC, monografía de la UE (Liquiritiae radix, Sennae folium, Frangulae cortex, Rhamni purshianae cortex, Aloe)"
 },
+"744caf81": {
+"en": "Do not look at your pulse. Avoid strong heat and drink water. If your chest hurts or you faint, stop and go to the emergency department.",
+"es": "No mire el pulso. Evite el calor fuerte y beba agua. Si le duele el pecho o se desmaya, pare y vaya a urgencias."
+},
 "74623f82": {
 "en": "Gemfibrozil",
 "es": "Gemfibrozilo"
@@ -9791,6 +9967,10 @@
 "en": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Anonymous patient{0}</div>",
 "es": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Paciente anónimo{0}</div>"
 },
+"7599bab2": {
+"en": "Some cause sleepiness. Several can cause stiffness, shaking or slow movement.",
+"es": "Algunos dan sueño. Varios pueden dar rigidez, temblor o lentitud al moverse."
+},
 "759b63a2": {
 "en": "Beta-blocker + medicine that lowers blood sugar",
 "es": "Betabloqueante + fármaco que baja el azúcar"
@@ -9898,6 +10078,10 @@
 "768d7be2": {
 "en": "Methyldopa",
 "es": "Metildopa"
+},
+"76a6a615": {
+"en": "It is taken ONE day a week. The next day, something gentle. With a fever, cough or breathlessness, see a doctor that day.",
+"es": "Se toma UN día a la semana. Al día siguiente, algo suave. Si tiene fiebre, tos o ahogo, consulte ese día."
 },
 "76c1be96": {
 "en": "Strength work, 2–3 days a week, is your best ally.",
@@ -10182,6 +10366,10 @@
 "7a815d5c": {
 "en": "Sat",
 "es": "Sáb"
+},
+"7a881b9c": {
+"en": "It does not change your pulse. It sometimes causes dizziness or unsteady walking.",
+"es": "No cambia el pulso. A veces da mareo o inestabilidad al andar."
 },
 "7a8f89a4": {
 "en": " · high dose",
@@ -10531,6 +10719,10 @@
 "en": "Weakens the tendons",
 "es": "Debilita los tendones"
 },
+"7e96018e": {
+"en": "Your pulse rises less. Severe diarrhoea or vomiting can cause arrhythmias.",
+"es": "El pulso sube menos. Con diarrea o vómitos fuertes puede haber arritmias."
+},
 "7e98856b": {
 "en": "Mirtazapine",
 "es": "Mirtazapina"
@@ -10702,6 +10894,10 @@
 "807c1a1b": {
 "en": "Reduces the effect of ivabradine.",
 "es": "Reduce el efecto de la ivabradina."
+},
+"80838454": {
+"en": "You bruise where you inject. You bleed more easily.",
+"es": "Salen moratones donde se pincha. Sangra con más facilidad."
 },
 "808ad799": {
 "en": "Machines or light weights at first; avoid knocks.",
@@ -11327,6 +11523,10 @@
 "en": "It raises blood pressure and the pulse a little and can cause insomnia: take it in the morning and do not train late in the day. It is banned in competition (WADA list).",
 "es": "Sube algo la tensión y el pulso y puede dar insomnio: tómelo por la mañana y no entrene a última hora. Está prohibido en competición (lista de la AMA)."
 },
+"88ed9c6e": {
+"en": "Wear sunscreen and go to your eye check-ups. If you notice low sugar or weakness, see your doctor.",
+"es": "Use crema solar y vaya a sus revisiones de la vista. Si nota bajadas de azúcar o debilidad, consulte."
+},
 "88ffe3e7": {
 "en": "Train in the period of best mobility (ON). Dizziness on standing is common: slow transitions and hydration.",
 "es": "Entrene en el periodo de mejor movilidad (ON). Mareo al incorporarse frecuente: transiciones lentas e hidratación."
@@ -11943,6 +12143,10 @@
 "en": "Repaglinide",
 "es": "Repaglinida"
 },
+"90915a7c": {
+"en": "With repaglinide, your sugar may drop too much with exercise.",
+"es": "Con repaglinida, el azúcar puede bajar demasiado con el ejercicio."
+},
 "9097156f": {
 "en": "agility, strength and balance",
 "es": "agilidad, fuerza y equilibrio"
@@ -12094,6 +12298,10 @@
 "927fb9f8": {
 "en": "AEMPS SmPC 4.5 (gemfibrozil contraindicated with statins)",
 "es": "FT AEMPS 4.5 (gemfibrozilo contraindicado con estatinas)"
+},
+"92881d80": {
+"en": "Exercise as usual, but not with a fever: see a doctor that day. If a leg swells or you are breathless, go to the emergency department.",
+"es": "Entrene con normalidad, pero no con fiebre: consulte ese día. Si se hincha una pierna o se ahoga, vaya a urgencias."
 },
 "929c721b": {
 "en": "Always carry fast-acting sugar (sachets, glucose or juice); if you train alone, tell someone.",
@@ -12559,6 +12767,10 @@
 "en": "The AEMPS (the Spanish medicines agency) often detects 'natural' slimming products with hidden medicines (sibutramine, diuretics, laxatives…). Be wary of those that promise quick results and buy from a pharmacy or brands with quality control.",
 "es": "La AEMPS detecta a menudo productos 'naturales' para adelgazar con fármacos ocultos (sibutramina, diuréticos, laxantes…). Desconfíe de los que prometen resultados rápidos y compre en farmacia o marcas con control de calidad."
 },
+"98af28e4": {
+"en": "With teriparatide you may feel dizzy for a while after the injection.",
+"es": "Con teriparatida puede marearse un rato tras la inyección."
+},
 "98b18f3b": {
 "en": "Betahistine",
 "es": "Betahistina"
@@ -12578,6 +12790,10 @@
 "98e3736d": {
 "en": "A combination generally not advised; if it is prescribed, watch the resting pulse (<50 bpm seek advice).",
 "es": "Combinación generalmente desaconsejada; si está pautada, vigilar pulso en reposo (<50 lpm consultar)."
+},
+"98e5c03d": {
+"en": "Walk: it prevents clots too. Do not rub the injection site. Avoid knocks. If you hit your head, go to the emergency department.",
+"es": "Camine: también evita coágulos. No frote el pinchazo. Evite golpes. Si se golpea la cabeza, vaya a urgencias."
 },
 "98f6cf33": {
 "en": "{0} {1} × {2}/day{3}",
@@ -12899,6 +13115,10 @@
 "en": "Severe dizziness, double vision or difficulty speaking or swallowing.",
 "es": "Mareo intenso, visión doble o dificultad para hablar o tragar."
 },
+"9cd05f05": {
+"en": "Do not look at your pulse: go by your breathing and whether you can talk. Finish slowly. If you faint, go to the emergency department.",
+"es": "No mire el pulso: guíese por cómo respira y si puede hablar. Termine despacio. Si se desmaya, vaya a urgencias."
+},
 "9cd4755c": {
 "en": "Potassium and magnesium supplements",
 "es": "Suplementos de potasio y magnesio"
@@ -13083,6 +13303,10 @@
 "en": "Additive vasodilation: dizziness and syncope on standing.",
 "es": "Vasodilatación aditiva: mareo y síncope al incorporarse."
 },
+"9f17b735": {
+"en": "Increase exercise as you improve. If you are given erythropoietin, check your blood pressure.",
+"es": "Suba el ejercicio según vaya mejorando. Si le ponen eritropoyetina, mídase la tensión."
+},
 "9f1a9854": {
 "en": "Exercise as usual. If you notice palpitations or feel very tired, ask for a blood test.",
 "es": "Entrene con normalidad. Si nota palpitaciones o mucho cansancio, pida una analítica."
@@ -13134,6 +13358,10 @@
 "9fb1e4ce": {
 "en": "Start small and build up slowly: 10 minutes almost every day is better than an hour one day and nothing the rest.",
 "es": "Empiece por poco y súbalo despacio: mejor 10 minutos casi todos los días que una hora un día y nada el resto."
+},
+"9fcb573d": {
+"en": "It opens the arteries and lowers blood pressure a lot. At a very low dose, minoxidil is used for hair.",
+"es": "Abre las arterias y baja mucho la tensión. A dosis muy baja, el minoxidil se usa para el pelo."
 },
 "9fe5370f": {
 "en": "Find your best time of day and prefer shorter, more frequent sessions.",
@@ -13238,6 +13466,10 @@
 "a128988a": {
 "en": "Antacids stop many medicines from being absorbed properly, such as iron, levothyroxine, quinolones or bisphosphonates. Take them 2–4 hours apart.",
 "es": "Los antiácidos impiden absorber bien muchos fármacos, como hierro, levotiroxina, quinolonas o bifosfonatos. Tómelos con 2–4 horas de separación."
+},
+"a131a5d1": {
+"en": "Stand up slowly. With finerenone, do not use salt substitutes or potassium without asking.",
+"es": "Levántese despacio. Con finerenona, no tome sal de régimen ni potasio sin preguntar."
 },
 "a13d0521": {
 "en": "Half a minute on each foot",
@@ -13855,6 +14087,10 @@
 "en": "Protein at every meal: pulses, egg, dairy, fish or meat.",
 "es": "Proteína en cada comida: legumbres, huevo, lácteos, pescado o carne."
 },
+"a9475fcc": {
+"en": "It lowers eye pressure, removes fluid or helps at high altitude.",
+"es": "Baja la presión del ojo, quita líquido o ayuda en la altura."
+},
 "a94ff7e0": {
 "en": "If today you can only walk for 10 minutes, is it worth it?",
 "es": "Si hoy solo puede caminar 10 minutos, ¿merece la pena?"
@@ -13970,6 +14206,10 @@
 "aaa1b588": {
 "en": "Use how hard the effort feels (Borg scale) or the talk test, not maximum heart rate formulas or the zones on the watch.",
 "es": "Use la sensación de esfuerzo (escala de Borg) o la prueba del habla, no las fórmulas de pulso máximo ni las zonas del reloj."
+},
+"aab9c10d": {
+"en": "You may be tired. With rifampicin, sweat and urine turn orange: this is normal. It changes the effect of other medicines.",
+"es": "Puede estar cansado. Con rifampicina, el sudor y la orina salen naranjas: es normal. Cambia el efecto de otros medicamentos."
 },
 "aac74e0b": {
 "en": "Do not train today. See what to do under each number.",
@@ -14387,6 +14627,10 @@
 "en": "They relieve colicky abdominal pain by blocking acetylcholine: they reduce sweating and can speed up the pulse and cause blurred vision.",
 "es": "Alivian el dolor cólico abdominal bloqueando la acetilcolina: reducen la sudoración y pueden acelerar el pulso y dar visión borrosa."
 },
+"af48b9ca": {
+"en": "It treats gout and other inflammation, such as pericarditis.",
+"es": "Trata la gota y otras inflamaciones, como la pericarditis."
+},
 "af4d16b1": {
 "en": "Dizziness on standing is common (from the medicine and from the disease itself). Slow transitions, hydration and, if needed, compression stockings.",
 "es": "Mareo al incorporarse frecuente (del fármaco y de la propia enfermedad). Transiciones lentas, hidratación y, si hace falta, medias de compresión."
@@ -14711,6 +14955,10 @@
 "en": "Without weight.",
 "es": "Sin peso."
 },
+"b2d192e5": {
+"en": "Tendons become weaker, especially at the heel, even months later. Your skin burns sooner in the sun.",
+"es": "Los tendones se debilitan, sobre todo el del talón, incluso meses después. La piel se quema antes con el sol."
+},
 "b2e91992": {
 "en": "Do not take red yeast rice together with a statin: it would be doubling up on the same medicine. It has the same risks (muscle and liver damage) and the same interactions (clarithromycin, antifungals, grapefruit, fibrates). In the EU it cannot exceed 3 mg of monacolins a day.",
 "es": "No tome levadura roja junto con una estatina: sería duplicar el mismo fármaco. Tiene sus mismos riesgos (daño muscular y del hígado) y sus mismas interacciones (claritromicina, antifúngicos, pomelo, fibratos). En la UE no puede pasar de 3 mg de monacolinas al día."
@@ -14766,6 +15014,10 @@
 "b3975618": {
 "en": "Echinacea",
 "es": "Equinácea"
+},
+"b3a94986": {
+"en": "Your defences are lower. Some cause shaking and raise blood pressure.",
+"es": "Tiene menos defensas. Algunos dan temblor y suben la tensión."
 },
 "b3aeed54": {
 "en": "Herbal laxatives (senna, cascara, frangula, aloe)",
@@ -14923,6 +15175,10 @@
 "en": "They provide a missing vitamin or mineral.",
 "es": "Aportan una vitamina o un mineral que falta."
 },
+"b5581947": {
+"en": "Do not exercise right after the tablet. Ask how much water you should drink. With vomiting or diarrhoea, see your doctor.",
+"es": "No entrene justo después de la pastilla. Pregunte cuánta agua debe beber. Con vómitos o diarrea, consulte."
+},
 "b55fac26": {
 "en": "Above 300 mg a day (about 450 IU), vitamin E can increase bleeding if you take anticoagulants or antiplatelets. It has not been shown to protect the heart or improve performance.",
 "es": "Por encima de 300 mg al día (unas 450 UI), la vitamina E puede aumentar el sangrado si toma anticoagulantes o antiagregantes. No ha demostrado proteger el corazón ni mejorar el rendimiento."
@@ -15062,6 +15318,10 @@
 "b6efc57e": {
 "en": "It can raise blood pressure or turn your urine orange.",
 "es": "Puede subir la tensión o teñir la orina de naranja."
+},
+"b6f55ebf": {
+"en": "Do strength exercise and walk: it eases pain and looks after bone. If a leg swells with tamoxifen, go to the emergency department.",
+"es": "Haga fuerza y camine: alivia el dolor y cuida el hueso. Si se hincha una pierna con tamoxifeno, vaya a urgencias."
 },
 "b6fa641b": {
 "en": "Very slow. Do not train today and seek advice, unless your doctor already knows about that pulse and you feel well. With dizziness, fainting or chest pain, call 112.",
@@ -15219,6 +15479,10 @@
 "en": "Pregabalin",
 "es": "Pregabalina"
 },
+"b8d65604": {
+"en": "Drink water and do not exercise hard without eating. If you vomit or feel very ill, go to the emergency department even if your sugar is fine.",
+"es": "Beba agua y no entrene fuerte sin comer. Si vomita o está muy mal, vaya a urgencias aunque el azúcar esté bien."
+},
 "b8ebe073": {
 "en": "Slow down little by little and drink water. Stand up slowly.",
 "es": "Baje el ritmo poco a poco y beba agua. Levántese despacio."
@@ -15270,6 +15534,10 @@
 "b9513c82": {
 "en": "Ginseng can reduce the effect of warfarin.",
 "es": "El ginseng puede reducir el efecto de la warfarina."
+},
+"b95aa27b": {
+"en": "What tires you is the infection. With doxycycline, your skin burns sooner.",
+"es": "Lo que cansa es la infección. Con doxiciclina, la piel se quema antes."
 },
 "b95d7007": {
 "en": "With intensive exercise (5 or 6 sessions a week) and diet",
@@ -15366,6 +15634,10 @@
 "ba401e94": {
 "en": "Going from 5 to 10 hours of exercise a week",
 "es": "Pasar de 5 a 10 horas de ejercicio a la semana"
+},
+"ba48286f": {
+"en": "Wait until the attack has passed, plus a few more hours, before you exercise. If chest pain is strong or does not go away, call 112.",
+"es": "Espere a que pase la crisis y unas horas más para entrenar. Si el dolor de pecho es fuerte o no se pasa, llame al 112."
 },
 "ba5cf8ba": {
 "en": "ESC 2024 hypertension guideline · ACSM, Guidelines for Exercise Testing and Prescription, 11th ed.",
@@ -15703,6 +15975,10 @@
 "en": "Trihexyphenidyl (anticholinergic)",
 "es": "Trihexifenidilo (anticolinérgico)"
 },
+"be1d925a": {
+"en": "Ask before taking it. You may test positive in an anti-doping test.",
+"es": "Pregunte antes de tomarlo. Puede dar positivo en un control antidopaje."
+},
 "be2c7b37": {
 "en": "Chair stand (30 seconds)",
 "es": "Levantarse de la silla (30 segundos)"
@@ -15911,6 +16187,10 @@
 "en": "Avoid propranolol in asthma/COPD; use a cardioselective beta-blocker if it is essential.",
 "es": "Evitar propranolol en asma/EPOC; usar betabloqueante cardioselectivo si es imprescindible."
 },
+"c05c30b1": {
+"en": "It prevents transplant rejection or calms the immune system.",
+"es": "Evita el rechazo de un trasplante o calma las defensas."
+},
 "c05dc176": {
 "en": "It slows the heart in atrial fibrillation and helps in heart failure. It has a narrow margin: dehydration and low potassium increase its toxicity.",
 "es": "Frena el corazón en la fibrilación auricular y ayuda en la insuficiencia cardíaca. Tiene un margen estrecho: deshidratación y potasio bajo aumentan su toxicidad."
@@ -16014,6 +16294,10 @@
 "c15a67aa": {
 "en": "Cochrane review of 108 trials (23 407 people)",
 "es": "Revisión Cochrane de 108 ensayos (23 407 personas)"
+},
+"c1734cf7": {
+"en": "Move around on long journeys. If a leg swells or hurts, or you are suddenly breathless, go to the emergency department.",
+"es": "Muévase en los viajes largos. Si se hincha o duele una pierna o le falta el aire de pronto, vaya a urgencias."
 },
 "c17c1b19": {
 "en": "Move around on long journeys. If only one leg swells or hurts, go to the emergency department.",
@@ -16270,6 +16554,10 @@
 "c454135e": {
 "en": "Increases water retention.",
 "es": "Aumenta la retención de agua."
+},
+"c45aaab5": {
+"en": "Drink water and do not cut out salt. Do not take ibuprofen without asking. With vomiting or diarrhoea, see your doctor. If you shake a lot or walk badly, go to the emergency department.",
+"es": "Beba agua y no quite la sal. No tome ibuprofeno sin preguntar. Con vómitos o diarrea, consulte. Si tiembla mucho o anda mal, vaya a urgencias."
 },
 "c47418d8": {
 "en": "You may notice palpitations or tremor, and the watch will tell you that you are working harder than you really are.",
@@ -16551,6 +16839,10 @@
 "en": "It opens the airways so you breathe better.",
 "es": "Abre los bronquios para respirar mejor."
 },
+"c7e1843c": {
+"en": "Your pulse rises less and you tire sooner. With diabetes, you may not notice low sugar.",
+"es": "El pulso sube menos y se cansa antes. Con diabetes, puede no notar si baja el azúcar."
+},
 "c7f048d1": {
 "en": "Clarithromycin sends monacolin K levels soaring: risk of severe muscle damage.",
 "es": "La claritromicina dispara los niveles de monacolina K: riesgo de daño muscular grave."
@@ -16731,6 +17023,10 @@
 "en": "Pain in the legs when walking that eases when you stop",
 "es": "Dolor en las piernas al caminar que cede al parar"
 },
+"c9aaef58": {
+"en": "Work on balance with support. Do not swim alone. With zonisamide, drink water and avoid strong heat.",
+"es": "Trabaje el equilibrio con apoyo. No nade solo. Con zonisamida, beba agua y evite el calor fuerte."
+},
 "c9ba0bf9": {
 "en": "You may feel dizzy when getting up quickly or changing position, especially when starting treatment or after a dose increase. Make the transitions (lying → sitting → standing) slowly and with support nearby.",
 "es": "Puede notar mareo al levantarse rápido o al cambiar de posición, sobre todo al empezar el tratamiento o tras subir la dosis. Haga las transiciones (tumbado → sentado → de pie) despacio y con apoyo cerca."
@@ -16762,6 +17058,10 @@
 "c9e75033": {
 "en": "An injection every 2–12 weeks. The same effects as the oral route (sedation, dizziness, heat, weight gain) with more stable levels; they may be more noticeable in the days after the injection.",
 "es": "Inyección cada 2–12 semanas. Mismos efectos que la vía oral (sedación, mareo, calor, aumento de peso) con niveles más estables; los días siguientes a la inyección pueden notarse más."
+},
+"c9ea32cb": {
+"en": "You may feel sick and eat little. You may lose muscle as well as fat.",
+"es": "Puede tener náuseas y comer poco. Puede perder músculo además de grasa."
 },
 "c9f92df4": {
 "en": "Walk until it hurts, rest and carry on. That is what helps most.",
@@ -16954,6 +17254,10 @@
 "cc363115": {
 "en": "A lower step and holding the handrail.",
 "es": "Escalón más bajo y agarrado a la barandilla."
+},
+"cc64acc7": {
+"en": "You may bruise more. With ticagrelor, you may sometimes feel breathless.",
+"es": "Le pueden salir más moratones. Con ticagrelor, a veces falta el aire."
 },
 "cc90d22f": {
 "en": "Partial adherence: review barriers (pain, fear, schedule, transport) and simplify the plan if needed.",
@@ -17659,9 +17963,9 @@
 "en": "On reaching the recommended minimum, the risk was 31 % lower; multiplying it by three to five only took it to 39 %. More is somewhat better, but the essentials are achieved with the minimum.",
 "es": "Al llegar al mínimo recomendado, el riesgo era un 31 % menor; multiplicarlo por tres a cinco solo lo llevaba al 39 %. Más es algo mejor, pero lo esencial se consigue con el mínimo."
 },
-"d582a390": {
-"en": "In rare cases it lowers blood sugar a lot, even in people without diabetes. If you notice cold sweats, trembling or confusion while exercising, stop, have something with sugar and seek advice.",
-"es": "En casos raros baja mucho el azúcar, también sin tener diabetes. Si al entrenar nota sudor frío, temblor o confusión, pare, tome algo con azúcar y consulte."
+"d57fe175": {
+"en": "Carry glucose tablets: with acarbose, ordinary sugar is slow to work. If you do not eat, do not take repaglinide.",
+"es": "Lleve pastillas de glucosa: con acarbosa, el azúcar normal tarda en actuar. Si no come, no tome repaglinida."
 },
 "d58b932e": {
 "en": "Methylphenidate",
@@ -17751,6 +18055,10 @@
 "en": "Caution",
 "es": "Precaución"
 },
+"d6ac7c9d": {
+"en": "Check your sugar before and after. Always carry juice or sugar. If you shake or have a cold sweat, stop and take it. Ask how to adjust it when you exercise.",
+"es": "Mida el azúcar antes y después. Lleve siempre un zumo o azúcar. Si tiembla o suda frío, pare y tómelo. Pregunte cómo ajustarla si entrena."
+},
 "d6aeb0bf": {
 "en": "Avoid the anti-inflammatory on days of long exercise or heat; paracetamol as an alternative; drink.",
 "es": "Evite el antiinflamatorio los días de ejercicio largo o calor; paracetamol como alternativa; beba."
@@ -17818,6 +18126,10 @@
 "d7870c21": {
 "en": "In cirrhosis, moderate exercise and strength work improve muscle loss, which is a prognostic factor. Avoid intense efforts and holding your breath if you have oesophageal varices or significant ascites (they increase the pressure in the veins of the abdomen). Spread out your protein and have something to eat before bed; with encephalopathy, recent bleeding or a lot of fluid in the abdomen, seek advice first.",
 "es": "En la cirrosis, el ejercicio moderado y la fuerza mejoran la pérdida de músculo, que es un factor pronóstico. Evite esfuerzos intensos y aguantar la respiración si tiene varices esofágicas o ascitis importante (aumentan la presión en las venas del abdomen). Reparta las proteínas y tome algo antes de dormir; con encefalopatía, sangrado reciente o mucho líquido en el abdomen, consulte antes."
+},
+"d78c2b89": {
+"en": "Exercise with someone. If you faint, go to the emergency department.",
+"es": "Haga ejercicio acompañado. Si se desmaya, vaya a urgencias."
 },
 "d7962c52": {
 "en": "It causes less sleepiness and less weight gain than other antipsychotics. Restlessness in the legs (akathisia) usually improves with gentle activity; if it is intense, mention it to your psychiatrist.",
@@ -17955,6 +18267,10 @@
 "en": "No specific limitation; change position slowly if you take other blood pressure medicines.",
 "es": "Sin limitación específica; cambios de posición lentos si toma otros fármacos para la tensión."
 },
+"d95266e5": {
+"en": "Move every day: it also improves mood. If you are confused or very tired, see your doctor. With venlafaxine, check your blood pressure.",
+"es": "Muévase cada día: también mejora el ánimo. Si está confuso o muy cansado, consulte. Con venlafaxina, mídase la tensión."
+},
 "d966dae4": {
 "en": "osteoporosis",
 "es": "osteoporosis"
@@ -17998,6 +18314,10 @@
 "da046edd": {
 "en": "Paroxetine and fluoxetine reduce the activation of tamoxifen (lower efficacy).",
 "es": "Paroxetina y fluoxetina reducen la activación del tamoxifeno (menor eficacia)."
+},
+"da05388f": {
+"en": "If you take warfarin or another blood thinner, or aspirin, do not take them without asking.",
+"es": "Si toma Sintrom, otro anticoagulante o aspirina, no las tome sin preguntar."
 },
 "da1095e9": {
 "en": "{f} weakens the tendons. A new pain in a tendon, especially behind the ankle, is not to be trained through: stop and seek advice.",
@@ -18103,6 +18423,10 @@
 "en": "Quadriceps and glutes",
 "es": "Cuádriceps y glúteo"
 },
+"db7bd748": {
+"en": "If your chest hurts, stop. If it does not go away in 5 minutes, call 112. If you shake or walk unsteadily, see your doctor.",
+"es": "Si le duele el pecho, pare. Si no se le pasa en 5 minutos, llame al 112. Si tiembla o anda inestable, consulte."
+},
 "db7f8a89": {
 "en": "As good",
 "es": "Igual"
@@ -18150,6 +18474,10 @@
 "dc02e648": {
 "en": "Sulpiride is an antipsychotic: duplication and extrapyramidal effects.",
 "es": "Sulpirida es un antipsicótico: duplicidad y extrapiramidalismo."
+},
+"dc0a0770": {
+"en": "Exercise inflamed joints gently. Have your blood tests done. With a fever, cough or breathlessness, see a doctor that day.",
+"es": "Entrene suave las articulaciones inflamadas. Vaya a sus analíticas. Con fiebre, tos o ahogo, consulte ese día."
 },
 "dc0f4f68": {
 "en": "Holding your breath at the top.",
@@ -18279,9 +18607,17 @@
 "en": "150–250 minutes a week to avoid gaining weight; more than 250 to lose it significantly and keep it off",
 "es": "150–250 minutos a la semana para no ganar peso; más de 250 para perderlo de forma significativa y mantenerlo"
 },
+"dd2aee2f": {
+"en": "If you have had breast cancer, ask first. If your skin turns yellow, stop them and see your doctor.",
+"es": "Si ha tenido cáncer de mama, pregunte antes. Si la piel se pone amarilla, déjelas y consulte."
+},
 "dd3c004e": {
 "en": "Balance work is recommended to reduce the risk of falls.",
 "es": "Trabajo de equilibrio recomendable para reducir el riesgo de caídas."
+},
+"dd80ff2e": {
+"en": "Exercise when you are wide awake, well away from the dose. Work on balance with support. Do not stop it suddenly.",
+"es": "Entrene bien despierto, lejos de la toma. Trabaje el equilibrio con apoyo. No la deje de golpe."
 },
 "dd9cf543": {
 "en": "Flexibility and balance exercises also help.",
@@ -18523,6 +18859,10 @@
 "en": "With support (wall, chair, handrail) and supervision at first.",
 "es": "Con apoyo (pared, silla, barandilla) y supervisión inicial."
 },
+"e0a7f982": {
+"en": "Tell your pharmacist everything you take. If your muscles ache, see your doctor. With voriconazole, avoid the sun.",
+"es": "Diga a su farmacéutico todo lo que toma. Si le duelen los músculos, consulte. Con voriconazol, evite el sol."
+},
 "e0bc7a1e": {
 "en": "AEMPS SmPC 4.4 (lovastatin)",
 "es": "FT AEMPS 4.4 (lovastatina)"
@@ -18727,6 +19067,10 @@
 "en": "Increased risk of gastrointestinal bleeding; ibuprofen can also cancel out the protective effect of aspirin.",
 "es": "Aumento del riesgo de sangrado digestivo; el ibuprofeno puede además anular el efecto protector de la aspirina."
 },
+"e3503845": {
+"en": "Do not look at your pulse: if you can talk while moving, you are doing well. If you feel dizzy or your pulse is very slow, see your doctor.",
+"es": "No mire el pulso: si puede hablar mientras se mueve, va bien. Si se marea o nota el pulso muy lento, consulte."
+},
 "e3623d7c": {
 "en": "No limitation once the fever has gone; low intensity for the first days.",
 "es": "Sin limitación una vez sin fiebre; intensidad baja los primeros días."
@@ -18915,6 +19259,10 @@
 "en": "They are sold to gain muscle.",
 "es": "Se venden para ganar músculo."
 },
+"e5104f01": {
+"en": "Carry your reliever inhaler and use it beforehand if you have been told to. If you are breathless and do not improve, call 112.",
+"es": "Lleve el inhalador de rescate y úselo antes si se lo han indicado. Si se ahoga y no mejora, llame al 112."
+},
 "e51d68a4": {
 "en": "one avoided for every 12 people (relative risk 0.58)",
 "es": "uno evitado por cada 12 personas (riesgo relativo 0,58)"
@@ -19063,6 +19411,10 @@
 "en": "They treat an overactive thyroid. While thyroid function is not controlled, the heart runs fast and intense exercise can cause arrhythmias; once it is controlled, there is no limitation.",
 "es": "Tratan el hipertiroidismo. Mientras la función tiroidea no esté controlada, el corazón va acelerado y el ejercicio intenso puede provocar arritmias; una vez controlada, no hay limitación."
 },
+"e6d26311": {
+"en": "What tires you is the cold. Some cause sleepiness.",
+"es": "Lo que cansa es el resfriado. Algunos dan sueño."
+},
 "e6efe65a": {
 "en": "AEMPS SmPC 4.5 (methadone) · EMA HMPC (St John's wort, CYP3A4/P-gp inducer)",
 "es": "FT AEMPS 4.5 (metadona) · EMA HMPC (hipérico, inductor CYP3A4/P-gp)"
@@ -19070,6 +19422,10 @@
 "e711c801": {
 "en": "Efavirenz causes dizziness and a 'foggy head' feeling in the first weeks, especially in the morning: train in the afternoon until you adapt.",
 "es": "Efavirenz da mareo y sensación de 'cabeza embotada' las primeras semanas, sobre todo por la mañana: entrene por la tarde hasta que se adapte."
+},
+"e7461f97": {
+"en": "Exercise as usual and drink water. With severe vomiting or diarrhoea, ask before you keep taking it.",
+"es": "Entrene con normalidad y beba agua. Con vómitos o diarrea fuertes, consulte antes de seguir tomándola."
 },
 "e7584af8": {
 "en": "ADA Standards of Care 2024 · AEMPS SmPC 4.4",
@@ -19891,6 +20247,10 @@
 "en": "the list",
 "es": "la lista"
 },
+"f1b36ed6": {
+"en": "Do not buy red yeast rice: Europe has banned it. Do not combine it with a statin. If the pain is strong, see your doctor.",
+"es": "No compre levadura roja: Europa la ha prohibido. No la junte con una estatina. Si el dolor es fuerte, consulte."
+},
 "f1d5bdae": {
 "en": "Quadriceps and gluteal strength and low-impact aerobic exercise (cycling, swimming pool, walking) are the treatment with the most evidence for pain. Mild pain during exercise that eases within 24 hours is acceptable; if it increases or persists, reduce the load. In a flare with a swollen joint, switch temporarily to non-impact exercises.",
 "es": "La fuerza de cuádriceps y glúteo y el ejercicio aeróbico de bajo impacto (bicicleta, piscina, caminar) son el tratamiento con más evidencia para el dolor. Un dolor leve durante el ejercicio que cede en 24 horas es aceptable; si aumenta o persiste, reduzca la carga. En un brote con la articulación hinchada, cambie temporalmente a ejercicios sin impacto."
@@ -20607,6 +20967,10 @@
 "en": "Respiratory depression.",
 "es": "Depresión respiratoria."
 },
+"f9f65cc4": {
+"en": "Do strength exercise two or three days a week and eat protein. If you vomit or have diarrhoea, drink water and see your doctor.",
+"es": "Haga fuerza dos o tres días por semana y coma proteína. Si vomita o tiene diarrea, beba agua y consulte."
+},
 "f9fb49fa": {
 "en": "ACSM: Guidelines for Exercise Testing and Prescription, 11th ed., appendix A (medications)",
 "es": "ACSM: Guidelines for Exercise Testing and Prescription, 11.ª ed., apéndice A (medicación)"
@@ -20666,6 +21030,10 @@
 "fa73657c": {
 "en": "Liquorice + diuretic (furosemide, torasemide): potassium can fall a lot (cramps, weakness, arrhythmias).",
 "es": "Regaliz + diurético (furosemida, torasemida): el potasio puede bajar mucho (calambres, debilidad, arritmias)."
+},
+"fa75721d": {
+"en": "Drink water, wear sunscreen and avoid the hottest hours. With vomiting or diarrhoea, see your doctor.",
+"es": "Beba agua, póngase crema solar y evite las horas de más calor. Con vómitos o diarrea, consulte."
 },
 "fa8ed945": {
 "en": "Drink before you feel thirsty (unless your fluids are restricted) and wear light clothing.",
@@ -20846,6 +21214,10 @@
 "fcb65dcd": {
 "en": "Additive QT prolongation; the escitalopram SmPC contraindicates taking it with other medicines that lengthen the QT interval.",
 "es": "Prolongación del QT aditiva; la ficha técnica de escitalopram contraindica tomarlo con otros fármacos que alargan el QT."
+},
+"fcd8f293": {
+"en": "Your skin burns sooner in the sun. It rarely lowers sugar.",
+"es": "La piel se quema antes con el sol. Rara vez baja el azúcar."
 },
 "fcdf7289": {
 "en": "INR monitoring if it is acenocoumarol; avoid added anti-inflammatories; watch for black stools.",
@@ -21043,6 +21415,10 @@
 "en": "Increased simvastatin.",
 "es": "Aumento de simvastatina."
 },
+"ff35ac23": {
+"en": "Do strength exercise and build up little by little. If a tendon hurts, stop and see your doctor. Do not stop it suddenly on your own.",
+"es": "Haga fuerza y suba poco a poco. Si le duele un tendón, pare y consulte. No lo deje de golpe por su cuenta."
+},
 "ff370560": {
 "en": "The shopping",
 "es": "La compra"
@@ -21050,6 +21426,10 @@
 "ff3f8dbf": {
 "en": "CBD can raise the INR.",
 "es": "El CBD puede subir el INR."
+},
+"ff577246": {
+"en": "They make you lose potassium: cramps or weakness. Liquorice raises blood pressure.",
+"es": "Hacen perder potasio: calambres o debilidad. El regaliz sube la tensión."
 },
 "ff5e5c8c": {
 "en": "Buspirone",

@@ -1644,8 +1644,8 @@
       "general": [
         {
           "nivel": "precaucion",
-          "texto": "No tome levadura roja junto con una estatina: sería duplicar el mismo fármaco. Tiene sus mismos riesgos (daño muscular y del hígado) y sus mismas interacciones (claritromicina, antifúngicos, pomelo, fibratos). En la UE no puede pasar de 3 mg de monacolinas al día.",
-          "fuente": "Reglamento (UE) 2022/860 (monacolinas) · EFSA 2018",
+          "texto": "No tome levadura roja junto con una estatina: sería duplicar el mismo fármaco. Tiene sus mismos riesgos (daño muscular y del hígado) y sus mismas interacciones (claritromicina, antifúngicos, pomelo, fibratos). La Unión Europea la prohíbe en alimentos y complementos desde el 29 de diciembre de 2026; lo que ya estaba en las tiendas puede venderse hasta el 29 de diciembre de 2027.",
+          "fuente": "Reglamento (UE) 2026/2677 (monacolinas) · EFSA 2018",
           "evidencia": "guia",
           "revisado": true,
           "si": {
@@ -1678,7 +1678,7 @@
       ],
       "equilibrio": [],
       "fuentes": [
-        "Reglamento (UE) 2022/860",
+        "Reglamento (UE) 2026/2677",
         "EFSA 2018, monacolinas",
         "NCCIH"
       ],
