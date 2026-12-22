@@ -9,7 +9,7 @@ from pathlib import Path
 p = Path(__file__).resolve().parent.parent / "app" / "index.html"
 v = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
 s = p.read_text(encoding="utf-8")
-s = re.sub(r'(href="css/style\.css)(\?v=\d+)?"', rf'\1?v={v}"', s)
+s = re.sub(r'(href="css/[a-z]+\.css)(\?v=\d+)?"', rf'\1?v={v}"', s)
 s = re.sub(r'(src="js/app\.js)(\?v=\d+)?"', rf'\1?v={v}"', s)
 s = re.sub(r'(rel="modulepreload" href="js/[a-z0-9]+\.js)(\?v=\d+)?"', rf'\1?v={v}"', s)
 s = re.sub(r'(\+"\.js\?v=)\d+"', rf'\g<1>{v}"', s)  # precarga del diccionario del idioma (script en línea)

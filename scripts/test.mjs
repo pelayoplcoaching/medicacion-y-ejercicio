@@ -1526,8 +1526,8 @@ console.log("\nPeso y funcionamiento sin conexión (service worker)");
   // 355 KB desde las 20 mejoras grandes (v1.2): solo lo que se ve en las pantallas principales; los estilos de las ventanas grandes van con su módulo (p. ej., las escenas de porque.js)
   check(`hoja de estilos ≤ 355 KB, reservas para Safari antiguo incluidas (ahora ${Math.round(kbs("css/style.css"))} KB)`, kbs("css/style.css") <= 355);
   const css = fs.readFileSync(path.join(APP, "css/style.css"), "utf8");
-  const tabla = css.slice(css.indexOf("/* OP3."));
-  const usadasCm = new Set([...css.matchAll(/var\(--cm-(\d+)\)/g)].map((m) => m[1]));
+  const reserva = fs.readFileSync(path.join(APP, "css/reserva.css"), "utf8"), tabla = reserva;
+  const usadasCm = new Set([...reserva.matchAll(/var\(--cm-(\d+)\)/g)].map((m) => m[1]));
   const definidasCm = new Set([...tabla.matchAll(/--cm-(\d+):/g)].map((m) => m[1]));
   check(`reservas de color-mix: las ${usadasCm.size} variables usadas están definidas para Safari antiguo`, usadasCm.size > 40 && [...usadasCm].every((n) => definidasCm.has(n)));
   check("la hoja de estilos sigue en ASCII desde las tandas FBE", /^[\x00-\x7F]*$/.test(css.slice(css.indexOf("CAPA DE ESTILO FBE"))));

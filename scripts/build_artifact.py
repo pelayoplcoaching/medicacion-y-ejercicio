@@ -8,7 +8,9 @@ subprocess.run([sys.executable, str(ROOT / "scripts" / "bump_version.py")], chec
 app = ROOT / "app"
 WEB = "https://medicacionyejercicio.fuerzabasadaenevidencia.com"
 html = (app / "index.html").read_text(encoding="utf-8")
-css = (app / "css/style.css").read_text(encoding="utf-8").replace('url("../assets/', 'url("assets/')
+# la web reparte los estilos en varias hojas (lo primero que se ve, papel, reserva para navegadores antiguos y capa de diseño); aquí van todas en línea y en ese orden
+hoja = lambda n: (app / "css" / n).read_text(encoding="utf-8").replace('url("../assets/', 'url("assets/') if (app / "css" / n).exists() else ""
+css = hoja("style.css") + "\n@media print {\n" + hoja("papel.css") + "\n}\n" + hoja("reserva.css") + hoja("capa.css")
 mods = []
 # idiomas: en la web se descargan al elegirlos (js/i18n/xx.js); aquí van en línea como constantes
 for f in sorted((app / "js" / "i18n").glob("*.js")):
@@ -57,7 +59,7 @@ for nombre in [*FIJOS, *orden, "app"]:
 engine = "\n".join(mods[:-1]); appjs = mods[-1]
 # quedarnos con el contenido de <head> útil y el <body>
 head = re.search(r"<head>(.*?)</head>", html, re.S).group(1)
-head = re.sub(r"<meta charset[^>]*>|<meta name=\"viewport\"[^>]*>|<link rel=\"stylesheet\" href=\"css/style.css\">", "", head)
+head = re.sub(r"<meta charset[^>]*>|<meta name=\"viewport\"[^>]*>|<link rel=\"stylesheet\" href=\"css/[a-z]+\.css(?:\?v=\d+)?\"[^>]*>", "", head)
 body = re.search(r"<body[^>]*>(.*?)</body>", html, re.S).group(1)
 body = re.sub(r'<script type="module" src="js/app\.js[^"]*"></script>', "", body)
 # Documento completo desde la v1.8.0: claude.ai ya no envuelve el archivo. Fuera nuestra política de seguridad (la de claude.ai manda allí y la

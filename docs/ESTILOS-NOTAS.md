@@ -1,0 +1,48 @@
+# Notas de la hoja de estilos
+
+Explicaciones que estaban como comentario en `app/css/style.css` hasta la v1.13.0, en el mismo orden. Las mejoras numeradas están en `ESTILOS-MEJORAS.md`.
+
+- Medicación y Ejercicio — sistema de diseño Layout: móvil primero, una columna (datos → medicación → informe) con barra inferior fija; desde 960px, dos columnas con la medicación fija a la izquierda y el informe a la derecha. Identidad: púrpura FBE como único acento; verde/ámbar/rojo solo para información clínica. Mejoras numeradas: /* 392
+- fuente de reserva con las métricas de Manrope (size/ascent/descent-override): el texto no salta cuando llega la fuente real
+- alfa 11: hoy/diario, glosario, hoja inferior, tipografía fluida, botones ocupados, modo profesional
+- alfa 14: conciliación, chequeo previo, constantes, mis días, variantes, pictogramas, iconos de grupo, tendencia, transición, sin conexión
+- idioma distinto del español: el contenido se oculta (sin cambiar el layout) hasta que el diccionario sustituye los textos
+- beta 1 · experiencia de uso: cabecera, recorrido, hoja «añadir», ayuda, barra inferior, completitud, tour
+- con el recorrido fijo arriba y la barra inferior, los destinos de desplazamiento y del foco no quedan tapados
+- insignias de la barra inferior: en oscuro los colores de aviso son claros, así que el número va en tinta oscura
+- Pantalla de consulta (v1.0): dos columnas sin pestañas, columna izquierda fija con su propio desplazamiento
+- CAPA DE ESTILO FBE (Fuerza Basada en Evidencia) - 21/11/2026 Colores, letra Archivo y detalles de fuerzabasadaenevidencia.com. Solo cambia el aspecto: misma estructura, mismos textos, misma logica. El tema de alto contraste se deja como estaba.
+- TANDAS DE BELLEZA FBE 1-3 (60 mejoras) - 21/11/2026 Estilo tecnologico de fuerzabasadaenevidencia.com: rejilla, hilos de luz, letra de terminal, esquinas de visor y brillos de neon. Sin animaciones continuas nuevas; con "reducir movimiento" no hay transiciones (regla base). El tema de alto contraste se limpia al final (sin degradados ni brillos).
+- TANDAS DE BELLEZA FBE 4-6 (mejoras 61-120) - 21/11/2026 Misma linea que las tandas 1-3: rejilla, hilos de luz, letra de terminal. Sin animaciones continuas nuevas; las de un solo golpe se anulan con "reducir movimiento" (regla base). Alto contraste, colores forzados e impresion se limpian al final de este bloque.
+- TANDAS DE BELLEZA FBE 7-9 (mejoras 121-180) - 21/11/2026 Donde el aspecto estaba mas flojo: controles de formulario, ventanas internas, pestanas de detalle, modo profesional, presentacion y guia. Mismas reglas: tokens, ASCII, sin animaciones continuas; limpieza de alto contraste e impresion al final.
+- IMAGENES DE LA APP (bloque PA1) - 21/11/2026 Ilustraciones en tarjetas oscuras redondeadas: su borde se funde en el color noche, asi que valen igual en tema claro y oscuro. Decorativas (alt vacio), ligeras (WebP) y con carga diferida.
+- Escritorio sin medicacion: la ilustracion grande en la columna del informe (sustituye al boceto)
+- Mi plan: banda ilustrada del tipo de dia (aerobico, fuerza, equilibrio, paseo) en lo alto de la tarjeta del dia
+- OPTIMIZACION (bloque OP1) - 21/11/2026 Avisos para no perder los datos y reservas para navegadores antiguos (Safari de iOS 15 sin color-mix ni :has). ASCII, tokens del tema.
+- OP2. Avisos de la cabecera a todo el ancho: si caen en la primera columna (la del logo), su texto la ensancha y aplasta el titulo
+- OP3. Reserva de color-mix() para Safari de iOS 15 y 16.0-16.1: cada --cm-N es el color ya mezclado de su tema. Se genera con un guion (no editar a mano): si cambia un color-mix, se regenera. Los navegadores modernos no lo usan.
+- OP4. Safari de iOS 15.0-15.3 (sin :has): el hueco de la barra inferior en movil, para que no tape el final de la pagina
+- OP5. Ventanas en navegadores sin <dialog> (Safari de iOS 15.0-15.3): app.js las abre con [open] y aqui se centran con velo
+- MEJORAS VISUALES 181-230 (bloque V) - 21/11/2026 Sale de revisar capturas de movil y escritorio, claro y oscuro, ventanas y paginas secundarias. Sin color-mix nuevo (no necesita reservas de OP3): solo tokens, rgba y degradados. ASCII, sin animaciones continuas.
+- TRES TANDAS DE 50 MEJORAS VISUALES Y DE BELLEZA (231-380) - 21/11/2026 Sin color-mix (no necesitan reservas para Safari antiguo), solo ASCII, sin animaciones continuas; cada mejora numerada.
+- TRES TANDAS MAS: BELLEZA, VISUAL Y MOVIMIENTO FUTURISTA (381-530) Todo movimiento es de una vez (al cargar, al abrir, al aparecer en pantalla, al pasar el raton o al cambiar un dato), nunca en bucle. Se apaga con "reducir movimiento" (regla global del principio), en las pruebas automaticas (html.pa-quieto) y al imprimir (solo @media screen). Los fotogramas usan translate/scale/rotate sueltos para no pisar los transform que ya tienen los elementos.
+- Entradas al aparecer en pantalla (animaciones ligadas al desplazamiento; solo opacidad y desplazamiento)
+- OTRAS TRES TANDAS (531-680): TRANSICIONES NATIVAS, TACTO, PROFUNDIDAD Y DETALLES. Mismas reglas que el bloque 381-530: una vez y nunca en bucle; fuera con "reducir movimiento", al imprimir y con html.pa-quieto.
+- (arreglo de la 462) los documentos entran escalando, para que su elevacion al pasar el raton funcione
+- TRES TANDAS 681-830: SALIDAS Y TRANSICIONES DE VISTA, ADAPTACION AL DISPOSITIVO Y DETALLES Mismas reglas: una vez y nunca en bucle; fuera con "reducir movimiento", al imprimir y con html.pa-quieto.
+- G11 semana activa: tres anillos (moverse, fuerza, equilibrio), leyenda, racha amable y mapa de 12 semanas
+- G1 por que: chips bajo los avisos de cada medicamento y boton en los efectos a vigilar (la escena lleva sus estilos en js/porque.js)
+- G19 hoy de un vistazo: cuidados del dia en la tarjeta Hoy y modo sencillo (una sola pantalla, letra grande)
+- G7 ejercicios animados: el pictograma es un boton que abre su ficha (la ficha y la animacion llevan sus estilos en js/movimiento.js)
+- G2 aprende: acceso desde Mi plan (la ventana y sus tarjetas llevan sus estilos en js/aprende.js)
+- G8 pruebas de forma fisica: azulejo en Mi plan, boton en Datos y entrada del menu (la bateria lleva sus estilos en js/pruebas.js)
+- G10 hoy hace calor: fila de Hoy con el tiempo del dia (la ventana lleva sus estilos en js/calor.js)
+- G16 Que cambia si (v1.2.13): boton por farmaco en la carga de precauciones; la ventana lleva sus estilos en js/simula.js
+- G16b menu Mas desplazable: con las herramientas nuevas ya no cabe en pantallas bajas; se desplaza dentro y no se sale de la pantalla (v1.2.13)
+- G4 cuanto movimiento hace falta (v1.2.15): boton bajo la racha de Mi plan; el explorable lleva sus estilos en js/dosis.js
+- G5 alcohol, tabaco y cafe (v1.2.16): icono de su seccion y de la de beneficios (antes, un cuadrado); la seccion lleva sus estilos en js/habitos.js
+- H2. Centro de herramientas (segunda tanda, 2): quinto boton de la barra inferior, boton de la cabecera en pantallas anchas y primera linea del menu Mas. La ventana lleva sus estilos en js/centro.js
+- H4. Biblioteca de ejercicios (segunda tanda, 4): boton Cambiar de cada ejercicio del plan, nota del ejercicio sustituido y su ficha en la pestana Plan. La ventana lleva sus estilos en js/biblioteca.js
+- H3. Programa de 12 semanas (segunda tanda, 3): ficha para empezarlo en la pestana Plan. La tarjeta del programa en marcha y la ventana llevan sus estilos en js/programa.js
+- H5. Hoy tengo... (segunda tanda, 5): accesos a la sesion corta y a las pildoras de movimiento bajo el dia del plan. La ventana lleva sus estilos en js/rato.js
+- Mientras llega una herramienta con mala cobertura (tercera tanda, 40): una linea fina arriba

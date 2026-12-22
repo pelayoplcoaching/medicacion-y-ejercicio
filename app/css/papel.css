@@ -1,0 +1,89 @@
+/* Solo para imprimir (media="print"): el navegador no espera por ella al pintar la pantalla. */
+body { padding: 0; background: #fff; color: #000; }
+.barra-inferior, .aviso-actualizar, .tabs, aside .acciones, #dosis-wrap, .buscador, .descargas, .cabecera-informe .acciones, .utiles, .modo, #perfiles, .lema { display: none !important; }
+details { display: block; }
+details > summary { list-style: none; }
+details:not([open]) > *:not(summary) { display: block !important; }
+article, details.farmaco { break-inside: avoid; }
+.guia, .util, .compartir, details.alarma summary .flecha, .registro, #btn-registrar, #btn-escuchar, .rapido, .pasos, .toast { display: none !important; }
+details.alarma, .esencial, .hoy, .veredicto { break-inside: avoid; }
+details.alarma, details.sintomas, details.farmaco { open: true; }
+.tira, .plan-dia .acciones, .sesion-fin { display: none !important; }
+.variantes, .dias-chips, .chequeo .acciones, .cambios .acciones { display: none !important; }
+.indice-informe, .veredicto-crib.crib-pendiente, #bloque-cribado, #bloque-prescriptor, .pie-legal, .caso-acciones, .banner-reeval, .conexion, .hoy-botones, .cambios, #no-reconocidos, .momentos, .med-acciones, .tabs, #perfil { display: none !important; }
+#contenido-tab details.farmaco, details.seccion { break-inside: avoid; }
+.contenedor { grid-template-columns: 1fr !important; }
+body { font-size: 11pt; }
+.recorrido, .barra-inferior, .veredicto-acciones, .completitud, .escuchar-tab, .btn-ayuda, .menu-mas, #btn-como, .acciones-anadir, .tour { display: none !important; }
+body.imprimir-sesion > *:not(#hoja-sesion) { display: none !important; }
+body.imprimir-sesion #hoja-sesion { display: block; color: #000; font-size: 12pt; }
+.hoja-cab { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #6b35c4; padding-bottom: 6px; margin-bottom: 10px; }
+.hoja-cab h1 { margin: 0; font-size: 20pt; }
+.hoja-cab p { margin: 4px 0 0; font-size: 11pt; }
+.hoja-ej { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.hoja-ej li { display: grid; grid-template-columns: 96px 1fr auto; gap: 10px; align-items: start; border: 1px solid #bbb; border-radius: 8px; padding: 8px; break-inside: avoid; }
+.picto-hoja { width: 96px; height: 96px; background: none; padding: 0; color: #000; }
+.picto-hoja .fig { stroke: #000; }
+.picto-hoja .prop { stroke: #555; opacity: 1; }
+.picto-hoja .mov { stroke: #6b35c4; }
+.hoja-ej b { font-size: 12.5pt; }
+.hoja-ej em { font-style: normal; color: #444; }
+.hoja-ej p { margin: 3px 0; font-size: 10.5pt; line-height: 1.3; }
+.hoja-ej small { font-size: 9pt; color: #444; }
+.hoja-check { display: grid; justify-items: center; font-size: 8pt; color: #444; }
+.hoja-check i { display: block; width: 18px; height: 18px; border: 1.5px solid #000; border-radius: 4px; }
+.hoja-esencial { margin: 10px 0 0; padding-left: 18px; font-size: 10.5pt; }
+.hoja-alarma { margin: 8px 0 0; padding: 8px 10px; border-left: 4px solid #c0271d; background: #fdecec; font-size: 10.5pt; }
+#hoja-sesion footer { margin-top: 8px; color: #555; font-size: 8.5pt; }
+.cabecera { background: none; color: #000; border: 0; box-shadow: none; padding: 0 0 8px; }
+.cabecera::before, .cabecera::after, .cabecera .autor::before { display: none; }
+.cabecera h1, .cabecera .autor, .cabecera .autor strong, .cabecera .subtitulo, .cabecera .intro, .cabecera small { color: #000; }
+.cabecera .logo { box-shadow: none; padding: 0; }
+body { background-image: none !important; }
+.panel::before, .veredicto::after, .tile::before, .hoy::before, .hoy::after, .plan-dia::before, .plan-dia::after, .descargas::after, details.seccion > summary::before, .ilustracion::before { display: none !important; }
+.esencial { background: #fff !important; border-color: #593ede !important; box-shadow: none !important; }
+.descargas { background: none !important; border-color: #ddd !important; }
+.cabecera h1 > span[data-i18n="meta.titulo"], .cabecera h1:not(:has(span)) { background: none !important; color: #000 !important; }
+input[type="checkbox"] { -webkit-appearance: checkbox !important; appearance: auto !important; background: none !important; }
+.btn-anadir::after, .plan-cab::after, main.novedades article::before, main.novedades article::after { display: none !important; }
+main.acerca, main.legal, main.novedades { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+main.legal .toc { position: static !important; }
+:is(main, .ficha-cuerpo) a[target="_blank"]::after { content: none !important; }
+.pres .hero h1 { background: none !important; color: #000 !important; }
+.pres .hero::before, body.sin-meds .contenedor::after, .tour-caja::before { display: none !important; }
+input[type="radio"] { -webkit-appearance: radio !important; appearance: auto !important; background: none !important; }
+.ficha-cuerpo, .hoja-cuerpo { background: none !important; }
+.tour-img, .sppb-img, .dlg-img { display: none !important; }
+.ses-img, .crib-img { display: none !important; }
+.plan-banda, .sint-img { display: none !important; }
+.banner-datos { display: none !important; }
+.banner-ejemplo, .cuenta-meds, .marcadas, .rec-listo, .tour-flecha, .guia-abrir, .rpe-escala { display: none !important; }
+main.acerca section { box-shadow: none; break-inside: avoid; }
+.sup-rapido { display: none !important; }
+mark { background: none; color: inherit; }
+#lista-meds li[data-tipo] { border-left-width: 1px; }
+.docs .btn-doc::after { display: none; }
+body::before, body::after, .tile::after, .comp-barra span::after, .veredicto::before, .btn::before, .toast::after { display: none !important; }
+.plan-dia > .plan-banda { -webkit-mask-image: none; mask-image: none; }
+article.ddi.ddi-mayor { box-shadow: none !important; }
+.veredicto { filter: none !important; }
+:is(main.acerca, main.legal, .guia-pag, main.novedades) a { text-decoration: underline; background: none !important; }
+.contenedor > aside { -webkit-mask-image: none !important; mask-image: none !important; }
+.ficha-cab::after, .hoja-cab::after, .indice-informe::after, .enlace-ft::after { display: none !important; }
+.fb-contexto { background: none; color: inherit; }
+.contenedor :is(.pie, .pie-legal) a { text-decoration: underline; background: none; }
+body::after { display: none !important; }
+:is(#perfil li .num, .rpe-campo output) { border: 1px solid #000; background: none; box-shadow: none; }
+:is(.completitud, .vistazo, .plan-cab, .semaforo-col, .crono, .paso-guia figure, .pres .hero figure, .sppb-img, .sesion-fin)::before, :is(#kb-version, .aviso-actualizar)::before { display: none !important; }
+.sem-barra, .btn-doc, .semaforo-col { background-image: none !important; }
+.m12-dato, .m12-pie { display: none; }
+.pq-chips, #perfil li .pq-mini { display: none !important; }
+body.sencillo main.contenedor > :not(#sencillo) { display: block !important; }
+#sencillo, .hoy-sencillo, .pq-mini { display: none !important; }
+.picto-btn::after { display: none; }
+.aprende-tile, .pq-leccion { display: none !important; }
+.pruebas-tile, .sft-acciones-datos { display: none !important; }
+.hoy-calor .calor-chips, .calor-resumen .btn-sec { display: none !important; }
+.ej-cambiar, .bib-tile { display: none !important; }
+.prg-tile { display: none !important; }
+.rato-enlaces { display: none !important; }

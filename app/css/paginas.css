@@ -1,0 +1,140 @@
+/* Lo que solo usan las paginas secundarias (acerca, guia, legal, novedades, presentacion y estilo). */
+.paso-guia h2 b { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--marca-clara))); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); font-family: var(--mono); }
+.paso-guia img { border: 6px solid var(--surface-2); outline: 1px solid var(--line); outline-offset: 0; border-radius: 20px; }
+.faq details[open] > summary { color: var(--accent-deep); }
+:root[data-theme="contrast"] .paso-guia h2 b { background: var(--accent); }
+.pres .hero { position: relative; isolation: isolate; }
+.pres .hero::before { content: ""; position: absolute; inset: -10px -20px 0; z-index: -1; pointer-events: none; border-radius: var(--r-lg); background: radial-gradient(60% 70% at 85% 30%, rgba(89, 62, 222, .16), transparent 70%), var(--rejilla); -webkit-mask-image: radial-gradient(80% 90% at 70% 40%, #000, transparent 75%); mask-image: radial-gradient(80% 90% at 70% 40%, #000, transparent 75%); }
+.pres .hero h1 { background: linear-gradient(110deg, var(--accent-deep) 20%, var(--accent) 60%, color-mix(in srgb, var(--accent) 60%, var(--marca-clara))); -webkit-background-clip: text; background-clip: text; color: transparent; font-stretch: 118%; }
+.pres .hero figure img { border: 6px solid var(--surface); outline: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 50px -26px rgba(20, 11, 58, .6), 0 0 0 1px rgba(164, 156, 255, .25); }
+.pres .tarjeta .ic-big { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--marca-clara))); color: var(--accent-fg); font-family: var(--mono); box-shadow: 0 .5rem 1.2rem -.6rem var(--accent); }
+.pres .funcion img { transition: transform .35s ease; transform-origin: top center; }
+.pres .funcion:hover img { transform: scale(1.03); }
+.pres .pasos3 li::before { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--marca-clara))); font-family: var(--mono); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+.pres .pasos3 li:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: var(--shadow); }
+.pres .firma-pres { position: relative; overflow: hidden; }
+.pres .firma-pres::before { content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px; background: var(--hilo); }
+.faq details { margin-top: 8px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); transition: border-color .15s, box-shadow .15s; }
+.faq details[open] { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: var(--shadow); }
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: 0 0 10px; height: 10px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.faq details p { margin: 0; padding: 0 14px 14px; }
+:root[data-theme="contrast"] .pres .hero h1 { background: none; color: var(--accent-deep); }
+@media (forced-colors: active) { .pres .hero h1 { background: none; color: CanvasText; } }
+:root[data-theme="contrast"] .pres .tarjeta .ic-big { background: var(--accent); }
+:root[data-theme="contrast"] .pres .pasos3 li::before { background: var(--accent); box-shadow: none; }
+main.acerca #estado-kb { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+main.acerca #estado-kb > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 12px; border-radius: var(--r-md); background: var(--accent-soft); }
+main.acerca #estado-kb dd { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.15; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+main.acerca #estado-kb dd small { display: block; margin-top: 2px; font-size: .74rem; font-weight: 500; color: var(--muted); }
+main.acerca #estado-kb dt { font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.guia-abrir { display: flex; justify-content: center; margin: 22px 0 6px; }
+.guia-abrir .btn { min-height: 48px; padding-inline: 26px; box-shadow: 0 .8rem 1.8rem -1rem var(--accent); }
+@media (max-width: 719px) { .guia-abrir { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 6; } }
+@media (max-width: 719px) { .guia-abrir .btn { width: 100%; justify-content: center; } }
+#estado-kb dd { font-variant-numeric: tabular-nums; }
+#validacion-lista { font-size: .9rem; line-height: 1.5; }
+.pres .funcion img { border-radius: var(--r-md); }
+.paso-guia img { transition: outline-color .25s, box-shadow .3s; }
+@media (hover: hover) { .paso-guia img:hover { outline-color: var(--marca-clara); box-shadow: 0 0 24px -8px var(--marca-clara); } }
+.pres .funcion { transition: translate .3s var(--ease-salida), box-shadow .3s; }
+@media (hover: hover) { .pres .funcion:hover { translate: 0 -3px; box-shadow: 0 18px 40px -26px var(--accent); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .guia-pag .faq details[open] > :not(summary) { transform-origin: top center; animation: pa-despliega .3s var(--ease-salida) both; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .pres .hero h1 { animation: pa-revela .9s var(--ease-salida) .15s both; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .pres .hero figure img { animation: pa-enfoca .8s var(--ease-salida) .3s both; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) #estado-kb > div { animation: pa-entra linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 80px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .paso-guia img { animation: pa-aclara linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 80px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .paso-guia h2 b { animation: pa-escala linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 80px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .pres ol.pasos3 > li { animation: pa-desliza linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 80px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .pres .firma-pres .enlaces > * { animation: pa-escala linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 80px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .pres .firma-pres .enlaces > :nth-child(even) { animation-range: entry 10px entry min(100%, 60px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .guia-abrir .btn { animation: pa-hoja .6s var(--ease-salida) .4s both; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .pres .hero .lead { animation: pa-entra .6s var(--ease-salida) .35s both; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .pres .hero .acciones > * { animation: pa-entra .5s var(--ease-salida) .5s both; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .pres .hero .acciones > :nth-child(2) { animation-delay: .58s; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.pa-quieto) .pres .hero .acciones > :nth-child(3) { animation-delay: .66s; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) main.legal .destacado { animation: pa-escala linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 80px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .paso-guia figcaption { animation: pa-fundido linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 40px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .guia-pag .faq details { animation: pa-entra linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 50px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .pres .funcion img { animation: pa-aclara linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 90px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .pres .firma-pres { animation: pa-escala linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 90px); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry min(100%, 1px)) {
+    html:not(.pa-quieto) .pres .tarjeta .ic-big { animation: pa-gira linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 50px); }
+  }
+}
+#estado-kb dd { font-size: 1.15rem; font-weight: 800; color: var(--accent-deep); }
+@media (hover: hover) {
+  .pres .tarjeta .ic-big { transition: translate .3s var(--ease-muelle); }
+}
+@media (hover: hover) {
+  .pres .tarjeta:hover .ic-big { translate: 0 -4px; }
+}
+@media (hover: hover) {
+  .paso-guia h2 b { transition: rotate .3s var(--ease-muelle); }
+}
+@media (hover: hover) {
+  .paso-guia:hover h2 b { rotate: -8deg; }
+}
