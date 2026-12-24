@@ -1,11 +1,11 @@
 /* Mi cuaderno de ejercicio (tercera tanda, 37): un documento para imprimir o guardar en PDF con aire de revista: portada, la semana y su ritmo, cada
    ejercicio de su plan con la figura en 3D al empezar y al terminar, y un registro de ocho semanas. Los textos son los de la aplicación. */
-import { APP_VERSION } from "./version.js?v=202612221705";
-import { idioma } from "./i18n.js?v=202612221705";
-import { loEsencial, ALARMA, zonaIntensidad } from "./engine.js?v=202612221705";
-import { textos, esc, ventana } from "./ventana.js?v=202612221705";
-import { trazo } from "./pictos.js?v=202612221705";
-import { papel, posturas, lamina, traerPapel } from "./laminas.js?v=202612221705";
+import { APP_VERSION } from "./version.js?v=202612241626";
+import { idioma } from "./i18n.js?v=202612241626";
+import { loEsencial, ALARMA, zonaIntensidad } from "./engine.js?v=202612241626";
+import { textos, esc, ventana } from "./ventana.js?v=202612241626";
+import { trazo } from "./pictos.js?v=202612241626";
+import { papel, posturas, lamina, traerPapel } from "./laminas.js?v=202612241626";
 const TXT = {
   es: { titulo: "Mi cuaderno de ejercicio", intro: "Portada, su semana, cada ejercicio con sus fotos y un registro de ocho semanas. Se imprime o se guarda como PDF ({n} páginas).", imprimir: "Imprimir o guardar en PDF", prepara: "Preparando las figuras…", sin: "Todavía no hay plan: añada su medicación primero.", h1: "Mi cuaderno de ejercicio", sub: "Mi plan, hecho a la medida de mi medicación", nombre: "Nombre", ses: "{n} sesiones a la semana", min: "{n} minutos", ej: "{n} ejercicios", semana: "Mi semana", descansa: "Descanso", ritmo: "Mi ritmo", pulso: "Moderado: entre {a} y {b} latidos por minuto.", habla: "Moderado: puedo hablar, pero no cantar.", rec: "Lo que tengo que recordar", para: "Paro y pido ayuda si noto", ini: "Empiece así", fin: "Llegue aquí", clave: "La clave", facil: "Más fácil", dificil: "Más difícil", err: "Evite", reg: "Ocho semanas, casilla a casilla", reg_x: "Marque cada sesión y anote del 0 al 10 cuánto le ha costado la semana.", sem: "Semana", esf: "Esfuerzo", nota: "Notas", pie: "Información orientativa: no sustituye a su médico.", pag: "Página {n}" },
   en: { titulo: "My exercise notebook", intro: "Cover, your week, each exercise with pictures and an eight-week log. Print it or save it as a PDF ({n} pages).", imprimir: "Print or save as PDF", prepara: "Preparing the figures…", sin: "There is no plan yet: add your medicines first.", h1: "My exercise notebook", sub: "My plan, made to fit my medicines", nombre: "Name", ses: "{n} sessions a week", min: "{n} minutes", ej: "{n} exercises", semana: "My week", descansa: "Rest", ritmo: "My pace", pulso: "Moderate: between {a} and {b} beats per minute.", habla: "Moderate: I can talk, but not sing.", rec: "What I need to remember", para: "I stop and get help if I notice", ini: "Start like this", fin: "Get to here", clave: "The key", facil: "Easier", dificil: "Harder", err: "Avoid", reg: "Eight weeks, box by box", reg_x: "Tick each session and note from 0 to 10 how hard the week felt.", sem: "Week", esf: "Effort", nota: "Notes", pie: "For guidance only: it does not replace your doctor.", pag: "Page {n}" },
@@ -51,6 +51,6 @@ function imprimir() {
 export async function abrir(api) {
   A = api; V ||= ventana({ id: "cuaderno", css: CSS, clic: (ev, b) => { if (b.dataset.a === "imprimir") { V.d.close(); imprimir(); } } });
   if (!A.medsActivos().length) { V.cu.innerHTML = `<p>${tx("sin")}</p>`; V.abre(tx("titulo"), A.cerrar()); return; } V.cu.innerHTML = `<p role="status">${tx("prepara")}</p>`; V.abre(tx("titulo"), A.cerrar());
-  try { MO ||= await A.cargarMov(); VI ||= await import("./visor.js?v=202612221705"); LAM = await traerPapel(MO.IDS.filter((x) => enCuaderno().has(x))); } catch { /* se quedan los dibujos */ } await new Promise((r) => setTimeout(r, 30));
+  try { MO ||= await A.cargarMov(); VI ||= await import("./visor.js?v=202612241626"); LAM = await traerPapel(MO.IDS.filter((x) => enCuaderno().has(x))); } catch { /* se quedan los dibujos */ } await new Promise((r) => setTimeout(r, 30));
   P = paginas(); if (!V.d.open) return; V.cu.innerHTML = `<p class="vn-intro">${tx("intro", { n: P.length })}</p><div class="cu-tira" tabindex="0" role="img" aria-label="${tx("titulo")}">${P.map((x) => `<div>${x}</div>`).join("")}</div><div class="vn-acc"><button type="button" class="btn" data-a="imprimir">${tx("imprimir")}</button></div>`; cabe(V.cu); V.cu.querySelector(".cu-tira").querySelectorAll("a, button").forEach((x) => { x.tabIndex = -1; });
 }

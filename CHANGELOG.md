@@ -2,6 +2,13 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.16.0 · 2026-12-24 · aviso de caídas en 16 fármacos más
+- La señal `caidas` se añade a tres grupos: `isrs_isrsn` (9 fármacos), `otros_antidepresivos_2` (bupropión, agomelatina y moclobemida) y `anticolinergicos_urinarios` (oxibutinina, solifenacina, tolterodina y fesoterodina). Sus clases están en el consenso europeo STOPPFall (Seppala et al., Age Ageing 2021, doi 10.1093/ageing/afaa249), y las 16 fichas técnicas recogen el mareo como reacción adversa (sección 4.8, CIMA, leídas el 24/12/2026). Decisión de Pelayo (24/12/2026).
+- Consecuencia: cuentan en «Riesgo de caídas elevado» (dos o más fármacos con la señal desde los 65 años) y en «Osteoporosis y fármacos que aumentan las caídas».
+- Equilibrio de los dos grupos de antidepresivos: se quita «Sin limitación», que chocaba con la señal, y queda el mareo («Al empezar el tratamiento puede notar mareo», «Puede notar mareo con el tratamiento»). Precaución nueva desde los 65 años: «En personas mayores, estos antidepresivos pueden aumentar el riesgo de caída. Haga el equilibrio con un apoyo cerca y, si se marea, dígaselo a su médico.» (STOPPFall 2021).
+- Mirabegrón no cambia: su ficha también recoge el mareo y el panel profesional ya lo incluye en la clase de la vejiga de STOPPFall. Pendiente de que Pelayo decida.
+- Base 2026.12.24: 729 reglas por ámbito (antes 727). Traducción al inglés, sin revisar, de los tres textos.
+
 ## 1.15.4 · 2026-12-22 · medir la glucosa, solo con fármacos que bajan el azúcar
 - El cuidado «Mida la glucosa antes y lleve azúcar rápido» (Hoy, modo sencillo, hoja del ejercicio, paseo, «Tengo un rato», vuelta y primeros días) y la explicación «El azúcar» de «Entender por qué» salen solo cuando en la lista hay un fármaco que baja el azúcar (señal `hipoglucemia`: insulinas, sulfonilureas y afines). Un betabloqueante solo, o con metformina, ya no los saca: puede ocultar los síntomas de una bajada, pero no la provoca. Con uno de esos fármacos en la lista, la tarjeta del betabloqueante sigue ofreciendo la explicación. `porquesDe(senales, lista)` en `js/app.js`.
 - Lo mismo en el PDF: la ficha «El azúcar puede bajar» sale solo con un fármaco que lo baja, y entonces nombra también al betabloqueante (`mecanismosDe` en `js/pdf.js`).

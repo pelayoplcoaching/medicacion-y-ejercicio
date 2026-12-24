@@ -138,7 +138,7 @@ El selector "Soy paciente / Soy profesional sanitario" cambia qué datos se pide
 
 ## Estado de la revisión clínica
 
-- Las 727 reglas por ámbito, las 63 combinadas y las 326 interacciones con texto en español están revisadas por el autor: ninguna queda en borrador. Los textos se redactaron con ayuda de un modelo de lenguaje (Claude). Las hojas de revisión están en `data/revision/`.
+- Las 729 reglas por ámbito, las 63 combinadas y las 326 interacciones con texto en español están revisadas por el autor: ninguna queda en borrador. Los textos se redactaron con ayuda de un modelo de lenguaje (Claude). Las hojas de revisión están en `data/revision/`.
 - Las señales, las dosis y las interacciones de 384 fármacos se han comparado con su ficha técnica de CIMA (diciembre de 2026).
 - Los umbrales de dosis alta (`umbral_mg.alta`) son orientativos: no sirven para ajustar un tratamiento.
 - DDInter solo aporta el nivel (mayor, moderada o menor). El mecanismo y la recomendación solo existen en las interacciones de `ddi_curated.json`.

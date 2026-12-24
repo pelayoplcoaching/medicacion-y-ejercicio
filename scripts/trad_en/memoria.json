@@ -1403,6 +1403,10 @@
 "en": "Lemon balm (melissa)",
 "es": "Melisa (toronjil)"
 },
+"102a19d8": {
+"en": "In older people, these antidepressants can increase the risk of falling. Do balance exercises with a support nearby and, if you feel dizzy, tell your doctor.",
+"es": "En personas mayores, estos antidepresivos pueden aumentar el riesgo de caída. Haga el equilibrio con un apoyo cerca y, si se marea, dígaselo a su médico."
+},
 "102acc78": {
 "en": "While it is not controlled: light intensity, a cool place, resting pulse as the reference (if it is over 100, seek advice before increasing).",
 "es": "Mientras no esté controlado: intensidad ligera, ambiente fresco, pulso en reposo como referencia (si supera 100, consulte antes de aumentar)."
@@ -17647,6 +17651,10 @@
 "en": "By how hard the effort feels: you should be able to talk",
 "es": "Por la sensación de esfuerzo: debe poder hablar"
 },
+"d075a4f4": {
+"en": "You may feel dizzy when you start the treatment.",
+"es": "Al empezar el tratamiento puede notar mareo."
+},
 "d086089b": {
 "en": "10 steps in a line, with a support nearby; there and back 3 times",
 "es": "10 pasos en línea, con apoyo cerca; ida y vuelta 3 veces"
@@ -20386,6 +20394,10 @@
 "f27ed6f4": {
 "en": " · Vigorous: {0}",
 "es": " · Vigorosa: {0}"
+},
+"f284038b": {
+"en": "You may feel dizzy while on the treatment.",
+"es": "Puede notar mareo con el tratamiento."
 },
 "f290a4e3": {
 "en": "Safe and recommended. Avoid holding your breath during the effort and get up slowly after exercises on the floor or on a bench.",
