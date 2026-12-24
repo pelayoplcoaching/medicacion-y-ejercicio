@@ -2,6 +2,12 @@
 
 Versionado semántico (`MAYOR.MENOR.PARCHE-fase`). La versión de la aplicación (`app/js/version.js`) es independiente de la versión de la base de conocimiento (`app/data/kb.json` → `version`, fecha de la última regeneración). El detalle para usuarios está en `app/novedades.html`.
 
+## 1.16.1 · 2026-12-24 · aviso de caídas también en mirabegrón
+- Mirabegrón lleva la señal `caidas` (`senales_extra`, junto a `hipertension` y `taquicardia`). Está en la clase de la vejiga de STOPPFall, que el panel profesional ya le aplicaba, y su ficha técnica recoge el mareo (4.8, CIMA 112809010, leída el 24/12/2026). Decisión de Pelayo (24/12/2026).
+- Equilibrio de `urologicos_otros`: «Sin limitación» queda solo para finasterida y dutasterida; para mirabegrón, «Mirabegrón puede dar mareo» y, desde los 65 años, «En personas mayores, los medicamentos para la vejiga pueden aumentar el riesgo de caída. Haga el equilibrio con un apoyo cerca y, si se marea, dígaselo a su médico.» (STOPPFall 2021).
+- Vibegrón comparte ficha con mirabegrón en la base y hereda la señal: está en la misma clase de STOPPFall, aunque su ficha técnica (CIMA 1241822001) no recoge el mareo. Por eso el texto nombra solo a mirabegrón.
+- Base 2026.12.24.2: 731 reglas por ámbito (antes 729). Traducción al inglés, sin revisar, de los dos textos.
+
 ## 1.16.0 · 2026-12-24 · aviso de caídas en 16 fármacos más
 - La señal `caidas` se añade a tres grupos: `isrs_isrsn` (9 fármacos), `otros_antidepresivos_2` (bupropión, agomelatina y moclobemida) y `anticolinergicos_urinarios` (oxibutinina, solifenacina, tolterodina y fesoterodina). Sus clases están en el consenso europeo STOPPFall (Seppala et al., Age Ageing 2021, doi 10.1093/ageing/afaa249), y las 16 fichas técnicas recogen el mareo como reacción adversa (sección 4.8, CIMA, leídas el 24/12/2026). Decisión de Pelayo (24/12/2026).
 - Consecuencia: cuentan en «Riesgo de caídas elevado» (dos o más fármacos con la señal desde los 65 años) y en «Osteoporosis y fármacos que aumentan las caídas».

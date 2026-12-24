@@ -1,6 +1,6 @@
 /* Lo que comparten las ventanas nuevas (tercera tanda, v1.4): crear el diálogo con su cabecera, los textos en cinco idiomas,
    escapar texto y dibujar iconos de trazo. Las herramientas anteriores llevan esto dentro; las nuevas lo toman de aquí. */
-import { idioma } from "./i18n.js?v=202612241626";
+import { idioma } from "./i18n.js?v=202612241657";
 
 /** tx("clave", { n }) a partir de una tabla { es: {…}, en: {…}, ca, gl, eu }; lo que falte en un idioma sale en español. */
 export function textos(TXT) {
